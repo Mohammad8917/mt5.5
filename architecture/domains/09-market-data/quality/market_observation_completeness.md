@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 09-market-data
 SUBDOMAIN: quality
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines how completeness of a visible market observation set is measured and classified.
+SCOPE: Expected versus observed visible elements, missing segments, partial visibility, and completeness verdict semantics.
+OUT_OF_SCOPE: Observation uncertainty scoring, raw extraction, and market analysis interpretation.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved market observation models, visual observation/evidence, chart time-axis, and capture freshness contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, market-analysis algorithms, trading APIs, and chart state mutation.
+DEPENDENCY_DIRECTION: Market-data quality policies validate extracted observations before publication to analysis consumers.
+UPSTREAM_DEPENDENCIES: Approved market observation models and visual/chart observation contracts.
+DOWNSTREAM_CONSUMERS: Market structure and analysis domains through normalized market observation contracts.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 09-market-data owns quality/freshness/uncertainty semantics for visible observations; source evidence and downstream analysis remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
