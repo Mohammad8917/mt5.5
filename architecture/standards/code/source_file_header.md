@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the canonical mandatory source-file header schema and field semantics.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines the canonical source-file header structure, mandatory fields, and field-level interpretation rules.
 OUT_OF_SCOPE: Architecture decisions and the responsibility content of individual modules.
 OWNER: architecture-standards
 MAINTAINER: TBD

@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines admission, ownership, and boundary rules for genuinely shared SDK/toolkit components.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines when shared SDK/toolkit components may exist, their exclusive ownership, and constraints preventing domain logic leakage.
 OUT_OF_SCOPE: Domain-owned features and arbitrary utility aggregation.
 OWNER: architecture-standards
 MAINTAINER: TBD

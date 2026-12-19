@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the supported Python version policy and compatibility verification rules.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines supported Python release range, compatibility guarantees, and required verification across supported interpreters.
 OUT_OF_SCOPE: Third-party package selection and domain-specific runtime behavior.
 OWNER: architecture-standards
 MAINTAINER: TBD

@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines architecture and implementation patterns prohibited across the project.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines prohibited architecture and implementation patterns, including their cross-project rationale and enforcement expectations.
 OUT_OF_SCOPE: Positive feature specifications and domain-owned implementation details.
 OWNER: architecture-standards
 MAINTAINER: TBD
