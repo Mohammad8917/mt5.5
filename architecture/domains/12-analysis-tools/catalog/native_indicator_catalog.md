@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the authoritative inventory schema and membership index for native MT5 indicators.
+SCOPE: Canonical indicator entries, stable catalog identifiers, family references, and catalog completeness rules.
+OUT_OF_SCOPE: Indicator family semantics, target-build availability evidence, indicator calculation, and attachment lifecycle.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved catalog schema/version policy, target-build inventory evidence, and native tool availability contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and tool lifecycle implementation.
+DEPENDENCY_DIRECTION: Catalog indexes are consumed by family metadata, availability, suitability, selection, and lifecycle services.
+UPSTREAM_DEPENDENCIES: Approved catalog schema/version compatibility and target-build evidence.
+DOWNSTREAM_CONSUMERS: Native tool family catalogs, availability, suitability, selection, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 12-analysis-tools owns canonical catalog taxonomy/index; actual terminal build evidence remains terminal/availability sourced.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
