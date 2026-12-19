@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: reconciliation
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines reconciliation between intended managed drawing state and currently observed chart drawing state.
+SCOPE: Desired/observed comparison, discrepancy classification, idempotent convergence outcomes, and reconciliation evidence.
+OUT_OF_SCOPE: Drawing reconciliation contract schema, individual drawing creation/update/removal proposals, and chart object mutation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
+DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
+UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
+DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, presentation, persistence, and validation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
