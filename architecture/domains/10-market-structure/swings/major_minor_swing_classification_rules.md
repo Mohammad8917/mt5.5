@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: swings
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines classification of confirmed swing points into major and minor structural significance.
+SCOPE: Major/minor classification criteria, context window, structural relevance, and evidence thresholds.
+OUT_OF_SCOPE: Swing candidate detection, swing confirmation, and trend-state classification.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, and versioned market-structure rulebook only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
+DEPENDENCY_DIRECTION: Market-structure rules consume visible market observations and publish validated swing/trend structures to analysis consumers.
+UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/level evidence.
+DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 10-market-structure owns swing/trend/channel classification semantics; raw observations remain market-data owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
