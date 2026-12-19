@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines terminal-specific recovery decision rules when a terminal becomes unavailable, inconsistent, or disconnected.
+SCOPE: Recovery eligibility, safe retry conditions, recovery escalation, and constraints preventing unsafe continuation.
+OUT_OF_SCOPE: Generic process restart mechanics, platform signal handling, and broker connection establishment implementation.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved terminal identity/snapshot, process/window platform contracts, and runtime lifecycle/recovery contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window implementations.
+DEPENDENCY_DIRECTION: Terminal lifecycle services consume platform/runtime primitives and publish terminal lifecycle state through public contracts.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window/runtime contracts.
+DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 07-terminal owns terminal lifecycle and recovery decisions; OS process/window mechanisms remain platform-owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
