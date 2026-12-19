@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 16-application
 SUBDOMAIN: events
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines how application-level components subscribe to and unsubscribe from domain events during application lifecycle transitions.
+SCOPE: Application subscription ownership, registration timing, activation/deactivation, cleanup, and duplicate subscription prevention.
+OUT_OF_SCOPE: Generic event envelope schema, event dispatch registry implementation, and domain event payload semantics.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved application use-case/workflow contracts, domain event, capability lifecycle, release, and observability contracts only.
+FORBIDDEN_DEPENDENCIES: Direct access to domain-private state, platform adapter internals, market-analysis algorithms, and concrete persistence backend internals.
+DEPENDENCY_DIRECTION: Application orchestrates domain capabilities through public contracts; domain services do not depend on application workflow internals.
+UPSTREAM_DEPENDENCIES: Approved domain contracts, foundation policies, and platform/runtime interfaces.
+DOWNSTREAM_CONSUMERS: Application entrypoints, operations, delivery, and presentation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns orchestration and lifecycle coordination; domain facts and persisted records remain owned by their domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
