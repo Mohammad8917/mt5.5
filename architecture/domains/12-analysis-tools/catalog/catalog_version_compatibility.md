@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines versioning and compatibility rules for the native tool and indicator catalog itself.
+SCOPE: Catalog schema version, source build mapping, compatibility lifecycle, and catalog migration semantics.
+OUT_OF_SCOPE: Per-tool availability evidence, actual build inventory acquisition, and tool selection.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator availability evidence, catalog schema, and provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, indicator calculation implementations, and tool selection decisions.
+DEPENDENCY_DIRECTION: Catalog definitions are consumed by availability, suitability, selection, and drawing/indicator lifecycle services.
+UPSTREAM_DEPENDENCIES: Approved terminal build metadata, native tool availability, and catalog schema policy.
+DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 12-analysis-tools owns native tool catalog taxonomy and metadata; actual target-build evidence remains separately sourced.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
