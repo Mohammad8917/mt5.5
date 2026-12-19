@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 15-persistence
 SUBDOMAIN: integrity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines cryptographic integrity requirements for persisted evidence artifacts and their associated metadata.
+SCOPE: Hash algorithm/version metadata, content-to-metadata binding, verification timing, and integrity failure outcomes.
+OUT_OF_SCOPE: Evidence capture provenance, evidence reference contract shape, and evidence retention policy.
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved persistence repository ports, evidence/provenance contracts, schema migration policy, and platform atomic filesystem contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
+DEPENDENCY_DIRECTION: Persistence integrity policies constrain storage adapters and repositories; domain services depend on repository ports rather than backend internals.
+UPSTREAM_DEPENDENCIES: Approved evidence/repository contracts and platform atomic filesystem primitives.
+DOWNSTREAM_CONSUMERS: Persistence repositories, evidence services, recovery, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 15-persistence owns persistence integrity and migration semantics; domain record content remains owned by source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
