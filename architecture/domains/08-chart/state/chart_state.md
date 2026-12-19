@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: state
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the aggregate internal state model of a chart instance from its independently owned identity, settings, geometry, navigation, and viewport submodels.
+SCOPE: Chart state composition, submodel references, aggregate consistency, and state generation semantics.
+OUT_OF_SCOPE: Ownership of each constituent submodel, terminal-wide state, and chart-state verification procedure.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, navigation, and viewport contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and terminal identity internals.
+DEPENDENCY_DIRECTION: Chart state/viewport models compose chart-owned submodels and publish verified state through public chart contracts.
+UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, and navigation contracts.
+DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing anchors, and analysis consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 08-chart owns chart aggregate/viewport state semantics; market data and source visual evidence remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
