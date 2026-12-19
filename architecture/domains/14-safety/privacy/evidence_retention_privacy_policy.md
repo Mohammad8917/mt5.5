@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: privacy
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines privacy and data-minimization constraints governing retention of visual evidence and derived observation artifacts.
+SCOPE: Evidence sensitivity classes, retention-purpose constraints, privacy restrictions, and minimization requirements.
+OUT_OF_SCOPE: Persistence retention/deletion execution, legal hold mechanics, and diagnostic field redaction.
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, authorization, evidence, diagnostic, and persistence retention contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and privacy policy ownership by non-safety domains.
+DEPENDENCY_DIRECTION: Safety/privacy policies constrain source and consumer domains; implementation and retention mechanics remain with designated owners.
+UPSTREAM_DEPENDENCIES: Foundational safety invariants and applicable evidence/authorization/retention contracts.
+DOWNSTREAM_CONSUMERS: Interaction, application, reporting, persistence, observability, and validation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 14-safety owns privacy constraints; evidence records, diagnostic records, and retention execution remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
