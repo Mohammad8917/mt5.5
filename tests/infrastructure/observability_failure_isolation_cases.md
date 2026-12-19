@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Specifies tests proving observability failures do not destabilize primary runtime behavior.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines observability-failure scenarios and assertions that primary operations remain isolated and available.
 OUT_OF_SCOPE: Observability API design and production logging or metrics implementation.
 OWNER: test-specification
 MAINTAINER: TBD

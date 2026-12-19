@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Specifies race and ordering test cases for event subscription and lifecycle transitions.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines concurrent event lifecycle scenarios, race windows, ordering assertions, and expected terminal states.
 OUT_OF_SCOPE: Event envelope schema ownership and production event-dispatch implementation.
 OWNER: test-specification
 MAINTAINER: TBD

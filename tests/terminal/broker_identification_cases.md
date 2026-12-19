@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Specifies observable-evidence cases for identifying the connected MT5 broker/server context.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines evidence inputs and expected identification outcomes for broker and server identity.
 OUT_OF_SCOPE: Terminal identity production model and broker connection implementation.
 OWNER: test-specification
 MAINTAINER: TBD

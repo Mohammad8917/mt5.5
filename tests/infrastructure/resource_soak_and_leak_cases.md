@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Specifies long-duration soak and resource-leak verification cases.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines soak duration classes, resource measurements, leak thresholds, and cleanup assertions.
 OUT_OF_SCOPE: Resource lifecycle implementation and platform resource ownership.
 OWNER: test-specification
 MAINTAINER: TBD

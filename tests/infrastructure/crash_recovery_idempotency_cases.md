@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Specifies verification cases for idempotent recovery after process or runtime crashes.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines the test scenarios, setup conditions, fault points, and expected idempotent recovery outcomes.
 OUT_OF_SCOPE: Recovery implementation, persistence schema ownership, and generic fault-injection mechanisms.
 OWNER: test-specification
 MAINTAINER: TBD

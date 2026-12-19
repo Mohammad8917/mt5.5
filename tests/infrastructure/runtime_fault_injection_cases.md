@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Specifies controlled runtime fault-injection scenarios and expected containment outcomes.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines injectable runtime faults, containment expectations, and recovery assertions.
 OUT_OF_SCOPE: Production recovery policy ownership and generic test-runner infrastructure.
 OWNER: test-specification
 MAINTAINER: TBD
