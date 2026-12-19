@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 15-persistence
 SUBDOMAIN: transactions
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines transaction boundary and atomicity requirements for multi-record persistence operations.
+SCOPE: Transaction scope, atomic commit/rollback expectations, consistency boundaries, and failure recovery semantics.
+OUT_OF_SCOPE: Database transaction implementation, domain business workflow, and file-level atomic write mechanics.
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved persistence repository ports, record storage models, platform clock/filesystem contracts, and transaction/error contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis logic, chart UI, terminal input implementation, and concrete storage backend internals.
+DEPENDENCY_DIRECTION: Persistence transaction/time policies constrain repository adapters; domain services depend on repositories and timestamp contracts.
+UPSTREAM_DEPENDENCIES: Approved persistence record models, repository ports, and platform time contracts.
+DOWNSTREAM_CONSUMERS: Persistence repositories, recovery, audit, and validation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 15-persistence owns timestamp storage and transaction semantics; business records remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
