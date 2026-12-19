@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: validity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the events and evidence changes that invalidate a managed drawing's underlying structural or chart references.
+SCOPE: Invalidation trigger taxonomy, source evidence changes, reference break conditions, and invalidation propagation.
+OUT_OF_SCOPE: Expiry due only to age, revalidation procedure, and drawing validity state vocabulary.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style, palette, chart geometry, and market-structure evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct chart mutation, and persistence backend internals.
+DEPENDENCY_DIRECTION: Drawing validity policies consume chart/market evidence and publish validity state to lifecycle, reconciliation, and visibility consumers.
+UPSTREAM_DEPENDENCIES: Approved drawing identity, chart/market structure evidence, and validity-state contracts.
+DOWNSTREAM_CONSUMERS: Drawing monitoring, refresh, cleanup, reconciliation, and visibility consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 13-drawing owns managed drawing validity/expiry semantics; market structure evidence and chart state remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
