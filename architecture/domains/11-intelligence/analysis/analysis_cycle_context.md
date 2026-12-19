@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 11-intelligence
 SUBDOMAIN: analysis
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the context identity and lifecycle metadata for one bounded market-analysis cycle.
+SCOPE: Analysis cycle identity, input snapshot references, rulebook versions, timeframe scope, and cycle status.
+OUT_OF_SCOPE: Analysis algorithm orchestration, final report formatting, and persistence implementation.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved visible market observations, market-structure classifications, evidence/provenance, and analysis contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
+DEPENDENCY_DIRECTION: Intelligence consumes market-data and market-structure facts and publishes qualified analysis context to application/reporting consumers.
+UPSTREAM_DEPENDENCIES: Approved market observation, structure, and evidence contracts.
+DOWNSTREAM_CONSUMERS: Analysis orchestration, reporting, and persistence consumers through public contracts.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 11-intelligence owns interpretation/abstention/context semantics; raw observations and structural facts remain owned by source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
