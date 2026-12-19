@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: objects
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the safety invariant protecting user-created or user-owned chart objects from system modification or deletion.
+SCOPE: User ownership evidence, protected object classification, and prohibition on system mutation without explicit authorization.
+OUT_OF_SCOPE: System-managed drawing lifecycle, native object creation, and generic unknown ownership handling.
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational safety invariants, object ownership/evidence contracts, privacy classification, and diagnostic event contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, direct chart object mutation, and unrelated application data ownership.
+DEPENDENCY_DIRECTION: Safety policies constrain all consuming domains; diagnostic redaction is applied by observability/export consumers without moving data ownership.
+UPSTREAM_DEPENDENCIES: Foundational safety and privacy policies and applicable evidence/diagnostic contracts.
+DOWNSTREAM_CONSUMERS: Application, observability, diagnostic export, drawing cleanup, and validation consumers as applicable.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 14-safety owns protective policy; underlying objects and diagnostic records remain owned by their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
