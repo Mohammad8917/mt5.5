@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: identity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the chart-domain observation record for the symbol and timeframe visibly associated with a chart.
+SCOPE: Observed symbol/timeframe values, source regions, observation time, confidence, and unresolved/ambiguous states.
+OUT_OF_SCOPE: Stable chart identity schema, terminal symbol registry, and market-data acquisition.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved chart identity, viewport, geometry, axis, and navigation contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform input implementation, and navigation workflow sequencing.
+DEPENDENCY_DIRECTION: Chart state models are consumed by chart interaction and observation through public chart contracts; workflows do not own chart state.
+UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, and viewport contracts.
+DOWNSTREAM_CONSUMERS: Chart interaction, viewport, drawing anchor, and observation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 08-chart owns chart navigation state semantics; user input execution remains interaction/platform-owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
