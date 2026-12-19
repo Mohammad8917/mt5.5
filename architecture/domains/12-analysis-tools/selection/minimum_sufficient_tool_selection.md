@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: selection
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the principle and decision rule for selecting the smallest sufficient set of verified tools for a given analysis task.
+SCOPE: Minimum sufficient tool set, redundancy avoidance, capability coverage, and selection stopping criteria.
+OUT_OF_SCOPE: Individual tool suitability scoring, tool availability evidence, and market-analysis interpretation.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved native tool catalog, build availability/compatibility, capability metadata, parameter, and market-context contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and unverified tool capabilities.
+DEPENDENCY_DIRECTION: Suitability and selection consume verified tool metadata and analysis context and publish selection decisions to application/analysis consumers.
+UPSTREAM_DEPENDENCIES: Approved native tool catalog, availability, suitability, and analysis context contracts.
+DOWNSTREAM_CONSUMERS: Application orchestration, chart/drawing, and analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 12-analysis-tools owns tool suitability/selection semantics; market context and chart state remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
