@@ -8,24 +8,24 @@ FILE_NAME: broker_identification_cases.md
 FILE_PATH: tests/terminal/broker_identification_cases.md
 FILE_VERSION: 0.1.0
 FILE_TYPE: Markdown
-DOMAIN: repository-root
-SUBDOMAIN: project-entrypoint
+DOMAIN: test-specification
+SUBDOMAIN: terminal
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
+PRIMARY_RESPONSIBILITY: Specifies observable-evidence cases for identifying the connected MT5 broker/server context.
 SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
-OWNER: repository-root
+OUT_OF_SCOPE: Terminal identity production model and broker connection implementation.
+OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
+ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
+FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
 DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
 UPSTREAM_DEPENDENCIES: TBD
 DOWNSTREAM_CONSUMERS: TBD
