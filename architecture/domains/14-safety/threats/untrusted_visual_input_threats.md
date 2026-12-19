@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: threats
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines threat scenarios and safety requirements for treating all visually observed terminal/chart content as untrusted input.
+SCOPE: Spoofed/ambiguous visual data, misleading labels, stale frames, malicious text/content, and validation/containment requirements.
+OUT_OF_SCOPE: OCR engine implementation, market observation extraction, and chart interpretation algorithms.
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, platform/observation trust boundaries, evidence/provenance, and authorization contracts only.
+FORBIDDEN_DEPENDENCIES: Treating visual input as trusted authority, order execution, market-data externalization, and implementation details of non-safety domains.
+DEPENDENCY_DIRECTION: Threat requirements constrain observation, terminal, interaction, and application domains through approved safety boundaries.
+UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved platform/observation/evidence contracts.
+DOWNSTREAM_CONSUMERS: Security reviewers, observation, terminal, interaction, application, and validation owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 14-safety owns threat classification and mitigation requirements; source observations and platform mechanisms remain owned by their domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
