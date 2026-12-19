@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 04-platform
 SUBDOMAIN: runtime
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines lifecycle states and transition obligations for platform-managed workers and tasks.
+SCOPE: Worker/task creation, start, run, completion, cancellation, failure, and join/retirement lifecycle semantics.
+OUT_OF_SCOPE: Queue backpressure, scheduler policy, process supervision, and domain-specific work algorithms.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundation architecture policies and approved runtime, lifecycle, clock, and test contracts only.
+FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, and ownership of sibling runtime policies or test scenarios.
+DEPENDENCY_DIRECTION: Platform runtime/test interfaces are consumed by application and validation domains through approved boundaries.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public platform/runtime contracts.
+DOWNSTREAM_CONSUMERS: Application runtime, validation, and platform-specific test suites.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 04-platform owns the platform runtime lifecycle or test-environment contract defined here; business state remains domain-owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
