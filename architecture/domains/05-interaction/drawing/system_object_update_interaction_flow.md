@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 05-interaction
 SUBDOMAIN: drawing
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the interaction sequence for updating an existing project-managed drawing object through permitted chart controls.
+SCOPE: Object targeting, update intent, field-level interaction sequence, cancellation, and verification handoff.
+OUT_OF_SCOPE: Drawing model ownership, geometry/style policy, and reconciliation algorithm.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved interaction action contracts, drawing object identity contracts, and chart/window interaction interfaces only.
+FORBIDDEN_DEPENDENCIES: Drawing geometry/style ownership, market-analysis logic, safety authorization policy implementation, and platform input internals.
+DEPENDENCY_DIRECTION: Interaction workflows consume drawing/chart contracts and authorized input interfaces; they do not own drawing state or platform adapters.
+UPSTREAM_DEPENDENCIES: Approved drawing/chart contracts and authorization interfaces.
+DOWNSTREAM_CONSUMERS: Application orchestration and chart-interaction services.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 05-interaction owns user-action sequencing; drawing objects and chart state remain owned by drawing/chart domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
