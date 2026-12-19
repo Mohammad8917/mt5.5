@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: requirements
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines normative security and privacy requirements applicable across the complete product and its evidence/data lifecycle.
+SCOPE: Security principles, privacy constraints, sensitive-data protection, least privilege, and evidence handling obligations.
+OUT_OF_SCOPE: Threat-specific mitigation implementation, diagnostic redaction mechanics, and persistence retention execution.
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational safety/privacy policies, authorization, product capability, and evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Trading/order execution implementation, unsupported capability claims, and direct ownership of non-safety domain internals.
+DEPENDENCY_DIRECTION: Normative safety requirements constrain all product domains and are consumed through controlled governance.
+UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved product/safety decisions.
+DOWNSTREAM_CONSUMERS: All domain owners, product governance, reviewers, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 14-safety owns product safety and capability boundary requirements; feature implementations remain owned by their domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
