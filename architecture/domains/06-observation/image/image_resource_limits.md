@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 06-observation
 SUBDOMAIN: image
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines resource limits and safety constraints for image/frame processing workloads.
+SCOPE: Maximum dimensions/size, memory budget, processing bounds, and rejection behavior for oversized inputs.
+OUT_OF_SCOPE: General platform resource budgets, capture adapter resource lifecycle, and domain-specific image quality criteria.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved observation-region, capture-frame, image-quality, and platform resource contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and presentation code.
+DEPENDENCY_DIRECTION: Observation policy consumes capture/platform contracts and publishes validated observation metadata; it does not own platform acquisition.
+UPSTREAM_DEPENDENCIES: Approved capture frame and platform resource contracts.
+DOWNSTREAM_CONSUMERS: OCR/visual observation processing and evidence provenance consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 06-observation owns image suitability and region semantics; raw frame storage remains with evidence/persistence owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
