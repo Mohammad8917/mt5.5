@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines single-responsibility and ownership requirements applied to repository files.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines the repository-wide rule set for assigning exactly one primary responsibility and owner to each file.
 OUT_OF_SCOPE: Individual responsibility definitions assigned to specific files.
 OWNER: architecture-standards
 MAINTAINER: TBD

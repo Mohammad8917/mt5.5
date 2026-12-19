@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines required metadata semantics for modules and source artifacts.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines required metadata fields and their meaning for modules and source artifacts.
 OUT_OF_SCOPE: Per-file business responsibility and domain-specific contracts.
 OWNER: architecture-standards
 MAINTAINER: TBD

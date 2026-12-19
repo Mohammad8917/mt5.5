@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines module naming, addressing, and import-boundary conventions.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines stable module paths, import forms, and package-boundary rules.
 OUT_OF_SCOPE: Business logic, runtime package implementations, and external API behavior.
 OWNER: architecture-standards
 MAINTAINER: TBD

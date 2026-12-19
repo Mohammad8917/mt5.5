@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines architecture-level lifecycle and ownership rules for components and resources.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines component ownership and architecture-level rules for resource acquisition, lifetime, release, and cleanup.
 OUT_OF_SCOPE: Platform-specific resource implementations and feature behavior.
 OWNER: architecture-standards
 MAINTAINER: TBD

@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines mandatory conventions for constructing and organizing project components.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines project-wide conventions for component construction, composition, naming, and structural consistency.
 OUT_OF_SCOPE: Runtime behavior, domain-specific feature design, and implementation code.
 OWNER: architecture-standards
 MAINTAINER: TBD

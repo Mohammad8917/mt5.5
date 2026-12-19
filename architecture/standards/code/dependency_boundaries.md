@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines allowed dependency direction and forbidden cross-domain dependency patterns.
-SCOPE: TBD — define from the approved single responsibility.
+SCOPE: Defines dependency direction, permitted boundary crossings, and prohibited dependency relationships.
 OUT_OF_SCOPE: Per-file dependency lists and concrete implementation imports.
 OWNER: architecture-standards
 MAINTAINER: TBD
