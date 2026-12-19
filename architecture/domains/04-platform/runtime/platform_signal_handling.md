@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 04-platform
 SUBDOMAIN: runtime
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines translation and handling rules for operating-system process signals at the platform boundary.
+SCOPE: Signal sources, supported signal classes, normalization, safe propagation, and platform-specific signal limitations.
+OUT_OF_SCOPE: Application shutdown policy, shutdown signal contract shape, and process termination orchestration.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundation architecture policies and approved platform runtime/resource/shutdown contracts only.
+FORBIDDEN_DEPENDENCIES: Domain-private business state, presentation code, and ownership of resource lifecycle semantics outside the assigned platform concern.
+DEPENDENCY_DIRECTION: Platform runtime policies are consumed through public contracts; application orchestration may use platform interfaces but not reverse-own their internals.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform/runtime contracts.
+DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and resource-owning components.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 04-platform owns process/resource supervision mechanics; business resources and shutdown intent remain owned by their designated domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
