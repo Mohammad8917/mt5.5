@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: events
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the contract for creating, activating, changing, and terminating event subscriptions.
+SCOPE: Subscription identity, lifecycle states, transition preconditions, delivery/termination guarantees, and cleanup obligations.
+OUT_OF_SCOPE: Event envelope schema, event version migration rules, and event dispatcher implementation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational architecture policies and the canonical event-envelope model/contract only where explicitly referenced.
+FORBIDDEN_DEPENDENCIES: Event transport implementation, producer/consumer private state, and unrelated domain internals.
+DEPENDENCY_DIRECTION: Event producers and consumers depend on these contracts; contracts do not depend on transport or domain implementations.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and the canonical event envelope definition where required.
+DOWNSTREAM_CONSUMERS: Event-producing and event-consuming domains and event infrastructure.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 03-contracts owns contract shape and lifecycle semantics; event payload content remains owned by its producing domain.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
