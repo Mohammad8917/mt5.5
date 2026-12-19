@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: runtime
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the contract for work units constrained by explicit resource, time, or execution bounds.
+SCOPE: Work identity, declared limits, cancellation/timeout semantics, completion status, and resource-bound outcomes.
+OUT_OF_SCOPE: Scheduler implementation, platform resource enforcement, and domain-specific work algorithms.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational architecture policies, domain error taxonomy, and explicitly referenced stable identifier or lifecycle contracts only.
+FORBIDDEN_DEPENDENCIES: Platform-specific resource implementations, scheduler implementations, domain-private state, and persistence backends.
+DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public error/identifier contracts only.
+DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and domain services using bounded work or resource lifecycle.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; actual resource and work ownership remains with the responsible runtime/platform domain.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
