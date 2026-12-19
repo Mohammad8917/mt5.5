@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: requirements
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines acceptance requirements for demonstrating capability completeness and evaluating pull-request readiness.
+SCOPE: Capability-to-evidence traceability, acceptance criteria, review completeness, and change acceptance evidence.
+OUT_OF_SCOPE: GitHub workflow implementation, branch protection configuration, and feature implementation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced public contracts, evidence, and requirement identifiers only.
+FORBIDDEN_DEPENDENCIES: Concrete persistence backends, capture/OCR implementations, GitHub workflow internals, and unrelated domain-private state.
+DEPENDENCY_DIRECTION: Contract and requirement definitions are consumed by producer/consumer domains; they do not depend on implementations.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
+DOWNSTREAM_CONSUMERS: Observation producers/consumers, application services, and architecture reviewers as applicable.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 03-contracts owns contract shape; observed facts, evidence artifacts, and repository entities remain owned by their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
