@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: identity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the logical identity model for the broker organization associated with an MT5 terminal connection.
+SCOPE: Broker organization identity attributes, canonical naming/normalization, and ambiguity semantics.
+OUT_OF_SCOPE: Trading server endpoint identity, account identity, connection state, and broker discovery implementation.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved terminal snapshot, stable identifier, process/window adapter, and broker/server contracts only where required.
+FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
+DEPENDENCY_DIRECTION: Terminal identity models are consumed through public contracts; platform adapters supply raw process/window observations without owning terminal semantics.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window identity observations.
+DOWNSTREAM_CONSUMERS: Terminal discovery, connection, verification, and application orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 07-terminal owns terminal/broker/server identity semantics; OS process/window identifiers remain platform-sourced.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
