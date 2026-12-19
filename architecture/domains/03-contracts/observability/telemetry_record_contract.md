@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: observability
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the envelope contract for a telemetry record that packages operational measurements or observations for export/processing.
+SCOPE: Telemetry record identity, source, timestamp, payload typing, privacy classification, and batch/correlation metadata.
+OUT_OF_SCOPE: Individual metric semantics, structured log schema, telemetry transport, and backend storage.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced observability identity, event, and trace-correlation contracts only.
+FORBIDDEN_DEPENDENCIES: Telemetry/logging/metrics backend implementations, presentation components, domain-private state, and ownership of other signal schemas.
+DEPENDENCY_DIRECTION: Signal producers and consumers depend on contracts; contract definitions do not depend on implementations.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite stable identifier/correlation contracts.
+DOWNSTREAM_CONSUMERS: Observability producers, processors, and authorized telemetry consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; measured facts and source events remain owned by their originating domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
