@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: metadata
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the canonical metadata model for a chart tool independent of its target-build availability and runtime use.
+SCOPE: Tool identity, family, purpose descriptor, input/output capabilities, and stable catalog references.
+OUT_OF_SCOPE: Actual build availability evidence, tool suitability decisions, and runtime drawing object state.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved native tool/indicator catalogs, parameter schema/validation, target-build availability, and provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
+DEPENDENCY_DIRECTION: Tool/indicator metadata is consumed by availability, suitability, selection, and lifecycle services through stable identifiers.
+UPSTREAM_DEPENDENCIES: Approved native catalog schema/version policy and target-build evidence.
+DOWNSTREAM_CONSUMERS: Tool availability, parameter validation, suitability, selection, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 12-analysis-tools owns tool/indicator metadata semantics; target terminal facts and runtime instance state remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
