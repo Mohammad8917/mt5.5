@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 15-persistence
 SUBDOMAIN: operations
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines persisted checkpoint and recovery-record formats needed to resume or diagnose runtime state after interruption.
+SCOPE: Checkpoint identity, recovery record linkage, consistency markers, and recovery-readiness semantics.
+OUT_OF_SCOPE: Runtime recovery algorithm, process supervision, and application-specific state transition policy.
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved persistence repository ports, platform atomic filesystem contracts, evidence integrity, retention, and recovery contracts only.
+FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
+DEPENDENCY_DIRECTION: Persistence operational policies constrain storage adapters and recovery consumers; domain services use repository ports.
+UPSTREAM_DEPENDENCIES: Approved persistence, evidence integrity, atomic filesystem, and recovery contracts.
+DOWNSTREAM_CONSUMERS: Persistence repositories, runtime recovery, diagnostics, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 15-persistence owns storage lifecycle mechanics; diagnostic/runtime/business record content remains owned by source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
