@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 06-observation
 SUBDOMAIN: capture
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines how the system determines whether a captured frame is recent enough for a particular observation decision.
+SCOPE: Capture timestamp trust, maximum age classes, stale-frame rejection, and freshness evidence.
+OUT_OF_SCOPE: Duplicate detection, image integrity, capture acquisition mechanics, and OCR interpretation.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved capture, visual observation, evidence-reference, and platform screen-capture contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, chart analysis, drawing logic, presentation code, and direct ownership of platform capture adapters.
+DEPENDENCY_DIRECTION: Observation services consume platform capture interfaces and publish observation/evidence contracts; platform adapters do not depend on observation policy.
+UPSTREAM_DEPENDENCIES: Approved capture request and platform screen-capture contracts.
+DOWNSTREAM_CONSUMERS: Observation processing, evidence provenance, and application orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 06-observation owns capture eligibility/quality policy; raw platform capture and downstream interpretation remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
