@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 04-platform
 SUBDOMAIN: compatibility
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the platform runtime compatibility obligations for supported Python interpreter releases.
+SCOPE: Supported interpreter range, runtime-specific constraints, compatibility verification, and interpreter capability assumptions.
+OUT_OF_SCOPE: Project-wide coding style, dependency version selection, and feature-domain behavior.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral contracts, and verified operating-system/interpreter capability sources only.
+FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, trading-policy, and presentation domain internals; platform-specific implementation outside this file's assigned concern.
+DEPENDENCY_DIRECTION: Platform capabilities are exposed through approved adapters/contracts; feature domains consume them and do not depend on unrelated platform internals.
+UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral contracts.
+DOWNSTREAM_CONSUMERS: Platform adapters, application runtime, and authorized feature-domain consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 04-platform owns only the platform compatibility or boundary policy defined by this file.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
