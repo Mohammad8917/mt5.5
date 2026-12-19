@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: liquidity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines criteria for identifying candidate liquidity sweeps around visible swing highs/lows or other qualified reference levels.
+SCOPE: Sweep candidate conditions, wick/close evidence, reference-level interaction, and uncertainty classification.
+OUT_OF_SCOPE: Confirmed breakout/false-breakout verdict, order-flow inference, and trade entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level models, and market-structure evidence contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, and chart UI implementation.
+DEPENDENCY_DIRECTION: Pattern rules consume normalized visible market observations and publish candidate classifications to structure/intelligence consumers.
+UPSTREAM_DEPENDENCIES: Approved visible candle/price observations and qualified reference-level/swing evidence.
+DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 10-market-structure owns visible structural candidate semantics; raw candle/price observations remain market-data owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
