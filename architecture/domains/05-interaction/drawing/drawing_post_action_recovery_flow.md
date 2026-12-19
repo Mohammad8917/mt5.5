@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 05-interaction
 SUBDOMAIN: drawing
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the interaction recovery sequence when a drawing action produces an unexpected or partially applied chart state.
+SCOPE: Post-action discrepancy detection handoff, safe cancellation/recovery sequencing, and escalation outcome.
+OUT_OF_SCOPE: Drawing reconciliation contract semantics, drawing geometry policy, and native chart object implementation.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Safety-owned authorization contracts, human-confirmation contracts, and approved interaction action interfaces only.
+FORBIDDEN_DEPENDENCIES: Direct safety policy ownership, direct terminal input implementation, market-analysis logic, and presentation internals.
+DEPENDENCY_DIRECTION: Interaction workflows consume safety decisions and platform input interfaces; safety policy does not depend on interaction implementation.
+UPSTREAM_DEPENDENCIES: Approved safety contracts and interaction action contracts.
+DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction handlers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 05-interaction owns workflow sequencing; authorization policy and terminal state remain owned by their designated domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
