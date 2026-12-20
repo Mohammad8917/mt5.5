@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: evidence
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,60 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Provenance Reference Contract
+
+
+## 1. Responsibility
+
+This contract defines the common public reference shape used to attribute a fact or artifact to its source and transformation lineage. It owns provenance-reference semantics only.
+
+It does not own original evidence bytes, source-domain provenance records, transformation payloads, capture algorithms, or persistence.
+
+## 2. Canonical provenance reference
+
+A provenance reference MUST contain:
+- `provenance_id`: stable identifier for the reference;
+- `source_domain`: registered source-domain namespace;
+- `source_entity_ref`: opaque reference to the source entity or observation;
+- `producer_ref`: opaque identity of the producer/component;
+- `producer_version`: producer/specification version when applicable;
+- `acquisition_method_ref`: opaque reference to the source acquisition method;
+- `source_evidence_ref`: evidence reference when the provenance claim is evidence-backed;
+- `transformation_lineage_ref`: reference to the source-owned processing lineage when transformations occurred;
+- `observed_at`: source observation time, when applicable;
+- `recorded_at`: time the provenance reference was created;
+- `correlation_ref`: optional trace/request correlation;
+- `schema_version`.
+
+The reference fields are opaque and must resolve through their owning contracts.
+
+## 3. Semantic rules
+
+- Provenance identifies origin and transformation history; it does not prove that the source fact is correct or current.
+- A provenance reference does not replace the evidence artifact reference.
+- Source identity, producer identity, and transformation identity are distinct.
+- Every transformation that changes a fact's meaning or representation must be traceable to an immutable lineage record.
+- If source origin is unknown, the record must state that explicitly; it must not fabricate a source.
+- Missing timestamps remain absent/unknown, not synthesized from recording time.
+- Provenance references are immutable; corrections create a superseding reference linked to the prior record.
+
+## 4. Inputs and outputs
+
+Inputs are source-owned entity/evidence references, producer/method identities, transformation lineage references, and timestamps.
+
+Output is a validated, immutable provenance reference. Source domains retain ownership of detailed provenance facts and transformation records.
+
+## 5. Failure behavior
+
+Unregistered source domain, malformed stable IDs, unresolved mandatory evidence/lineage references, or inconsistent timestamps invalidate the reference. Missing optional provenance fields are explicitly unknown; consumers requiring those fields must fail closed.
+
+## 6. Dependency direction
+
+`source entity + evidence + processing lineage → provenance reference → normalized facts / audit consumers`
+
+The provenance-reference contract does not depend on downstream normalized data or analysis interpretation.
+
+## 7. Required verification
+
+Tests must prove source identity resolution, evidence/lineage reference integrity, distinction of observed_at and recorded_at, immutable supersession, explicit unknown origin, and no fabricated provenance.
