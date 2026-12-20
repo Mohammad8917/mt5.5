@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines extraction of time/date labels visibly rendered on the chart time axis.
-SCOPE: Time-axis label acquisition, pixel-region association, chronological ordering, and raw observed time representation.
-OUT_OF_SCOPE: Visible time range model ownership, locale policy, and inferred market session interpretation.
+SCOPE: Time-axis label acquisition, pixel-region association, chronological ordering, raw displayed text, and extraction evidence.
+OUT_OF_SCOPE: Time-axis interval resolution, timezone/locale policy, market-session interpretation, and chart rendering.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart viewport/axis, visual observation, OCR, and observation evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, terminal trading APIs, market-analysis algorithms, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data extraction consumes chart/observation contracts and publishes observed market facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved chart viewport, visual observation, and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through public observation models.
+ALLOWED_DEPENDENCIES: 08-chart time-axis/viewport geometry, 06-observation visual/OCR evidence, visible-source policy, and evidence provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, system clock substitution, platform locale mutation, market-session inference, and chart state mutation.
+DEPENDENCY_DIRECTION: Extractor emits raw visible time-axis labels; time-axis resolution interprets them using approved chart/time context without changing original evidence.
+UPSTREAM_DEPENDENCIES: 06-observation captured frame/OCR; 08-chart time-axis and viewport geometry; visible viewport-only policy.
+DOWNSTREAM_CONSUMERS: Time-axis resolution, observed candle/batch models, freshness/completeness validation, and 10-market-structure.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns extracted visible market observations; chart geometry and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns raw visible time-axis extraction and label evidence. 08-chart owns axis geometry; time resolution owns interpretation/normalization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

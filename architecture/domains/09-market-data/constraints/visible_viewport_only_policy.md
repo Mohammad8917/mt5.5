@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the constraint that market data observations must be derived only from data visibly available within the observed chart viewport.
-SCOPE: Permitted observation scope, visible-source evidence requirements, and prohibition on hidden/external market-data substitution.
-OUT_OF_SCOPE: Chart viewport geometry ownership, chart navigation policy, and market analysis interpretation.
+PRIMARY_RESPONSIBILITY: Defines the mandatory source boundary that market-data observations must be derived exclusively from information visibly available within the observed chart viewport.
+SCOPE: Permitted visible evidence boundary, prohibition on hidden history/market feeds, viewport-bounded extraction, and required provenance for each observation.
+OUT_OF_SCOPE: Chart viewport geometry and navigation, capture/OCR implementation, data extraction algorithms, and market interpretation.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart viewport/axis, visual observation, OCR, and observation evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, terminal trading APIs, market-analysis algorithms, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data extraction consumes chart/observation contracts and publishes observed market facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved chart viewport, visual observation, and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through public observation models.
+ALLOWED_DEPENDENCIES: 08-chart viewport/visible-range contracts, 06-observation visual evidence/capture contracts, and approved observation provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market-data feeds, terminal trading APIs, hidden chart history, broker data APIs, and chart state mutation from the market-data layer.
+DEPENDENCY_DIRECTION: This policy constrains all 09-market-data extractors and models; viewport/capture domains provide evidence, while downstream consumers may not substitute non-visible data.
+UPSTREAM_DEPENDENCIES: 08-chart visible viewport/range contracts; 06-observation capture and visual evidence contracts; 03-contracts evidence provenance.
+DOWNSTREAM_CONSUMERS: All 09-market-data extraction/model/quality rules; 10-market-structure and 11-intelligence consumers through approved observations.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns extracted visible market observations; chart geometry and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns the visible-source restriction and observation admissibility policy. 06-observation owns captured frames; 08-chart owns viewport geometry; no hidden/external source is permitted.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

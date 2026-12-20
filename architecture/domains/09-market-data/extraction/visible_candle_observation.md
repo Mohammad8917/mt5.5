@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines extraction of OHLC/time values for candlesticks visibly rendered within the chart viewport.
-SCOPE: Visible candle detection, OHLC/time extraction, candle ordering, partial-candle treatment, and evidence linkage.
-OUT_OF_SCOPE: Candlestick pattern interpretation, hidden historical data access, and market structure analysis.
+PRIMARY_RESPONSIBILITY: Defines extraction of OHLC and time values for candlesticks visibly rendered within the chart viewport.
+SCOPE: Visible candle identification, OHLC/time extraction, candle ordering, partial/current-candle treatment, and source evidence linkage.
+OUT_OF_SCOPE: Normalized candle model schema, candlestick pattern recognition, hidden historical data access, and market-structure analysis.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart viewport/axis, visual observation, OCR, and observation evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, terminal trading APIs, market-analysis algorithms, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data extraction consumes chart/observation contracts and publishes observed market facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved chart viewport, visual observation, and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through public observation models.
+ALLOWED_DEPENDENCIES: 08-chart viewport/geometry and time/price axis contracts, 06-observation screenshot/OCR evidence, visible-source policy, and extraction provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, terminal trading APIs, market-analysis algorithms, chart state mutation, and treating unobserved values as facts.
+DEPENDENCY_DIRECTION: Extractor consumes visual/chart evidence and emits raw observed candle facts; normalized model and quality policies validate/represent those facts separately.
+UPSTREAM_DEPENDENCIES: 06-observation captured frame/OCR contracts; 08-chart viewport/axis/geometry; visible viewport-only policy; evidence provenance.
+DOWNSTREAM_CONSUMERS: Observed candle model, market observation batch, freshness/completeness/uncertainty validation, and 10-market-structure.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns extracted visible market observations; chart geometry and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns visible OHLC/time extraction semantics and extracted values. 06-observation owns source frames/OCR evidence; 08-chart owns chart geometry.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

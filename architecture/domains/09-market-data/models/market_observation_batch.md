@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the aggregate batch model for a coherent set of visible market observations captured from one chart context.
-SCOPE: Batch identity, shared chart/time context, observation membership, ordering, and batch-level provenance.
-OUT_OF_SCOPE: Individual candle/price models, observation completeness verdict, and persistence schema.
+SCOPE: Batch identity, shared symbol/chart/timeframe context, observation membership/order, capture interval, and batch-level provenance references.
+OUT_OF_SCOPE: Individual candle/price schemas, extraction mechanics, completeness/freshness verdict computation, and persistence schema.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price/time observations, chart identity/viewport, and evidence-reference contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, and chart rendering/state mutation.
-DEPENDENCY_DIRECTION: Market-data models consume observation evidence and publish normalized visible facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved visual observation, chart viewport, and price/time precision evidence.
-DOWNSTREAM_CONSUMERS: Market structure, analysis, persistence, and validation consumers.
+ALLOWED_DEPENDENCIES: Observed candle/price/time models, chart identity/viewport contracts, evidence-reference contracts, and approved quality verdict references only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, chart rendering/state mutation, and direct persistence backend access.
+DEPENDENCY_DIRECTION: Batch composes immutable normalized observations and provenance from one capture context; quality policies assess the batch and persistence stores it through its repository port.
+UPSTREAM_DEPENDENCIES: Observed candle and price-level models; chart identity/viewport; evidence provenance; approved quality verdict contracts.
+DOWNSTREAM_CONSUMERS: 10-market-structure, 11-intelligence, 15-persistence repositories, and validation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns normalized visible observation data; source frames and analytical interpretations remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns market observation batch identity, membership, ordering, and shared provenance. Individual observation records remain defined by their respective models; 15-persistence owns durable storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

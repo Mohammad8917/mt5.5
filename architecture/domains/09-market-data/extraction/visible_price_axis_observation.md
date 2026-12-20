@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines extraction of numeric price labels and scale cues visibly rendered on the chart price axis.
-SCOPE: Price-axis label acquisition, pixel-region association, label ordering, and raw observed value representation.
-OUT_OF_SCOPE: Visible price range model ownership, price precision policy, and inferred market levels.
+SCOPE: Price-axis label acquisition, association with observed pixel regions, label ordering, raw numeric/text values, and extraction evidence.
+OUT_OF_SCOPE: Visible price-range modelling, price precision resolution, inferred market levels, and price-axis rendering.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart viewport/axis, visual observation, OCR, and observation evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, terminal trading APIs, market-analysis algorithms, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data extraction consumes chart/observation contracts and publishes observed market facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved chart viewport, visual observation, and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through public observation models.
+ALLOWED_DEPENDENCIES: 08-chart price-axis/viewport geometry, 06-observation visual/OCR evidence, visible-source policy, and evidence provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, broker symbol APIs, market-level inference, terminal mutation, and market analysis.
+DEPENDENCY_DIRECTION: Extractor emits raw observed price-axis labels; precision resolution and observed-price models consume these results without changing the source text/evidence.
+UPSTREAM_DEPENDENCIES: 06-observation captured frame/OCR; 08-chart price-axis and viewport geometry; visible viewport-only policy.
+DOWNSTREAM_CONSUMERS: Price precision resolution, observed price-level model, completeness/uncertainty checks, and 10-market-structure.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns extracted visible market observations; chart geometry and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns extraction of visible axis labels and their raw evidence. 08-chart owns axis geometry; precision resolution owns normalized numeric precision.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
