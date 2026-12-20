@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Per-family indicator semantics, target-build evidence collection, 
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Catalog version compatibility, indicator family metadata, the generic stable-identifier representation contract, and target-build inventory evidence references only.
+ALLOWED_DEPENDENCIES: Catalog version compatibility, indicator family metadata, generic stable-identifier representation, and approved authoritative source/provenance references only.
 FORBIDDEN_DEPENDENCIES: Assuming local availability from catalog membership, external indicator registries as proof of local support, market interpretation, and indicator runtime mutation.
 DEPENDENCY_DIRECTION: Canonical catalog lists indicator identities and family references; build inventory/availability evaluate what is actually supported in the target environment.
-UPSTREAM_DEPENDENCIES: Catalog version compatibility; indicator family metadata; generic stable-identifier representation; target-build inventory evidence references.
+UPSTREAM_DEPENDENCIES: Catalog version compatibility; indicator family metadata; generic stable-identifier representation; approved authoritative source/provenance references.
 DOWNSTREAM_CONSUMERS: Indicator availability/compatibility, suitability/selection, lifecycle management, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
