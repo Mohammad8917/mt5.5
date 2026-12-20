@@ -13,7 +13,7 @@ SUBDOMAIN: privacy
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Persistence retention/deletion execution, legal hold mechanics, an
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational privacy classification, evidence/provenance contracts, and the persistence-owned retention lifecycle contract only.
+ALLOWED_DEPENDENCIES: Foundational privacy classification and evidence/provenance contracts only.
 FORBIDDEN_DEPENDENCIES: Retention scheduling/deletion implementation, legal-hold state ownership, repository/storage mechanics, and diagnostic field transformation.
 DEPENDENCY_DIRECTION: 14-safety defines privacy constraints only. 15-persistence owns retention lifecycle state and execution; evidence-producing domains retain ownership of source artifacts.
-UPSTREAM_DEPENDENCIES: Foundational privacy classification, evidence/provenance contracts, and persistence retention lifecycle contract.
+UPSTREAM_DEPENDENCIES: Foundational privacy classification and evidence/provenance contracts.
 DOWNSTREAM_CONSUMERS: 15-persistence retention implementation, 06-observation evidence producers, 13-drawing evidence consumers where applicable, diagnostic/export consumers, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,41 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Evidence Retention Privacy and Minimization Policy
+
+## 1. Responsibility
+
+14-safety owns privacy/security constraints for collecting, storing, accessing, and exporting evidence. It does not own retention schedules, purge execution, or legal-hold state. 15-persistence owns those lifecycle mechanics and consumes the constraints defined here.
+
+## 2. Data minimization
+
+Evidence and diagnostics MUST be limited to the declared operational purpose. Capture/storage workflows must avoid credentials, authentication tokens, secrets, unrelated personal/account content, and unrelated application windows. If a capture region can be narrowed without losing required evidence, the narrower region is preferred.
+
+Derived records should reference evidence by stable ID rather than duplicating raw image bytes or unrelated metadata.
+
+## 3. Classification and access
+
+Every evidence/diagnostic record must carry a privacy classification and authorized-purpose reference before normal storage/export. Access is least-privilege and purpose-bound. UNKNOWN classification or missing purpose blocks normal export and may require quarantine pending review.
+
+## 4. Retention boundary
+
+This policy defines privacy constraints and any approved retention ceilings/constraints. 15-persistence exclusively owns retention schedules, deletion eligibility, purge execution, deletion verification, and durable legal-hold state. Source domains own data meaning and retention-class inputs.
+
+This policy does not depend on 15-persistence retention implementation. The dependency is one-way: 15-persistence consumes 14-safety privacy constraints.
+
+## 5. Legal-hold boundary
+
+14-safety does not own legal-hold state or legal authority. It enforces applicable privacy/security constraints on hold-protected data. 15-persistence records and enforces a valid external hold directive; the issuer/authority and verification schema must be independently approved before production use.
+
+## 6. Export and disclosure
+
+Evidence export requires an explicit authorized purpose, exact artifact scope, privacy review where required, integrity verification, and minimization/redaction of unrelated content. A hash digest does not prove authenticity or grant disclosure permission.
+
+## 7. Failure behavior
+
+Unknown classification, missing purpose, unavailable access decision, or uncertain privacy scope is non-permissive. Do not silently downgrade classification or export unreviewed content.
+
+## 8. Required verification
+
+Test secret exclusion, narrow capture, unknown classification, least-privilege access, export authorization, retention-boundary direction, legal-hold separation, and no dependency on 15-persistence implementation.
