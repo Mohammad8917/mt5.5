@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Persistence transaction boundaries, record schema, retention/delet
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Windows filesystem adapter capabilities, platform resource lifecycle, and approved persistence atomic-write requirements only.
+ALLOWED_DEPENDENCIES: Windows filesystem capabilities and platform resource lifecycle only.
 FORBIDDEN_DEPENDENCIES: Domain-specific record schema, direct repository ownership, cross-domain transaction orchestration, and market-analysis logic.
 DEPENDENCY_DIRECTION: Platform provides atomic filesystem primitives and guarantees; persistence composes them into repository transactions and evidence storage.
-UPSTREAM_DEPENDENCIES: Windows filesystem capabilities; platform resource lifecycle; persistence atomic write requirements.
+UPSTREAM_DEPENDENCIES: Windows filesystem capabilities; platform resource lifecycle.
 DOWNSTREAM_CONSUMERS: 15-persistence repositories, evidence storage/integrity, diagnostic artifact rotation, and configuration persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
