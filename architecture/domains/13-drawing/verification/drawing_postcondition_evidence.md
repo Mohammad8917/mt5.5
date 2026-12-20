@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Interaction sequencing, screen capture adapter, and drawing state 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation captured visual evidence, 08-chart chart-state verification, and 13-drawing proposal/identity/anchor/style/ownership/reconciliation contracts only.
+ALLOWED_DEPENDENCIES: 06-observation captured visual evidence, 08-chart chart-state verification, and 13-drawing proposal/identity/anchor/style/ownership contracts only.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Evaluates whether one drawing operation's expected object state is proven by fresh chart evidence; 05-interaction consumes the resulting evidence.
-UPSTREAM_DEPENDENCIES: 06-observation capture/evidence; 08-chart chart-state verification; 13-drawing managed identity, proposal, anchors, style, ownership, and reconciliation.
+DEPENDENCY_DIRECTION: Produces the drawing-operation Postcondition Evidence record from fresh chart evidence and owned expectations; 05-interaction and 13-drawing Reconciliation consume that evidence. Reconciliation does not produce or own Postcondition Evidence.
+UPSTREAM_DEPENDENCIES: 06-observation capture/evidence; 08-chart chart-state verification; 13-drawing managed identity, proposal, anchors, style, and ownership.
 DOWNSTREAM_CONSUMERS: 05-interaction common postcondition workflow; 13-drawing reconciliation/lifecycle; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns drawing-operation postcondition verdicts and the evidence-binding requirements defined by this contract; 06-observation owns captured visual evidence and provenance, 08-chart owns chart-state facts, and proposal/identity/anchor/style contracts own their respective expected values.
+DATA_OWNERSHIP: 13-drawing Postcondition Evidence owns the drawing-operation postcondition verdicts, evidence-binding requirements, and evidence record defined by this contract. Reconciliation is a downstream consumer only and does not produce or own Postcondition Evidence; 06-observation owns captured visual evidence and provenance, 08-chart owns chart-state facts, and proposal/identity/anchor/style contracts own their respective expected values.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -124,9 +124,9 @@ Missing capture, incomplete viewport, object correlation ambiguity, wrong chart 
 
 ## 6. Dependency direction
 
-proposal + 06 visual evidence + 08 chart-state verification + 13 ownership/anchor/style expectations → drawing postcondition evidence → 05-interaction common postcondition / reconciliation
+proposal + 06 visual evidence + 08 chart-state verification + 13 ownership/anchor/style expectations → Postcondition Evidence (produced and owned by this contract) → 05-interaction common postcondition / 13-drawing Reconciliation (consumer only).
 
-This contract does not depend on 05 interaction workflow implementation.
+Reconciliation consumes the resulting evidence to inform its own comparison and classification; it does not create, revise, or own the Postcondition Evidence record. This contract does not depend on Reconciliation or on 05 interaction workflow implementation.
 
 ## 7. Required verification
 
