@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Authoritative native tool inventory, family-specific capabilities,
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing tool catalog, catalog version policy, family metadata contracts, and target-build availability evidence only.
+ALLOWED_DEPENDENCIES: Approved platform graphical-object type vocabulary and generic stable-identifier representation only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, external market feeds, order execution, chart-object mutation, and platform rendering internals.
-DEPENDENCY_DIRECTION: Provides shared graphical-object classification consumed by specific family catalogs; it does not replace the canonical native drawing-tool inventory.
-UPSTREAM_DEPENDENCIES: Native drawing tool catalog schema; catalog version compatibility; target-build inventory evidence.
-DOWNSTREAM_CONSUMERS: Arrows/markers, shapes, line, channel, Fibonacci, Gann, pitchfork, Elliott and other drawing family catalogs.
+DEPENDENCY_DIRECTION: Provides base graphical-object classification consumed by the native drawing catalog and specific family metadata; it is independent of those consumers.
+UPSTREAM_DEPENDENCIES: Approved platform graphical-object type vocabulary; generic stable-identifier representation.
+DOWNSTREAM_CONSUMERS: Native drawing tool catalog; arrows/markers, shapes, line, channel, Fibonacci, Gann, pitchfork, Elliott and other drawing family metadata.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
