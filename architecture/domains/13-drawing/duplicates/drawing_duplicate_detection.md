@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing ownership classification, drawing cleanup authorization, a
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation visual evidence, 08-chart chart snapshot/geometry, and 13-drawing managed identity/ownership/anchor/style/reconciliation contracts only.
+ALLOWED_DEPENDENCIES: 06-observation visual evidence, 08-chart chart snapshot/geometry, and 13-drawing managed identity/ownership/anchor/style contracts only.
 FORBIDDEN_DEPENDENCIES: Market-structure detection, order execution, platform input injection internals, and persistence backend implementation.
 DEPENDENCY_DIRECTION: Detects possible duplicate/overlapping drawing records and emits evidence-only findings consumed by reconciliation and cleanup review.
-UPSTREAM_DEPENDENCIES: 06-observation visual evidence; 08-chart chart snapshot/geometry; 13-drawing managed identity, ownership, anchors, style, reconciliation.
+UPSTREAM_DEPENDENCIES: 06-observation visual evidence; 08-chart chart snapshot/geometry; 13-drawing managed identity, ownership, anchors, and style.
 DOWNSTREAM_CONSUMERS: 13-drawing reconciliation/cleanup review; 05-interaction only after a separately approved proposal; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
