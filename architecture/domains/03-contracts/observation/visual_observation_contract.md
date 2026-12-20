@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for a visual observation extracted from a captured application/chart frame.
-SCOPE: Observation identity, source frame/evidence reference, observed region, coordinate context, extracted value, uncertainty, and provenance.
-OUT_OF_SCOPE: Screen capture mechanics, OCR implementation, market-data ownership, and observation persistence.
+PRIMARY_RESPONSIBILITY: Defines the cross-domain schema and guarantees for one fact or value observed from a visual application/chart frame.
+SCOPE: Observation identity, source frame/evidence reference, region/coordinate context, extracted value/type, uncertainty, timestamp, and provenance linkage.
+OUT_OF_SCOPE: Screen capture, OCR execution, market-data normalization, chart geometry detection, and observation persistence.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced public contracts, evidence, and requirement identifiers only.
-FORBIDDEN_DEPENDENCIES: Concrete persistence backends, capture/OCR implementations, GitHub workflow internals, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Contract and requirement definitions are consumed by producer/consumer domains; they do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Observation producers/consumers, application services, and architecture reviewers as applicable.
+ALLOWED_DEPENDENCIES: Stable identifier, evidence/provenance reference, observation-region contract, and explicit source-domain value references only.
+FORBIDDEN_DEPENDENCIES: Owning source image bytes, asserting market truth from OCR alone, direct capture APIs, and persistence backend implementation.
+DEPENDENCY_DIRECTION: 06-observation owns capture/OCR observation production; 03-contracts defines the interoperable visual observation shape; 09-market-data normalizes market-specific meaning.
+UPSTREAM_DEPENDENCIES: Stable identifier; evidence/provenance references; 06-observation region/OCR semantics.
+DOWNSTREAM_CONSUMERS: 06-observation producers, 09-market-data extractors, 08-chart recognition, 15-persistence, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape; observed facts, evidence artifacts, and repository entities remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns visual-observation exchange schema. 06-observation owns captured/recognized facts and provenance; 09-market-data owns normalized market semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

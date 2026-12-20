@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for assigning one authoritative owner to every architectural capability, data concept, and contract.
-SCOPE: Exclusive ownership assignment, ownership change control, and detection of ambiguous or duplicate authority.
-OUT_OF_SCOPE: Per-file responsibility text, domain implementation details, and the ownership decisions themselves.
+PRIMARY_RESPONSIBILITY: Defines the requirement that every capability, data concept, public contract, and architectural decision have one explicit authoritative owner.
+SCOPE: Exclusive ownership declarations, change authority, ownership transfer evidence, dependency traceability, and detection of ambiguous/shared authority.
+OUT_OF_SCOPE: Making individual ownership decisions, assigning file-level responsibilities, domain implementation details, and architecture governance enforcement.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved public contracts, and authoritative requirement/evidence references only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, direct writes to other domains' ownership records, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Normative requirement or result contract consumed by domain owners and acceptance evaluators; no dependency on implementation internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public contracts only.
-DOWNSTREAM_CONSUMERS: Architecture governance, domain owners, reviewers, and system acceptance evaluators.
+ALLOWED_DEPENDENCIES: 01-foundation architecture constitution/ownership governance, domain ownership declarations, stable identifier contracts, and validation conformance contracts only.
+FORBIDDEN_DEPENDENCIES: Multiple authoritative owners for one concept, ownerless contracts, implicit ownership transfer, and treating this requirement as the ownership register itself.
+DEPENDENCY_DIRECTION: Foundation governance defines ownership rules; domain owners publish declarations; 18-validation checks conformance; this requirement defines the cross-project obligation.
+UPSTREAM_DEPENDENCIES: 01-foundation ownership and change-control policy; domain ownership declarations; stable capability/contract identifiers.
+DOWNSTREAM_CONSUMERS: All domain responsibility headers, architecture ownership register, 18-validation ownership checks, and change-control review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract/requirement shape; each domain retains ownership of its capabilities and data.
+DATA_OWNERSHIP: 03-contracts owns the requirement statement for exclusive ownership. 01-foundation owns governance; each domain owns its declared capabilities/data/contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

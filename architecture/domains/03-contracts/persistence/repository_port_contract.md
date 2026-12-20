@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the technology-neutral contract for repository ports used by domain/application consumers.
-SCOPE: Repository operation semantics, typed inputs/outputs, consistency expectations, and persistence error boundary.
-OUT_OF_SCOPE: Concrete database schema, storage adapter implementation, and entity-specific repository semantics.
+PRIMARY_RESPONSIBILITY: Defines the technology-neutral public contract and dependency rules for repository ports used by domain and application consumers.
+SCOPE: Typed repository operation inputs/outputs, identity lookup semantics, consistency guarantees, transaction/error boundaries, and port stability.
+OUT_OF_SCOPE: Concrete database schemas, storage adapters, entity-specific repository behavior, and persistence transaction implementation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced public contracts, evidence, and requirement identifiers only.
-FORBIDDEN_DEPENDENCIES: Concrete persistence backends, capture/OCR implementations, GitHub workflow internals, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Contract and requirement definitions are consumed by producer/consumer domains; they do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Observation producers/consumers, application services, and architecture reviewers as applicable.
+ALLOWED_DEPENDENCIES: Stable identifier, operation result, domain error, and explicitly referenced entity/evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Database vendor types, storage paths, schema implementation, domain business rules, and direct infrastructure dependencies in consumers.
+DEPENDENCY_DIRECTION: Domain/application consumers depend on this technology-neutral port; 15-persistence implements it and owns storage guarantees.
+UPSTREAM_DEPENDENCIES: Stable identifier; operation result; domain error taxonomy; entity/evidence contracts referenced by each repository.
+DOWNSTREAM_CONSUMERS: 15-persistence repositories/adapters and all domain/application repository consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape; observed facts, evidence artifacts, and repository entities remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns generic repository port shape and dependency rule. 15-persistence owns adapters/storage guarantees; source domains own entity meaning/schema.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

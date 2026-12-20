@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for the independent MT5-HUMAN architecture and its separation from terminal-specific mechanisms.
-SCOPE: Independence boundaries, human-operated interaction constraints, evidence-based operation, and separation of domain capabilities.
-OUT_OF_SCOPE: Specific terminal adapter contracts, detailed chart algorithms, and implementation code.
+PRIMARY_RESPONSIBILITY: Defines the product-level requirement that MT5.5 remain an independently governed human-operated system rather than a thin wrapper around terminal-specific business logic.
+SCOPE: Separation of domain logic from MT5 APIs, human-controlled interaction boundary, visual-evidence-first operation, platform adapter isolation, and capability ownership separation.
+OUT_OF_SCOPE: Specific terminal adapter API, chart-analysis algorithms, platform implementation, and architecture constitution governance.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved public contracts, and authoritative requirement/evidence references only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, direct writes to other domains' ownership records, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Normative requirement or result contract consumed by domain owners and acceptance evaluators; no dependency on implementation internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public contracts only.
-DOWNSTREAM_CONSUMERS: Architecture governance, domain owners, reviewers, and system acceptance evaluators.
+ALLOWED_DEPENDENCIES: 01-foundation architecture constitution, 04-platform adapter boundaries, 05-interaction human-control contracts, 07-terminal contracts, and 14-safety product boundaries only.
+FORBIDDEN_DEPENDENCIES: Embedding MT5-specific APIs in domain logic, external market data injection, automated order execution, and duplicating foundation architecture policy.
+DEPENDENCY_DIRECTION: This requirement states the product architecture constraint; foundation governs architecture law and each domain implements its own boundary.
+UPSTREAM_DEPENDENCIES: 01-foundation architecture constitution/ADRs; 04-platform adapter boundaries; 05-interaction human-control contracts; 14-safety product boundaries.
+DOWNSTREAM_CONSUMERS: All domain architecture decisions, platform adapters, interaction workflows, and independent architecture validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract/requirement shape; each domain retains ownership of its capabilities and data.
+DATA_OWNERSHIP: 03-contracts owns the requirement statement and traceability. 01-foundation owns architecture governance; each domain owns implementation within its boundary.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

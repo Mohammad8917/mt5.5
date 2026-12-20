@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for linking system requirements to evidence and evaluating alternatives before selecting an architectural option.
-SCOPE: Requirement traceability, evidence sufficiency, option comparison criteria, and decision rationale.
-OUT_OF_SCOPE: Individual ADR lifecycle rules and domain-specific implementation.
+PRIMARY_RESPONSIBILITY: Defines cross-project requirements for traceable linkage between each requirement, its supporting evidence, and any evaluated architectural alternatives.
+SCOPE: Requirement identity/traceability, evidence sufficiency and provenance, alternative comparison dimensions, and decision rationale completeness.
+OUT_OF_SCOPE: Architecture decision governance workflow, domain implementation, test execution, and evidence repository mechanics.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced public contracts, evidence, and requirement identifiers only.
-FORBIDDEN_DEPENDENCIES: Concrete persistence backends, capture/OCR implementations, GitHub workflow internals, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Contract and requirement definitions are consumed by producer/consumer domains; they do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Observation producers/consumers, application services, and architecture reviewers as applicable.
+ALLOWED_DEPENDENCIES: Foundation ADR/decision governance, evidence/provenance contracts, capability/requirement identity, and validation evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Unsubstantiated requirement closure, unsupported option selection, changing source evidence, and duplicating foundation ADR approval policy.
+DEPENDENCY_DIRECTION: Requirement owners provide evidence and alternatives; architecture governance approves decisions; validation evaluates traceability and completeness.
+UPSTREAM_DEPENDENCIES: 01-foundation ADR/change governance; evidence/provenance contracts; stable requirement identifiers.
+DOWNSTREAM_CONSUMERS: Architecture decisions, domain requirement owners, 18-validation independent evidence review, and quality gates.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape; observed facts, evidence artifacts, and repository entities remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns requirement/evidence/option-evaluation acceptance statement and traceability shape. 01-foundation owns ADR governance; source domains own evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

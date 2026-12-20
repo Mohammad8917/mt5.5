@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines acceptance requirements for demonstrating capability completeness and evaluating pull-request readiness.
-SCOPE: Capability-to-evidence traceability, acceptance criteria, review completeness, and change acceptance evidence.
-OUT_OF_SCOPE: GitHub workflow implementation, branch protection configuration, and feature implementation.
+PRIMARY_RESPONSIBILITY: Defines cross-domain acceptance requirements for demonstrating declared capability completion and evidence-backed pull-request readiness.
+SCOPE: Capability-to-requirement/evidence traceability, change impact coverage, review obligations, acceptance completeness, and explicit blocked states.
+OUT_OF_SCOPE: GitHub workflow implementation, branch protection configuration, feature implementation, and final release authorization.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced public contracts, evidence, and requirement identifiers only.
-FORBIDDEN_DEPENDENCIES: Concrete persistence backends, capture/OCR implementations, GitHub workflow internals, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Contract and requirement definitions are consumed by producer/consumer domains; they do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Observation producers/consumers, application services, and architecture reviewers as applicable.
+ALLOWED_DEPENDENCIES: 16-application capability inventory, domain-owned acceptance criteria, 18-validation verdict contracts, and repository governance policies only.
+FORBIDDEN_DEPENDENCIES: Treating merged code as proof of capability, accepting missing evidence, changing domain acceptance criteria, and implementing CI/branch rules.
+DEPENDENCY_DIRECTION: Capability owners provide claims and evidence; 18-validation evaluates conformance; repository governance controls merge policy and application governs product readiness.
+UPSTREAM_DEPENDENCIES: 16-application capability inventory; domain acceptance criteria; 18-validation acceptance/quality gate contracts; 01-foundation repository governance.
+DOWNSTREAM_CONSUMERS: Pull-request review, capability acceptance evaluation, release readiness, and engineering governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape; observed facts, evidence artifacts, and repository entities remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns cross-domain capability/PR acceptance requirements and traceability. Domain owners own capability truth; 18-validation owns verdicts; GitHub governance owns merge enforcement.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
