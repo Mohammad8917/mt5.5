@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Creating candidate pivots, confirming on incomplete futu
 DEPENDENCY_DIRECTION: Consumes provisional swing candidates and subsequent observations; emits confirmed or rejected status while preserving the original candidate lineage.
 UPSTREAM_DEPENDENCIES: Swing candidate detection; 09-market-data subsequent candle/price observations; structure evidence freshness; rulebook version.
 DOWNSTREAM_CONSUMERS: Major/minor swing classification, BOS/CHoCH, trend state, dealing-range and support/resistance detection.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: SwingConfirmationEvaluator.evaluate(candidate_ref, subsequent_candle_refs, quality_verdict_refs, rulebook_ref) → SwingConfirmationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable swing candidate; subsequent normalized visible candle references from same context; closed/forming status; freshness/completeness/precision/time/provenance verdicts; exact rulebook version and confirmation-window parameters.
+OUTPUTS: Immutable PENDING, CONFIRMED, REJECTED, AMBIGUOUS, or UNAVAILABLE result with candidate lineage, confirmation window candle refs, evidence boundary, and rulebook version.
+PRECONDITIONS: Candidate is valid; subsequent candles are chronologically ordered and context-compatible; required confirmation window and tie/invalidation parameters are declared by approved rulebook.
+POSTCONDITIONS: CONFIRMED requires complete eligible closed-candle evidence; later breaks create new events and do not rewrite historical confirmation.
+ERROR_CONTRACT: CANDIDATE_INVALID; CONFIRMATION_WINDOW_INCOMPLETE; EVIDENCE_STALE; EVIDENCE_INCOMPLETE; TIME_ORDER_UNKNOWN; PRECISION_UNRESOLVED; RULEBOOK_UNKNOWN.
+FAILURE_BEHAVIOR: Keep PENDING/AMBIGUOUS/UNAVAILABLE as appropriate; never promote on elapsed wall time, forming candle, hidden history, or incomplete viewport.
+VALIDATION_RULES: Validate candidate context, right-side window length, candle closure, chronology, precision, source freshness/completeness, and rulebook parameters.
 DATA_OWNERSHIP: 10-market-structure owns swing confirmation criteria and confirmed/rejected state. Candidate geometry is owned by swing detection; raw observations remain 09-market-data owned.
 
-INVARIANTS: TBD
+INVARIANTS: Confirmation is immutable historical fact; candidate detection and major/minor classification are separate; no future data outside visible scope.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Evaluation is deterministic from immutable candidate/candle/rulebook inputs.
+THREAD_SAFETY: Read-only evaluator is safe for concurrent use.
+RESOURCE_MANAGEMENT: Uses observation references only; no image/frame buffers retained.
+SECURITY_REQUIREMENTS: Reject external/hidden market data and stale source references.
+PRIVACY_REQUIREMENTS: No credentials or unrelated desktop metadata.
+LOGGING_POLICY: Log candidate/result identity and reason code; omit raw screenshot content.
+OBSERVABILITY: Expose counts by confirmation state and reason.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Right-side window boundary tests, forming candle rejection, ambiguity, and later-break immutability tests.
+UNIT_TESTS: Window completeness, confirmation predicate, invalidation, tie policy.
+INTEGRATION_TESTS: Swing candidate detector and 09 observation quality contracts.
+CONTRACT_TESTS: BOS/CHoCH/major-minor consumers accept only confirmed swing references.
+REGRESSION_TESTS: No confirmation from incomplete future window or elapsed wall time.
+NEGATIVE_TESTS: Missing candles, forming candle, stale evidence, unresolved time, external candle injection.
+EDGE_CASE_TESTS: Equal extrema, overlapping candidates, viewport edge, later structural break.
+ACCEPTANCE_CRITERIA: Only complete, fresh, closed, context-compatible evidence can confirm a candidate.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Confirmation states and window semantics are versioned by rulebook/schema.
+BACKWARD_COMPATIBILITY: Changes to confirmation window/predicate require rulebook version review.
+BREAKING_CHANGE_POLICY: Semantic changes require major rulebook release and evidence review.
+DEPRECATION_POLICY: Deprecated confirmation parameters require explicit replacement.
+MIGRATION_REQUIREMENTS: Historical confirmation records remain immutable and retain their original evidence window.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

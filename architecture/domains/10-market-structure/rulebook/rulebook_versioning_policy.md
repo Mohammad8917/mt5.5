@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Changing rule definitions without version increment/appr
 DEPENDENCY_DIRECTION: All market-structure rules declare and emit the applicable rulebook version; this policy governs their shared version identity without owning rule content.
 UPSTREAM_DEPENDENCIES: 01-foundation architecture/change governance; 03-contracts version identity/compatibility and generic validation-evidence reference contracts.
 DOWNSTREAM_CONSUMERS: All 10-market-structure rule files, 11-intelligence analysis-cycle reproducibility, persistence, and validation.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: MarketStructureRulebookRegistry.resolve(rulebook_id, version, content_revision) → RulebookResolutionResult; validate_release(candidate_ref) → RulebookValidationResult; activate_release(approved_release_ref) → RulebookActivationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable rulebook identity/version/content revision; complete rule and parameter manifest; compatibility declarations; validation evidence; independent approval; activation/effective-use request.
+OUTPUTS: Immutable rulebook release reference with semantic version, content digest/reference, approval state, compatibility set, effective-use state, and validation evidence references.
+PRECONDITIONS: All rules/parameters are versioned and complete; release content is immutable; schema/dependency/reproducibility checks and independent approval are present before activation.
+POSTCONDITIONS: Every classifier can resolve one exact active release; historical outputs retain the exact content revision; new release never rewrites prior classifications.
+ERROR_CONTRACT: RULEBOOK_NOT_FOUND; VERSION_UNKNOWN; CONTENT_REVISION_MISMATCH; RELEASE_INCOMPLETE; COMPATIBILITY_REJECTED; APPROVAL_MISSING; ACTIVATION_CONFLICT.
+FAILURE_BEHAVIOR: Unknown, missing, unapproved, or incompatible rulebook makes dependent classification unavailable/UNKNOWN; no unversioned fallback.
+VALIDATION_RULES: Validate semantic version, immutable content identity, full rule/parameter manifest, compatibility, approval evidence, effective-use state, and historical reference integrity.
 DATA_OWNERSHIP: 10-market-structure owns market-structure rulebook versioning and compatibility policy. Individual rule files own their criteria; foundation owns general ADR governance.
 
-INVARIANTS: TBD
+INVARIANTS: Approved content is immutable; semantic changes require MAJOR version; uncertain impact is MAJOR; historical reproducibility is mandatory.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Activation is serialized per rulebook identity; resolution reads immutable release metadata.
+THREAD_SAFETY: Registry reads are safe concurrently; activation uses atomic versioned state transition.
+RESOURCE_MANAGEMENT: Registry owns version metadata/references only; evidence storage remains owned by 15-persistence.
+SECURITY_REQUIREMENTS: Only approved and independently validated releases may become active; unauthorized changes to rule parameters are rejected.
+PRIVACY_REQUIREMENTS: Rulebook metadata must not contain credentials or personal account data.
+LOGGING_POLICY: Record release identity, version, content revision, approval, activation and failure reason; no unreviewed content dumps.
+OBSERVABILITY: Expose active release identity, validation state, compatibility failures, and superseded releases.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Immutable-release, semantic-version, compatibility, approval, and historical reproducibility contract tests.
+UNIT_TESTS: Version classification, content identity validation, release state transitions.
+INTEGRATION_TESTS: 03 version identity, 01 ADR governance, 15 evidence references.
+CONTRACT_TESTS: All structure rules require exact active rulebook reference and reject unknown versions.
+REGRESSION_TESTS: No mutable approved release; no silent fallback; no historical output rewrite.
+NEGATIVE_TESTS: Missing approval, changed content under same revision, incompatible consumer, unknown version.
+EDGE_CASE_TESTS: Concurrent activation, superseded release, patch correction with semantic impact, missing validation evidence.
+ACCEPTANCE_CRITERIA: No rulebook is usable without complete immutable content, validation, independent approval, and explicit activation.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Release identity/version and resolution outcomes are versioned contracts.
+BACKWARD_COMPATIBILITY: Consumers declare accepted versions; incompatible changes require explicit migration.
+BREAKING_CHANGE_POLICY: Semantic rule changes require MAJOR version, ADR/change approval, evidence comparison, and independent review.
+DEPRECATION_POLICY: Superseded versions remain readable for historical reproducibility and have explicit no-new-use status.
+MIGRATION_REQUIREMENTS: Re-evaluation under a new release creates a new classification linked to the prior result; historical outputs remain immutable.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

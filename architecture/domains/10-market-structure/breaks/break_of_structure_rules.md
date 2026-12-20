@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Raw screen/OCR access, external market feeds, indicator 
 DEPENDENCY_DIRECTION: Consumes confirmed swing/level and normalized price evidence; publishes a BOS classification without changing the source swing or level.
 UPSTREAM_DEPENDENCIES: 09-market-data candle/price observation contracts; swing candidate/confirmation and major/minor classification; support/resistance level contracts; rulebook version.
 DOWNSTREAM_CONSUMERS: Change-of-character, trend-state classification/transition, structure event semantics, and 11-intelligence interpretation.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: BreakOfStructureClassifier.evaluate(trend_state_ref, protected_swing_ref, visible_observation_refs, quality_verdict_refs, rulebook_ref) → BOSClassificationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Established directional trend-state reference; rulebook-selected confirmed protected swing; normalized visible closed-candle/price observations; freshness/completeness/precision/provenance verdicts; exact rulebook version and break parameters.
+OUTPUTS: Immutable BOS classification with prior trend, protected swing, direction, initiating/confirming candle refs, acceptance evidence, timeframe/context, quality verdicts, rulebook version, and status.
+PRECONDITIONS: Trend is established and directional; protected swing is confirmed and context-compatible; required candles are closed, fresh, complete, precision/time resolved, and admissible.
+POSTCONDITIONS: BOS is emitted only when the explicit close/acceptance predicate passes; wick-only movement or range/unknown trend cannot be confirmed BOS.
+ERROR_CONTRACT: TREND_NOT_ESTABLISHED; PROTECTED_SWING_UNCONFIRMED; OBSERVATION_STALE; OBSERVATION_INCOMPLETE; PRICE_UNRESOLVED; RULEBOOK_UNKNOWN; CONTEXT_MISMATCH.
+FAILURE_BEHAVIOR: Return unavailable/indeterminate with reason; do not infer trend or substitute generic breakout for BOS.
+VALIDATION_RULES: Validate trend direction, protected swing role, symbol/timeframe/generation, closed-candle requirement, configured break buffer/acceptance window, and rulebook compatibility.
 DATA_OWNERSHIP: 10-market-structure owns BOS criteria and classification results. 09-market-data owns source observations; swing/level subdomains own their reference structures.
 
-INVARIANTS: TBD
+INVARIANTS: BOS is distinct from generic breakout and CHoCH; classification preserves exact prior state and source evidence.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Evaluation is deterministic from immutable state/observation/rulebook inputs.
+THREAD_SAFETY: Read-only classifier is safe for concurrent calls.
+RESOURCE_MANAGEMENT: Uses immutable references; no platform or chart resources.
+SECURITY_REQUIREMENTS: No external market data or trading API inputs.
+PRIVACY_REQUIREMENTS: No account credentials or unrelated desktop data in classification.
+LOGGING_POLICY: Log classification identity, rulebook version, and reason code; no raw screenshot content.
+OBSERVABILITY: Expose confirmed/candidate/unavailable outcomes and reason categories.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Bullish/bearish predicate, wick-only rejection, range/unknown trend, and source-quality contract tests.
+UNIT_TESTS: Direction-specific protected swing and close acceptance.
+INTEGRATION_TESTS: Swing, trend-state, 09 market-data quality and rulebook integration.
+CONTRACT_TESTS: CHoCH/trend transition consume BOS output without reverse dependency.
+REGRESSION_TESTS: No BOS without established trend and confirmed protected swing.
+NEGATIVE_TESTS: Wick-only break, forming candle, stale source, unknown trend, unconfirmed swing.
+EDGE_CASE_TESTS: Equal boundary, exact buffer threshold, multiple protected-swing candidates.
+ACCEPTANCE_CRITERIA: Only the active rulebook's fully evidenced predicate produces confirmed BOS.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: BOS outcome semantics are versioned by rulebook and result schema.
+BACKWARD_COMPATIBILITY: Predicate/parameter changes require rulebook version compatibility review.
+BREAKING_CHANGE_POLICY: Semantic changes require rulebook major version and labeled evidence review.
+DEPRECATION_POLICY: Deprecated BOS parameters require explicit replacement.
+MIGRATION_REQUIREMENTS: Historical BOS results retain prior trend/swing/rulebook evidence; new evaluation creates a new result.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

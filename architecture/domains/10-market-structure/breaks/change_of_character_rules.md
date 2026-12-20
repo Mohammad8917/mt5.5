@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market feeds, redefining swing confirmation, in
 DEPENDENCY_DIRECTION: Consumes prior structural state and confirmed opposing break evidence to classify a CHoCH event; trend-state transition and intelligence assess consequences separately.
 UPSTREAM_DEPENDENCIES: 09-market-data observations; confirmed swing and BOS rules; trend-state classification; structure evidence freshness; rulebook version.
 DOWNSTREAM_CONSUMERS: Trend-state transition rules, structure event semantics, conflict handling, and 11-intelligence trend-transition assessment.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: ChangeOfCharacterClassifier.evaluate(prior_trend_ref, protected_swing_ref, opposing_break_ref, observation_refs, quality_verdict_refs, rulebook_ref) → CHoCHClassificationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Established prior directional trend; rulebook-selected protected swing; opposing break candidate/confirmed evidence; visible closed candles; freshness/completeness/provenance; exact rulebook version.
+OUTPUTS: Immutable CHoCH record with prior trend, protected swing, opposing direction, evidence candle refs, confirmation window, quality verdicts, rulebook version, and CANDIDATE/CONFIRMED/INDETERMINATE/UNAVAILABLE state.
+PRECONDITIONS: Prior trend is established and directional; protected swing and opposing break belong to same symbol/timeframe/generation; evidence is closed, fresh, complete, and admissible.
+POSTCONDITIONS: Confirmed CHoCH indicates a potential character change only; it never automatically creates the opposite trend.
+ERROR_CONTRACT: PRIOR_TREND_UNKNOWN; PROTECTED_SWING_UNCONFIRMED; OPPOSING_BREAK_UNCONFIRMED; EVIDENCE_STALE; EVIDENCE_INCOMPLETE; RULEBOOK_UNKNOWN; CONTEXT_MISMATCH.
+FAILURE_BEHAVIOR: Return INDETERMINATE/UNAVAILABLE with reasons; no prior directional trend means no CHoCH classification.
+VALIDATION_RULES: Validate prior direction, protected swing role, opposing direction, closed-candle acceptance, freshness/completeness, context, and active rulebook parameters.
 DATA_OWNERSHIP: 10-market-structure owns CHoCH detection and classification. 11-intelligence owns interpretation of its significance; source observations and swing facts remain separately owned.
 
-INVARIANTS: TBD
+INVARIANTS: CHoCH is not a new trend; it is distinct from BOS; trend transition remains a separate downstream decision.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Evaluation is deterministic from immutable inputs.
+THREAD_SAFETY: Read-only classifier is safe for concurrent calls.
+RESOURCE_MANAGEMENT: Uses immutable references only.
+SECURITY_REQUIREMENTS: No external market data, trading API, or hidden history.
+PRIVACY_REQUIREMENTS: No account secrets or unrelated desktop metadata.
+LOGGING_POLICY: Log state and reason codes; no raw screenshot or OCR payload.
+OBSERVABILITY: Expose CHoCH candidate/confirmed/indeterminate/unavailable counts.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Opposing break, no prior trend, wick-only rejection, and no automatic trend-promotion tests.
+UNIT_TESTS: Prior direction, protected swing, opposing break, acceptance window.
+INTEGRATION_TESTS: BOS, swing confirmation, trend state, 09 data quality, rulebook.
+CONTRACT_TESTS: Trend-state transition consumes CHoCH; CHoCH does not consume transition result.
+REGRESSION_TESTS: No CHoCH in range/unknown state; no automatic reversal.
+NEGATIVE_TESTS: Missing prior trend, unconfirmed swing, forming candle, stale evidence, mismatched timeframe.
+EDGE_CASE_TESTS: Opposing break with conflicting swing hierarchy, equal boundary, repeated break candidate.
+ACCEPTANCE_CRITERIA: Confirmed CHoCH requires established prior direction and fully evidenced opposing protected-swing break.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: CHoCH state vocabulary and parameters are versioned.
+BACKWARD_COMPATIBILITY: Semantic changes require rulebook version review.
+BREAKING_CHANGE_POLICY: Predicate changes require major rulebook release and evidence review.
+DEPRECATION_POLICY: Deprecated CHoCH parameters require replacement mapping.
+MIGRATION_REQUIREMENTS: Historical CHoCH records retain prior trend/swing/evidence/rulebook references.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD
