@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 17-presentation
 SUBDOMAIN: models
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines presentation-specific view-model shapes that expose approved application read data to user-interface components.
+SCOPE: Display-oriented field projection, presentation state labels, formatted display values, loading/error/empty states, and separation of view data from domain entities.
+OUT_OF_SCOPE: Authoritative domain schemas, application workflow state ownership, business calculations, persistence models, and UI widget/layout implementation.
 OWNER: 17-presentation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application query/read-model contracts, approved domain result contracts, presentation state projection rules, and localization/accessibility formatting interfaces only.
+FORBIDDEN_DEPENDENCIES: Mutating domain entities, duplicating business rules, persisting view models as authoritative records, and exposing secrets or unredacted diagnostic payloads.
+DEPENDENCY_DIRECTION: View models are derived at the presentation boundary from application-facing read contracts; domain/application models must not depend on presentation view models.
+UPSTREAM_DEPENDENCIES: Application query/read-model contracts; canonical result contracts; presentation state projection and localization policies.
+DOWNSTREAM_CONSUMERS: Dashboard/panel views, application shell, and presentation controls.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 17-presentation owns view-model shapes and display-only projections. Application/domain owners retain authoritative state and semantic records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 17-presentation
 SUBDOMAIN: views
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the composition and display responsibilities of the main dashboard and its independently bounded information panels.
+SCOPE: Panel inventory, layout/composition, presentation of chart-analysis summaries, terminal/application status, capability availability, and bounded operational indicators through view models.
+OUT_OF_SCOPE: Dashboard shell/navigation ownership, view-model schema, status aggregation, analysis computation, terminal observation, and business/action authorization.
 OWNER: 17-presentation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Presentation view models, presentation state projections, application operational-status/read-model contracts, and design-system/accessibility tokens only.
+FORBIDDEN_DEPENDENCIES: Direct domain queries, direct terminal access, implementing market-analysis algorithms, computing authoritative health states, and executing protected actions from display components.
+DEPENDENCY_DIRECTION: Dashboard views consume presentation-owned projections and view models; all user intent is routed through input translation and application use cases.
+UPSTREAM_DEPENDENCIES: Presentation view models and state projection; application operational status and analysis read contracts; design-system/accessibility tokens.
+DOWNSTREAM_CONSUMERS: Application shell and user-facing dashboard host.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 17-presentation owns dashboard/panel composition and display behavior only. Application/domain owners retain status, analysis, and capability facts; shell owns navigation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

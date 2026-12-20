@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 17-presentation
 SUBDOMAIN: shell
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the top-level user-interface shell that hosts presentation views and coordinates navigation between them.
+SCOPE: Shell composition, navigation regions, route/view selection, shared layout regions, global presentation lifecycle, and routing of presentation-level navigation events.
+OUT_OF_SCOPE: Application dependency composition root, domain workflow orchestration, view-specific business logic, input authorization, and operating-system window management.
 OWNER: 17-presentation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Presentation view contracts, navigation state contracts, application entrypoint presentation interface, design-system tokens, and platform window-host abstractions only.
+FORBIDDEN_DEPENDENCIES: Direct domain service access, business workflow execution, terminal control, domain state ownership, and platform-specific window API calls outside approved host abstractions.
+DEPENDENCY_DIRECTION: The shell hosts and navigates presentation components while consuming application-facing interfaces; application services never depend on shell internals.
+UPSTREAM_DEPENDENCIES: Application entrypoint presentation contract; presentation navigation/view contracts; 04-platform window-host abstraction; design-system tokens.
+DOWNSTREAM_CONSUMERS: Dashboard/panel views, presentation state projection, and input translation components.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 17-presentation owns top-level UI shell composition and presentation navigation. Application owns use-case orchestration; platform owns native window hosting.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

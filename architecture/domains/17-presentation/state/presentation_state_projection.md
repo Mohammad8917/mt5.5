@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 17-presentation
 SUBDOMAIN: state
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines projection of authoritative application read states into presentation-owned UI state without mutating source state.
+SCOPE: Mapping application lifecycle, readiness, capability, analysis, and operation outcomes into display states; deriving loading/error/empty/stale indicators; and preserving source freshness and uncertainty.
+OUT_OF_SCOPE: Authoritative application/domain state machines, business decision logic, persistence, polling/scheduling mechanics, and visual widget rendering.
 OWNER: 17-presentation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application read-model and status contracts, domain result references, presentation view-model contracts, and platform clock/locale abstractions only.
+FORBIDDEN_DEPENDENCIES: Writing back to domain state, inventing readiness or analysis facts, suppressing uncertainty, changing source timestamps, and owning background data acquisition.
+DEPENDENCY_DIRECTION: Presentation state is a one-way projection from application/domain read contracts; user actions return through typed application requests, never by mutating projected state.
+UPSTREAM_DEPENDENCIES: Application status/read-model contracts; capability and analysis result contracts; presentation view models; platform clock/locale abstractions.
+DOWNSTREAM_CONSUMERS: Dashboard/panel views, application shell, and presentation controls.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 17-presentation owns derived UI state and projection rules. Source application/domain states and timestamps remain owned by their authoritative producers.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

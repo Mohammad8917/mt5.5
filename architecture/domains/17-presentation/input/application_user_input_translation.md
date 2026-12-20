@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 17-presentation
 SUBDOMAIN: input
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines translation of raw presentation-layer user interactions into typed application commands or queries.
+SCOPE: Mapping UI gestures, selections, and form values to public application request contracts; presentation-side syntactic validation; rejection of malformed or unsupported UI events; and preservation of correlation identifiers.
+OUT_OF_SCOPE: Authorization decisions, human-confirmation validity, business validation, terminal input dispatch, domain state mutation, and application workflow sequencing.
 OWNER: 17-presentation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Public application command/query contracts, presentation view models, interaction event contracts, and approved input validation rules only.
+FORBIDDEN_DEPENDENCIES: Calling terminal APIs, invoking domain-private methods, deciding authorization, interpreting raw UI input as consent for protected actions, and bypassing application use cases.
+DEPENDENCY_DIRECTION: Presentation translates input into application requests through public interfaces; application validates business preconditions and safety; domain services remain independent of UI event structures.
+UPSTREAM_DEPENDENCIES: 03-contracts application request/action contracts; 05-interaction input semantics; application use-case public interfaces; presentation view models.
+DOWNSTREAM_CONSUMERS: Application command/query handlers and application use cases.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 17-presentation owns UI-event-to-application-request mapping and presentation-level syntax checks. Application owns business validation/orchestration; 14-safety owns authorization policy; terminal domains own dispatch.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
