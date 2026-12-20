@@ -104,7 +104,7 @@ A trigger may be emitted when:
 - a referenced market-structure object is explicitly invalidated or superseded by its owning 10-market-structure rule;
 - the source observation/provenance is proven corrupt or inadmissible;
 - the drawing's required semantic anchor is no longer resolvable under its source contract;
-- the drawing is bound to a different symbol/timeframe/chart identity than the one for which it was proposed.
+- the source chart/terminal generation cannot be correlated to the drawing's original context; this produces STALE/UNKNOWN context status, not structural INVALIDATED.
 
 A chart viewport movement or zoom change alone is not structural invalidation. A stale capture or missing evidence produces UNKNOWN/STALE, not INVALIDATED.
 
@@ -124,5 +124,5 @@ The trigger record uses the state vocabulary defined by the validity-state model
 
 ## 7. Required verification
 
-Test source invalidation, source supersession, corrupt provenance, symbol/timeframe mismatch, viewport-only changes, stale evidence, and unknown event correlation.
+Test source invalidation, source supersession, corrupt provenance, uncorrelated chart generation as STALE/UNKNOWN, viewport-only changes, stale evidence, and unknown event correlation.
 

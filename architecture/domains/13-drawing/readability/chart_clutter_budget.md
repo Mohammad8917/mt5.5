@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing semantic importance scoring, timeframe visibility policy, 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 08-chart viewport/geometry, 13-drawing managed identity/style/visibility/validity/grouping, and approved drawing-priority references only.
+ALLOWED_DEPENDENCIES: 08-chart viewport/geometry and 13-drawing managed identity/style/visibility/validity/grouping only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Evaluates visible drawing density/readability against a versioned clutter profile and emits an overload assessment; it does not choose market importance or delete drawings.
-UPSTREAM_DEPENDENCIES: 08-chart viewport/geometry; 13-drawing identity/style/visibility/validity/grouping; approved priority references from owning domains.
+UPSTREAM_DEPENDENCIES: 08-chart viewport/geometry; 13-drawing identity/style/visibility/validity/grouping.
 DOWNSTREAM_CONSUMERS: 13-drawing visibility/presentation/monitoring; 17-presentation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -96,7 +96,7 @@ This contract measures visible managed-drawing density/readability against an ap
 
 ## 2. Required inputs
 
-Inputs are current 08-chart viewport geometry, active timeframe, visible drawing identities, visibility/style states, drawing group membership, optional priority references from the owning analysis domain, and a versioned clutter profile.
+Inputs are current 08-chart viewport geometry, active timeframe, visible drawing identities, visibility/style states, drawing group membership, and a versioned clutter profile.
 
 ## 3. Measurement
 
