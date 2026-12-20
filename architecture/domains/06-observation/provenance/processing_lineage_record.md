@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the lineage record for transformations applied to an observation during processing.
-SCOPE: Processing step identity, input/output references, transformation version, ordering, and lineage completeness.
-OUT_OF_SCOPE: Original capture provenance, evidence artifact persistence, and transformation algorithm implementation.
+PRIMARY_RESPONSIBILITY: Defines the ordered lineage record of processing transformations applied to an observation after its initial capture/extraction.
+SCOPE: Processing step identity/order, input and output observation references, transformation version, timestamps, and lineage completeness.
+OUT_OF_SCOPE: Original capture provenance, transformation algorithm implementation, generic provenance schema, and durable artifact storage.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visual observation, evidence-reference, provenance-reference, OCR, and platform locale contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, OCR engine implementation, and evidence storage backend.
-DEPENDENCY_DIRECTION: Observation services consume capture/evidence contracts and publish typed observations; analysis domains consume observations without owning extraction.
-UPSTREAM_DEPENDENCIES: Approved capture/evidence/provenance and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction and other authorized observation consumers.
+ALLOWED_DEPENDENCIES: Observation provenance record, OCR/extraction contracts, canonical lineage/provenance references, and evidence identity contracts only.
+FORBIDDEN_DEPENDENCIES: Overwriting original observations, untraceable transformations, market interpretation, and direct persistence backend access.
+DEPENDENCY_DIRECTION: Each processing step appends lineage references to immutable inputs/outputs; the record does not own the transformation algorithm or storage mechanism.
+UPSTREAM_DEPENDENCIES: Observation provenance record; OCR/extraction contracts; 03-contracts lineage/provenance reference contracts.
+DOWNSTREAM_CONSUMERS: 09-market-data derived observation models, 15-persistence lineage storage, and 18-validation evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns extraction/provenance semantics; raw evidence and downstream interpreted market facts remain owned by their respective domains.
+DATA_OWNERSHIP: 06-observation owns observation-processing lineage semantics. Domain processors own their transformation logic; 15-persistence owns durable lineage storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

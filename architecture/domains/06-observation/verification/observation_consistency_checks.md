@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines consistency checks that determine whether related visual observations can be treated as mutually compatible.
-SCOPE: Cross-observation identity/time alignment, internal consistency, contradiction detection, and uncertainty escalation.
-OUT_OF_SCOPE: Capture freshness policy, OCR confidence semantics, and market-structure interpretation.
+PRIMARY_RESPONSIBILITY: Defines checks for determining whether related observations from a shared capture context are mutually consistent and safe to combine.
+SCOPE: Observation identity and generation alignment, time/region compatibility, cross-field contradictions, consistency verdicts, and uncertainty escalation.
+OUT_OF_SCOPE: Frame freshness/integrity, OCR token confidence, market-data completeness policy, and market-structure interpretation.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, observation, evidence, provenance, and platform queue/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Observation services consume platform/capture contracts and publish observations; analysis consumers do not own observation acquisition.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable capture/observation/evidence contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction, analysis, evidence, and application orchestration consumers.
+ALLOWED_DEPENDENCIES: Normalized observation/provenance contracts, chart identity/viewport references, frame quality/freshness/integrity verdicts, and time/price resolution outputs only.
+FORBIDDEN_DEPENDENCIES: Repairing contradictions by guessing, rewriting source observations, treating missing fields as consistent, and market interpretation.
+DEPENDENCY_DIRECTION: Evaluates consistency across observations without changing them; 09-market-data separately evaluates market-observation completeness and 10-market-structure evaluates structural consistency.
+UPSTREAM_DEPENDENCIES: Observation provenance and processing lineage; chart identity/viewport; frame quality/freshness/integrity; normalized observation contracts.
+DOWNSTREAM_CONSUMERS: 09-market-data batch/completeness/uncertainty; 10-market-structure evidence admission; 11-intelligence abstention/confidence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation lifecycle/consistency semantics; source frames and interpreted market facts remain owned by their domains.
+DATA_OWNERSHIP: 06-observation owns cross-observation consistency verdicts at the visual observation layer. 09-market-data owns market-data completeness; 10-market-structure owns structural rule consistency.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

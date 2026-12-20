@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines overload and drop behavior for continuous observation streams when processing capacity is insufficient.
-SCOPE: Buffer pressure, frame admission/drop decisions, priority/freshness considerations, and loss visibility.
-OUT_OF_SCOPE: Platform bounded queue implementation, capture deduplication, and observation loop lifecycle.
+PRIMARY_RESPONSIBILITY: Defines admission, backpressure, and frame-drop decisions when continuous observation input exceeds processing capacity.
+SCOPE: Queue-pressure thresholds, frame retention/drop priority, freshness-aware admission, dropped-frame accounting, and loss visibility.
+OUT_OF_SCOPE: Platform queue implementation, frame deduplication, capture loop lifecycle, and market-data completeness assessment.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, observation, evidence, provenance, and platform queue/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Observation services consume platform/capture contracts and publish observations; analysis consumers do not own observation acquisition.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable capture/observation/evidence contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction, analysis, evidence, and application orchestration consumers.
+ALLOWED_DEPENDENCIES: Observation loop lifecycle, frame freshness/deduplication verdicts, 04-platform bounded queue/resource contracts, and capture request priority only.
+FORBIDDEN_DEPENDENCIES: Unbounded buffering, silent frame loss, changing source frame content, market interpretation, and direct platform queue implementation.
+DEPENDENCY_DIRECTION: Policy decides which pending observations may be dropped under overload; platform implements bounded queues and the observation loop handles pause/resume.
+UPSTREAM_DEPENDENCIES: 04-platform queue/resource contracts; frame freshness and deduplication; capture request priority; observation loop lifecycle.
+DOWNSTREAM_CONSUMERS: Observation loop, diagnostic loss reporting, and 09-market-data completeness/uncertainty consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation lifecycle/consistency semantics; source frames and interpreted market facts remain owned by their domains.
+DATA_OWNERSHIP: 06-observation owns overload/drop semantics and loss-accounting requirements. 04-platform owns queue primitives; 09-market-data owns resulting observation completeness interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

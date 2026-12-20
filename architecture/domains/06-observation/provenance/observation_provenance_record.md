@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the observation-specific provenance record linking an observed fact to its capture source and extraction process.
-SCOPE: Observation source identity, capture/evidence reference, extraction method/version, timestamp, and transformation attribution.
-OUT_OF_SCOPE: Generic provenance reference contract, evidence storage implementation, and downstream analytical interpretation.
+PRIMARY_RESPONSIBILITY: Defines the provenance record that links one normalized observation to its original capture source, source region, and extraction method.
+SCOPE: Observation identity, frame/evidence reference, region reference, capture timestamp, extraction method/version, and source attribution.
+OUT_OF_SCOPE: Generic provenance-reference contract, processing-step lineage graph, evidence storage, and downstream analytical interpretation.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visual observation, evidence-reference, provenance-reference, OCR, and platform locale contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, OCR engine implementation, and evidence storage backend.
-DEPENDENCY_DIRECTION: Observation services consume capture/evidence contracts and publish typed observations; analysis domains consume observations without owning extraction.
-UPSTREAM_DEPENDENCIES: Approved capture/evidence/provenance and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction and other authorized observation consumers.
+ALLOWED_DEPENDENCIES: Capture/frame/evidence references, observation region, OCR/extraction semantics, and canonical provenance-reference contract only.
+FORBIDDEN_DEPENDENCIES: Changing original evidence, claiming cryptographic integrity without persistence verification, market interpretation, and direct storage backend access.
+DEPENDENCY_DIRECTION: Observation provenance binds a derived observation to its source; processing lineage records subsequent transformations and persistence stores immutable references.
+UPSTREAM_DEPENDENCIES: Capture/frame and observation-region contracts; OCR/extraction method identity; 03-contracts provenance/evidence reference.
+DOWNSTREAM_CONSUMERS: 09-market-data observation models, 15-persistence evidence repository, 18-validation independent evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns extraction/provenance semantics; raw evidence and downstream interpreted market facts remain owned by their respective domains.
+DATA_OWNERSHIP: 06-observation owns observation-specific source attribution and provenance fields. 03-contracts owns generic provenance reference shape; 15-persistence owns durable storage/integrity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

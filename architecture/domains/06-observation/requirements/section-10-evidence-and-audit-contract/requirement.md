@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for evidence completeness, provenance, integrity, and auditability of visual observations.
-SCOPE: Evidence traceability, provenance completeness, integrity verification, and audit-ready observation records.
-OUT_OF_SCOPE: Evidence storage implementation, retention policy ownership, and domain-specific market interpretation.
+PRIMARY_RESPONSIBILITY: Defines observation-domain requirements for evidence traceability, provenance completeness, and auditability of visual observation outputs.
+SCOPE: Required source attribution, immutable evidence linkage, extraction lineage, integrity-verification references, and auditable observation history.
+OUT_OF_SCOPE: Evidence repository implementation, cross-product retention/deletion policy, authorization to export, and market-analysis acceptance criteria.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, observation, evidence, provenance, and platform queue/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Observation services consume platform/capture contracts and publish observations; analysis consumers do not own observation acquisition.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable capture/observation/evidence contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction, analysis, evidence, and application orchestration consumers.
+ALLOWED_DEPENDENCIES: 03-contracts evidence/provenance contracts, 14-safety privacy constraints, 15-persistence evidence integrity/storage guarantees, and observation record contracts only.
+FORBIDDEN_DEPENDENCIES: Claiming durable integrity without verification, discarding provenance, changing source evidence, and owning cross-product retention or export authorization.
+DEPENDENCY_DIRECTION: 06-observation specifies and emits complete observation provenance; 15-persistence guarantees durable storage/integrity and 14-safety constrains privacy/retention/disclosure.
+UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance/lineage contracts; 14-safety privacy policy; 15-persistence evidence integrity/repository contracts.
+DOWNSTREAM_CONSUMERS: All observation producers, 09-market-data consumers, evidence persistence, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation lifecycle/consistency semantics; source frames and interpreted market facts remain owned by their domains.
+DATA_OWNERSHIP: 06-observation owns observation-specific evidence and audit requirements. 15-persistence owns durable storage/integrity; 14-safety owns privacy/retention constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

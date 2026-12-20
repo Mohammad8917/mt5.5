@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the lifecycle of the continuous observation loop from activation through pause, resume, and termination.
-SCOPE: Loop states, scheduling boundaries, cancellation, capture/processing cycle coordination, and orderly shutdown.
-OUT_OF_SCOPE: Frame acquisition adapter, backpressure policy, and OCR/analysis algorithm internals.
+PRIMARY_RESPONSIBILITY: Defines lifecycle states and transitions of the continuous observation loop from activation through pause/resume and orderly termination.
+SCOPE: Loop state vocabulary, cycle admission, cancellation, pause/resume, drain/stop semantics, and loop-level failure outcome.
+OUT_OF_SCOPE: Capture acquisition implementation, backpressure/drop policy, OCR processing algorithms, and application workflow sequencing.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, observation, evidence, provenance, and platform queue/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Observation services consume platform/capture contracts and publish observations; analysis consumers do not own observation acquisition.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable capture/observation/evidence contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction, analysis, evidence, and application orchestration consumers.
+ALLOWED_DEPENDENCIES: Capture request/target validation contracts, frame admission policies, 04-platform scheduling/cancellation/queue interfaces, and evidence lifecycle contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, direct screen-capture implementation, and application-wide runtime lifecycle ownership.
+DEPENDENCY_DIRECTION: Observation loop coordinates repeated capture-processing cycles through platform interfaces; 16-application controls the higher-level use case lifecycle.
+UPSTREAM_DEPENDENCIES: Capture request/target validation; freshness/deduplication/integrity policies; 04-platform scheduling/cancellation/queue contracts.
+DOWNSTREAM_CONSUMERS: 06-observation capture and processing services, 09-market-data observation batches, and 16-application observation workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation lifecycle/consistency semantics; source frames and interpreted market facts remain owned by their domains.
+DATA_OWNERSHIP: 06-observation owns continuous observation loop state and cycle lifecycle. 04-platform owns scheduling/queue primitives; 16-application owns product workflow orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
