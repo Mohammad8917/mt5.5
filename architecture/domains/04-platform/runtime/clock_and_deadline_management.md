@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Operation-specific timeout values, cancellation policy, timestamp 
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Operating-system clock capabilities, Python runtime monotonic clock guarantees, and platform-neutral clock/deadline contracts only.
+ALLOWED_DEPENDENCIES: Operating-system clock capabilities and Python runtime monotonic clock guarantees only.
 FORBIDDEN_DEPENDENCIES: Using wall clock for elapsed deadlines, market-time interpretation, local timezone formatting, and direct application scheduling policy.
 DEPENDENCY_DIRECTION: Platform exposes monotonic clock/deadline primitives; timeout and application workflows consume them without owning clock source implementation.
-UPSTREAM_DEPENDENCIES: Windows/Python clock capabilities; platform runtime compatibility; canonical clock/deadline contracts.
+UPSTREAM_DEPENDENCIES: Windows/Python monotonic clock capabilities; platform runtime compatibility.
 DOWNSTREAM_CONSUMERS: Timeout/cancellation, watchdog/liveness, worker lifecycle, interaction pacing, and observation freshness timing.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

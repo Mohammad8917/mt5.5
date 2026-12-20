@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Terminal logical identity, terminal generation semantics, applicat
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Windows process APIs, platform process identity/lifecycle contracts, and platform resource lifecycle only.
+ALLOWED_DEPENDENCIES: Windows process APIs, 03-contracts stable identifier semantics, 04-platform clock/deadline primitives, and platform resource lifecycle only.
 FORBIDDEN_DEPENDENCIES: Market analysis, direct domain state access, arbitrary process termination, and owning MT5-specific target selection/recovery policy.
 DEPENDENCY_DIRECTION: Adapter exposes raw process facts/primitives; 07-terminal binds them to MT5 identity and 16-application/platform supervision coordinates authorized lifecycle actions.
-UPSTREAM_DEPENDENCIES: Windows OS support policy; platform process identity/lifecycle contracts; platform resource lifecycle.
+UPSTREAM_DEPENDENCIES: Windows OS support policy; 04-platform clock/deadline management; 04-platform platform resource lifecycle; 03-contracts stable identifier contract.
 DOWNSTREAM_CONSUMERS: 07-terminal discovery/identity/generation; generic process supervision; application bootstrap/restart; diagnostics.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

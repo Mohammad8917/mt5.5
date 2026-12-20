@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Process launch/termination, monitor topology, screen pixel capture
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Windows OS/window APIs, platform-neutral window identity/inspection/focus contracts, process adapter references, and platform resource lifecycle only.
+ALLOWED_DEPENDENCIES: Windows OS/window APIs, 04-platform process adapter references, desktop-session constraints, display metadata adapter, and platform resource lifecycle only.
 FORBIDDEN_DEPENDENCIES: Market analysis, chart geometry semantics, OCR, domain business state, and direct application interaction workflow implementation.
 DEPENDENCY_DIRECTION: Adapter exposes native window facts and focus primitives through platform-neutral contracts; 07-terminal verifies terminal association and 05-interaction decides when focus is required.
-UPSTREAM_DEPENDENCIES: Windows OS support policy; platform-neutral window identity/inspection/focus contracts; process adapter; platform resource lifecycle.
+UPSTREAM_DEPENDENCIES: Windows OS support policy; 04-platform process adapter; 04-platform desktop-session constraints; 04-platform display metadata adapter; 04-platform platform resource lifecycle.
 DOWNSTREAM_CONSUMERS: 07-terminal window identity/binding; 05-interaction target selection/focus; 06-observation capture targeting; application runtime.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
