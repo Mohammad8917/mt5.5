@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the criteria for identifying a change of character in the established directional market structure.
-SCOPE: Prior structural bias, opposing break evidence, confirmation requirements, and CHoCH classification.
-OUT_OF_SCOPE: Generic BOS classification, trend-state lifecycle, and forecast/trade recommendation.
+PRIMARY_RESPONSIBILITY: Defines the criteria for identifying a change of character in an established directional market structure.
+SCOPE: Prior confirmed structural bias, opposing structural break reference, required confirmation, CHoCH classification, and indeterminate outcomes.
+OUT_OF_SCOPE: Generic BOS classification, initial trend-state vocabulary, trend-transition significance assessment, and trade/forecast decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation models, swing/level models, rulebook versioning, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume normalized visible market observations and publish classified structural facts to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market data and prerequisite swing/level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Confirmed swing hierarchy, BOS classifications, trend-state classifications, normalized price observations, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, redefining swing confirmation, intelligence-layer interpretation, order execution, and UI/drawing logic.
+DEPENDENCY_DIRECTION: Consumes prior structural state and confirmed opposing break evidence to classify a CHoCH event; trend-state transition and intelligence assess consequences separately.
+UPSTREAM_DEPENDENCIES: 09-market-data observations; confirmed swing and BOS rules; trend-state classification; structure evidence freshness; rulebook version.
+DOWNSTREAM_CONSUMERS: Trend-state transition rules, structure event semantics, conflict handling, and 11-intelligence trend-transition assessment.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural classification rules and outcomes; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns CHoCH detection and classification. 11-intelligence owns interpretation of its significance; source observations and swing facts remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

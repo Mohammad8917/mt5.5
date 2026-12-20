@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines classification of visible price-versus-indicator divergence candidates using only approved observed inputs.
-SCOPE: Divergence type, pivot/anchor correspondence, direction, evidence sufficiency, and classification outcome.
-OUT_OF_SCOPE: Indicator calculation implementation, indicator settings, and trading signal recommendations.
+PRIMARY_RESPONSIBILITY: Defines classification of visible price-versus-indicator divergence candidates using approved price pivots and indicator observations.
+SCOPE: Price/indicator pivot correspondence, divergence direction/type, timeframe alignment, evidence sufficiency, and candidate classification.
+OUT_OF_SCOPE: Indicator calculation/configuration, indicator suitability/selection, divergence trading signals, and market-state interpretation.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation, structure evidence, event, and rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume market-data observations and publish structural facts/events to intelligence and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and structure evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized price/candle observations, 12-analysis-tools approved indicator output metadata/series contracts, confirmed swing references, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: Computing or attaching indicators, external market data feeds, order execution, position sizing, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes already available indicator observations and price structure references; 12-analysis-tools owns indicator lifecycle and suitability while this domain owns divergence classification.
+UPSTREAM_DEPENDENCIES: 09-market-data price observations; 10-market-structure swing confirmation; 12-analysis-tools indicator output contracts; rulebook version.
+DOWNSTREAM_CONSUMERS: Market-structure conflict handling, 11-intelligence confluence/confidence and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural event and invalidation semantics; raw observations/evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 10-market-structure owns price-indicator divergence classification semantics. 12-analysis-tools owns indicator selection/configuration/output lifecycle; 09-market-data owns price observations.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

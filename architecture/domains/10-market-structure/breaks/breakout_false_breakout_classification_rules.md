@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines classification criteria distinguishing a sustained breakout from a failed or false breakout around a reference level.
-SCOPE: Break attempt evidence, acceptance/rejection criteria, follow-through requirements, and false-breakout verdict.
-OUT_OF_SCOPE: Structural swing break definition, liquidity sweep interpretation, and trading action selection.
+PRIMARY_RESPONSIBILITY: Defines the classification criteria distinguishing a sustained breakout from a failed or false breakout around a qualified reference level.
+SCOPE: Break attempt identity, acceptance beyond level, follow-through evidence, rejection/return conditions, observation window, and sustained/failed/indeterminate verdict.
+OUT_OF_SCOPE: BOS definition, liquidity sweep candidate generation, support/resistance detection, and trading action selection.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation models, swing/level models, rulebook versioning, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume normalized visible market observations and publish classified structural facts to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market data and prerequisite swing/level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, qualified level and swing references, level reaction/retest evidence, structure invalidation, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book claims, order execution, position sizing, and chart presentation implementation.
+DEPENDENCY_DIRECTION: Consumes an already identified break attempt and classifies its subsequent visible outcome; it does not own initial level discovery or BOS semantics.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance and level-retest evidence; structure evidence freshness; rulebook version.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, trend transition classification, liquidity sweep interpretation, and 11-intelligence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural classification rules and outcomes; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns breakout-versus-false-breakout classification. Source price evidence and reference-level definitions remain owned by their respective domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

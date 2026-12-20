@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how contradictory or competing market-structure signals are recorded, prioritized, and left unresolved when evidence is insufficient.
-SCOPE: Conflict types, evidence precedence, timeframe/source separation, unresolved verdicts, and conflict traceability.
-OUT_OF_SCOPE: Individual signal detection rules, arbitrary forced resolution, and trade decision logic.
+PRIMARY_RESPONSIBILITY: Defines how contradictory or competing market-structure classifications are represented and dispositioned without forcing unsupported consensus.
+SCOPE: Conflict categories, source/timeframe scope, precedence constraints, evidence comparison, unresolved verdicts, and traceable conflict outcomes.
+OUT_OF_SCOPE: Individual signal detection, intelligence-level multi-timeframe interpretation, and trading decision logic.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation models, swing/level models, rulebook versioning, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume normalized visible market observations and publish classified structural facts to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market data and prerequisite swing/level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Outputs from 10-market-structure swing, break, trend, level, pattern, and zone rules; rulebook versions; and canonical structure evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Rewriting source observations, hiding conflicting classifications, forcing a winner without rule-based evidence, external data, and order execution.
+DEPENDENCY_DIRECTION: Consumes independently produced structure classifications and records their consistency or conflict; it does not change the underlying rule outputs.
+UPSTREAM_DEPENDENCIES: 10-market-structure rule outputs and version identities; 09-market-data observation provenance; structure evidence freshness policy.
+DOWNSTREAM_CONSUMERS: Structure event semantics, 11-intelligence alternatives/confluence/confidence, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural classification rules and outcomes; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns structural conflict classification and disposition records. Each detection rule owns its original output; intelligence owns higher-level interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
