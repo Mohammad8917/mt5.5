@@ -87,3 +87,78 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+# Architecture and Engineering Change Control Policy
+
+## 1. Purpose and boundary
+
+This policy defines the controlled lifecycle for architecture-affecting and engineering-governed changes. It owns change classification, impact assessment, required review evidence, approval binding, and change traceability. It does not define ADR content, appoint governance authorities, administer repository branches, or implement domain changes.
+
+## 2. Change classification
+
+Before modification, classify the proposed change by all applicable dimensions:
+- documentation-only clarification with no normative behavior change;
+- architecture, ownership, dependency, or domain-boundary change;
+- public contract, schema, identifier, or compatibility change;
+- persistence, migration, retention, or evidence-integrity change;
+- safety, security, privacy, authorization, or prohibited-action boundary change;
+- runtime/platform support or packaging/release change;
+- defect correction or operational policy change.
+
+A change MUST NOT be classified as documentation-only merely because its implementation is expressed in Markdown. Normative changes to contracts or policy require the corresponding review.
+
+## 3. Required impact assessment
+
+The proposal MUST identify:
+- repository, target branch, baseline commit SHA, and exact changed-file scope;
+- accountable file/domain owners and affected consumers;
+- current and proposed responsibility boundaries;
+- allowed/forbidden dependencies and any dependency-graph impact;
+- contract, schema, compatibility, migration, and deprecation effects;
+- safety, privacy, security, evidence, and operational risks;
+- required tests, independent review, and verification evidence;
+- rollback/recovery considerations and unresolved decisions.
+
+If the baseline changes during review, the assessment and approvals MUST be revalidated against the new baseline.
+
+## 4. Controlled change lifecycle
+
+The minimum lifecycle is:
+1. PROPOSED: exact scope and rationale are recorded.
+2. IMPACT_ASSESSED: ownership, consumers, dependencies, compatibility, and risk are evaluated.
+3. REVIEWED: required domain and independent reviews are recorded.
+4. APPROVED: each required approval is verifiable and bound to the exact change scope/baseline.
+5. IMPLEMENTED: only the approved scope is changed.
+6. VERIFIED: required checks and evidence are complete against the resulting commit.
+7. CLOSED: records, decisions, evidence, and residual risks are linked.
+
+A change MUST NOT advance by inference. Missing evidence, unresolved ownership, stale baseline, or unverified approval leaves it BLOCKED/PENDING.
+
+## 5. Approval authority
+
+Approval authority MUST come from an applicable, approved governance record or repository governance control. The change record MUST identify the authority, its scope, and verifiable approval evidence. This policy does not invent roles or grant authority.
+
+If no applicable authority is designated, or the authority's scope cannot be verified, approval is BLOCKED. The proposal author cannot substitute their own assertion for the required approval. A commit, merge, branch name, or successful check is not approval evidence.
+
+Architecture decisions consume the ADR lifecycle defined by the ADR policy. Risk/debt acceptance consumes the applicable quality and risk policies. Neither this policy nor an implementation team may waive non-waivable safety, privacy, security, or legal constraints.
+
+## 6. Change integrity and scope control
+
+Approval binds the exact proposal, baseline, affected files/contracts, and stated consequences. Any material scope expansion, ownership change, new dependency, contract change, or baseline drift requires renewed impact assessment and approval before proceeding.
+
+Unrelated cleanup MUST NOT be bundled into a narrowly scoped correction when it obscures review or increases risk. Existing ownership boundaries and accepted decisions remain authoritative until explicitly superseded through their governance process.
+
+## 7. Verification and closure
+
+Verification evidence MUST identify the resulting commit SHA, commands/checks actually executed, outcomes, environment, and any limitations. Not-run checks MUST be reported as NOT_RUN; they MUST NOT be represented as passing.
+
+Closure requires:
+- approved scope matches the implemented diff;
+- required independent/domain reviews are recorded;
+- contract and compatibility impacts are resolved;
+- required tests/evidence are complete or explicitly BLOCKED;
+- ADR/debt records are linked where applicable;
+- residual risks have accountable owners and bounded disposition.
+
+## 8. Required verification
+
+Test missing authority, self-approval, stale baseline, scope expansion, ownership conflict, unreviewed contract changes, unverified checks, and attempted use of merge status as approval.
