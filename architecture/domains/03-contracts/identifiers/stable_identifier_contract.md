@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Domain-specific identifier meaning, entity schemas, storage implem
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation identity and immutability policies only.
+ALLOWED_DEPENDENCIES: None. This foundational contract must not depend on domain-specific identity contracts.
 FORBIDDEN_DEPENDENCIES: Embedding business semantics in generic IDs, reusing identifiers across incompatible scopes, exposing secrets, and implementation-specific database keys as public IDs.
 DEPENDENCY_DIRECTION: Domain owners define what an identifier refers to; this contract defines interoperable identifier representation and guarantees. Domain identity contracts consume this contract and must not become prerequisites for its generic rules.
-UPSTREAM_DEPENDENCIES: Foundation identity and immutability rules only.
+UPSTREAM_DEPENDENCIES: None.
 DOWNSTREAM_CONSUMERS: All public domain contracts, event/message/evidence envelopes, persistence references, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
