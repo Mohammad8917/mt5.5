@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Resource budget/leak thresholds, OS resource acquisition APIs, app
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Platform resource lifecycle, worker/task lifecycle, timeout/cancellation, and application shutdown interfaces only.
+ALLOWED_DEPENDENCIES: Platform resource lifecycle, timeout/cancellation primitives, and application shutdown interfaces only.
 FORBIDDEN_DEPENDENCIES: Owning domain business state, silently skipping registered cleanup, performing cleanup inside signal callbacks, and direct domain-private resource mutation.
 DEPENDENCY_DIRECTION: Platform registry records and invokes cleanup obligations; resource owners supply cleanup actions and application orchestrates global shutdown.
-UPSTREAM_DEPENDENCIES: Platform resource lifecycle; worker/task lifecycle; timeout/cancellation; application shutdown contract.
+UPSTREAM_DEPENDENCIES: Platform resource lifecycle; timeout/cancellation primitives; application shutdown contract.
 DOWNSTREAM_CONSUMERS: All Windows/platform adapters, application shutdown orchestration, diagnostics, and resource leak reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
