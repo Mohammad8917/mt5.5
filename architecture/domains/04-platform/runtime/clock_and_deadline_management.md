@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Using wall clock for elapsed deadlines, market-time inte
 DEPENDENCY_DIRECTION: Platform exposes monotonic clock/deadline primitives; timeout and application workflows consume them without owning clock source implementation.
 UPSTREAM_DEPENDENCIES: Windows/Python monotonic clock capabilities; platform runtime compatibility.
 DOWNSTREAM_CONSUMERS: Timeout/cancellation, watchdog/liveness, worker lifecycle, interaction pacing, and observation freshness timing.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: PlatformMonotonicClock.read() → MonotonicReading; PlatformDeadline.create(reading, duration) → DeadlineResult; PlatformDeadline.remaining(deadline, reading) → DurationResult; PlatformDeadline.expired(deadline, reading) → ExpirationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Non-negative finite duration; monotonic reading; opaque clock-domain identity; deadline reference.
+OUTPUTS: Immutable monotonic reading with opaque domain identity; immutable deadline; non-negative remaining duration; explicit expired/not-expired result.
+PRECONDITIONS: Clock source is initialized and available; reading and deadline belong to the same runtime clock domain; duration is finite and non-negative.
+POSTCONDITIONS: Returned readings never move backward within one clock domain; deadline is immutable; cross-domain comparisons are rejected.
+ERROR_CONTRACT: CLOCK_UNAVAILABLE; INVALID_DURATION; CLOCK_DOMAIN_MISMATCH; INVALID_DEADLINE; ARITHMETIC_RANGE_ERROR.
+FAILURE_BEHAVIOR: Return typed failure; never substitute wall-clock time, fabricate a reading, or compare unrelated clock domains.
+VALIDATION_RULES: Reject negative, NaN, infinite, or out-of-range durations; reject missing/mismatched domain identity; zero duration is immediately expired.
 DATA_OWNERSHIP: 04-platform owns monotonic clock access and deadline arithmetic guarantees. 09-market-data/06-observation own source-event freshness semantics; 15-persistence owns stored timestamps.
 
-INVARIANTS: TBD
+INVARIANTS: Monotonic readings are non-decreasing within one domain; wall-clock changes do not affect deadlines; readings are runtime-local and non-durable.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Concurrent reads are permitted only if the underlying platform clock contract guarantees safe concurrent access.
+THREAD_SAFETY: Clock reads and immutable deadline evaluation are thread-safe; no mutable shared deadline state.
+RESOURCE_MANAGEMENT: No caller-owned native clock handle escapes the adapter; platform-owned handles/resources follow platform resource lifecycle.
+SECURITY_REQUIREMENTS: Clock readings and deadlines cannot authorize actions; deadlines are only bounded-time primitives.
+PRIVACY_REQUIREMENTS: No user/account/process identity is embedded in clock readings or deadline values.
+LOGGING_POLICY: Do not log every clock read; report only typed clock failures and bounded diagnostic metadata.
+OBSERVABILITY: Expose clock availability and failure counters without exposing raw platform counters.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Deterministic fake-clock contract tests plus supported-platform monotonicity and wall-clock-adjustment integration tests.
+UNIT_TESTS: Duration validation, zero duration, immutable deadline, remaining duration, expiration boundary, arithmetic bounds.
+INTEGRATION_TESTS: Monotonic source availability and wall-clock adjustment independence on every supported platform.
+CONTRACT_TESTS: Clock-domain mismatch rejection and opaque reading/deadline interoperability.
+REGRESSION_TESTS: No wall-clock fallback; no cross-process or post-restart reuse.
+NEGATIVE_TESTS: Negative/NaN/infinite duration, unavailable clock, mismatched domain, malformed deadline.
+EDGE_CASE_TESTS: Equal consecutive readings, exact deadline boundary, large duration, runtime replacement.
+ACCEPTANCE_CRITERIA: All invalid inputs fail explicitly; deadlines are stable against wall-clock changes; no cross-domain comparison succeeds.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
-SUPPORTED_PLATFORMS: TBD
+SUPPORTED_PLATFORMS: Only operating systems listed as supported by the 04-platform platform support policy; per-platform evidence required.
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Public clock/deadline semantics are versioned; underlying OS counter and units remain opaque.
+BACKWARD_COMPATIBILITY: Changes to clock-domain, deadline, or result semantics require a versioned compatibility decision.
+BREAKING_CHANGE_POLICY: Breaking public semantics require approved ADR, migration plan, and contract tests.
+DEPRECATION_POLICY: Deprecated clock/deadline interfaces require replacement mapping and a published removal version.
+MIGRATION_REQUIREMENTS: No migration of monotonic readings across runtime/process restart is permitted.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

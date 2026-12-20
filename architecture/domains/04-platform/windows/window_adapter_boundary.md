@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Market analysis, chart geometry semantics, OCR, domain b
 DEPENDENCY_DIRECTION: Adapter exposes native window facts and focus primitives through platform-neutral contracts; 07-terminal verifies terminal association and 05-interaction decides when focus is required.
 UPSTREAM_DEPENDENCIES: Windows OS support policy; 04-platform process adapter; 04-platform desktop-session constraints; 04-platform display metadata adapter; 04-platform platform resource lifecycle.
 DOWNSTREAM_CONSUMERS: 07-terminal window identity/binding; 05-interaction target selection/focus; 06-observation capture targeting; application runtime.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: WindowsWindowAdapter.enumerate(scope, deadline) → WindowEnumerationResult; inspect(window_ref, deadline) → WindowInspectionResult; set_foreground(window_ref, authorization_ref, deadline) → FocusOperationResult; verify_foreground(window_ref, deadline) → FocusObservationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Approved desktop-session scope; opaque window-incarnation reference; associated process-incarnation reference; explicit focus request authorization reference; monotonic deadline.
+OUTPUTS: Immutable window-incarnation reference; raw HWND/visibility/title/geometry facts; process association; foreground/focus observation; typed native outcome.
+PRECONDITIONS: Interactive unlocked desktop session; target window reference remains bound to one HWND incarnation and process incarnation; focus request is explicitly authorized; deadline is valid.
+POSTCONDITIONS: Focus request reports dispatch/OS acceptance separately from verified foreground state; no result implies input dispatch or application-level success.
+ERROR_CONTRACT: WINDOW_NOT_FOUND; WINDOW_DESTROYED; HWND_REUSED; PROCESS_ASSOCIATION_MISMATCH; ACCESS_DENIED; SESSION_LOCKED; SESSION_NONINTERACTIVE; FOCUS_DENIED; DEADLINE_EXPIRED; OUTCOME_UNKNOWN.
+FAILURE_BEHAVIOR: On target mismatch, destroyed window, locked session, or unknown focus outcome, return explicit failure and never retarget another window.
+VALIDATION_RULES: Validate HWND incarnation, process association, desktop session, target visibility/enabled state, authorization reference, and monotonic deadline.
 DATA_OWNERSHIP: 04-platform owns native Windows window adapter behavior and raw HWND/geometry/focus facts. 07-terminal owns terminal-to-window binding; 05-interaction owns focus workflow policy.
 
-INVARIANTS: TBD
+INVARIANTS: HWND alone is not durable identity; window identity binds HWND incarnation to process incarnation; focus acceptance is not proof of foreground state.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Window enumeration/inspection may be concurrent; foreground mutations are serialized per desktop session.
+THREAD_SAFETY: Native window calls follow documented Windows thread/session constraints; adapter protects shared native resources.
+RESOURCE_MANAGEMENT: Native handles/references are scoped and invalidated on window destruction or process exit; cleanup occurs on all outcomes.
+SECURITY_REQUIREMENTS: Focus operations require explicit authorization; no hidden focus stealing; no bypass of 05-interaction or 14-safety policy.
+PRIVACY_REQUIREMENTS: Window titles, executable paths, desktop/session metadata may be sensitive and are minimized.
+LOGGING_POLICY: Do not log full window titles or sensitive paths by default; use opaque references and reason codes.
+OBSERVABILITY: Expose enumeration coverage, focus outcome, session availability, and native failure reason codes.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Deterministic fake-window contract tests plus Windows integration tests for HWND reuse, session, and focus behavior.
+UNIT_TESTS: Window-reference binding, process association, result mapping, deadline checks.
+INTEGRATION_TESTS: Window enumeration/inspection, focus verification, session locked/noninteractive, destroyed window.
+CONTRACT_TESTS: 07-terminal and 05-interaction consume opaque references and do not depend on HWND internals.
+REGRESSION_TESTS: No HWND-only identity; no focus result treated as input/action success; no automatic retarget.
+NEGATIVE_TESTS: Stale HWND, process mismatch, unauthorized focus, locked session, focus denied, deadline expired.
+EDGE_CASE_TESTS: HWND reuse, window destroyed during operation, process exit, multiple foreground changes, desktop switch.
+ACCEPTANCE_CRITERIA: Every window reference binds an incarnation and process; focus result is independently verified; uncertainty blocks downstream input.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
-SUPPORTED_PLATFORMS: TBD
+SUPPORTED_PLATFORMS: Windows versions explicitly approved by 04-platform Windows support policy.
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Public window references are opaque/versioned; raw HWND values are adapter-internal.
+BACKWARD_COMPATIBILITY: Changes to window identity or focus outcome semantics require versioned migration.
+BREAKING_CHANGE_POLICY: Any change weakening process/window binding or focus verification requires approved ADR and safety review.
+DEPRECATION_POLICY: Deprecated native window operations require replacement contract and removal version.
+MIGRATION_REQUIREMENTS: Existing HWND values cannot be migrated as verified window identities; rediscovery and re-verification are mandatory.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD
