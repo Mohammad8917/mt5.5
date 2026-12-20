@@ -87,3 +87,52 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Resource Budget and Leak-Detection Policy
+
+## 1. Responsibility and boundary
+
+This policy defines measurable platform resource budgets and detection of sustained resource growth. It does not acquire/release resources, perform cleanup, or define domain-specific workload limits.
+
+## 2. Resource classes and scope
+
+The measurement model may cover process memory, native handles, threads, file descriptors, active workers/tasks, queue occupancy, temporary files, and other OS resources explicitly declared by an adapter.
+
+Each budget MUST identify its scope (process, adapter, worker class, or operation), measurement method, sampling interval, baseline, maximum/soft threshold, and owner. Numeric limits MUST come from approved performance requirements and measured workload evidence; this policy does not invent universal thresholds.
+
+## 3. Measurement and evidence
+
+Measurements MUST include monotonic sample time, process/session generation where relevant, resource class, scope identity, observed value, threshold version, and measurement confidence.
+
+A suspected leak requires evidence of sustained growth or failure to return toward an expected baseline after the owning lifecycle ends. A single high-water sample is not sufficient to assert a leak unless a hard safety limit is crossed.
+
+## 4. Status semantics
+
+Report one explicit state:
+- WITHIN_BUDGET: current measurement is within the approved budget;
+- WARNING: soft threshold or growth trend requires observation;
+- EXCEEDED: an approved hard threshold is breached;
+- LEAK_SUSPECTED: sustained growth meets the approved detection rule;
+- UNKNOWN: measurement is missing, stale, or unreliable.
+
+UNKNOWN MUST NOT be treated as WITHIN_BUDGET. Status includes the budget/policy version and evidence references.
+
+## 5. Escalation boundary
+
+The policy reports threshold breaches and suspected leaks to application health/degraded-mode coordination. Resource owners and the cleanup registry perform cleanup; application orchestration decides whether to throttle, stop accepting work, or enter degraded mode.
+
+This policy MUST NOT kill threads/processes, close resources it does not own, or mutate domain state.
+
+## 6. Failure behavior
+
+Unavailable counters, permission errors, stale samples, and unsupported resource metrics produce UNKNOWN with a reason. Monitoring failure is observable and MUST NOT be reported as a clean budget result.
+
+## 7. Dependency direction
+
+Platform resource lifecycle + cleanup registry + worker/task lifecycle + monotonic clock + approved performance requirements → resource budget/leak assessment → application health and validation consumers.
+
+The budget policy observes resource owners; it does not control their lifecycle.
+
+## 8. Required verification
+
+Test threshold boundary, sustained-growth detection, baseline recovery, process-generation reset, missing/stale metrics, hard-limit escalation, cleanup ownership separation, and no automatic termination by the detector.
