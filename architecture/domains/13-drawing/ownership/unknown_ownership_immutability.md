@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns the drawing-domain enforcement states and immutable protection decisions for UNKNOWN/CONFLICTED ownership; 14-safety owns the normative unknown-object non-mutation invariant; ownership evidence and chart identity/generation remain owned by their respective contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
