@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Event Dispatch and Subscription Registry Contract
+
+## 1. Responsibility and boundary
+
+This contract defines registry indexing and routing of published events to active subscription references. It does not own event schema, subscription lifetime policy, delivery retry semantics, or handler business logic.
+
+## 2. Subscription registration reference
+
+The registry stores an opaque subscription reference containing stable subscription ID, generation, declared event/filter key, handler reference, owner, and lifecycle status supplied through the approved application contract.
+
+The registry MUST NOT decide whether a subscription should exist or how long it remains valid. 16-application owns registration/disposal lifecycle and submits explicit register/unregister operations.
+
+## 3. Routing
+
+For each published event, the dispatcher:
+1. validates the event envelope/version reference;
+2. resolves matching active subscription references using declared routing keys;
+3. snapshots the matching registry entries under synchronization;
+4. releases registry locks;
+5. submits deliveries through the event-delivery contract;
+6. records per-subscription dispatch outcomes.
+
+No handler is invoked while holding the registry lock. Registry mutation during dispatch affects subsequent dispatch snapshots and MUST NOT corrupt the current iteration.
+
+## 4. Generation and stale-reference protection
+
+Every subscription registration has a generation. Unregister/re-register creates a new generation. A delayed dispatch result for an old generation MUST NOT mutate or acknowledge the new subscription.
+
+Duplicate registration with the same identity/generation is idempotent only when the declared handler/routing metadata is identical; otherwise return a conflict. Unknown or stale subscription references are rejected.
+
+## 5. Concurrency and failure isolation
+
+Registration, unregistration, and snapshot creation are thread-safe under the platform concurrency policy. One malformed subscription or handler reference MUST NOT corrupt unrelated registry entries.
+
+Registry failure, event schema mismatch, or unavailable routing metadata returns an explicit dispatch failure/UNKNOWN outcome. No matching subscription is distinct from dispatcher failure and is reported as NO_MATCH.
+
+## 6. Ownership boundary
+
+The dispatcher owns routing mechanics only. It does not persist event payloads, change domain state, invoke terminal APIs, or infer business completion. Observability records contain IDs/statuses and avoid sensitive payload contents.
+
+## 7. Dependency direction
+
+03 event envelope/subscription interfaces + bounded queue + concurrency policy + event-delivery contract → dispatch registry → 16-application subscription lifecycle and event consumers.
+
+Application owns subscription lifetime; source domains own event payload meaning.
+
+## 8. Required verification
+
+Test matching/no-match routing, duplicate/conflicting registration, unregister during dispatch, stale generation, concurrent registry mutation, handler isolation, queue overload, and proof that registry locks are not held during handler execution.
