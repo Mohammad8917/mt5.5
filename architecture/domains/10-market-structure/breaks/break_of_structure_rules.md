@@ -13,7 +13,7 @@ SUBDOMAIN: breaks
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Break of Structure (BOS) Contract
+
+## 1. Responsibility
+
+This contract classifies a confirmed structural break in the direction of an already established market-structure trend. It does not define generic breakout outcomes or change-of-character semantics.
+
+## 2. Required inputs
+
+Inputs are:
+- current established trend-state reference and direction;
+- the confirmed protected swing reference appropriate to that direction;
+- normalized visible candle/price observations;
+- candle finality, freshness, completeness, precision, and provenance verdicts;
+- the active rulebook version and explicit break/acceptance parameters.
+
+The protected swing must be confirmed and must belong to the same symbol/timeframe/structure context. Provisional swings are ineligible.
+
+## 3. BOS predicate
+
+- In an established bullish state, the relevant protected high-side structural reference is tested for an upward break.
+- In an established bearish state, the relevant protected low-side structural reference is tested for a downward break.
+- The configured close/acceptance condition must be satisfied by admissible closed-candle evidence.
+- The break buffer, tolerance, confirmation window, and protected-swing selection rule are explicit rulebook parameters.
+- A wick crossing without the required close/acceptance condition is not a confirmed BOS.
+- If trend direction is RANGE, UNKNOWN, or not established, a directional crossing is not classified as BOS; it remains a generic structural-break candidate or unavailable outcome.
+
+A BOS is a structural classification, not a forecast or trading instruction.
+
+## 4. Output
+
+The BOS record retains prior trend-state ID, protected swing ID, break direction, initiating/confirming candle IDs, close/acceptance evidence, timeframe, freshness/completeness, provenance, rulebook identity/version, and verdict.
+
+## 5. Failure behavior and separation
+
+Stale, partial, ambiguous, or conflicting evidence cannot produce confirmed BOS. A generic breakout does not become BOS without the confirmed protected-swing and established-trend predicates. A failed breakout is classified by the separate breakout-outcome rule and does not erase the BOS evidence history.
+
+## 6. Dependency direction
+
+confirmed trend state + protected confirmed swing + visible observations + rulebook → BOS classification → CHoCH/trend transition/event/conflict consumers
+
+BOS does not depend on CHoCH or downstream trend-transition output.
+
+## 7. Required verification
+
+Test bullish and bearish breaks, wick-only crossing, closed-candle acceptance, unknown/range trend, unconfirmed swing rejection, stale evidence, and separation from generic breakout.
+

@@ -13,7 +13,7 @@ SUBDOMAIN: breaks
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Change of Character (CHoCH) Contract
+
+## 1. Responsibility
+
+This contract identifies a confirmed opposing structural break against an already established directional trend. It does not independently establish a new trend or replace BOS classification.
+
+## 2. Required inputs
+
+Inputs are an established prior trend-state reference, its rulebook-defined protected opposing swing, a confirmed opposing break predicate, normalized visible observations, candle finality, freshness/completeness, provenance, and the active rulebook version.
+
+The trend state and protected swing must be compatible in symbol, timeframe, and structure generation.
+
+## 3. CHoCH predicate
+
+- A CHoCH candidate exists only when a directional trend is already established and price challenges the protected structure in the opposing direction.
+- The configured closed-candle break/acceptance condition must be satisfied before the result is confirmed.
+- The protected swing selection, tolerance, acceptance window, and confirmation requirements are explicit rulebook parameters.
+- A wick through the protected level without the required acceptance is not a confirmed CHoCH.
+- If prior trend state is RANGE, UNKNOWN, or absent, the opposing movement is not CHoCH; it remains an unclassified structural break candidate.
+- A confirmed CHoCH marks a potential structural character change, not automatic confirmation of the opposite trend.
+
+## 4. Output and lifecycle
+
+The output retains prior trend-state ID, protected swing ID, prior direction, opposing break direction, evidence candle IDs, confirmation window, freshness/completeness, provenance, rulebook version, and one state: CANDIDATE, CONFIRMED, INDETERMINATE, or UNAVAILABLE.
+
+Trend-state transition is a separate consumer. It must evaluate subsequent structural evidence before establishing a new trend.
+
+## 5. Failure behavior
+
+No prior directional state, unconfirmed protected swing, stale/incomplete evidence, or ambiguous close/time resolution prevents confirmed CHoCH. The rule MUST NOT infer a new trend from a single wick or from an intelligence narrative.
+
+## 6. Dependency direction
+
+established trend + protected confirmed swing + opposing visible break evidence + rulebook → CHoCH → trend-state transition / event / conflict consumers
+
+CHoCH does not depend on trend-state transition output, preventing a cycle.
+
+## 7. Required verification
+
+Test opposing break in bullish/bearish states, range/unknown state, wick-only movement, closed-candle confirmation, missing protected swing, and no automatic new-trend promotion.
+

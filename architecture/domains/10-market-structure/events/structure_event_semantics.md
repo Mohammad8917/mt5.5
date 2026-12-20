@@ -13,7 +13,7 @@ SUBDOMAIN: events
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Generic event envelope/schema, event transport/subscription, event
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 10-market-structure rule outputs and rulebook version; 03-contracts generic event envelope and structure event reference contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts generic event envelope/identifier contracts and 10-market-structure rulebook identity only.
 FORBIDDEN_DEPENDENCIES: Implementing event bus transport, changing generic event envelope, redefining detection criteria, and owning application subscription lifecycle.
-DEPENDENCY_DIRECTION: Structure rules emit domain events using the generic envelope; this file defines only market-structure-specific event semantics and lifecycle meaning.
-UPSTREAM_DEPENDENCIES: 10-market-structure classified outputs and rulebook identity; 03-contracts event envelope/versioning contracts.
-DOWNSTREAM_CONSUMERS: 07-terminal/08-chart consumers where relevant, 11-intelligence, 16-application event orchestration, and persistence.
+DEPENDENCY_DIRECTION: This file defines the domain event vocabulary and lifecycle semantics; individual structure rules consume it when emitting events and retain ownership of their detection predicates.
+UPSTREAM_DEPENDENCIES: 03-contracts generic event envelope/identifier contracts; 10-market-structure rulebook identity.
+DOWNSTREAM_CONSUMERS: All 10-market-structure rules that emit events; 11-intelligence; 16-application orchestration; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: See normative specification below; executable enforcement pendin
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
-DATA_OWNERSHIP: 10-market-structure owns domain event vocabulary and structural event semantics. 03-contracts owns generic envelope/versioning; 16-application owns subscription lifecycle; platform owns transport.
+DATA_OWNERSHIP: 10-market-structure owns domain event vocabulary/lifecycle semantics. Individual rules own detection outputs; 03-contracts owns generic envelope; 16-application owns subscriptions; platform owns transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -13,7 +13,7 @@ SUBDOMAIN: swings
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Swing Confirmation Contract
+
+## 1. Responsibility
+
+This contract decides whether a provisional swing candidate has sufficient subsequent visible evidence to become a confirmed swing. It does not generate candidate geometry or assign major/minor significance.
+
+## 2. Required inputs
+
+Inputs are one immutable swing candidate, subsequent normalized visible candles from the same symbol/timeframe/chart context, candle-finality status, market-data freshness/completeness verdicts, source provenance, and the exact approved rulebook version.
+
+The configured right-side confirmation window and invalidation/tie policy MUST be explicit rulebook parameters.
+
+## 3. Confirmation states
+
+Return exactly one:
+- PENDING: required subsequent closed-candle window is not yet complete.
+- CONFIRMED: the complete configured window is present, evidence is admissible/fresh, and no rulebook-defined invalidation condition occurred.
+- REJECTED: subsequent admissible evidence positively violates the candidate predicate.
+- AMBIGUOUS: ties, conflicting observations, or unresolved source/precision/time prevent a decision.
+- UNAVAILABLE: required evidence is stale, incomplete, or outside the permitted viewport.
+
+A forming candle cannot satisfy a closed-candle confirmation requirement. Confirmation is not inferred from elapsed wall-clock time.
+
+## 4. Immutability and later breaks
+
+A CONFIRMED swing is immutable as a historical fact: it records that the confirmation predicate passed at a specific evidence boundary. A later price break does not retroactively erase confirmation; it creates a separate structural-break/invalidation event under the applicable rule. The confirmed swing retains its original source and confirmation lineage.
+
+## 5. Output
+
+The confirmation record retains candidate ID, confirmed/rejected state, confirmation-window candle IDs, first/last observation references, timeframe, rulebook version, freshness/completeness verdicts, provenance, and confirmation boundary.
+
+## 6. Failure behavior
+
+Missing right-side evidence, stale observations, unresolved precision, or incompatible context MUST NOT produce CONFIRMED. No hidden or external candle may complete the window.
+
+## 7. Dependency direction
+
+swing candidate + subsequent visible candles + quality verdicts + rulebook → swing confirmation → major/minor classification / BOS / levels / trend
+
+The candidate detector does not consume confirmation output.
+
+## 8. Required verification
+
+Test pending windows, successful confirmation, candidate invalidation, equal-extreme ambiguity, forming candles, stale/incomplete evidence, and later break without retroactive deletion.
+

@@ -13,7 +13,7 @@ SUBDOMAIN: swings
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Swing Candidate Detection Contract
+
+## 1. Responsibility
+
+This contract generates provisional swing-high and swing-low candidates from normalized visible candle observations. It does not confirm swings or classify their structural significance.
+
+## 2. Required inputs
+
+Inputs are a single-context market-observation batch, normalized OHLC candles, symbol precision, timeframe, source provenance/freshness, and an approved rulebook version containing the candidate window and equality policy.
+
+Only admissible visible observations may be used. Mixed symbols, timeframes, chart generations, or incompatible rulebook versions are rejected.
+
+## 3. Candidate predicates
+
+For a candidate high, the anchor candle's high is compared with the configured left-side neighboring closed candles. For a candidate low, the anchor candle's low is compared with the configured left-side neighboring closed candles.
+
+The candidate window, equality/tie policy, and any precision-derived tolerance MUST be explicit rulebook parameters. This file defines no universal lookback count or numeric tolerance.
+
+A candidate is provisional until the configured right-side confirmation window is complete. Equal highs/lows, plateaus, overlapping candidates, and ties are retained as explicit ambiguity or grouped candidate evidence according to the active rulebook; the detector MUST NOT choose an arbitrary winner.
+
+## 4. Output
+
+Each candidate contains candidate identity, kind (HIGH/LOW), anchor candle reference, left/right context references, timeframe, observed price, candidate state, viewport coverage, source provenance, rulebook identity/version, and reason codes.
+
+Candidate state is one of PROVISIONAL, PENDING_RIGHT_CONTEXT, AMBIGUOUS, or REJECTED. This file MUST NOT emit CONFIRMED.
+
+## 5. Failure behavior
+
+Incomplete visible history, stale evidence, unresolved precision, malformed OHLC, missing context candles, or incompatible timeframe yields PENDING/AMBIGUOUS/UNAVAILABLE. The detector MUST NOT obtain missing neighbors from hidden history or an external feed.
+
+## 6. Dependency direction
+
+09-market-data visible candles/precision + approved freshness + rulebook version → swing candidates → swing confirmation
+
+Confirmed swing consumers must depend on the separate confirmation result, never directly on candidates.
+
+## 7. Required verification
+
+Test local extrema, equal highs/lows, plateau handling, incomplete left/right context, partial candles, stale evidence, precision mismatch, and strict exclusion of hidden history.
+

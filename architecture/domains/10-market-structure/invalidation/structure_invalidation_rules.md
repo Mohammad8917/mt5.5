@@ -13,7 +13,7 @@ SUBDOMAIN: invalidation
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Structure Invalidation Contract
+
+## 1. Responsibility
+
+This contract defines how previously accepted market-structure objects become invalid for current use when later admissible evidence satisfies the owning object's invalidation predicate. It preserves historical classifications and does not delete source evidence.
+
+## 2. Required inputs
+
+Inputs are an immutable accepted structure reference, the owning rule's declared invalidation predicate/version, subsequent normalized visible observations, source freshness/provenance, and the active rulebook compatibility state.
+
+The invalidation evaluator MUST know the structure type and its exact source rule. A generic price movement is not sufficient to invalidate every structure type.
+
+## 3. Invalidation outcomes
+
+Return exactly one:
+- VALID: no applicable invalidation condition has been established within the evaluated evidence boundary.
+- INVALIDATED: the owning rule's explicit invalidation predicate has been satisfied by admissible evidence.
+- PENDING: the required observation window is incomplete.
+- UNKNOWN: evidence is stale, incomplete, conflicting, or cannot be evaluated.
+- NOT_APPLICABLE: the structure type has no declared invalidation predicate for this context.
+
+Each structure type MUST declare its own invalidation trigger, timeframe, required candle finality, and parameter source in the versioned rulebook. This generic policy does not invent price thresholds or timing windows.
+
+## 4. Historical and dependency semantics
+
+Invalidation changes current usability, not historical truth. The original classification, evidence, and rulebook version remain immutable. A new invalidation record references the original object and the exact evidence that triggered the transition.
+
+Dependent structures are not automatically deleted. Their owners evaluate dependency impact and emit their own invalidation/supersession records.
+
+## 5. Failure behavior
+
+Missing source lineage, stale evidence, incompatible rulebook, or ambiguous trigger produces UNKNOWN/PENDING, never INVALIDATED or VALID by default. Invalidation MUST NOT be based on external feeds or hidden chart history.
+
+## 6. Dependency direction
+
+accepted structure + owning rule invalidation predicate + subsequent visible evidence → invalidation verdict/event → dependent structure owners / 11-intelligence stale-analysis consumers
+
+This policy does not redefine source classification rules or intelligence-analysis validity.
+
+## 7. Required verification
+
+Test valid-to-invalidated transition, pending windows, stale/unknown evidence, historical preservation, dependent-object non-deletion, and rulebook-version mismatch.
+

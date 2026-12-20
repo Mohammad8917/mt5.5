@@ -13,7 +13,7 @@ SUBDOMAIN: evidence
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,60 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Structure Evidence Freshness Policy
+
+## 1. Responsibility
+
+This policy determines whether source observations are temporally admissible for a market-structure classification. It owns structure-specific evidence acceptance, not raw capture freshness or market-data freshness measurement.
+
+## 2. Required inputs
+
+Inputs are:
+- 09-market-data batch/observation references and freshness verdict;
+- 06-observation source provenance and capture lineage;
+- symbol/timeframe and chart-generation context;
+- candle finality and completeness state;
+- the structure rule's declared evidence window and freshness profile;
+- exact rulebook version.
+
+## 3. Freshness outcomes
+
+Return exactly one:
+- ACCEPTABLE: source freshness is established and meets the owning rule's declared profile.
+- STALE: source freshness is established and exceeds the profile.
+- INCOMPLETE: required evidence window/coverage is not complete.
+- UNKNOWN: source time, provenance, timeframe, or freshness cannot be established.
+- INCOMPATIBLE: evidence context or rulebook version does not match the consuming rule.
+
+This policy defines no universal time threshold. Each rulebook profile must explicitly define the maximum admissible age and any timeframe-relative requirements.
+
+## 4. Invariants
+
+- UNKNOWN is never ACCEPTABLE.
+- A fresh frame does not imply a complete observation batch.
+- A fresh market-data batch does not imply that a structural confirmation window is complete.
+- Confirmed structure rules requiring closed candles MUST reject forming-candle-only evidence.
+- The evaluator does not change timestamps or fetch replacement observations.
+- Historical freshness verdicts remain immutable.
+
+## 5. Inputs and outputs
+
+Input is source-owned freshness/provenance plus the consuming rule's declared profile and evidence window.
+
+Output is an immutable structure-evidence freshness verdict with age/profile where valid, source references, rulebook version, and reason codes.
+
+## 6. Failure behavior
+
+Missing profile, stale source, incomplete viewport, unresolved time, or incompatible rulebook prevents ACCEPTABLE. The evaluator MUST NOT treat UNKNOWN as fresh or complete.
+
+## 7. Dependency direction
+
+06-observation provenance + 09-market-data freshness/completeness + rule-specific evidence profile → structure evidence freshness verdict → 10-market-structure classifiers
+
+This policy does not acquire data, schedule analysis, or own invalidation transitions.
+
+## 8. Required verification
+
+Test accepted/stale/incomplete/unknown/incompatible outcomes, timeframe profile enforcement, closed versus forming candles, missing provenance, and no external-source substitution.
+

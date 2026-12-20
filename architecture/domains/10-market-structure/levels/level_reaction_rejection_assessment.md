@@ -13,7 +13,7 @@ SUBDOMAIN: levels
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Initial support/resistance detection, touch detection, retest clas
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 09-market-data candle/price observations, qualified support/resistance levels, level-touch evidence, and structure evidence freshness only.
+ALLOWED_DEPENDENCIES: 09-market-data candle/price observations, candidate/qualified support-resistance level references, level-touch evidence, and structure evidence freshness only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, position sizing, hidden order-flow inference, and chart UI implementation.
-DEPENDENCY_DIRECTION: Consumes a qualified level and independently established touch evidence to assess the reaction; touch and level detection remain separate responsibilities.
-UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance detection; level-touch evidence; structure evidence freshness.
+DEPENDENCY_DIRECTION: Consumes a candidate/qualified level and independently established touch evidence to assess the reaction; touch and level detection remain separate responsibilities.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; candidate level generation; level-touch evidence; structure evidence freshness.
 DOWNSTREAM_CONSUMERS: Level strength assessment, breakout/false-breakout classification, role reversal, 11-intelligence evidence synthesis.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: See normative specification below; executable enforcement pendin
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
-DATA_OWNERSHIP: 10-market-structure owns level reaction/rejection assessment semantics. 09-market-data owns price observations; level detection and touch evidence are separate structure-owned capabilities.
+DATA_OWNERSHIP: 10-market-structure owns level reaction/rejection assessment semantics. 09-market-data owns price observations; candidate level generation and touch evidence are separate capabilities.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

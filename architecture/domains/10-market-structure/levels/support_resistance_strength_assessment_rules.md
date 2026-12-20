@@ -13,7 +13,7 @@ SUBDOMAIN: levels
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Candidate level discovery, individual touch/reaction detection, ro
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Qualified support/resistance levels, level-touch and reaction assessments, retest/role-reversal history, and evidence freshness/provenance only.
+ALLOWED_DEPENDENCIES: Candidate support/resistance levels, level-touch evidence, level reaction/rejection assessments, and structure evidence freshness/provenance only.
 FORBIDDEN_DEPENDENCIES: Counting correlated touches as independent without justification, inventing volume/order-flow evidence, external market feeds, and order execution.
-DEPENDENCY_DIRECTION: Consumes independently owned level interaction facts and evaluates aggregate strength; it does not modify the source touch or reaction records.
-UPSTREAM_DEPENDENCIES: Support/resistance detection; touch evidence; reaction/rejection assessment; retest/role reversal; structure evidence freshness.
-DOWNSTREAM_CONSUMERS: Market-structure conflict handling, 11-intelligence confluence/confidence, and Level Four reporting.
+DEPENDENCY_DIRECTION: Consumes candidate level plus independently produced touch/reaction evidence and emits strength/qualification; downstream retest/role-reversal rules consume only qualified results.
+UPSTREAM_DEPENDENCIES: Candidate support/resistance detection; touch evidence; reaction/rejection assessment; structure evidence freshness.
+DOWNSTREAM_CONSUMERS: Qualified-level consumers including retest/role-reversal, liquidity-reference, breakout, conflict, and 11-intelligence rules.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns level strength criteria and classification. Source observations and individual interaction evidence remain owned by their producing rules/domains.
+DATA_OWNERSHIP: 10-market-structure owns aggregate level strength and qualification verdicts. Candidate identity and individual touch/reaction evidence remain owned by their producing rules.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,61 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Support/Resistance Strength and Qualification Contract
+
+## 1. Responsibility
+
+This rule evaluates the aggregate strength of a candidate support/resistance level and decides whether it may be promoted to a qualified level. It does not generate candidates or recompute individual touch/reaction evidence.
+
+## 2. Required inputs
+
+Inputs are one candidate level, its immutable member swing references, independently produced touch-evidence records, reaction/rejection assessments, freshness/provenance verdicts, symbol precision, timeframe, and exact rulebook version.
+
+Retest and role-reversal history are downstream of qualification and MUST NOT be required to create the initial qualified level. They may contribute to later strength reassessment only through a separately versioned lifecycle rule.
+
+## 3. Strength dimensions
+
+The assessment may consider only evidence explicitly admitted by the rulebook, such as:
+- number of distinct confirmed swing members;
+- number of independent, non-duplicated touch episodes;
+- reaction/rejection quality and direction;
+- evidence freshness and completeness;
+- timeframe consistency;
+- source uncertainty and provenance quality.
+
+Correlated captures of the same candle/episode MUST NOT count as independent touches. A touch record and its reaction record are related evidence, not two independent touches.
+
+No universal numeric score, minimum touch count, weighting, or strength threshold is defined here. Every parameter and aggregation method must be explicit, versioned, and reproducible. Unsupported evidence such as hidden order flow, DOM depth, volume not visibly observed, or external market data MUST NOT contribute.
+
+## 4. Qualification outcomes
+
+Return exactly one:
+- QUALIFIED: all mandatory rulebook criteria pass and evidence is admissible.
+- CANDIDATE: valid candidate exists but qualification criteria are not yet met.
+- AMBIGUOUS: evidence conflicts or uncertainty prevents a reliable verdict.
+- STALE: required evidence is no longer admissible.
+- REJECTED: candidate violates a mandatory qualification condition.
+
+Strength classification is a separate field whose values and boundaries must be declared in the active rulebook. The evaluator MUST NOT invent a numeric score or silently map missing evidence to weak/strong.
+
+## 5. Output and lifecycle
+
+The result references candidate ID, qualified-level ID if promoted, member swing IDs, touch/reaction evidence IDs, distinct episode count, timeframe, precision, freshness, provenance, rulebook version, qualification outcome, and strength class.
+
+A qualified level is immutable as a historical qualification result. Later evidence creates a new assessment/supersession or invalidation record; it does not rewrite the prior assessment.
+
+## 6. Failure behavior
+
+Missing rulebook parameters, duplicate/correlated evidence, stale observations, precision conflict, or missing provenance prevents QUALIFIED. The rule MUST preserve the candidate and reason codes rather than discard it.
+
+## 7. Dependency direction
+
+candidate level + touch evidence + reaction evidence + freshness/provenance + rulebook → strength/qualification verdict → qualified-level consumers
+
+This rule does not depend on retest or role-reversal outputs, preventing a dependency cycle.
+
+## 8. Required verification
+
+Test independent versus duplicate touches, candidate versus qualified outcomes, missing parameters, stale evidence, conflicting reactions, no hidden-volume inference, and reproducible strength classification.
+
