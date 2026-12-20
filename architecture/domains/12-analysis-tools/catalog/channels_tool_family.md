@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Channel Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native chart-channel drawing tools. It does not define channel detection, market-structure classification, channel validity, or drawing execution.
+
+## 2. Membership and identity
+
+A member must be a native tool whose documented geometry represents a channel or related multi-boundary structure. Membership is based on tool geometry/function, not on whether a market observation currently forms a valid channel.
+
+## 3. Required member metadata
+
+Record canonical tool identity, graphical-object type references, anchor model and required anchor count as evidenced per tool, boundary/parallelism capabilities where documented, configurable properties, supported operations, provenance, and metadata version. If geometry semantics or anchor count are unknown, retain UNKNOWN rather than assuming a common channel model.
+
+## 4. Invariants and failure behavior
+
+Tool capability metadata must not contain channel detection rules or market interpretation. A channel tool's existence does not prove that a channel pattern exists in the market. Missing geometry evidence blocks capability claims.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + approved capability vocabulary → channel family metadata → availability / suitability / 10-market-structure and 13-drawing consumers through public contracts`
+
+This family does not consume market-structure decisions or managed drawing state.
+
+## 6. Verification
+
+Verify identity, geometry/anchor evidence, property support, no market-classification logic, and no duplicate family ownership.
