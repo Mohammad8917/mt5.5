@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines generation of candidate swing highs and lows from visible candle sequences.
-SCOPE: Candidate pivot geometry, neighboring candle context, candidate labeling, and incomplete evidence handling.
-OUT_OF_SCOPE: Confirmation of swing candidates, major/minor classification, and market structure break rules.
+SCOPE: Candidate pivot geometry, neighboring candle context, candidate identity, timeframe-local boundaries, and incomplete-evidence handling.
+OUT_OF_SCOPE: Swing confirmation, major/minor classification, BOS/CHoCH detection, and trend interpretation.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, and versioned market-structure rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible market observations and publish validated swing/trend structures to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/level evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized OHLC/timeframe/precision contracts and market-structure rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, treating candidates as confirmed swings, indicator selection, order execution, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes normalized visible candles and emits provisional swing candidates; confirmation is a separate stage and downstream rules must not treat candidates as confirmed.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision; rulebook version.
+DOWNSTREAM_CONSUMERS: Swing confirmation rules and candidate diagnostics only; confirmed-swing consumers receive output only after confirmation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns swing/trend/channel classification semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns swing candidate geometry and provisional candidate records. 09-market-data owns source candles and provenance; confirmation is separately owned within 10-market-structure.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

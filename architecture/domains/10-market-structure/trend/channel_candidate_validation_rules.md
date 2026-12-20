@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines validation of candidate price channels formed by two related, approximately parallel trend boundaries.
-SCOPE: Boundary pairing, parallelism tolerance, touch/fit evidence, channel validity, and rejection criteria.
-OUT_OF_SCOPE: Single trendline validation, trend-state classification, and channel trading strategy.
+SCOPE: Boundary pairing, parallelism tolerance, anchor correspondence, touch/fit evidence, channel validity, and rejection criteria.
+OUT_OF_SCOPE: Single trendline validation, trend-state classification, channel trading strategy, and chart drawing implementation.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, and versioned market-structure rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible market observations and publish validated swing/trend structures to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/level evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized price observations, confirmed swing anchors, trendline candidate validation outputs, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, indicator/terminal mutation, trade recommendations, order execution, and presentation drawing APIs.
+DEPENDENCY_DIRECTION: Consumes independently validated trendline candidates and confirms whether they form a coherent parallel channel; it does not own individual trendline validity.
+UPSTREAM_DEPENDENCIES: 09-market-data price/time observations; confirmed swing points; trendline candidate validation; rulebook version.
+DOWNSTREAM_CONSUMERS: Trend-state classification/transition, intelligence trend-transition assessment, and drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns swing/trend/channel classification semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns channel candidate validation and channel classification. Individual trendline validity and source swing facts remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

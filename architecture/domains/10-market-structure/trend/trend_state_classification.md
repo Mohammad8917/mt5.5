@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the canonical classification of the current market trend state from confirmed structural evidence.
-SCOPE: Trend direction/state vocabulary, structural inputs, classification criteria, and indeterminate state.
-OUT_OF_SCOPE: Trend state transition rules, invalidation triggers, and trading strategy selection.
+SCOPE: Trend direction/state vocabulary, confirmed structural inputs, classification criteria, range/indeterminate states, and evidence traceability.
+OUT_OF_SCOPE: Trend state transition rules, invalidation triggers, trendline/channel geometry validation, and forecasting/trading strategy.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, confirmed swing/level models, trend/channel evidence, and versioned rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish validated trend classifications to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/level evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Confirmed major/minor swings, BOS/CHoCH classifications, structure invalidation verdicts, and market-structure rulebook version only.
+FORBIDDEN_DEPENDENCIES: Unconfirmed swing candidates, external market feeds, order execution, trade recommendations, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes confirmed structural facts and emits the current structural trend classification; transition and invalidation lifecycle are separately specified.
+UPSTREAM_DEPENDENCIES: Major/minor swing classification; BOS/CHoCH outputs; trend invalidation rules; rulebook version.
+DOWNSTREAM_CONSUMERS: Trend-state transition rules, 11-intelligence descriptive/trend-transition assessment, and multi-timeframe analysis.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns trend and trendline classification semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns canonical trend-state vocabulary and classification. Underlying swing/break facts remain owned by their rules; intelligence owns interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
