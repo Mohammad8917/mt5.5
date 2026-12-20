@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the required revision-history record for changes to the authoritative project specification.
-SCOPE: Revision sequence, revision identifiers, change summaries, and attribution for the controlled specification.
-OUT_OF_SCOPE: Document-history policy and Git commit history.
+PRIMARY_RESPONSIBILITY: Defines the authoritative master revision chronology for changes to the controlled project specification as a whole.
+SCOPE: Revision identifiers/order, release-baseline references, high-level change summary, and attribution to approved change records.
+OUT_OF_SCOPE: Per-document revision entries, Git commit history, and ADR approval workflow.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Change-control policy, ADR policy, and section 15 per-document history requirement only.
+FORBIDDEN_DEPENDENCIES: Duplicating detailed per-file history, treating Git commits as complete decision rationale, and recording unapproved changes as accepted baseline.
+DEPENDENCY_DIRECTION: Master specification revisions summarize controlled baseline changes; individual files retain their own histories and Git remains the immutable repository audit trail.
+UPSTREAM_DEPENDENCIES: Change-control policy; ADR policy; section 15 document history requirement.
+DOWNSTREAM_CONSUMERS: Project README/specification history, architecture governance, and documentation validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns master specification revision-history requirements. Individual document owners maintain local history; Git records repository commits.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

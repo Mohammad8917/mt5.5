@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the intended target-architecture scope and required capability coverage of the complete system.
-SCOPE: Target system decomposition, capability coverage, architectural completeness, and explicit boundaries between domains.
-OUT_OF_SCOPE: Detailed implementation design, per-file ownership, and individual contract schemas.
+PRIMARY_RESPONSIBILITY: Defines the intended target-architecture scope, domain decomposition, and capability coverage required for the complete MT5.5 system.
+SCOPE: Target domain inventory, capability coverage, cross-domain boundaries, required platform/application/presentation/validation layers, and explicit exclusions.
+OUT_OF_SCOPE: Detailed implementation design, per-file ownership, contract schemas, and execution roadmap.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Approved domain map, architecture constitution, product capability inventory, and ADR decisions only.
+FORBIDDEN_DEPENDENCIES: Duplicating per-file responsibility assignments, implementing capabilities, and treating unapproved future scope as current product support.
+DEPENDENCY_DIRECTION: This requirement defines the target system scope; each domain owns its detailed architecture and implementation; application maintains product capability traceability.
+UPSTREAM_DEPENDENCIES: Architecture constitution and domain map; 16-application capability inventory; approved ADRs.
+DOWNSTREAM_CONSUMERS: All 18 domains, architecture ownership review, roadmap, and 18-validation completeness checks.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns target-architecture scope requirements. Domains own detailed designs; 16-application owns product capability inventory.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

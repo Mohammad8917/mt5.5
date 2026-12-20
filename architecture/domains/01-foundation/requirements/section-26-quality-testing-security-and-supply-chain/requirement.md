@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines integrated requirements for quality assurance, testing, security controls, and software supply-chain integrity.
-SCOPE: Security and supply-chain assurance requirements, testing expectations, and quality evidence obligations.
-OUT_OF_SCOPE: Specific security implementation, CI workflow configuration, and validation gate execution.
+PRIMARY_RESPONSIBILITY: Defines integrated product requirements for quality assurance, test integrity, security controls, and software supply-chain trustworthiness.
+SCOPE: Required quality/testing/security dimensions, dependency and artifact provenance, vulnerability handling expectations, and evidence obligations.
+OUT_OF_SCOPE: Specific security mechanisms, CI workflow configuration, quality gate implementation, and platform-specific packaging.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Quality gate policy, testing/evidence policy, 14-safety security requirements, and 04-platform packaging/runtime contracts only.
+FORBIDDEN_DEPENDENCIES: Weakening tests to pass, publishing unverified artifacts, embedding secrets, bypassing supply-chain checks, and duplicating implementation details.
+DEPENDENCY_DIRECTION: Foundation defines cross-project obligations; 14-safety defines security/privacy policy; 04-platform implements platform controls; 18-validation evaluates evidence.
+UPSTREAM_DEPENDENCIES: Quality gate and evidence policies; 14-safety security/privacy; 04-platform packaging; 18-validation contracts.
+DOWNSTREAM_CONSUMERS: All domains, dependency/packaging pipeline, CI, security review, and release readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns integrated quality/testing/security/supply-chain requirement statements. 14-safety owns security policy; 04-platform owns platform mechanisms; 18-validation owns evaluation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

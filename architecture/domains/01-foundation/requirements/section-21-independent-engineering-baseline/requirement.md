@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the minimum independent engineering baseline required for the project to be considered structurally credible and reviewable.
-SCOPE: Baseline architecture, engineering evidence, maintainability, and independence criteria.
-OUT_OF_SCOPE: The complete target architecture inventory and domain-specific acceptance rules.
+PRIMARY_RESPONSIBILITY: Defines the minimum independent engineering baseline required before the project may claim a credible, maintainable, independently reviewable architecture.
+SCOPE: Minimum architecture completeness, ownership/dependency clarity, contract/evidence maturity, quality assurance, and maintainability baseline.
+OUT_OF_SCOPE: Full target architecture inventory, domain-specific acceptance criteria, and implementation plan.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Foundation architecture constitution, quality/evidence policies, and domain ownership declarations only.
+FORBIDDEN_DEPENDENCIES: Using aspirational roadmap scope as proof of baseline completion, and substituting file count for architectural completeness.
+DEPENDENCY_DIRECTION: The baseline is assessed against explicit evidence and independent review; missing ownership/contracts or unresolved blockers prevent a complete claim.
+UPSTREAM_DEPENDENCIES: Architecture constitution; quality/evidence policy; ownership declarations; 18-validation independent review.
+DOWNSTREAM_CONSUMERS: Architecture governance, 18-validation, product readiness, and engineering review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns the independent engineering baseline requirement. 18-validation owns evaluation; domains own their evidence and implementation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

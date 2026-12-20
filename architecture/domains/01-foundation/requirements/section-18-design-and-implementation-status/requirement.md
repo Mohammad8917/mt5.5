@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the status vocabulary and reporting requirements distinguishing design readiness from implementation and verification.
-SCOPE: Allowed design/implementation states, transition evidence, and truthful status reporting.
-OUT_OF_SCOPE: Project-wide release governance and execution of CI or deployment workflows.
+PRIMARY_RESPONSIBILITY: Defines the controlled status vocabulary and reporting obligations that distinguish design specification, implementation, verification, and release readiness.
+SCOPE: Allowed status values, evidence required for each status transition, blocked/deferred states, and truthful status reporting.
+OUT_OF_SCOPE: Project-wide release governance, CI/deployment execution, and individual domain implementation.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Foundation certainty/evidence policy, domain responsibility status conventions, and validation result contracts only.
+FORBIDDEN_DEPENDENCIES: Claiming implementation from design documents, declaring verified without evidence, and collapsing distinct lifecycle states into one green status.
+DEPENDENCY_DIRECTION: Each owner reports the actual state of its artifact; validation independently confirms verification and application aggregates readiness.
+UPSTREAM_DEPENDENCIES: Design certainty boundaries; verification evidence policy; 18-validation verdict contracts.
+DOWNSTREAM_CONSUMERS: All architecture files, domain implementation status reports, 18-validation, and application release readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns status vocabulary and truthfulness requirements. Artifact owners report their status; 18-validation owns verification verdicts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
