@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Cross-product privacy classification, secret storage, and diagnost
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, object ownership/evidence contracts, privacy classification, and diagnostic event contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, direct chart object mutation, and unrelated application data ownership.
-DEPENDENCY_DIRECTION: Safety policies constrain all consuming domains; diagnostic redaction is applied by observability/export consumers without moving data ownership.
-UPSTREAM_DEPENDENCIES: Foundational safety and privacy policies and applicable evidence/diagnostic contracts.
-DOWNSTREAM_CONSUMERS: Application, observability, diagnostic export, drawing cleanup, and validation consumers as applicable.
+ALLOWED_DEPENDENCIES: Cross-channel sensitive-data classification policy and canonical diagnostic event/record contracts only.
+FORBIDDEN_DEPENDENCIES: General privacy classification ownership, export authorization, secret acquisition/storage, and diagnostic repository implementation.
+DEPENDENCY_DIRECTION: This file defines diagnostic-specific redaction constraints. Observability and export consumers apply them before output; diagnostic source records remain owned by their producing domains.
+UPSTREAM_DEPENDENCIES: Cross-channel sensitive-data classification and canonical diagnostic event/record contracts.
+DOWNSTREAM_CONSUMERS: 04-platform logging/observability, 11-intelligence reporting, 15-persistence diagnostic serialization, 16-application diagnostics, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns protective policy; underlying objects and diagnostic records remain owned by their source domains.
+DATA_OWNERSHIP: 14-safety owns diagnostic redaction requirements. Producing domains own source diagnostic data; logging, reporting, persistence, and export boundaries own safe transformation before disclosure.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

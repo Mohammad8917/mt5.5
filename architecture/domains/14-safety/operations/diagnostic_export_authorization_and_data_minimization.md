@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Diagnostic field redaction mechanics, general privacy classificati
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, privacy classification, secret-reference/configuration contracts, and diagnostic/evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and unauthorized external data transfer.
-DEPENDENCY_DIRECTION: Safety constraints apply across all consuming domains; source domains retain ownership of their records and secret references.
-UPSTREAM_DEPENDENCIES: Foundational safety/privacy policies and applicable configuration/secret/evidence contracts.
-DOWNSTREAM_CONSUMERS: Configuration, application, observability, diagnostic export, and validation consumers.
+ALLOWED_DEPENDENCIES: Authorization contracts, diagnostic record contracts, privacy classification, and evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Diagnostic redaction transformation mechanics, source-record ownership, external transport implementation, and secret storage.
+DEPENDENCY_DIRECTION: 14-safety defines whether and what diagnostic data may be exported. The application/export adapter performs transport only after authorization and minimization checks; source domains retain record ownership.
+UPSTREAM_DEPENDENCIES: Canonical authorization and diagnostic record contracts plus privacy classification and evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: 16-application export orchestration, 04-platform transport adapters, 15-persistence diagnostic repositories, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns operational privacy/security constraints; source data and secret stores remain owned by designated domains/providers.
+DATA_OWNERSHIP: 14-safety owns export authorization and minimum-necessary-data policy. Source domains own records; application/platform domains own export execution and transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Per-field diagnostic redaction, secret resolution, and evidence re
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, privacy classification, secret-reference/configuration contracts, and diagnostic/evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and unauthorized external data transfer.
-DEPENDENCY_DIRECTION: Safety constraints apply across all consuming domains; source domains retain ownership of their records and secret references.
-UPSTREAM_DEPENDENCIES: Foundational safety/privacy policies and applicable configuration/secret/evidence contracts.
-DOWNSTREAM_CONSUMERS: Configuration, application, observability, diagnostic export, and validation consumers.
+ALLOWED_DEPENDENCIES: Foundational product-scope decisions and canonical observation, evidence, account-context, and configuration contracts only.
+FORBIDDEN_DEPENDENCIES: OCR/capture implementation, per-field diagnostic redaction, secret-provider implementation, and persistence retention/deletion mechanics.
+DEPENDENCY_DIRECTION: 14-safety defines the permitted data-observation and processing boundary. Observation, terminal, and application domains implement collection within that boundary and retain source-data ownership.
+UPSTREAM_DEPENDENCIES: Foundational product-scope decisions and canonical observation/evidence/account-context/configuration contracts.
+DOWNSTREAM_CONSUMERS: 06-observation capture/OCR, 07-terminal account-context adapters, 09-market-data observation consumers, 11-intelligence, 15-persistence, and 16-application.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns operational privacy/security constraints; source data and secret stores remain owned by designated domains/providers.
+DATA_OWNERSHIP: 14-safety owns the normative privacy boundary and purpose/minimization constraints. Source domains own collected observations and records; persistence owns stored-record lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
