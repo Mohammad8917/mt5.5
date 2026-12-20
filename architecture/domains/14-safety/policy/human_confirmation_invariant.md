@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Interaction confirmation presentation flow, authorization expiry, 
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants and canonical action/authorization contracts only.
+ALLOWED_DEPENDENCIES: Foundational safety invariants and 14-safety action classification/prohibited-action policy only.
 FORBIDDEN_DEPENDENCIES: Confirmation UI implementation, input dispatch, market-analysis decisions, and authorization audit storage implementation.
 DEPENDENCY_DIRECTION: This file owns the normative confirmation invariant. 05-interaction owns the user-facing confirmation workflow; application orchestration consumes both without redefining the invariant.
-UPSTREAM_DEPENDENCIES: Foundational safety invariants and canonical action/authorization contracts.
+UPSTREAM_DEPENDENCIES: Foundational safety invariants; 14-safety action classification/prohibited-action policy.
 DOWNSTREAM_CONSUMERS: 05-interaction confirmation workflows, 16-application orchestration, 07-terminal action adapters, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
