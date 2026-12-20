@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market data feeds, terminal trading APIs, marke
 DEPENDENCY_DIRECTION: Extractor consumes visual/chart evidence and emits raw observed candle facts; normalized model and quality policies validate/represent those facts separately.
 UPSTREAM_DEPENDENCIES: 06-observation captured frame/OCR contracts; 08-chart viewport/axis/geometry; visible viewport-only policy; evidence provenance.
 DOWNSTREAM_CONSUMERS: Observed candle model, market observation batch, freshness/completeness/uncertainty validation, and 10-market-structure.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: VisibleCandleExtractor.extract(frame_ref, chart_snapshot_ref, viewport_ref, axis_evidence_refs, source_admissibility_ref, deadline) → VisibleCandleExtractionResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Integrity-admitted/freshness-qualified 06 frame reference; verified 08 chart snapshot and viewport generation; visible time/price axis evidence; source-admissibility verdict; extraction method/version; bounded deadline.
+OUTPUTS: Immutable visible candle candidates with pixel geometry, raw observed readings/coordinates, partial/forming status, per-field extraction status, and frame/region/provenance references.
+PRECONDITIONS: Frame integrity and required freshness checks passed; chart snapshot and viewport generation are verified; all candidate pixels lie within captured visible bounds; source is admissible.
+POSTCONDITIONS: Every emitted candidate is traceable to exact frame region and viewport generation; clipped/ambiguous values remain partial/unknown; no normalized price is claimed without axis calibration.
+ERROR_CONTRACT: FRAME_NOT_ADMITTED; FRAME_STALE; CHART_CONTEXT_MISMATCH; VIEWPORT_UNKNOWN; AXIS_UNRESOLVED; SOURCE_INADMISSIBLE; EXTRACTION_FAILED; DEADLINE_EXPIRED.
+FAILURE_BEHAVIOR: Return explicit failure/partial result with provenance; never query hidden history, external feeds, or synthesize missing OHLC.
+VALIDATION_RULES: Enforce visible pixel bounds, source frame identity, viewport generation, extraction version, field-level status, and no inferred closure/time/price.
 DATA_OWNERSHIP: 09-market-data owns visible OHLC/time extraction semantics and extracted values. 06-observation owns source frames/OCR evidence; 08-chart owns chart geometry.
 
-INVARIANTS: TBD
+INVARIANTS: Only captured visible pixels contribute; partial candles stay partial; current candle closure is unknown absent positive evidence; volume is out of scope.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Extraction tasks may run concurrently only when frame and viewport references are immutable; result ordering is deterministic.
+THREAD_SAFETY: Native/image resources are not shared mutably between concurrent extraction tasks.
+RESOURCE_MANAGEMENT: Frame/image buffers are borrowed by reference and released according to 06-observation ownership; extraction does not persist screenshots.
+SECURITY_REQUIREMENTS: Reject unverified frame/viewport references and prohibit external market-data access.
+PRIVACY_REQUIREMENTS: Crop/region references must not expose unrelated desktop content beyond the approved capture scope.
+LOGGING_POLICY: Do not log screenshot pixels or OCR payloads; log extraction identity and failure codes.
+OBSERVABILITY: Expose candidate count, partial/unknown count, extraction duration, and failure reason.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Synthetic chart-image tests plus integration tests using captured evidence and viewport boundaries.
+UNIT_TESTS: Candidate geometry, clipping, field status, visible-boundary enforcement.
+INTEGRATION_TESTS: 06 frame admission and 08 chart viewport/axis resolution integration.
+CONTRACT_TESTS: Observed-candle model accepts extractor candidates only with precision/time/provenance references.
+REGRESSION_TESTS: No external market data, no off-screen reconstruction, no hidden history access.
+NEGATIVE_TESTS: Unadmitted frame, stale frame, mismatched viewport, unresolved axis, off-screen pixels.
+EDGE_CASE_TESTS: Viewport-edge candle, overlay occlusion, cursor overlap, forming candle, incomplete axis labels.
+ACCEPTANCE_CRITERIA: Every candidate has exact source/region provenance and explicit field status; no unsupported numeric fact is emitted.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Extraction candidate shape and status vocabulary are versioned.
+BACKWARD_COMPATIBILITY: Changes to candidate semantics require explicit version and consumer migration.
+BREAKING_CHANGE_POLICY: Breaking candidate changes require ADR and model/extractor contract tests.
+DEPRECATION_POLICY: Deprecated extraction fields require replacement mapping and removal version.
+MIGRATION_REQUIREMENTS: Historical extraction evidence remains immutable; re-extraction creates a new observation linked to original source.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, tradi
 DEPENDENCY_DIRECTION: Model represents extracted candle facts without interpretation; batch/quality models consume it and market-structure rules interpret it.
 UPSTREAM_DEPENDENCIES: Visible candle observation; time-axis resolution; price precision resolution; chart identity/viewport and evidence references.
 DOWNSTREAM_CONSUMERS: Market observation batch, completeness/freshness/uncertainty policies, 10-market-structure and 11-intelligence consumers.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: ObservedCandle.validate(candidate, precision_ref, time_ref, provenance_ref) → CandleValidationResult; ObservedCandle.create(validated_candidate) → ObservedCandleRecord.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Visible candle candidate; OHLC decimal strings with per-field observation status; chart/symbol/timeframe/viewport references; price-precision reference; time-axis resolution reference; frame/region/provenance references; forming/closed status.
+OUTPUTS: Immutable normalized observed-candle record with canonical decimal strings, resolved or explicitly unknown time anchor, per-field status, source evidence, and schema version.
+PRECONDITIONS: Candidate originates from an admissible visible viewport; precision/time references correspond to same chart snapshot and viewport generation; source provenance is present.
+POSTCONDITIONS: No missing or ambiguous field is fabricated; fully resolved status is assigned only when every required field and invariant is verified.
+ERROR_CONTRACT: INVALID_OHLC_ORDER; MIXED_PRECISION_CONTEXT; TIME_UNRESOLVED; VIEWPORT_GENERATION_MISMATCH; PROVENANCE_MISSING; INVALID_DECIMAL; FIELD_UNOBSERVED.
+FAILURE_BEHAVIOR: Preserve raw candidate and explicit invalid/unknown status; do not round, interpolate, or repair values into a valid candle.
+VALIDATION_RULES: Canonical locale-independent decimal syntax; high≥open/close; low≤open/close; high≥low; consistent precision/time/chart context; partial/forming states preserved.
 DATA_OWNERSHIP: 09-market-data owns normalized observed-candle schema and field semantics. Extraction owns raw acquisition; source frame evidence belongs to 06-observation.
 
-INVARIANTS: TBD
+INVARIANTS: OHLC decimal values never use binary float; all fields share one precision context; only visible evidence supports asserted values.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Creation is deterministic from immutable candidate and resolution references.
+THREAD_SAFETY: Records are immutable and safe for concurrent reads.
+RESOURCE_MANAGEMENT: Record stores evidence references, not image buffers; 06-observation owns frame resources.
+SECURITY_REQUIREMENTS: No external feed or hidden history values; provenance and viewport references remain attached.
+PRIVACY_REQUIREMENTS: No account credentials or unrelated window metadata in candle records.
+LOGGING_POLICY: Do not log full candle payloads by default; use record identity and validation reason codes.
+OBSERVABILITY: Expose per-field resolution state and invalidity reason without converting UNKNOWN to valid.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Property-based OHLC invariant tests and cross-contract provenance/precision/time validation.
+UNIT_TESTS: Decimal parsing, OHLC inequalities, forming/partial state, per-field status.
+INTEGRATION_TESTS: Price/time resolution alignment with chart snapshot and viewport.
+CONTRACT_TESTS: Batch and market-structure consumers receive immutable normalized record semantics.
+REGRESSION_TESTS: No binary-float conversion, implicit rounding, hidden data substitution, or time fabrication.
+NEGATIVE_TESTS: Malformed decimal, inconsistent OHLC, mixed precision, missing evidence, stale viewport, unresolved time.
+EDGE_CASE_TESTS: Zero-valued price where valid, very large decimal, equal OHLC, clipped candle, forming candle.
+ACCEPTANCE_CRITERIA: Fully resolved records satisfy every invariant and retain exact evidence provenance; otherwise status remains partial/unknown/rejected.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Field meanings and decimal/time representations are schema-versioned.
+BACKWARD_COMPATIBILITY: Any change to OHLC encoding or status semantics requires a schema migration decision.
+BREAKING_CHANGE_POLICY: Breaking field changes require ADR, lineage-preserving migration, and downstream contract tests.
+DEPRECATION_POLICY: Deprecated fields require explicit replacement and removal version.
+MIGRATION_REQUIREMENTS: Never rewrite historical raw observations; migrated records retain source evidence and original record lineage.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

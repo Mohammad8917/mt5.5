@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market-data feeds, terminal trading APIs, hidde
 DEPENDENCY_DIRECTION: This policy constrains all 09-market-data extractors and models; viewport/capture domains provide evidence, while downstream consumers may not substitute non-visible data.
 UPSTREAM_DEPENDENCIES: 08-chart visible viewport/range contracts; 06-observation capture and visual evidence contracts; 03-contracts evidence provenance.
 DOWNSTREAM_CONSUMERS: All 09-market-data extraction/model/quality rules; 10-market-structure and 11-intelligence consumers through approved observations.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: VisibleSourceAdmissibility.evaluate(candidate_ref, frame_ref, chart_snapshot_ref, viewport_ref, provenance_ref, policy_version) → SourceAdmissibilityResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Candidate visible observation; 06 frame/evidence reference; 08 chart snapshot/viewport generation; exact visible region; extraction provenance; policy version.
+OUTPUTS: Immutable ADMISSIBLE, INADMISSIBLE, or UNKNOWN verdict with source references, policy version, and reason codes.
+PRECONDITIONS: Frame and viewport references are valid and correlate to one capture; provenance identifies extraction method and source region.
+POSTCONDITIONS: Only ADMISSIBLE observations may enter a verified batch; UNKNOWN and INADMISSIBLE remain excluded.
+ERROR_CONTRACT: FRAME_REFERENCE_MISSING; VIEWPORT_REFERENCE_MISSING; REGION_OUTSIDE_VIEWPORT; SOURCE_PROHIBITED; PROVENANCE_UNVERIFIED; CONTEXT_MISMATCH.
+FAILURE_BEHAVIOR: Missing or uncertain source lineage yields UNKNOWN; known external/hidden/off-screen source yields INADMISSIBLE; neither may be promoted.
+VALIDATION_RULES: Check exact frame, chart snapshot, viewport generation, source region containment, extraction lineage, and prohibited-source list.
 DATA_OWNERSHIP: 09-market-data owns the visible-source restriction and observation admissibility policy. 06-observation owns captured frames; 08-chart owns viewport geometry; no hidden/external source is permitted.
 
-INVARIANTS: TBD
+INVARIANTS: Every asserted market value has visible-source evidence; no external feed, hidden history, broker API, interpolation, or extrapolation.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Verdict evaluation is deterministic from immutable references and policy version.
+THREAD_SAFETY: Policy evaluation is read-only and safe for concurrent use.
+RESOURCE_MANAGEMENT: Policy stores only references/verdicts; source frame storage remains owned by 06-observation/15-persistence.
+SECURITY_REQUIREMENTS: Source-admissibility is a mandatory gate; no consumer can override INADMISSIBLE or UNKNOWN.
+PRIVACY_REQUIREMENTS: Do not expand captured scope or retain unrelated desktop pixels in admissibility metadata.
+LOGGING_POLICY: Log verdict, policy version, and reason code; no raw screenshot data.
+OBSERVABILITY: Count ADMISSIBLE/INADMISSIBLE/UNKNOWN outcomes and reason categories.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Contract tests prove that every market-data ingestion path enforces this policy.
+UNIT_TESTS: Region containment, provenance validation, verdict classification.
+INTEGRATION_TESTS: Frame/viewport correlation and batch admission.
+CONTRACT_TESTS: All extractors and batch composition reject UNKNOWN/INADMISSIBLE sources.
+REGRESSION_TESTS: No hidden-history or external-feed path can bypass policy.
+NEGATIVE_TESTS: Off-screen region, stale viewport, missing frame, unverified provenance, external feed origin.
+EDGE_CASE_TESTS: Partially clipped region, multi-monitor coordinate transform, viewport resize between capture and extraction.
+ACCEPTANCE_CRITERIA: No observation is admitted without exact visible frame/region/viewport provenance.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Verdict vocabulary and required evidence references are versioned.
+BACKWARD_COMPATIBILITY: Policy changes are versioned; stricter source restrictions are not silently downgraded.
+BREAKING_CHANGE_POLICY: Any change allowing new source classes requires ADR and independent safety review.
+DEPRECATION_POLICY: Deprecated source classes are removed only with explicit migration and review.
+MIGRATION_REQUIREMENTS: Historical verdicts retain their original policy version; re-evaluation creates a new verdict.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

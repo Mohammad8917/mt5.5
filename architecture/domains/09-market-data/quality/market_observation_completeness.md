@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Filling missing values from external feeds, interpolatin
 DEPENDENCY_DIRECTION: Consumes the declared visible viewport scope and extracted observations to classify completeness; it never manufactures missing observations.
 UPSTREAM_DEPENDENCIES: 08-chart viewport/visible-range; 06-observation capture evidence; visible candle/axis extraction; observation batch model.
 DOWNSTREAM_CONSUMERS: 10-market-structure and 11-intelligence consumers, analysis abstention, and application workflow quality gates.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: MarketObservationCompleteness.evaluate(batch_ref, viewport_ref, timeframe_ref, policy_version) → CompletenessVerdict.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable batch reference; chart snapshot/viewport scope; timeframe identity; visible time-axis resolution; member observations and partial/unknown statuses; completeness policy version.
+OUTPUTS: Immutable COMPLETE, PARTIAL, UNKNOWN, or INCONSISTENT verdict with expected/observed coverage, missing intervals/reasons, and evidence references.
+PRECONDITIONS: Batch context matches viewport/chart/timeframe; visible range and ordering are resolved sufficiently to define expected scope.
+POSTCONDITIONS: No missing observation is synthesized; COMPLETE is emitted only when every expected member in declared visible scope is accounted for.
+ERROR_CONTRACT: BATCH_CONTEXT_MISMATCH; VIEWPORT_SCOPE_UNKNOWN; TIMEFRAME_UNKNOWN; MEMBER_GAP; CHRONOLOGY_AMBIGUOUS; MEMBER_INCONSISTENT.
+FAILURE_BEHAVIOR: Return PARTIAL/UNKNOWN/INCONSISTENT with reasons; never discard gaps to force COMPLETE.
+VALIDATION_RULES: Check viewport generation, timeframe, visible range, expected candle intervals, member visibility/partial state, chronology, and source references.
 DATA_OWNERSHIP: 09-market-data owns completeness criteria and verdicts for normalized market observations. 08-chart owns expected viewport scope; 06-observation owns captured frame evidence.
 
-INVARIANTS: TBD
+INVARIANTS: Completeness is scoped only to captured viewport; it is independent from freshness, certainty, and market interpretation.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Evaluation is deterministic from immutable batch/scope inputs.
+THREAD_SAFETY: Read-only evaluator is safe for concurrent use.
+RESOURCE_MANAGEMENT: Evaluator uses references and bounded temporary state; it does not retain source image buffers.
+SECURITY_REQUIREMENTS: Completeness cannot authorize use of inadmissible sources or override visible-source policy.
+PRIVACY_REQUIREMENTS: Verdicts contain only necessary chart/viewport coverage metadata.
+LOGGING_POLICY: Log verdict and missing-coverage reason codes, not raw screenshots or full market values.
+OBSERVABILITY: Expose coverage status, expected/observed counts, gap count, and ambiguity reasons.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Property/contract tests for expected visible intervals, gaps, partial edges, and unknown chronology.
+UNIT_TESTS: Status derivation, gap detection, partial/forming candle handling.
+INTEGRATION_TESTS: Batch, viewport, timeframe, and time-axis resolution consistency.
+CONTRACT_TESTS: Downstream analysis gates consume completeness verdict without mutating batch.
+REGRESSION_TESTS: No gap suppression or interpolation to COMPLETE.
+NEGATIVE_TESTS: Unknown viewport, missing timeframe, mixed batch, unobserved expected candle.
+EDGE_CASE_TESTS: Partial first/last candle, forming candle, ambiguous time labels, zoomed viewport.
+ACCEPTANCE_CRITERIA: COMPLETE exactly reflects all expected observations in the declared visible scope; uncertainty never yields COMPLETE.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Verdict status and coverage semantics are versioned.
+BACKWARD_COMPATIBILITY: Changes to completeness rules require policy version increment and consumer impact review.
+BREAKING_CHANGE_POLICY: Breaking status semantics require ADR and downstream contract tests.
+DEPRECATION_POLICY: Deprecated completeness fields require replacement mapping.
+MIGRATION_REQUIREMENTS: Historical verdicts retain original scope/policy; reevaluation creates a new verdict.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD
