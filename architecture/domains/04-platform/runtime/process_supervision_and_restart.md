@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Terminal-specific recovery eligibility, application-wide restart w
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Windows process adapter, watchdog/liveness, signal handling, clock/deadline, resource budgets, and application restart authorization interface only.
+ALLOWED_DEPENDENCIES: Windows process adapter, watchdog/liveness, signal handling, clock/deadline, and resource budget contracts only.
 FORBIDDEN_DEPENDENCIES: Restarting MT5 terminal without terminal/application authorization, blind restart loops, restoring business state, and direct domain-private process control.
-DEPENDENCY_DIRECTION: Platform provides generic worker-process supervision mechanics; application authorizes workflow-level restart and 07-terminal governs terminal-specific target recovery.
-UPSTREAM_DEPENDENCIES: Windows process adapter; watchdog/liveness; signal handling; clock/deadline; resource budget; 07-terminal recovery policy.
-DOWNSTREAM_CONSUMERS: 16-application restart orchestration, runtime bootstrap, diagnostics, and 07-terminal process association where explicitly applicable.
+DEPENDENCY_DIRECTION: Platform provides generic worker-process supervision mechanics. The caller supplies a separately authorized request; 07-terminal owns terminal-specific recovery outside this supervisor.
+UPSTREAM_DEPENDENCIES: Windows process adapter; watchdog/liveness; signal handling; clock/deadline; resource budget.
+DOWNSTREAM_CONSUMERS: 16-application restart orchestration for application-owned workers, runtime bootstrap, and diagnostics only.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
