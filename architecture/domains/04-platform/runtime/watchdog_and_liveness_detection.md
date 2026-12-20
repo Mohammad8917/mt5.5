@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines watchdog monitoring and liveness detection requirements for runtime components and worker execution.
-SCOPE: Liveness signals, heartbeat freshness, missed-heartbeat classification, watchdog escalation, and false-positive constraints.
-OUT_OF_SCOPE: Process restart policy, health-status contract schema, and component-specific health checks.
+PRIMARY_RESPONSIBILITY: Defines platform watchdog criteria for detecting stalled or non-responsive runtime workers from liveness evidence.
+SCOPE: Heartbeat contract consumption, liveness deadlines, missed-signal classification, false-positive control, and watchdog event reporting.
+OUT_OF_SCOPE: Restart eligibility/backoff, component-specific health probes, application readiness aggregation, and resource leak measurement.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved runtime, lifecycle, clock, and test contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, and ownership of sibling runtime policies or test scenarios.
-DEPENDENCY_DIRECTION: Platform runtime/test interfaces are consumed by application and validation domains through approved boundaries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, validation, and platform-specific test suites.
+ALLOWED_DEPENDENCIES: Clock/deadline management, worker/task lifecycle, process adapter, platform signal/event contracts, and dependency health interfaces only.
+FORBIDDEN_DEPENDENCIES: Restarting workers directly, declaring application readiness, inspecting domain-private state, and treating absence of heartbeat as proof of business failure.
+DEPENDENCY_DIRECTION: Watchdog emits liveness facts and failure events; process supervision decides restart mechanics and application aggregates health.
+UPSTREAM_DEPENDENCIES: Clock/deadline management; worker/task lifecycle; process adapter; platform signal/event contracts.
+DOWNSTREAM_CONSUMERS: Process supervision, dependency health/failure isolation, 16-application health/readiness, and diagnostics.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the platform runtime lifecycle or test-environment contract defined here; business state remains domain-owned.
+DATA_OWNERSHIP: 04-platform owns watchdog/liveness detection criteria and verdict facts. Process supervision owns restart mechanics; application owns aggregate readiness.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

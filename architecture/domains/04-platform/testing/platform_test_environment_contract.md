@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for deterministic and isolated test environments representing supported platform capabilities.
-SCOPE: Test environment setup/teardown, platform capability fixtures, isolation guarantees, and deterministic resource cleanup.
-OUT_OF_SCOPE: Individual test cases, production platform adapter behavior, and CI workflow orchestration.
+PRIMARY_RESPONSIBILITY: Defines the deterministic, isolated environment contract required to test platform adapters and runtime primitives.
+SCOPE: Fixture setup/teardown, OS capability simulation boundaries, isolation from real user sessions, resource cleanup, and reproducibility guarantees.
+OUT_OF_SCOPE: Individual test scenarios/assertions, CI workflow orchestration, production adapter behavior, and domain acceptance criteria.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved runtime, lifecycle, clock, and test contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, and ownership of sibling runtime policies or test scenarios.
-DEPENDENCY_DIRECTION: Platform runtime/test interfaces are consumed by application and validation domains through approved boundaries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, validation, and platform-specific test suites.
+ALLOWED_DEPENDENCIES: Platform adapter interfaces, resource lifecycle/cleanup contracts, clock/queue/task contracts, and foundation test policy only.
+FORBIDDEN_DEPENDENCIES: Tests that mutate a real MT5 account or place orders, leaking OS handles/resources, network/external market data dependence, and bypassing safety restrictions.
+DEPENDENCY_DIRECTION: Platform supplies reusable environment fixtures and isolation guarantees; 18-validation owns test execution policy and each domain owns its test assertions.
+UPSTREAM_DEPENDENCIES: Foundation test policy; platform adapter/runtime contracts; resource cleanup lifecycle; 14-safety test prohibitions.
+DOWNSTREAM_CONSUMERS: Platform adapter unit/integration tests, 18-validation suites, and domain-owned integration tests.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the platform runtime lifecycle or test-environment contract defined here; business state remains domain-owned.
+DATA_OWNERSHIP: 04-platform owns platform test-environment fixtures and isolation guarantees. 18-validation owns validation governance; domains own their test cases and acceptance semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the registry model for tracking cleanup obligations and ensuring owned resources are released.
-SCOPE: Cleanup registration identity, ownership tracking, cleanup ordering, completion state, and duplicate cleanup handling.
-OUT_OF_SCOPE: Resource budget thresholds, platform resource acquisition, and domain-specific resource semantics.
+PRIMARY_RESPONSIBILITY: Defines the platform runtime registry that tracks cleanup callbacks and ownership obligations for resources acquired through platform services.
+SCOPE: Registration identity, owner association, deterministic cleanup ordering, exactly-once cleanup handling, and cleanup outcome tracking.
+OUT_OF_SCOPE: Resource budget/leak thresholds, OS resource acquisition APIs, application shutdown order, and domain-specific business cleanup.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved platform runtime/resource/shutdown contracts only.
-FORBIDDEN_DEPENDENCIES: Domain-private business state, presentation code, and ownership of resource lifecycle semantics outside the assigned platform concern.
-DEPENDENCY_DIRECTION: Platform runtime policies are consumed through public contracts; application orchestration may use platform interfaces but not reverse-own their internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and resource-owning components.
+ALLOWED_DEPENDENCIES: Platform resource lifecycle, worker/task lifecycle, timeout/cancellation, and application shutdown interfaces only.
+FORBIDDEN_DEPENDENCIES: Owning domain business state, silently skipping registered cleanup, performing cleanup inside signal callbacks, and direct domain-private resource mutation.
+DEPENDENCY_DIRECTION: Platform registry records and invokes cleanup obligations; resource owners supply cleanup actions and application orchestrates global shutdown.
+UPSTREAM_DEPENDENCIES: Platform resource lifecycle; worker/task lifecycle; timeout/cancellation; application shutdown contract.
+DOWNSTREAM_CONSUMERS: All Windows/platform adapters, application shutdown orchestration, diagnostics, and resource leak reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns process/resource supervision mechanics; business resources and shutdown intent remain owned by their designated domains.
+DATA_OWNERSHIP: 04-platform owns cleanup registry mechanics and invocation guarantees. Each resource owner owns its cleanup action and business state; 16-application owns shutdown order.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines lifecycle states and transition obligations for platform-managed workers and tasks.
-SCOPE: Worker/task creation, start, run, completion, cancellation, failure, and join/retirement lifecycle semantics.
-OUT_OF_SCOPE: Queue backpressure, scheduler policy, process supervision, and domain-specific work algorithms.
+PRIMARY_RESPONSIBILITY: Defines lifecycle states and transition guarantees for platform-managed worker tasks and execution units.
+SCOPE: Task/worker creation, scheduling handoff, running, completion, cancellation, failure, join, and retirement semantics.
+OUT_OF_SCOPE: Queue capacity/backpressure, event subscription lifecycle, process restart, and domain-specific task algorithms.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved runtime, lifecycle, clock, and test contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, and ownership of sibling runtime policies or test scenarios.
-DEPENDENCY_DIRECTION: Platform runtime/test interfaces are consumed by application and validation domains through approved boundaries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, validation, and platform-specific test suites.
+ALLOWED_DEPENDENCIES: Bounded queue, concurrency/thread-safety, timeout/cancellation, resource cleanup, and platform error contracts only.
+FORBIDDEN_DEPENDENCIES: Owning application use-case state, domain task payload semantics, event subscription ownership, and process supervision policy.
+DEPENDENCY_DIRECTION: Platform defines execution-unit lifecycle; application owns use-case lifecycle and domain owners own task meaning and result semantics.
+UPSTREAM_DEPENDENCIES: Bounded queue/backpressure; concurrency policy; timeout/cancellation; resource cleanup registry; platform error contracts.
+DOWNSTREAM_CONSUMERS: All platform workers/tasks, event dispatch, observation stream, process supervision, and application runtime.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the platform runtime lifecycle or test-environment contract defined here; business state remains domain-owned.
+DATA_OWNERSHIP: 04-platform owns worker/task lifecycle mechanics and states. 16-application owns workflow lifecycle; domain owners own task payloads and business outcomes.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

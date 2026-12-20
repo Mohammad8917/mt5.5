@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines runtime timeout and cooperative cancellation semantics for bounded operations.
-SCOPE: Timeout classification, cancellation request propagation, deadline expiration behavior, and cleanup expectations after cancellation.
-OUT_OF_SCOPE: Monotonic clock primitive, per-operation timeout values, and application-specific cancellation UI.
+PRIMARY_RESPONSIBILITY: Defines generic platform runtime semantics for deadline expiration and cooperative cancellation of bounded operations.
+SCOPE: Cancellation token propagation, timeout classification, cancellation checkpoints, cancellation-safe completion, and cleanup obligations after interruption.
+OUT_OF_SCOPE: Monotonic clock implementation, operation-specific timeout values, UI cancellation controls, and process restart policy.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved runtime, lifecycle, clock, and test contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, and ownership of sibling runtime policies or test scenarios.
-DEPENDENCY_DIRECTION: Platform runtime/test interfaces are consumed by application and validation domains through approved boundaries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, validation, and platform-specific test suites.
+ALLOWED_DEPENDENCIES: Clock/deadline management, worker/task lifecycle, resource cleanup registry, and platform error contracts only.
+FORBIDDEN_DEPENDENCIES: Ignoring cancellation, treating timeout as successful completion, forcibly terminating unrelated workers, and embedding domain-specific business policy.
+DEPENDENCY_DIRECTION: Runtime primitives expose cooperative cancellation/deadline behavior; application and domain workflows choose operation-specific limits and interpret outcomes.
+UPSTREAM_DEPENDENCIES: Clock/deadline management; worker/task lifecycle; resource cleanup registry; platform error contracts.
+DOWNSTREAM_CONSUMERS: Observation loops, interaction pacing, event delivery, application workflows, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the platform runtime lifecycle or test-environment contract defined here; business state remains domain-owned.
+DATA_OWNERSHIP: 04-platform owns generic timeout/cancellation semantics and runtime primitives. Application/domain owners choose operation-specific deadlines and cancellation meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
