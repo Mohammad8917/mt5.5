@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: metadata
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Actual build availability evidence, tool suitability decisions, an
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native tool/indicator catalogs, parameter schema/validation, target-build availability, and provenance contracts only.
+ALLOWED_DEPENDENCIES: Approved native tool/indicator catalog identity and family references, stable-identifier representation, and metadata-version policy only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
-DEPENDENCY_DIRECTION: Tool/indicator metadata is consumed by availability, suitability, selection, and lifecycle services through stable identifiers.
-UPSTREAM_DEPENDENCIES: Approved native catalog schema/version policy and target-build evidence.
-DOWNSTREAM_CONSUMERS: Tool availability, parameter validation, suitability, selection, and lifecycle consumers.
+DEPENDENCY_DIRECTION: Descriptive identity metadata is upstream of capability declarations, availability, suitability, and lifecycle consumers; it does not consume runtime verdicts.
+UPSTREAM_DEPENDENCIES: Approved native catalog identity/family references; stable-identifier representation; metadata-version policy.
+DOWNSTREAM_CONSUMERS: Capability metadata, availability, parameter-schema association, suitability, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,70 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Canonical Tool Descriptor Metadata Contract
+
+## 1. Responsibility
+
+This document defines the canonical descriptive metadata record for one chart-tool or indicator identity. It owns identity-linked descriptive fields and references to other authoritative records.
+
+It does not own operational capability claims, build compatibility, availability, parameter definitions, parameter values, suitability, or runtime instance state.
+
+## 2. Canonical descriptor fields
+
+Each descriptor MUST include:
+- stable tool/indicator identity reference;
+- canonical name and display label;
+- tool/indicator classification;
+- exactly one primary family reference where a family taxonomy applies;
+- concise purpose/description;
+- metadata schema version;
+- lifecycle/deprecation reference;
+- provenance references for identity and descriptive claims.
+
+A descriptor MAY include links to capability profiles, parameter schemas, and family-specific metadata, but MUST NOT duplicate their authoritative fields.
+
+## 3. Explicit field ownership
+
+| Information | Authoritative owner | Rule for this descriptor |
+|---|---|---|
+| Identity meaning and catalog membership | Native tool/indicator catalog | Reference only; do not redefine membership |
+| Name, display label, family, purpose | This descriptor / family metadata | Own descriptive semantics |
+| Supported operations, object types, capability flags | Native tool capability metadata | Reference capability profile; do not copy fields |
+| Indicator-specific calculation/input/output semantics | Indicator-specific metadata/family definition | Reference the authoritative indicator record |
+| Parameter field definitions | Parameter schema | Reference schema/version only |
+| Concrete configured values and their validation | Parameter validation/configuration lifecycle | Never store as canonical metadata |
+| Build compatibility and local availability | Availability/compatibility contracts | Never store as descriptor truth |
+| Runtime instance state | Indicator instance state machine | Never store here |
+
+If a field could be interpreted as either a descriptive label or a capability guarantee, it MUST be represented as descriptive text here and the enforceable capability claim MUST live in the capability metadata contract.
+
+## 4. Invariants
+
+- One stable identity maps to at most one active canonical descriptor per catalog version.
+- Display-name changes do not change stable identity.
+- Capability claims must be referenced from the capability profile, not copied into this descriptor.
+- A descriptor's existence does not imply installation, build compatibility, availability, suitability, or active attachment.
+- Family-specific semantics are referenced, not duplicated.
+- Version changes are explicit and immutable.
+- Missing or conflicting identity/provenance prevents authoritative use.
+
+## 5. Inputs and outputs
+
+Inputs are approved catalog identity/family references and proposed descriptive metadata changes.
+
+Outputs are immutable, versioned descriptor records and deterministic lookup results by stable identity. Lookup must distinguish FOUND, NOT_FOUND, AMBIGUOUS, and INVALID_METADATA.
+
+## 6. Failure behavior
+
+Duplicate active descriptors for one identity, unresolved family references, missing identity, invalid version, or conflicting provenance invalidate the descriptor set. Consumers must not infer capabilities from descriptive text or fall back to display-name matching.
+
+## 7. Dependency direction
+
+`catalog identity → descriptive descriptor → capability/parameter references → availability and suitability consumers`
+
+This descriptor must not depend on availability, suitability, selection, parameter validation, or runtime lifecycle. Such dependencies would make canonical metadata depend on mutable runtime outcomes.
+
+## 8. Required verification
+
+Tests must prove unique identity mapping, family-reference resolution, display-name stability, no capability-field duplication, no availability inference, version immutability, and deterministic lookup behavior.
