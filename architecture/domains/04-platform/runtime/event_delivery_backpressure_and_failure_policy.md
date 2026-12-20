@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Event Delivery and Failure-Containment Contract
+
+## 1. Responsibility and boundary
+
+This contract defines generic event delivery mechanics, acknowledgement, consumer isolation, ordering, and delivery-failure reporting. It does not define event payload schemas, subscription lifetime, or business response.
+
+## 2. Delivery identity and acknowledgement
+
+Every delivery attempt MUST bind event identity/version, subscription identity/generation, delivery-attempt identity, and dispatch correlation context.
+
+Delivery states distinguish ACCEPTED_FOR_DISPATCH, DELIVERED_TO_HANDLER, ACKNOWLEDGED, REJECTED, RETRY_PENDING, DEAD_LETTERED, and UNKNOWN. Invocation of a handler is not equivalent to successful processing. ACKNOWLEDGED is returned only when the handler contract explicitly confirms the required processing boundary.
+
+The platform MUST NOT claim exactly-once business effects from an in-process delivery mechanism. At-most-once or at-least-once mechanics must be stated by the producer/consumer contract; idempotency of business effects remains domain-owned.
+
+## 3. Ordering and isolation
+
+Ordering guarantees are explicit per declared partition/key. Global ordering is not assumed. A slow or failing consumer MUST NOT indefinitely block unrelated subscriptions unless the contract explicitly defines a shared ordering dependency.
+
+Each consumer failure is isolated and reported with event/subscription identity. Exceptions MUST NOT escape and corrupt the dispatcher or prevent unrelated consumers from receiving independent events.
+
+## 4. Backpressure and retry boundary
+
+Delivery uses the bounded queue contract and caller/operation deadlines. When capacity is exhausted, the platform reports FULL/REJECTED or a bounded wait outcome; it MUST NOT silently drop or create an unbounded queue.
+
+Retry is permitted only when the event/handler contract declares retry safety and an explicit attempt limit/backoff policy exists. The platform MUST NOT retry non-idempotent handlers by assumption. Domain-specific drop, coalescing, dead-letter retention, and replay policies remain with the owning event/domain policy.
+
+## 5. Failure outcomes
+
+Return explicit outcomes for delivered, acknowledged, rejected, retry-pending, dead-lettered, timed-out, cancelled, and unknown delivery state. An event with unknown acknowledgement MUST NOT be reported as successfully processed.
+
+Poison events, schema mismatch, stale subscription generation, handler timeout, and consumer exception are isolated and surfaced. No silent loss or implicit success is permitted.
+
+## 6. Shutdown behavior
+
+During shutdown, stop accepting new deliveries according to the application lifecycle request, drain only within the declared deadline, and report unacknowledged items. Remaining items retain a non-success disposition and may be replayed only under the producer/consumer idempotency contract.
+
+## 7. Dependency direction
+
+03 event envelope/subscription contracts + bounded queue + timeout/cancellation + concurrency policy → generic event delivery mechanics → event dispatcher and application subscription lifecycle.
+
+The delivery policy does not depend on dispatcher implementation or business payload meaning.
+
+## 8. Required verification
+
+Test acknowledgement distinction, duplicate delivery, handler exception, timeout/cancellation, slow consumer isolation, overload, ordering partitions, retry limits, poison event, stale subscription generation, and shutdown with unacknowledged events.
