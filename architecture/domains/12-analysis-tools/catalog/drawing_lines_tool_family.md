@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native line-based chart drawing tools.
-SCOPE: Horizontal/vertical/trendline and related line tool identities, supported properties, and family membership.
-OUT_OF_SCOPE: Channel tool family details, geometry calculations, and drawing execution workflows.
+SCOPE: Horizontal/vertical/trendline and related line tool identities, anchor/property capabilities, and family membership references.
+OUT_OF_SCOPE: Trendline analysis/validation, drawing identity/ownership, drawing reconciliation, and input execution.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build inventory, native drawing tool catalog, catalog version compatibility, and tool availability contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation algorithms, and drawing execution internals.
-DEPENDENCY_DIRECTION: Catalog family metadata is consumed by tool availability/suitability/selection and drawing lifecycle domains.
-UPSTREAM_DEPENDENCIES: Approved native tool catalog schema and target-build availability evidence.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and drawing lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing catalog schema/version policy, target-build inventory/availability evidence, and shared drawing tool capability metadata only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, external feeds, order execution, drawing state mutation, and UI rendering implementation.
+DEPENDENCY_DIRECTION: Family metadata describes native line tools; market-structure validates line candidates and drawing owns managed object lifecycle.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; catalog version compatibility; target-build inventory and availability evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, 13-drawing anchors/proposals/lifecycle, and application analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns family taxonomy and capability metadata; drawing state and market interpretation remain separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns line-tool taxonomy and capability metadata. 10-market-structure owns trendline classification; 13-drawing owns actual drawing lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

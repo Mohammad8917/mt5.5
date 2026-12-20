@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native Bill Williams indicator family members.
-SCOPE: Family membership, indicator identity, purpose descriptors, inputs/outputs metadata, and build availability references.
-OUT_OF_SCOPE: Indicator runtime attachment, indicator calculations, and market-analysis interpretation.
+SCOPE: Family membership, stable indicator identity, output/scale characteristics, parameter metadata references, and availability linkage.
+OUT_OF_SCOPE: Indicator calculation, signal interpretation, attachment lifecycle, and trading decisions.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator availability evidence, catalog schema, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, indicator calculation implementations, and tool selection decisions.
-DEPENDENCY_DIRECTION: Catalog definitions are consumed by availability, suitability, selection, and drawing/indicator lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, native tool availability, and catalog schema policy.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native indicator catalog schema, indicator metadata contract, catalog version policy, and target-build availability references only.
+FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation, and runtime indicator implementation internals.
+DEPENDENCY_DIRECTION: Family taxonomy specializes the canonical indicator catalog; availability and suitability consume its metadata without redefining family membership.
+UPSTREAM_DEPENDENCIES: Native indicator catalog; indicator metadata contract; catalog version compatibility; target-build inventory/availability.
+DOWNSTREAM_CONSUMERS: Indicator availability, tool suitability/selection, indicator lifecycle, and application analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns native tool catalog taxonomy and metadata; actual target-build evidence remains separately sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns Bill Williams family taxonomy and capability metadata. Indicator implementation/runtime state remains separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

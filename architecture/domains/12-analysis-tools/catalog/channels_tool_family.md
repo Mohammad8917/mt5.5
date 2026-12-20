@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native chart channel drawing tools.
-SCOPE: Channel tool identities, channel geometry family semantics, configurable properties, and build availability references.
-OUT_OF_SCOPE: Trendline validation rules, chart pattern recognition, and drawing state reconciliation.
+SCOPE: Channel tool identities, channel geometry family semantics, configurable properties, anchor-count/capability metadata, and availability references.
+OUT_OF_SCOPE: Trend/channel market-structure validation rules, drawing state reconciliation, and drawing execution workflow.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build inventory, native drawing tool catalog, catalog version compatibility, and tool availability contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation algorithms, and drawing execution internals.
-DEPENDENCY_DIRECTION: Catalog family metadata is consumed by tool availability/suitability/selection and drawing lifecycle domains.
-UPSTREAM_DEPENDENCIES: Approved native tool catalog schema and target-build availability evidence.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and drawing lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing catalog schema/version policy, target-build inventory/availability evidence, and shared tool capability metadata only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, external market feeds, order execution, channel detection algorithms, and chart UI rendering internals.
+DEPENDENCY_DIRECTION: Family metadata describes available channel tools; 10-market-structure owns channel classification and 13-drawing owns managed drawing lifecycle.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; catalog version compatibility; target-build inventory and availability evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, 13-drawing proposal/lifecycle, and market-structure consumers through application orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns family taxonomy and capability metadata; drawing state and market interpretation remain separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns channel tool taxonomy and native capability metadata. 10-market-structure owns channel analysis rules; 13-drawing owns drawing records/lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines versioning and compatibility rules for the native tool and indicator catalog itself.
-SCOPE: Catalog schema version, source build mapping, compatibility lifecycle, and catalog migration semantics.
-OUT_OF_SCOPE: Per-tool availability evidence, actual build inventory acquisition, and tool selection.
+PRIMARY_RESPONSIBILITY: Defines versioning, compatibility, and migration rules for the native tool/indicator catalog schema and its published entries.
+SCOPE: Catalog schema/version identifiers, compatibility classes, catalog migration requirements, entry deprecation, and reproducible historical catalog references.
+OUT_OF_SCOPE: Compatibility of a specific tool with an MT5 build, target-build inventory capture, and market-analysis selection.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator availability evidence, catalog schema, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, indicator calculation implementations, and tool selection decisions.
-DEPENDENCY_DIRECTION: Catalog definitions are consumed by availability, suitability, selection, and drawing/indicator lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, native tool availability, and catalog schema policy.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Catalog identity/schema contracts, foundation compatibility/deprecation policy, and target-build inventory references only.
+FORBIDDEN_DEPENDENCIES: Changing catalog entries without version control, rewriting historical catalog identity, conflating schema version with terminal build version, and external market data.
+DEPENDENCY_DIRECTION: Catalog producers version catalog structure and entries; availability/suitability consumers resolve a compatible catalog version before using metadata.
+UPSTREAM_DEPENDENCIES: 01-foundation compatibility/deprecation policy; native drawing/indicator catalog contracts; 07-terminal target build identity.
+DOWNSTREAM_CONSUMERS: All tool family catalogs, tool metadata, availability/compatibility services, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns native tool catalog taxonomy and metadata; actual target-build evidence remains separately sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns native tool catalog schema versioning and compatibility semantics. 07-terminal owns terminal build version; individual family files own family content.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
