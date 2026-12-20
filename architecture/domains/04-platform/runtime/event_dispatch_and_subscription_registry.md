@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines runtime event dispatch routing and the registry that tracks active event subscriptions.
-SCOPE: Dispatch selection, subscription registration lookup, routing isolation, and registry consistency requirements.
-OUT_OF_SCOPE: Event envelope schema, subscription lifecycle contract semantics, and delivery backpressure policy.
+PRIMARY_RESPONSIBILITY: Defines the platform event dispatcher and registry mechanics for routing published events to currently registered subscribers.
+SCOPE: Subscription lookup, routing selection, handler registration indexing, dispatch isolation, and registry consistency.
+OUT_OF_SCOPE: Generic event schema, application subscription lifecycle ownership, event delivery retry/backpressure policy, and business handler behavior.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved event, lifecycle, error, and resource contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, domain-specific event payload ownership, and responsibilities assigned to sibling runtime policies.
-DEPENDENCY_DIRECTION: Platform runtime services depend on public contracts; domain consumers depend on published runtime interfaces rather than internal registries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved event/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and event-producing/consuming domains.
+ALLOWED_DEPENDENCIES: 03-contracts event envelope and subscription interfaces, platform concurrency policy, bounded queues, and event delivery failure contract only.
+FORBIDDEN_DEPENDENCIES: Owning domain event payloads, retaining application subscriber lifetime policy, direct database persistence, and business workflow orchestration.
+DEPENDENCY_DIRECTION: Dispatcher routes events to active subscriptions; application owns registration/disposal lifecycle and event producers own payload semantics.
+UPSTREAM_DEPENDENCIES: 03-contracts event envelope/subscription interface; bounded queue; concurrency/thread-safety; event delivery failure policy.
+DOWNSTREAM_CONSUMERS: 16-application subscription lifecycle, platform event producers/consumers, and observability.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns runtime dispatch/health mechanics; event content and domain state remain owned by source domains.
+DATA_OWNERSHIP: 04-platform owns event routing/dispatch registry mechanics. 16-application owns application subscription registration lifecycle; 03-contracts owns event contract; domains own payloads.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

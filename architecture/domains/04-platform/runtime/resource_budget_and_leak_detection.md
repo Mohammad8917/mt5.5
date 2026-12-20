@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines platform runtime resource budgets and the measurement criteria used to detect resource leaks.
-SCOPE: Resource budget categories, measurement windows, leak indicators, threshold ownership, and escalation criteria.
-OUT_OF_SCOPE: Resource acquisition/release implementation, generic lifecycle contract schema, and application-specific resource needs.
+PRIMARY_RESPONSIBILITY: Defines platform-wide resource budgets and measurable criteria for detecting resource growth or leaks in runtime components.
+SCOPE: Memory/handle/thread/file descriptor budgets, measurement windows, leak indicators, threshold breach states, and escalation evidence.
+OUT_OF_SCOPE: Resource acquisition/release implementation, cleanup ordering, domain-specific resource budgets, and operating-system resource APIs.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved platform runtime/resource/shutdown contracts only.
-FORBIDDEN_DEPENDENCIES: Domain-private business state, presentation code, and ownership of resource lifecycle semantics outside the assigned platform concern.
-DEPENDENCY_DIRECTION: Platform runtime policies are consumed through public contracts; application orchestration may use platform interfaces but not reverse-own their internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and resource-owning components.
+ALLOWED_DEPENDENCIES: Platform resource lifecycle, resource cleanup registry, worker/task lifecycle, clock/deadline, and performance requirement contracts only.
+FORBIDDEN_DEPENDENCIES: Owning resource handles, changing domain state, unbounded allocations, and conflating leak detection with cleanup execution.
+DEPENDENCY_DIRECTION: Budget policy measures resource usage and reports suspected leaks; cleanup registry and resource owners perform release, while application coordinates escalation.
+UPSTREAM_DEPENDENCIES: Platform resource lifecycle; resource cleanup registry; worker/task lifecycle; monotonic clock/deadline; section 08 performance requirements.
+DOWNSTREAM_CONSUMERS: Platform watchdog/diagnostics, application health/degraded mode, and validation performance tests.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns process/resource supervision mechanics; business resources and shutdown intent remain owned by their designated domains.
+DATA_OWNERSHIP: 04-platform owns platform resource budget and leak-detection criteria. Resource owners own actual handles and cleanup; 18-validation owns independent performance evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

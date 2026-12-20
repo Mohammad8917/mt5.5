@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines translation and handling rules for operating-system process signals at the platform boundary.
-SCOPE: Signal sources, supported signal classes, normalization, safe propagation, and platform-specific signal limitations.
-OUT_OF_SCOPE: Application shutdown policy, shutdown signal contract shape, and process termination orchestration.
+PRIMARY_RESPONSIBILITY: Defines normalization and safe propagation of operating-system process/session signals into platform runtime events.
+SCOPE: Supported OS signal sources, signal identity mapping, safe handler constraints, duplicate/coalesced signal handling, and propagation to shutdown coordination.
+OUT_OF_SCOPE: Application shutdown sequencing, terminal recovery policy, process restart decisions, and OS signal API implementation details.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved platform runtime/resource/shutdown contracts only.
-FORBIDDEN_DEPENDENCIES: Domain-private business state, presentation code, and ownership of resource lifecycle semantics outside the assigned platform concern.
-DEPENDENCY_DIRECTION: Platform runtime policies are consumed through public contracts; application orchestration may use platform interfaces but not reverse-own their internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and resource-owning components.
+ALLOWED_DEPENDENCIES: Windows process/session signal adapter, platform runtime lifecycle, event envelope, and application shutdown request contracts only.
+FORBIDDEN_DEPENDENCIES: Executing complex business logic in signal handlers, direct resource cleanup inside OS callbacks, order execution, and application workflow ownership.
+DEPENDENCY_DIRECTION: OS adapters translate native signals into platform events; application coordinates shutdown and components perform their own bounded cleanup.
+UPSTREAM_DEPENDENCIES: Windows process/session capabilities; platform runtime lifecycle; 03-contracts event/shutdown request contracts.
+DOWNSTREAM_CONSUMERS: 16-application deterministic shutdown, resource cleanup registry, process supervision, and diagnostics.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns process/resource supervision mechanics; business resources and shutdown intent remain owned by their designated domains.
+DATA_OWNERSHIP: 04-platform owns OS-signal normalization and propagation semantics. 16-application owns shutdown order; component domains own cleanup behavior.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

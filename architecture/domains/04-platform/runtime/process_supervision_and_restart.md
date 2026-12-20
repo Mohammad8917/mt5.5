@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines supervision requirements for application worker processes and controlled restart behavior.
-SCOPE: Process liveness observation, restart eligibility, restart limits, backoff constraints, and failure escalation.
-OUT_OF_SCOPE: Operating-system signal translation, application shutdown workflow, and domain-level recovery policy.
+PRIMARY_RESPONSIBILITY: Defines platform supervision of application-owned worker processes, including liveness observation and bounded restart mechanics.
+SCOPE: Process liveness monitoring, restart eligibility interface, restart count/backoff enforcement, child-process containment, and terminal failure escalation.
+OUT_OF_SCOPE: Terminal-specific recovery eligibility, application-wide restart workflow, terminal process identity semantics, and business state restoration.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved platform runtime/resource/shutdown contracts only.
-FORBIDDEN_DEPENDENCIES: Domain-private business state, presentation code, and ownership of resource lifecycle semantics outside the assigned platform concern.
-DEPENDENCY_DIRECTION: Platform runtime policies are consumed through public contracts; application orchestration may use platform interfaces but not reverse-own their internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and resource-owning components.
+ALLOWED_DEPENDENCIES: Windows process adapter, watchdog/liveness, signal handling, clock/deadline, resource budgets, and application restart authorization interface only.
+FORBIDDEN_DEPENDENCIES: Restarting MT5 terminal without terminal/application authorization, blind restart loops, restoring business state, and direct domain-private process control.
+DEPENDENCY_DIRECTION: Platform provides generic worker-process supervision mechanics; application authorizes workflow-level restart and 07-terminal governs terminal-specific target recovery.
+UPSTREAM_DEPENDENCIES: Windows process adapter; watchdog/liveness; signal handling; clock/deadline; resource budget; 07-terminal recovery policy.
+DOWNSTREAM_CONSUMERS: 16-application restart orchestration, runtime bootstrap, diagnostics, and 07-terminal process association where explicitly applicable.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns process/resource supervision mechanics; business resources and shutdown intent remain owned by their designated domains.
+DATA_OWNERSHIP: 04-platform owns generic process supervision/restart mechanics. 07-terminal owns terminal-specific recovery policy; 16-application owns application restart orchestration and safe-resume.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
