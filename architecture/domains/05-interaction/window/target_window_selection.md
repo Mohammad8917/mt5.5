@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how an interaction workflow selects the intended target window before issuing input.
-SCOPE: Target selection criteria, process/window association, ambiguity handling, and target identity confirmation.
-OUT_OF_SCOPE: Window enumeration adapter implementation, focus policy, and process lifecycle control.
+PRIMARY_RESPONSIBILITY: Defines selection of the concrete window target associated with an already verified MT5 terminal binding before interaction.
+SCOPE: Binding-to-window reference resolution, target uniqueness, stale/ambiguous rejection, and selected target handoff.
+OUT_OF_SCOPE: OS window enumeration, terminal identity verification, focus activation, and window geometry acquisition.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction, terminal/window, capture, authorization, and postcondition contracts only where required.
-FORBIDDEN_DEPENDENCIES: Direct platform adapter internals, market-analysis logic, drawing model ownership, and safety policy implementation.
-DEPENDENCY_DIRECTION: Interaction workflows consume platform and safety interfaces through contracts; platform adapters do not depend on workflow implementation.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public interaction/platform contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction workflows.
+ALLOWED_DEPENDENCIES: 07-terminal verified terminal target binding, 04-platform window identity/inspection interfaces, and window-focus policy only.
+FORBIDDEN_DEPENDENCIES: Selecting an unverified terminal, guessing among ambiguous windows, direct OS window APIs, and input dispatch.
+DEPENDENCY_DIRECTION: Interaction resolves the platform window reference from a verified terminal binding; platform performs inspection and focus operations.
+UPSTREAM_DEPENDENCIES: 07-terminal verified target binding/window association; 04-platform window identity and inspection contracts.
+DOWNSTREAM_CONSUMERS: Window focus policy, all interaction workflows, and post-action capture targeting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing and verification handoff; window/process identity, visual evidence, and business state remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns workflow-level target-window selection. 07-terminal owns terminal-to-window binding; 04-platform owns native window identity/inspection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines focus acquisition and focus-loss handling requirements before and during interactive input.
-SCOPE: Focus preconditions, focus verification, focus-loss response, and prevention of input to unintended windows.
-OUT_OF_SCOPE: Window discovery/identity adapter, input injection, and application-specific window selection criteria.
+PRIMARY_RESPONSIBILITY: Defines the precondition and monitoring policy for ensuring input is directed only to the intended verified terminal window.
+SCOPE: Focus acquisition requirement, focus verification, focus-loss detection, safe abort on mismatch, and revalidation before sensitive input.
+OUT_OF_SCOPE: Window discovery/identity schema, target selection, OS focus API implementation, and action authorization policy.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction, terminal/window, capture, authorization, and postcondition contracts only where required.
-FORBIDDEN_DEPENDENCIES: Direct platform adapter internals, market-analysis logic, drawing model ownership, and safety policy implementation.
-DEPENDENCY_DIRECTION: Interaction workflows consume platform and safety interfaces through contracts; platform adapters do not depend on workflow implementation.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public interaction/platform contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction workflows.
+ALLOWED_DEPENDENCIES: Verified target-window selection, 07-terminal target binding, 04-platform focus/foreground interfaces, and 14-safety fail-closed authorization only.
+FORBIDDEN_DEPENDENCIES: Sending input when focus is unknown/lost, forcing focus on an unverified window, direct OS focus APIs, and bypassing authorization.
+DEPENDENCY_DIRECTION: Interaction verifies focus through platform interfaces before dispatch; target identity remains terminal-owned and focus primitives remain platform-owned.
+UPSTREAM_DEPENDENCIES: Target window selection; 07-terminal target binding; 04-platform focus/foreground contract; 14-safety fail-closed gate.
+DOWNSTREAM_CONSUMERS: All keyboard/mouse/drawing/navigation workflows and post-action verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing and verification handoff; window/process identity, visual evidence, and business state remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns focus preconditions and safe-abort policy. 04-platform owns focus primitives; 07-terminal owns target identity; 14-safety owns protected-action authorization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

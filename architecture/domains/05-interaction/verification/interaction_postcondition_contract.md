@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the common postcondition contract that an interaction workflow must satisfy before reporting an action as completed.
-SCOPE: Observable postconditions, evidence requirements, success/failure/unknown outcomes, and prohibition on assumed success.
-OUT_OF_SCOPE: Specific post-action capture mechanism, action-specific workflow, and domain business-state verification.
+PRIMARY_RESPONSIBILITY: Defines the common contract for observable postconditions and completion verdicts of interaction actions.
+SCOPE: Required postcondition declaration, evidence reference requirements, success/failure/unknown verdict semantics, and no-assumed-success rule.
+OUT_OF_SCOPE: Action-specific postcondition definitions, capture acquisition workflow, and domain business-state verification.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction, terminal/window, capture, authorization, and postcondition contracts only where required.
-FORBIDDEN_DEPENDENCIES: Direct platform adapter internals, market-analysis logic, drawing model ownership, and safety policy implementation.
-DEPENDENCY_DIRECTION: Interaction workflows consume platform and safety interfaces through contracts; platform adapters do not depend on workflow implementation.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public interaction/platform contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction workflows.
+ALLOWED_DEPENDENCIES: Canonical interaction/action contracts, 06-observation evidence references, 07-terminal target binding, and 08-chart state verification contracts only.
+FORBIDDEN_DEPENDENCIES: Declaring success without fresh evidence, changing source state, implementing capture, and market-analysis interpretation.
+DEPENDENCY_DIRECTION: Action-specific workflows declare their expected outcomes and the verification flow evaluates them against fresh evidence using this common contract.
+UPSTREAM_DEPENDENCIES: 03-contracts action identity/result contracts; 06-observation capture/evidence contracts; 07-terminal target binding; 08-chart verification.
+DOWNSTREAM_CONSUMERS: All navigation/drawing/focus workflows, 16-application orchestration, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing and verification handoff; window/process identity, visual evidence, and business state remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns the common interaction postcondition contract. Source domains own their state semantics; 06-observation owns evidence capture.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
