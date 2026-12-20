@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Runtime recovery algorithm, process supervision, and application-s
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, platform atomic filesystem contracts, evidence integrity, retention, and recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence operational policies constrain storage adapters and recovery consumers; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved persistence, evidence integrity, atomic filesystem, and recovery contracts.
-DOWNSTREAM_CONSUMERS: Persistence repositories, runtime recovery, diagnostics, and validation.
+ALLOWED_DEPENDENCIES: Runtime lifecycle/checkpoint contracts, domain state snapshot contracts, repository contracts, and record immutability policy only.
+FORBIDDEN_DEPENDENCIES: Runtime state machine ownership, process supervision, application recovery decisions, and market-analysis logic.
+DEPENDENCY_DIRECTION: 15-persistence owns the durable checkpoint/recovery record format and persistence semantics. Runtime domains define the state being checkpointed; application/runtime orchestration decides when and how to resume.
+UPSTREAM_DEPENDENCIES: Runtime lifecycle/checkpoint contracts, source-domain snapshot contracts, and repository/immutability policies.
+DOWNSTREAM_CONSUMERS: 04-platform runtime lifecycle, 16-application recovery orchestration, persistence repositories, diagnostics, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns storage lifecycle mechanics; diagnostic/runtime/business record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns checkpoint/recovery record persistence and integrity. Each source domain owns the state snapshot schema and semantic meaning; application owns recovery decisions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

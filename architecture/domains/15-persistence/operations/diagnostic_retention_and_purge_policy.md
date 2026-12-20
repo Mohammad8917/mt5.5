@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Privacy retention constraints, diagnostic redaction, and generic e
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, platform atomic filesystem contracts, evidence integrity, retention, and recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence operational policies constrain storage adapters and recovery consumers; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved persistence, evidence integrity, atomic filesystem, and recovery contracts.
-DOWNSTREAM_CONSUMERS: Persistence repositories, runtime recovery, diagnostics, and validation.
+ALLOWED_DEPENDENCIES: 14-safety evidence-retention privacy constraints, diagnostic record contracts, repository contracts, and legal-hold authorization contracts only.
+FORBIDDEN_DEPENDENCIES: Privacy classification ownership, diagnostic redaction, diagnostic content generation, and unapproved deletion of source-domain records.
+DEPENDENCY_DIRECTION: 15-persistence owns retention scheduling and purge execution. 14-safety defines privacy/retention constraints and legal-hold policy; source domains retain record ownership and supply deletion eligibility constraints.
+UPSTREAM_DEPENDENCIES: 14-safety retention/privacy policy, diagnostic record contracts, repository contracts, and legal-hold authorization contracts.
+DOWNSTREAM_CONSUMERS: Diagnostic/evidence repositories, backup/recovery, application retention orchestration, privacy review, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns storage lifecycle mechanics; diagnostic/runtime/business record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns retention execution, purge verification, and lifecycle audit records. 14-safety owns privacy constraints; source domains own record meaning and legal-hold requests/authority.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

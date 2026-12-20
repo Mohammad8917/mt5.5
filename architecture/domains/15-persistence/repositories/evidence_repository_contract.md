@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Evidence reference schema ownership, raw capture implementation, a
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain-specific record contracts, generic repository port contract, evidence integrity, schema migration, and retention policies only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: Domain services depend on these persistence ports; repository contracts refine but do not replace the generic repository port.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and generic repository port contract.
-DOWNSTREAM_CONSUMERS: Application services and persistence adapters implementing these domain-specific ports.
+ALLOWED_DEPENDENCIES: Evidence reference/artifact contracts, generic repository port contract, evidence hash-integrity policy, transaction policy, and retention policy only.
+FORBIDDEN_DEPENDENCIES: Capture/OCR implementation, privacy classification ownership, diagnostic export authorization, and concrete storage backend implementation.
+DEPENDENCY_DIRECTION: 06-observation and other evidence producers define artifact/provenance meaning; 15-persistence defines repository operations and storage guarantees. 14-safety constraints apply to access and retention.
+UPSTREAM_DEPENDENCIES: Evidence reference/artifact contracts, generic repository port, evidence integrity, transaction, and retention policies.
+DOWNSTREAM_CONSUMERS: 06-observation evidence producers, 13-drawing evidence consumers, 14-safety audit consumers, 16-application orchestration, and persistence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns repository persistence semantics; analysis/evidence/observation record meaning remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns evidence repository operations, artifact/metadata atomic persistence, and integrity verification access. Producing domains own artifact content/provenance; 14-safety owns privacy constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

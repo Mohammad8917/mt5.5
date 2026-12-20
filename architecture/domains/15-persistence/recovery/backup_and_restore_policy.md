@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Schema migration execution, data retention/purge policy, and datab
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, platform atomic filesystem contracts, evidence integrity, retention, and recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence operational policies constrain storage adapters and recovery consumers; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved persistence, evidence integrity, atomic filesystem, and recovery contracts.
-DOWNSTREAM_CONSUMERS: Persistence repositories, runtime recovery, diagnostics, and validation.
+ALLOWED_DEPENDENCIES: Persistence repository contracts, schema migration policy, evidence integrity/immutability policies, and platform atomic filesystem contracts only.
+FORBIDDEN_DEPENDENCIES: Domain-specific data interpretation, privacy policy ownership, runtime restart policy, and database engine internals.
+DEPENDENCY_DIRECTION: 15-persistence owns backup/restore guarantees and execution policy. Source domains define data consistency requirements; application/runtime orchestration controls service quiescence and restart sequencing.
+UPSTREAM_DEPENDENCIES: Persistence repository contracts, schema migration policy, evidence integrity/immutability policies, and platform atomic filesystem contracts.
+DOWNSTREAM_CONSUMERS: Persistence adapters/repositories, application lifecycle orchestration, platform runtime services, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns storage lifecycle mechanics; diagnostic/runtime/business record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns backup artifacts, restore mechanics, and verification records. Source domains own logical data; 14-safety owns privacy constraints on backup contents and retention.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

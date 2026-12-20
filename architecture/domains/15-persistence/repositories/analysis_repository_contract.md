@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Analysis proposal schema ownership, generic repository port semant
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain-specific record contracts, generic repository port contract, evidence integrity, schema migration, and retention policies only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: Domain services depend on these persistence ports; repository contracts refine but do not replace the generic repository port.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and generic repository port contract.
-DOWNSTREAM_CONSUMERS: Application services and persistence adapters implementing these domain-specific ports.
+ALLOWED_DEPENDENCIES: Analysis record contract, generic repository port contract, persistence transaction contract, and schema migration/retention policies only.
+FORBIDDEN_DEPENDENCIES: Analysis proposal/interpretation rules, market data acquisition, chart presentation, and concrete database engine implementation.
+DEPENDENCY_DIRECTION: 11-intelligence defines analysis record meaning and lifecycle semantics; 15-persistence defines the storage-facing repository contract and adapters. Application services depend on the port, not backend internals.
+UPSTREAM_DEPENDENCIES: Analysis record contract, generic repository port, and persistence transaction/schema lifecycle contracts.
+DOWNSTREAM_CONSUMERS: 11-intelligence analysis services, 16-application orchestration, and 15-persistence adapters implementing this port.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns repository persistence semantics; analysis/evidence/observation record meaning remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns repository operations and persistence guarantees. 11-intelligence owns analysis record schema and semantic content; application owns orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
