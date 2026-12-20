@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level coordination workflow for restoring the application to a safe, consistent operating state from verified persisted recovery inputs.
+SCOPE: Recovery eligibility checks, selection of an approved recovery point, verification handoff, ordered invocation of component restoration ports, post-restore consistency checks, and safe-resume decision coordination.
+OUT_OF_SCOPE: Checkpoint serialization/storage, backup restoration mechanics, component-specific state reconstruction, restart sequencing, process supervision, and market-analysis logic.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 15-persistence verified checkpoint/backup repository contracts, source-domain state restoration ports, application runtime lifecycle and readiness contracts, platform recovery interfaces, and 14-safety fail-closed invariants only.
+FORBIDDEN_DEPENDENCIES: Reading unverified checkpoint data, directly mutating domain-private state, bypassing integrity checks, launching processes directly, resuming protected operations without authorization, and inventing missing state.
+DEPENDENCY_DIRECTION: Application coordinates recovery from verified inputs through source-domain restoration ports; persistence verifies and supplies records, source domains restore their own state, and application decides whether the composed runtime may resume.
+UPSTREAM_DEPENDENCIES: 15-persistence checkpoint/backup integrity and repository contracts; source-domain snapshot and restore contracts; application runtime lifecycle/readiness; 14-safety fail-closed policies.
+DOWNSTREAM_CONSUMERS: Application runtime lifecycle coordinator, graceful restart orchestration, health/readiness aggregation, and operator-facing recovery status.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns recovery sequencing, cross-domain coordination, and aggregate safe-resume verdict. 15-persistence owns checkpoint durability/integrity; each source domain owns its state schema and restoration; 14-safety owns authorization constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
