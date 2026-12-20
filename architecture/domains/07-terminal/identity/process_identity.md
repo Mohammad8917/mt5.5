@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the terminal-domain identity used to refer to a specific operating-system process hosting an MT5 terminal instance.
-SCOPE: Process identifier scope, executable/path association, process incarnation disambiguation, and identity comparison semantics.
-OUT_OF_SCOPE: Process adapter implementation, window identity, terminal logical identity, and process supervision policy.
+PRIMARY_RESPONSIBILITY: Defines the terminal-domain reference that associates one terminal instance with a specific observed operating-system process incarnation.
+SCOPE: Process identity reference, PID/creation-time association, executable association, process-incarnation disambiguation, and comparison semantics.
+OUT_OF_SCOPE: OS process handle management, process enumeration, process supervision, stable terminal logical identity, and window identity.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal snapshot, stable identifier, process/window adapter, and broker/server contracts only where required.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
-DEPENDENCY_DIRECTION: Terminal identity models are consumed through public contracts; platform adapters supply raw process/window observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window identity observations.
-DOWNSTREAM_CONSUMERS: Terminal discovery, connection, verification, and application orchestration.
+ALLOWED_DEPENDENCIES: 04-platform process identity/inspection contracts, stable terminal identity, terminal generation identity, and terminal snapshot contracts only.
+FORBIDDEN_DEPENDENCIES: Implementing OS process APIs, terminating/restarting processes, market-analysis, and trading actions.
+DEPENDENCY_DIRECTION: Platform supplies process identity facts; terminal binds them to a logical terminal and generation without taking ownership of OS process mechanics.
+UPSTREAM_DEPENDENCIES: 04-platform process identity adapter contract; stable terminal identity; terminal generation identity.
+DOWNSTREAM_CONSUMERS: Terminal discovery/resolution, terminal snapshot, identity verification, and target binding.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal/broker/server identity semantics; OS process/window identifiers remain platform-sourced.
+DATA_OWNERSHIP: 07-terminal owns terminal-to-process association semantics. 04-platform owns OS process identity primitives, handles, and lifetime observations.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

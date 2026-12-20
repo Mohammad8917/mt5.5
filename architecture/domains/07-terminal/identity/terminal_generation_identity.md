@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines an identity for one distinct runtime generation/incarnation of a terminal instance across restarts or replacement.
-SCOPE: Generation token creation/observation, restart boundary semantics, stale-reference rejection, and generation comparison.
-OUT_OF_SCOPE: Stable terminal logical identity, OS process identity schema, and terminal startup/shutdown orchestration.
+PRIMARY_RESPONSIBILITY: Defines a unique identity for one runtime generation/incarnation of a stable MT5 terminal instance across restart or replacement boundaries.
+SCOPE: Generation token semantics, generation advancement triggers, stale-reference rejection, and comparison between terminal incarnations.
+OUT_OF_SCOPE: Stable terminal installation identity, OS process identity schema, and startup/shutdown orchestration.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal snapshot, stable identifier, process/window adapter, and broker/server contracts only where required.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
-DEPENDENCY_DIRECTION: Terminal identity models are consumed through public contracts; platform adapters supply raw process/window observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window identity observations.
-DOWNSTREAM_CONSUMERS: Terminal discovery, connection, verification, and application orchestration.
+ALLOWED_DEPENDENCIES: Stable terminal identity, process-incarnation observations, terminal lifecycle events, and platform process start/exit evidence only.
+FORBIDDEN_DEPENDENCIES: Creating OS process IDs, process supervision, reusing a prior generation after restart, market analysis, and trading operations.
+DEPENDENCY_DIRECTION: A terminal generation is created/advanced when the terminal incarnation changes; process identity is evidence for the transition, not the generation's logical owner.
+UPSTREAM_DEPENDENCIES: Stable terminal identity; 04-platform process start/exit/creation-time evidence; terminal lifecycle events.
+DOWNSTREAM_CONSUMERS: Terminal snapshot, target binding, chart/observation generation checks, and stale reference rejection.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal/broker/server identity semantics; OS process/window identifiers remain platform-sourced.
+DATA_OWNERSHIP: 07-terminal owns terminal generation identity and transition semantics. 04-platform owns raw process incarnation evidence; application owns restart workflow sequencing.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

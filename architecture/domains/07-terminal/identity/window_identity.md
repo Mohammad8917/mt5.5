@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the terminal-domain association identity linking an MT5 terminal instance to its observed application window.
-SCOPE: Window-to-terminal association, observed window identity references, ambiguity semantics, and association freshness.
-OUT_OF_SCOPE: Windows window adapter identity schema, focus policy, process lifecycle, and window geometry acquisition.
+PRIMARY_RESPONSIBILITY: Defines the terminal-domain association between a verified MT5 terminal instance and its currently observed application window.
+SCOPE: Window-to-terminal association, platform window identity reference, association freshness, ambiguity, and revalidation semantics.
+OUT_OF_SCOPE: OS window handle schema, geometry acquisition, focus policy, focus execution, and terminal process lifecycle.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity/snapshot, process/window platform contracts, and runtime lifecycle/recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window implementations.
-DEPENDENCY_DIRECTION: Terminal lifecycle services consume platform/runtime primitives and publish terminal lifecycle state through public contracts.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
+ALLOWED_DEPENDENCIES: Stable terminal identity, process identity, terminal generation identity, and 04-platform window identity/inspection contracts only.
+FORBIDDEN_DEPENDENCIES: Implementing window enumeration/focus APIs, market-analysis, chart geometry detection, and terminal input dispatch.
+DEPENDENCY_DIRECTION: Platform supplies window identity facts; terminal verifies their association with the intended terminal generation and publishes a target binding.
+UPSTREAM_DEPENDENCIES: Stable terminal identity and generation; process identity; 04-platform window identity/inspection contracts.
+DOWNSTREAM_CONSUMERS: Terminal identity verification, target binding, chart observation context, and interaction target selection.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal lifecycle and recovery decisions; OS process/window mechanisms remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns terminal-to-window association semantics. 04-platform owns OS window handles/inspection; 05-interaction owns focus/input workflows.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

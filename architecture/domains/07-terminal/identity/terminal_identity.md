@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Broker/server identity, process/window incarnation, discovery rank
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal snapshot, stable identifier, process/window adapter, and broker/server contracts only where required.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
-DEPENDENCY_DIRECTION: Terminal identity models are consumed through public contracts; platform adapters supply raw process/window observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window identity observations.
-DOWNSTREAM_CONSUMERS: Terminal discovery, connection, verification, and application orchestration.
+ALLOWED_DEPENDENCIES: Approved installation identity observations, executable/path identity contracts from 04-platform, and terminal snapshot references only.
+FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, direct OS process/window APIs, and broker identity normalization.
+DEPENDENCY_DIRECTION: Stable terminal identity remains constant across process generations; process/window and generation records associate transient runtime incarnations to it.
+UPSTREAM_DEPENDENCIES: 04-platform approved installation/executable identity observations; terminal discovery candidate contract.
+DOWNSTREAM_CONSUMERS: Process/generation/window associations, terminal discovery resolution, identity verification, terminal snapshots, and application targeting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal/broker/server identity semantics; OS process/window identifiers remain platform-sourced.
+DATA_OWNERSHIP: 07-terminal owns stable logical terminal identity semantics. 04-platform owns raw filesystem/process/window identity primitives; broker/server identities are separate.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
