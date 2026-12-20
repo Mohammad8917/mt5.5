@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Privacy constraints on permissible retention, diagnostic-specific 
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain record/evidence contracts, repository ports, integrity/migration policies, and retention lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete database engine internals.
-DEPENDENCY_DIRECTION: Storage models define persistence representation consumed by repository adapters; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and persistence integrity/migration policies.
-DOWNSTREAM_CONSUMERS: Domain-specific repositories, recovery, migration, and validation.
+ALLOWED_DEPENDENCIES: 14-safety privacy/retention constraints, source-domain record/evidence contracts, repository contracts, legal-hold authorization contracts, and persistence integrity policy only.
+FORBIDDEN_DEPENDENCIES: Privacy classification ownership, diagnostic-only rotation mechanics, record-content interpretation, and unapproved source-domain deletion.
+DEPENDENCY_DIRECTION: 15-persistence is the sole owner of retention/deletion lifecycle rules and execution. 14-safety constrains what may be retained and protected; source domains define record classes and deletion blockers; this file resolves lifecycle ownership, not privacy policy ownership.
+UPSTREAM_DEPENDENCIES: 14-safety privacy/retention constraints, source-domain record/evidence contracts, repository contracts, and legal-hold authorization contracts.
+DOWNSTREAM_CONSUMERS: All persistence repositories, diagnostic purge, evidence lifecycle, backup/recovery, source-domain owners, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persisted representation; record meaning and business ownership remain with source domains.
+DATA_OWNERSHIP: 15-persistence exclusively owns retention schedules, deletion eligibility evaluation, purge execution, and deletion verification. 14-safety owns privacy limits; source domains own record semantics and authoritative legal-hold inputs.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

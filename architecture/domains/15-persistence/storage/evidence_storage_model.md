@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Evidence capture, provenance semantics, retention policy, and repo
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain record/evidence contracts, repository ports, integrity/migration policies, and retention lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete database engine internals.
-DEPENDENCY_DIRECTION: Storage models define persistence representation consumed by repository adapters; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and persistence integrity/migration policies.
-DOWNSTREAM_CONSUMERS: Domain-specific repositories, recovery, migration, and validation.
+ALLOWED_DEPENDENCIES: Evidence artifact/reference/provenance contracts, evidence repository contract, evidence hash-integrity policy, record immutability, and migration policy only.
+FORBIDDEN_DEPENDENCIES: Evidence capture, provenance decision-making, privacy classification, retention scheduling, and concrete storage engine implementation.
+DEPENDENCY_DIRECTION: 15-persistence owns physical artifact/metadata association and storage representation. Evidence-producing domains own artifact bytes and provenance facts; 14-safety constrains privacy and 15-persistence retention policy governs lifecycle.
+UPSTREAM_DEPENDENCIES: Canonical evidence artifact/reference/provenance contracts, evidence repository contract, and integrity/migration policies.
+DOWNSTREAM_CONSUMERS: Evidence repository adapters, 06-observation evidence producers, 14-safety audit consumers, authorized export, backup/recovery, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persisted representation; record meaning and business ownership remain with source domains.
+DATA_OWNERSHIP: 15-persistence owns physical evidence storage representation and atomic artifact/metadata linkage. Producing domains own artifact bytes/provenance; 14-safety owns privacy constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

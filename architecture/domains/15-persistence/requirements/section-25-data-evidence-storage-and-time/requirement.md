@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Specific storage model schemas, repository operation contracts, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain-specific record contracts, generic repository port contract, evidence integrity, schema migration, and retention policies only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: Domain services depend on these persistence ports; repository contracts refine but do not replace the generic repository port.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and generic repository port contract.
-DOWNSTREAM_CONSUMERS: Application services and persistence adapters implementing these domain-specific ports.
+ALLOWED_DEPENDENCIES: Foundational data/evidence contracts, persistence transaction/integrity/retention policies, UTC timestamp contract, and platform durability guarantees only.
+FORBIDDEN_DEPENDENCIES: Domain-specific record semantics, market-time interpretation, observation acquisition, and database engine implementation.
+DEPENDENCY_DIRECTION: 15-persistence owns normative durability, integrity, lifecycle, and timestamp-storage requirements. Source domains own logical data semantics; platform domains own filesystem/database primitives.
+UPSTREAM_DEPENDENCIES: Foundational data/evidence contracts, persistence integrity/transaction/retention policies, UTC timestamp contract, and platform durability guarantees.
+DOWNSTREAM_CONSUMERS: All data-producing domains, 15-persistence repositories/storage adapters, 04-platform, application recovery, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns repository persistence semantics; analysis/evidence/observation record meaning remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns storage and lifecycle requirements. Source domains own logical record meaning and event time; platform owns primitive durability behavior.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

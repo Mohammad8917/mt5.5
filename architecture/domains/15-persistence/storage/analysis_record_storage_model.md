@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Analysis semantics, repository operation contract, and analysis wo
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain record/evidence contracts, repository ports, integrity/migration policies, and retention lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete database engine internals.
-DEPENDENCY_DIRECTION: Storage models define persistence representation consumed by repository adapters; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and persistence integrity/migration policies.
-DOWNSTREAM_CONSUMERS: Domain-specific repositories, recovery, migration, and validation.
+ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 15-persistence analysis repository contract, generic record identity/version contracts, and migration/integrity policies only.
+FORBIDDEN_DEPENDENCIES: Analysis scoring/interpretation, report presentation, workflow orchestration, and concrete database engine internals.
+DEPENDENCY_DIRECTION: 11-intelligence owns logical analysis record fields and meaning; 15-persistence owns their physical persisted representation and indexes. Repository adapters implement this model without redefining analysis semantics.
+UPSTREAM_DEPENDENCIES: 11-intelligence analysis record contract, persistence repository contract, record identity/version contracts, and migration/integrity policies.
+DOWNSTREAM_CONSUMERS: 15-persistence analysis repository adapters, backup/recovery, migrations, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persisted representation; record meaning and business ownership remain with source domains.
+DATA_OWNERSHIP: 15-persistence owns physical storage schema, indexes, and serialization constraints. 11-intelligence owns logical analysis record schema and semantic meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

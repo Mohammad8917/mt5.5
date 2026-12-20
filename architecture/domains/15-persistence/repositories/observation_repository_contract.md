@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Observation schema ownership, visual extraction implementation, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain-specific record contracts, generic repository port contract, evidence integrity, schema migration, and retention policies only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: Domain services depend on these persistence ports; repository contracts refine but do not replace the generic repository port.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and generic repository port contract.
-DOWNSTREAM_CONSUMERS: Application services and persistence adapters implementing these domain-specific ports.
+ALLOWED_DEPENDENCIES: Observation record/batch contracts, evidence/provenance references, generic repository port, and persistence transaction/schema/retention policies only.
+FORBIDDEN_DEPENDENCIES: OCR/capture implementation, observation interpretation, market-structure analysis, chart presentation, and concrete storage backend internals.
+DEPENDENCY_DIRECTION: 06-observation owns observation schema and semantics; 15-persistence owns the storage-facing repository contract and adapters. Consumers query through the port without depending on storage internals.
+UPSTREAM_DEPENDENCIES: Canonical observation record/batch and evidence/provenance contracts plus generic repository and transaction contracts.
+DOWNSTREAM_CONSUMERS: 06-observation producers, 09-market-data consumers, 10-market-structure and 11-intelligence consumers, 16-application orchestration, and persistence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns repository persistence semantics; analysis/evidence/observation record meaning remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns observation repository operations and storage guarantees. 06-observation owns observation schema, provenance, and semantic meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
