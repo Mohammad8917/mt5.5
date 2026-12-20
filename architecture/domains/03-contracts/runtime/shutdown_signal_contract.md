@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for signaling and propagating an orderly or forced runtime shutdown request.
-SCOPE: Shutdown reason, urgency, origin, correlation, cancellation semantics, and signal propagation guarantees.
-OUT_OF_SCOPE: Shutdown orchestration, resource cleanup implementation, operating-system signal adapters, and process termination.
+PRIMARY_RESPONSIBILITY: Defines the public message contract for requesting, correlating, and propagating an orderly or urgent runtime shutdown signal.
+SCOPE: Shutdown identity/reason, origin, urgency, correlation, cancellation semantics, and signal acknowledgement/outcome reference.
+OUT_OF_SCOPE: OS signal translation, shutdown ordering, resource cleanup execution, process termination, and application lifecycle policy.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced runtime state, resource lifecycle, and stable identifier contracts only.
-FORBIDDEN_DEPENDENCIES: Process-control implementations, platform-specific signal handlers, scheduler internals, and domain-private state.
-DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public runtime contracts only.
-DOWNSTREAM_CONSUMERS: Application lifecycle orchestration, runtime components, and platform adapters.
+ALLOWED_DEPENDENCIES: Stable identifier, domain error, resource lifecycle, bounded work, and runtime lifecycle reference contracts only.
+FORBIDDEN_DEPENDENCIES: OS-specific signal APIs, cleanup inside signal producers, treating signal receipt as completed shutdown, and domain business logic.
+DEPENDENCY_DIRECTION: Platform/OS adapters normalize signals; application coordinates shutdown order; each resource owner performs its own cleanup.
+UPSTREAM_DEPENDENCIES: Stable identifier; domain error taxonomy; resource lifecycle; bounded work; application/runtime lifecycle references.
+DOWNSTREAM_CONSUMERS: 04-platform signal handling, 16-application deterministic shutdown, resource cleanup registry, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; runtime readiness and shutdown execution remain owned by application/platform domains.
+DATA_OWNERSHIP: 03-contracts owns shutdown-signal message shape. 04-platform owns OS signal translation; 16-application owns shutdown orchestration; components own cleanup.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

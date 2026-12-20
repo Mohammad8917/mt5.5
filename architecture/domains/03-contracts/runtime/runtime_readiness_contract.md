@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for determining and reporting whether the runtime is ready to accept its declared class of work.
-SCOPE: Readiness subject, readiness state vocabulary, prerequisite evidence, degraded/unready reasons, and freshness guarantees.
-OUT_OF_SCOPE: Startup orchestration, health-check execution, and application-specific readiness policy.
+PRIMARY_RESPONSIBILITY: Defines the public contract for publishing whether a component/runtime boundary is ready to accept a specified class of work.
+SCOPE: Readiness subject, scope, state vocabulary, prerequisite/evidence references, degraded/unready reasons, and verdict freshness.
+OUT_OF_SCOPE: Readiness probe implementation, application-wide readiness aggregation, startup orchestration, and safety authorization.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced runtime state, resource lifecycle, and stable identifier contracts only.
-FORBIDDEN_DEPENDENCIES: Process-control implementations, platform-specific signal handlers, scheduler internals, and domain-private state.
-DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public runtime contracts only.
-DOWNSTREAM_CONSUMERS: Application lifecycle orchestration, runtime components, and platform adapters.
+ALLOWED_DEPENDENCIES: Health status, resource lifecycle, bounded work, stable identifier, and domain error contracts only.
+FORBIDDEN_DEPENDENCIES: Treating unknown as ready, asserting application readiness from one component fact, and bypassing safety authorization.
+DEPENDENCY_DIRECTION: Components publish readiness facts; application aggregates them; 14-safety independently gates protected actions.
+UPSTREAM_DEPENDENCIES: Health status; resource lifecycle; bounded work; stable identifier; domain error taxonomy.
+DOWNSTREAM_CONSUMERS: 04-platform/07-terminal readiness, 16-application aggregate readiness, 05-interaction admission, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; runtime readiness and shutdown execution remain owned by application/platform domains.
+DATA_OWNERSHIP: 03-contracts owns readiness fact schema. Components own readiness facts; 16-application owns aggregate readiness; 14-safety owns authorization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

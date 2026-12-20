@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the common contract for acquiring, transferring, observing, and releasing runtime-owned resources.
-SCOPE: Resource identity, ownership, lifecycle states, release obligations, and leak/cleanup outcome semantics.
-OUT_OF_SCOPE: Platform-specific resource handles, component lifecycle orchestration, and resource implementation.
+PRIMARY_RESPONSIBILITY: Defines the technology-neutral lifecycle and ownership contract for resources acquired, transferred, used, and released by components.
+SCOPE: Resource identity, single-owner designation, lifecycle states, transfer rules, release obligations, cleanup outcomes, and leak references.
+OUT_OF_SCOPE: OS-specific handles, resource acquisition implementation, application shutdown order, and domain-specific resource semantics.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, domain error taxonomy, and explicitly referenced stable identifier or lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Platform-specific resource implementations, scheduler implementations, domain-private state, and persistence backends.
-DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public error/identifier contracts only.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and domain services using bounded work or resource lifecycle.
+ALLOWED_DEPENDENCIES: Stable identifier, bounded work, shutdown signal, and foundation ownership/immutability policies only.
+FORBIDDEN_DEPENDENCIES: Multiple simultaneous owners, untracked resources, platform API types in domain contracts, and persisted-record retention/deletion.
+DEPENDENCY_DIRECTION: Each resource owner follows this contract; 04-platform implements OS mechanics and 16-application coordinates shutdown without taking resource ownership.
+UPSTREAM_DEPENDENCIES: Stable identifier; bounded work; shutdown signal; foundation single-owner/lifecycle rules.
+DOWNSTREAM_CONSUMERS: 04-platform resource lifecycle/cleanup registry, adapter owners, 16-application shutdown, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; actual resource and work ownership remains with the responsible runtime/platform domain.
+DATA_OWNERSHIP: 03-contracts owns generic resource lifecycle schema/invariants. 04-platform owns OS-resource mechanisms; component owners own acquired resources.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

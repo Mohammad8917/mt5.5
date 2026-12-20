@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the stable structured report for a failure observed at a runtime boundary.
-SCOPE: Failure identity, stage, category, severity, safe context, causal references, and recovery disposition.
-OUT_OF_SCOPE: Error taxonomy ownership, log transport, recovery execution, and sensitive-data redaction policy.
+PRIMARY_RESPONSIBILITY: Defines the stable structured schema for one failure observed at a public runtime or domain boundary.
+SCOPE: Failure identity, stage, category/severity, safe context, causal references, retryability reference, and recovery disposition reference.
+OUT_OF_SCOPE: Canonical error taxonomy, failure detection, recovery execution, logging transport, and redaction policy.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, domain error taxonomy, and explicitly referenced stable identifier or lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Platform-specific resource implementations, scheduler implementations, domain-private state, and persistence backends.
-DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public error/identifier contracts only.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and domain services using bounded work or resource lifecycle.
+ALLOWED_DEPENDENCIES: Domain error taxonomy, stable identifiers, trace context, operation result, and 14-safety redaction policy only.
+FORBIDDEN_DEPENDENCIES: Raw secrets/personal data, unbounded stack traces, vendor exceptions as public codes, and recovery implementation.
+DEPENDENCY_DIRECTION: Source components detect failures and map canonical errors; this contract structures reports; application/platform decide recovery under policy.
+UPSTREAM_DEPENDENCIES: Domain error taxonomy; stable identifier; trace context; operation result; 14-safety redaction policy.
+DOWNSTREAM_CONSUMERS: Operation result, 04-platform diagnostics, 16-application crash/support workflow, and 15-persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; actual resource and work ownership remains with the responsible runtime/platform domain.
+DATA_OWNERSHIP: 03-contracts owns failure-report schema. Source domains own failure facts; 14-safety owns redaction; platform owns transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
