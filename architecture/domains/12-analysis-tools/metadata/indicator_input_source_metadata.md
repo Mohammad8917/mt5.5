@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Indicator parameter schema, parameter validation, and indicator ca
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Indicator identity/metadata, exact parameter schema and configuration references, and approved provenance/source-reference contracts only.
+ALLOWED_DEPENDENCIES: Indicator identity/metadata, exact parameter schema and candidate-configuration references, and approved provenance/source-reference contracts only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
 DEPENDENCY_DIRECTION: Input-source provenance is attached to a concrete configuration value and consumed by validation/audit; it does not determine schema, validity, availability, or suitability.
-UPSTREAM_DEPENDENCIES: Indicator identity/metadata; parameter schema; accepted configuration reference; approved provenance/source-reference contract.
+UPSTREAM_DEPENDENCIES: Indicator identity/metadata; parameter schema; candidate configuration reference; approved provenance/source-reference contract.
 DOWNSTREAM_CONSUMERS: Parameter validation/audit, suitability evidence, and indicator attachment configuration consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
