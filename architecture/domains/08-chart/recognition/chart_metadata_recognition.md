@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines recognition rules for extracting chart metadata labels and visible chart configuration from chart imagery.
-SCOPE: Metadata label sources, extraction semantics, ambiguity handling, and recognition confidence for chart-level metadata.
-OUT_OF_SCOPE: Symbol/timeframe semantic observation, OCR engine configuration, and market-pattern recognition.
+PRIMARY_RESPONSIBILITY: Defines recognition rules for extracting chart-specific metadata labels and visible configuration attributes from chart imagery.
+SCOPE: Chart title/metadata label recognition, chart-type/configuration text, source region association, ambiguity, and recognition confidence.
+OUT_OF_SCOPE: Canonical chart identity assignment, symbol/timeframe semantic observation, OCR engine configuration, and market-pattern recognition.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, settings, viewport, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing style ownership, platform display adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart recognition/settings models consume visual/platform observations and publish normalized chart metadata to chart consumers.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, visual observation, and platform display contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot/state, viewport, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: 06-observation OCR/visual evidence, chart geometry/viewport, platform display contracts, and chart metadata model only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, direct terminal input, and modifying chart settings during recognition.
+DEPENDENCY_DIRECTION: Recognition emits raw chart metadata observations; identity/settings models interpret and normalize those observations without changing source evidence.
+UPSTREAM_DEPENDENCIES: 06-observation OCR and screenshot evidence; chart geometry and viewport; platform display capabilities.
+DOWNSTREAM_CONSUMERS: Chart identity evidence, chart settings models, chart snapshot, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart metadata/settings semantics; indicator and market data remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns chart metadata recognition criteria and extracted chart metadata facts. 06-observation owns raw OCR/frame evidence; identity/settings files own normalized semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

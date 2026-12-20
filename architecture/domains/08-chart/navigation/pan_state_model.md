@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the chart pan/navigation state representing horizontal or vertical viewport displacement.
-SCOPE: Pan offset/state, coordinate reference, generation validity, and displacement semantics.
-OUT_OF_SCOPE: Pan interaction workflow, viewport recenter policy, and chart geometry acquisition.
+PRIMARY_RESPONSIBILITY: Defines the chart pan state representing horizontal or vertical displacement of the visible viewport relative to its prior reference.
+SCOPE: Pan offset, displacement direction/magnitude, coordinate reference, viewport generation, and observed/unknown state.
+OUT_OF_SCOPE: Pan gesture/input workflow, recenter decision policy, zoom state, and viewport geometry detection.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, viewport, geometry, axis, and navigation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform input implementation, and navigation workflow sequencing.
-DEPENDENCY_DIRECTION: Chart state models are consumed by chart interaction and observation through public chart contracts; workflows do not own chart state.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, viewport, drawing anchor, and observation consumers.
+ALLOWED_DEPENDENCIES: Chart identity, viewport state/generation, geometry, coordinate mapping, and navigation observation contracts only.
+FORBIDDEN_DEPENDENCIES: Executing mouse/keyboard input, selecting market-analysis targets, drawing lifecycle ownership, and platform input internals.
+DEPENDENCY_DIRECTION: The model represents observed pan state; interaction workflows cause displacement and viewport models record the resulting visible range.
+UPSTREAM_DEPENDENCIES: Chart geometry and coordinate mapping; viewport state/generation; 06-observation evidence.
+DOWNSTREAM_CONSUMERS: Viewport state and visible time/price ranges, chart navigation workflows, 09-market-data extraction.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart navigation state semantics; user input execution remains interaction/platform-owned.
+DATA_OWNERSHIP: 08-chart owns pan-state representation and semantics. 05-interaction owns pan execution; 09-market-data owns extracted visible values.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

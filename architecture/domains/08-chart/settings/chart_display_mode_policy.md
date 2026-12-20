@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines supported chart display modes and the semantics of each visual representation mode.
-SCOPE: Display mode vocabulary, eligibility, visual interpretation constraints, and mode-state observation.
-OUT_OF_SCOPE: Chart layout/subwindow management, color/style configuration, and chart input workflow.
+SCOPE: Display-mode vocabulary, eligibility, rendering meaning, and observed mode state for supported chart types.
+OUT_OF_SCOPE: Chart subwindow/layout arrangement, color/theme settings, price-axis scale mode, and input workflow.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, settings, viewport, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing style ownership, platform display adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart recognition/settings models consume visual/platform observations and publish normalized chart metadata to chart consumers.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, visual observation, and platform display contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot/state, viewport, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: Chart identity, chart geometry, chart visual settings model, and platform-supported display capability metadata only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, indicator implementation, drawing style ownership, platform adapter internals, and direct UI input dispatch.
+DEPENDENCY_DIRECTION: Defines display semantics for chart state and presentation; platform reports supported modes and interaction changes the mode through approved workflows.
+UPSTREAM_DEPENDENCIES: Chart identity and geometry; visual settings model; platform display capability contract.
+DOWNSTREAM_CONSUMERS: Chart snapshot/state, presentation, market-data extraction, and chart display interaction workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart metadata/settings semantics; indicator and market data remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns chart display-mode vocabulary and validity policy. 04-platform owns native display capabilities; 17-presentation owns UI rendering.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

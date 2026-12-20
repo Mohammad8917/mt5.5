@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the chart zoom state representing the current horizontal scale/magnification level.
-SCOPE: Zoom level representation, observed zoom state, allowed range semantics, and generation linkage.
-OUT_OF_SCOPE: Zoom interaction workflow, price-axis scale mode, and viewport fit policy.
+SCOPE: Zoom level representation, observed zoom value/state, supported range semantics, and viewport/geometry generation linkage.
+OUT_OF_SCOPE: Zoom interaction workflow, price-axis scale mode, viewport fit policy, and coordinate transformation implementation.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, viewport, geometry, axis, and navigation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform input implementation, and navigation workflow sequencing.
-DEPENDENCY_DIRECTION: Chart state models are consumed by chart interaction and observation through public chart contracts; workflows do not own chart state.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, viewport, drawing anchor, and observation consumers.
+ALLOWED_DEPENDENCIES: Chart identity, chart geometry/scale, viewport generation, and navigation observation contracts only.
+FORBIDDEN_DEPENDENCIES: Executing zoom input, market interpretation, drawing ownership, and platform input adapter internals.
+DEPENDENCY_DIRECTION: The model records current zoom state; interaction changes it and viewport/axis models recompute their own dependent state.
+UPSTREAM_DEPENDENCIES: Chart geometry/scale; viewport generation; chart identity and 06-observation evidence.
+DOWNSTREAM_CONSUMERS: Time-axis density, visible time range, coordinate mapping, chart navigation workflows, and 09-market-data.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart navigation state semantics; user input execution remains interaction/platform-owned.
+DATA_OWNERSHIP: 08-chart owns zoom-state semantics. 05-interaction owns zoom input workflow; geometry/viewport owners own derived recalculations.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

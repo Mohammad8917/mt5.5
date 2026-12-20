@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the chart shift setting state that controls reserved right-side chart space relative to the latest bars.
-SCOPE: Shift mode/value, observed state, state transition, and relationship to chart viewport bounds.
-OUT_OF_SCOPE: Auto-scroll behavior, pan state, zoom state, and chart shift interaction sequence.
+PRIMARY_RESPONSIBILITY: Defines the observed chart shift setting state that controls reserved right-side chart space relative to the latest bars.
+SCOPE: Shift enabled/disabled value, observed state, value/range where applicable, and relationship to visible viewport bounds.
+OUT_OF_SCOPE: Auto-scroll behavior, pan displacement, zoom state, and chart-shift interaction sequence.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, viewport, geometry, axis, and navigation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform input implementation, and navigation workflow sequencing.
-DEPENDENCY_DIRECTION: Chart state models are consumed by chart interaction and observation through public chart contracts; workflows do not own chart state.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, viewport, drawing anchor, and observation consumers.
+ALLOWED_DEPENDENCIES: Chart identity, chart state, viewport geometry, and navigation setting observation contracts only.
+FORBIDDEN_DEPENDENCIES: Executing input, market interpretation, drawing ownership, and platform adapter internals.
+DEPENDENCY_DIRECTION: Chart shift is an independently observed navigation setting; interaction changes it and chart-state verification confirms the resulting state.
+UPSTREAM_DEPENDENCIES: Chart identity/state; viewport and geometry; 06-observation visual evidence where state is visually inferred.
+DOWNSTREAM_CONSUMERS: 05-interaction chart-shift workflow, viewport state, and chart-state verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart navigation state semantics; user input execution remains interaction/platform-owned.
+DATA_OWNERSHIP: 08-chart owns chart-shift state semantics. 05-interaction owns setting-change workflow; platform/observation owns input and evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
