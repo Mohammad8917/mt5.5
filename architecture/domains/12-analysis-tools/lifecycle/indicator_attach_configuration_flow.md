@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Indicator catalog taxonomy, parameter schema ownership, and indica
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Minimum-sufficient selection result, current eligible disposition, approved indicator identity/metadata, accepted parameter configuration, chart identity/state, safety authorization, interaction, and postcondition-evidence contracts only.
+ALLOWED_DEPENDENCIES: Minimum-sufficient selection result, current eligible disposition, approved indicator identity/metadata, accepted parameter configuration, chart identity/state, indicator instance state machine, safety authorization, interaction, and postcondition-evidence contracts only.
 FORBIDDEN_DEPENDENCIES: Indicator calculation implementation, market-analysis rules, order execution, and direct ownership of chart subwindow layout.
 DEPENDENCY_DIRECTION: Indicator lifecycle workflows consume catalog/configuration/chart/input contracts and publish instance state to application consumers.
-UPSTREAM_DEPENDENCIES: Minimum-sufficient selection result; current disposition/availability; approved indicator identity/metadata; accepted parameter configuration; chart state; safety authorization and interaction contracts.
+UPSTREAM_DEPENDENCIES: Minimum-sufficient selection result; current disposition/availability; approved indicator identity/metadata; accepted parameter configuration; chart state; indicator instance state machine; safety authorization and interaction contracts.
 DOWNSTREAM_CONSUMERS: Indicator instance state machine, application orchestration, chart-state and audit consumers. Selection is an upstream planning input, never a downstream consumer of this workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
