@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Individual architectural decisions, change implementation, reposit
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation change-control policy, authoritative-reference policy, and designated decision authority only.
+ALLOWED_DEPENDENCIES: Authoritative-reference policy and the designated decision authority established by approved governance only.
 FORBIDDEN_DEPENDENCIES: Approving decisions without evidence/authority, silently superseding decisions, and treating discussion notes as accepted ADRs.
 DEPENDENCY_DIRECTION: Decision owners create ADRs; governance authority reviews/approves; superseded decisions remain traceable and never silently disappear.
-UPSTREAM_DEPENDENCIES: Change-control policy; authoritative-reference requirements; designated architecture decision authority.
+UPSTREAM_DEPENDENCIES: Authoritative-reference requirements; designated architecture decision authority established by approved governance.
 DOWNSTREAM_CONSUMERS: All architecture-affecting changes, domain owners, reviewers, and repository governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -85,5 +85,75 @@ REFERENCES: TBD
 ARCHITECTURE_APPROVAL: PENDING
 CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
-REVIEWER: PENDING
--->
+REVIE
+# Architecture Decision Record Policy
+
+## 1. Purpose and authority boundary
+
+An architecture decision record (ADR) is the authoritative, versioned record of a decision that changes or constrains system architecture. This policy defines the ADR lifecycle and minimum decision evidence. It does not appoint an architecture authority or approve any individual decision.
+
+An ADR may be accepted only by an authority explicitly designated in an approved governance record applicable to the decision scope. The authority identity, scope, and approval evidence MUST be verifiable. If the applicable authority is absent, ambiguous, expired, or outside its scope, the ADR remains PENDING and MUST NOT be treated as accepted. Authors MUST NOT approve their own ADRs.
+
+## 2. When an ADR is required
+
+An ADR is required before adopting or changing any decision that materially affects:
+- domain ownership, bounded contexts, dependency direction, or module boundaries;
+- public contracts, schemas, identifiers, compatibility, or data migration;
+- safety, security, privacy, authorization, evidence integrity, or retention boundaries;
+- platform/runtime support, persistence guarantees, or recovery semantics;
+- irreversible or costly-to-reverse technology choices;
+- an accepted architectural trade-off with cross-domain consequences.
+
+Routine implementation choices that remain within an accepted architecture and do not alter public behavior, ownership, compatibility, or risk boundaries do not require a separate ADR.
+
+## 3. Required ADR content
+
+Each ADR MUST contain:
+- stable ADR identifier, title, status, creation date, and accountable decision owner;
+- exact problem statement, context, constraints, and affected baseline/repository identity;
+- affected domains, files/contracts, consumers, and ownership boundaries;
+- considered alternatives, including the status quo where relevant;
+- selected decision and explicit rationale;
+- positive, negative, operational, security, privacy, and compatibility consequences;
+- risks, assumptions, unresolved questions, and required mitigations;
+- authoritative evidence and references with provenance;
+- implementation/validation consequences and acceptance criteria;
+- designated approval authority reference, approval scope, decision timestamp, and approval evidence;
+- supersedes/superseded-by links and review triggers where applicable.
+
+Unsupported claims, missing evidence, and unresolved material assumptions MUST be stated explicitly rather than silently resolved.
+
+## 4. Lifecycle and status semantics
+
+The lifecycle is:
+1. DRAFT: incomplete working record; no authority.
+2. PROPOSED: required content is present and submitted for review.
+3. UNDER_REVIEW: evidence and impact are being assessed.
+4. ACCEPTED: the designated authority has approved the exact decision and scope with verifiable evidence.
+5. REJECTED: the designated authority has rejected the proposal.
+6. WITHDRAWN: the accountable owner has withdrawn it before acceptance.
+7. SUPERSEDED: a later accepted ADR explicitly replaces it.
+
+Only ACCEPTED ADRs are authoritative decisions. DRAFT, PROPOSED, UNDER_REVIEW, REJECTED, WITHDRAWN, and SUPERSEDED records MUST NOT be presented as current approval. Missing or unverifiable approval evidence keeps the ADR out of ACCEPTED.
+
+## 5. Approval and change control
+
+Approval MUST bind the ADR identifier/version, exact decision text, affected scope, repository/baseline where relevant, approving authority, and timestamp/evidence. A later material change to the decision requires a new ADR revision or superseding ADR and renewed approval.
+
+This policy consumes authoritative-reference requirements and the designated decision authority established by governance. Change proposals consume this ADR policy; this ADR policy does not depend on the change-control workflow.
+
+A commit, pull-request merge, reviewer comment, or implementation already present in a branch is not, by itself, ADR approval.
+
+## 6. Immutability, correction, and supersession
+
+An accepted ADR MUST NOT be silently rewritten. Corrections to clerical metadata MUST preserve an auditable history. A changed decision requires a new version or superseding ADR that identifies the prior record and explains the change. Rejected and superseded ADRs remain discoverable.
+
+## 7. Validation and failure behavior
+
+Before an ADR is accepted, reviewers MUST verify completeness, evidence provenance, affected ownership, dependency direction, compatibility impact, non-waivable safety constraints, and authority scope.
+
+Missing authority, conflicting evidence, unresolved ownership, circular dependency, or an unbounded risk leaves the ADR PENDING/BLOCKED. No implied approval, default approval, or self-approval is permitted.
+
+## 8. Required verification
+
+Verify that incomplete ADRs cannot be accepted; authority scope is checked; self-approval is rejected; accepted decisions are immutable; supersession preserves lineage; and branch/merge state cannot substitute for approval.
