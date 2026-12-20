@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Native chart object creation workflow, drawing state reconciliatio
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart coordinate, drawing identity/ownership, validity, style, reconciliation, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 08-chart chart identity/viewport, 09-market-data observations, 10-market-structure qualified references, and 13-drawing identity/anchor/style/validity contracts only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing lifecycle consumes chart/market structure references and publishes managed drawing proposals/state to interaction and presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, validity, and interaction contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, persistence, and presentation consumers.
+DEPENDENCY_DIRECTION: Consumes approved chart/structure references and emits an immutable creation proposal; 05-interaction consumes the proposal for authorized execution.
+UPSTREAM_DEPENDENCIES: 08-chart chart snapshot/viewport; 09-market-data observations; 10-market-structure qualified references; 13-drawing managed identity, anchors, style, and validity.
+DOWNSTREAM_CONSUMERS: 05-interaction creation workflow; 13-drawing reconciliation/postcondition verification; 15-persistence; 17-presentation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Creation Proposal Contract
+
+## 1. Responsibility
+
+This contract defines an immutable proposal to create one new application-managed chart drawing. It does not perform native chart mutation or authorize input.
+
+## 2. Required proposal fields
+
+A proposal MUST reference:
+- proposal ID and managed drawing logical ID;
+- exact terminal generation, chart identity, symbol, and timeframe;
+- registered drawing type and required anchor set;
+- semantic time/price anchors and source structure/observation references;
+- semantic style token and timeframe visibility policy;
+- ownership expectation and application namespace;
+- validity/expiry policy reference;
+- source evidence/provenance;
+- rulebook/analysis revision where the drawing represents a market-structure result;
+- proposal version and creation reason.
+
+## 3. Preconditions
+
+All anchors must be resolved and compatible with the target chart. The drawing type and style token must be registered. Source structure references must be qualified/accepted by their owning domain. The proposal must not claim ownership of an existing object or overwrite a possibly user-owned object.
+
+## 4. Proposal states
+
+Return one of PROPOSED, REJECTED, EXPIRED, SUPERSEDED, or INVALID. PROPOSED is an intent only; it is not permission to execute and does not prove that a chart object exists.
+
+## 5. Immutability and execution boundary
+
+Once issued, a proposal is immutable. Any change to target, drawing type, anchor, style, or source reference creates a new proposal revision. 05-interaction validates ownership/safety/authorization and performs UI execution; 13-drawing verifies the result through reconciliation/postcondition evidence.
+
+## 6. Failure behavior
+
+Missing anchors, unqualified structure references, stale chart generation, unknown drawing type/style, or ambiguous ownership prevents PROPOSED. No default geometry or style is invented.
+
+## 7. Dependency direction
+
+08/09/10 source references + 13 identity/anchor/style/validity → creation proposal → 05-interaction / 13 reconciliation
+
+13-drawing does not depend on interaction execution.
+
+## 8. Required verification
+
+Test valid proposal, missing/ambiguous anchor, stale chart generation, unsupported drawing type, unqualified source reference, proposal immutability, and no chart mutation from proposal creation.
+

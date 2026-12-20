@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Update-versus-replace decision policy, native object manipulation,
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, ownership evidence, validity, revision lineage, authorization, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, anchors, style, and 08-chart chart-state references only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and unverified ownership assumptions.
-DEPENDENCY_DIRECTION: Drawing lifecycle policy consumes ownership/validity/authorization contracts and publishes proposals to interaction workflows.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, ownership, validity, revision, and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, audit history, and presentation consumers.
+DEPENDENCY_DIRECTION: Consumes the current managed drawing revision and approved desired state to emit an immutable update proposal; 05-interaction consumes it for authorized execution.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, anchors/style; 08-chart current chart state.
+DOWNSTREAM_CONSUMERS: 05-interaction update workflow; 13-drawing reconciliation/postcondition verification; 15-persistence; 17-presentation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,46 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Update Proposal Contract
+
+## 1. Responsibility
+
+This contract defines an immutable proposal to update one existing application-managed drawing. It does not choose whether an update or replacement is appropriate and does not perform chart mutation.
+
+## 2. Required fields
+
+A proposal MUST reference:
+- proposal ID, stable managed drawing ID, and expected current revision ID;
+- exact terminal generation, chart identity, and observed native-object correlation reference;
+- current-state observation/reconciliation reference;
+- intended anchor/style/visibility/semantic-field changes;
+- immutable before-state and desired after-state references;
+- reason and source analysis/structure references;
+- validity and ownership evidence;
+- proposal version and provenance.
+
+## 3. Preconditions
+
+The target must be SYSTEM_MANAGED_VERIFIED and match the exact chart/terminal generation. The current revision must match the proposal's expected revision. The desired changes must pass drawing-type, anchor, style, visibility, and validity rules.
+
+USER_OWNED_VERIFIED, UNKNOWN, or CONFLICTED objects MUST NOT receive an update proposal. A stale or mismatched revision is rejected rather than overwritten.
+
+## 4. Output and immutability
+
+The proposal state is PROPOSED, REJECTED, EXPIRED, SUPERSEDED, or INVALID. The proposal is immutable; any changed field or target requires a new proposal. An update proposal does not imply execution or success.
+
+## 5. Failure behavior
+
+Missing ownership proof, stale current state, revision mismatch, unsupported style/anchor, or chart-generation mismatch blocks proposal creation.
+
+## 6. Dependency direction
+
+managed identity + ownership + current revision + desired drawing state → update proposal → 05-interaction / 13 reconciliation and postcondition evidence
+
+13-drawing does not depend on interaction execution.
+
+## 7. Required verification
+
+Test exact managed ownership, revision compare-and-swap, stale state, user/unknown object rejection, immutable proposal payload, and no mutation from proposal creation.
+

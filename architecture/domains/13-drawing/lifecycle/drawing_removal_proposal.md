@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Removal execution sequence, safe removal gate policy, and post-rem
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, ownership evidence, validity, revision lineage, authorization, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, cleanup eligibility, and 08-chart current chart-state references only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and unverified ownership assumptions.
-DEPENDENCY_DIRECTION: Drawing lifecycle policy consumes ownership/validity/authorization contracts and publishes proposals to interaction workflows.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, ownership, validity, revision, and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, audit history, and presentation consumers.
+DEPENDENCY_DIRECTION: Consumes a verified managed drawing identity and cleanup/removal eligibility to emit an immutable removal proposal; 05-interaction consumes it for guarded execution.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, cleanup eligibility; 08-chart current chart state.
+DOWNSTREAM_CONSUMERS: 13 safe-removal gate; 05-interaction removal workflow; 13 reconciliation/postcondition evidence; 15-persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,43 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Removal Proposal Contract
+
+## 1. Responsibility
+
+This contract defines an immutable proposal to remove one application-managed drawing. It does not authorize removal, perform native deletion, or decide ownership.
+
+## 2. Required fields
+
+A proposal MUST reference:
+- proposal ID, stable managed drawing ID, expected current revision, and observed native-object correlation;
+- exact chart identity and terminal generation;
+- current ownership-evidence record;
+- current validity/cleanup-eligibility verdict;
+- removal reason and triggering evidence;
+- dependent drawing/grouping references where applicable;
+- source provenance and proposal version.
+
+## 3. Preconditions
+
+The target must be SYSTEM_MANAGED_VERIFIED, current, uniquely correlated, and eligible for removal under the 13-drawing lifecycle policy. USER_OWNED_VERIFIED, UNKNOWN, or CONFLICTED objects are never eligible.
+
+A proposal is not permission. The separate safe-system-removal gate and 14-safety authorization must pass before 05-interaction can dispatch removal.
+
+## 4. Output and immutability
+
+The proposal state is PROPOSED, REJECTED, EXPIRED, SUPERSEDED, or INVALID. It is immutable and bound to the exact drawing revision and chart generation.
+
+## 5. Failure behavior
+
+Ownership ambiguity, stale chart state, revision mismatch, active dependency conflict, or missing cleanup reason blocks proposal creation. No fallback to name similarity or visual proximity is allowed.
+
+## 6. Dependency direction
+
+managed identity + verified ownership + validity/cleanup eligibility → removal proposal → safe-removal gate → 05-interaction → reconciliation/postcondition evidence
+
+## 7. Required verification
+
+Test system-owned eligible removal, user-owned/unknown rejection, stale revision, duplicate native correlation, dependent-object conflict, and no deletion from proposal creation.
+

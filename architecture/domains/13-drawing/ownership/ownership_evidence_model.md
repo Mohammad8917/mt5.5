@@ -13,7 +13,7 @@ SUBDOMAIN: ownership
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing identity generation, safe removal authorization, and chart
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier/provenance contracts, 06-observation captured visual evidence, 07-terminal verified terminal generation, 08-chart chart snapshot/geometry, and 13-drawing managed identifier records only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
+DEPENDENCY_DIRECTION: Evaluates captured visual evidence against managed drawing lineage to produce an ownership classification consumed by safety and lifecycle gates.
+UPSTREAM_DEPENDENCIES: 06-observation visual evidence/provenance; 07-terminal verified terminal generation; 08-chart chart snapshot/geometry; 13-drawing managed identifier/revision lineage; 03-contracts stable identifier.
 DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, presentation, persistence, and validation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

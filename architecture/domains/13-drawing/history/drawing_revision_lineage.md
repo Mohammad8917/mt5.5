@@ -13,7 +13,7 @@ SUBDOMAIN: history
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Individual audit event schema, persistence storage implementation,
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity/coordinate, drawing identity, ownership, reconciliation, and evidence contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier/provenance contracts and 13-drawing managed drawing identity only.
 FORBIDDEN_DEPENDENCIES: Market-structure detection, order execution, platform input injection internals, and persistence backend implementation.
-DEPENDENCY_DIRECTION: Drawing models consume chart coordinates and market-structure references and publish managed drawing metadata through public contracts.
-UPSTREAM_DEPENDENCIES: Approved chart coordinate, drawing identity, ownership, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, visibility, and presentation consumers.
+DEPENDENCY_DIRECTION: Defines immutable lineage between managed drawing identities/revisions; proposals and lifecycle policies consume this history.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier/provenance; 13-drawing managed drawing identity.
+DOWNSTREAM_CONSUMERS: 13-drawing update/replacement/removal/reconciliation/validity policies; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,52 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Revision Lineage Contract
+
+## 1. Responsibility
+
+This contract defines immutable history and parent/successor relationships for managed drawing revisions. It does not decide whether a change is an update or replacement and does not store records.
+
+## 2. Revision model
+
+Each accepted drawing state has:
+- stable managed drawing ID;
+- unique immutable revision ID;
+- exactly one predecessor revision for an in-place update, except the initial revision;
+- change kind: CREATE, UPDATE, REPLACE_SUCCESSOR, INVALIDATE, REVALIDATE, or SUPERSEDE;
+- source proposal ID and verified postcondition/reconciliation evidence;
+- chart identity/generation and creation/update provenance.
+
+Accepted revisions for one managed drawing ID form one linear parent chain. Competing proposals may be prepared from the same expected revision, but only one may commit; the other becomes STALE/CONFLICTED after compare-and-swap failure.
+
+## 3. Replacement lineage
+
+A replacement that creates a distinct logical/native drawing receives a new managed drawing ID and references the predecessor drawing ID through an explicit replaces/supersedes relation. The old identity and history are never reused or overwritten.
+
+## 4. Invariants
+
+- Revision IDs are immutable and never recycled.
+- No cycles are allowed in predecessor/successor or replacement links.
+- A revision cannot become current without verified postcondition evidence.
+- A failed or UNKNOWN operation does not create an accepted revision.
+- Historical revisions remain queryable after removal/supersession.
+
+## 5. Inputs and outputs
+
+Inputs are a managed drawing ID, expected current revision, accepted proposal, and verified postcondition/reconciliation evidence.
+
+Output is an immutable lineage record and the new revision reference.
+
+## 6. Failure behavior
+
+Missing predecessor, duplicate revision, stale expected revision, lineage cycle, or missing verification evidence rejects the transition. No last-write-wins behavior is permitted.
+
+## 7. Dependency direction
+
+managed identity + accepted proposal + verified postcondition → revision lineage → update/replacement/reconciliation/history consumers
+
+## 8. Required verification
+
+Test linear updates, concurrent proposal conflict, replacement successor, invalidation/revalidation lineage, cycle rejection, and no revision commit from unknown postcondition.
+

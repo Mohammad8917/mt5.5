@@ -13,7 +13,7 @@ SUBDOMAIN: identity
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing geometry, chart-native object IDs, and ownership evidence 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Stable identifier contract and approved chart coordinate, drawing identity/ownership, validity, style, reconciliation, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier contract only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing lifecycle consumes chart/market structure references and publishes managed drawing proposals/state to interaction and presentation consumers.
-UPSTREAM_DEPENDENCIES: 03-contracts stable identifier contract; approved chart, drawing identity, ownership, validity, and interaction contracts.
+DEPENDENCY_DIRECTION: Defines the stable logical identity used by all 13-drawing records; it does not depend on chart state, proposals, reconciliation, or interaction.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier contract.
 DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, persistence, and presentation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

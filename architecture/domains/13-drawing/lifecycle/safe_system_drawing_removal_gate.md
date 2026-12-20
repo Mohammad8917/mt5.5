@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Invalidity detection, removal proposal creation, native chart obje
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, ownership evidence, validity, revision lineage, authorization, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/ownership/validity/revision/removal proposal contracts and 14-safety authorization/user-owned/unknown-object protection policies only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and unverified ownership assumptions.
-DEPENDENCY_DIRECTION: Drawing lifecycle policy consumes ownership/validity/authorization contracts and publishes proposals to interaction workflows.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, ownership, validity, revision, and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, audit history, and presentation consumers.
+DEPENDENCY_DIRECTION: Evaluates whether one exact managed drawing removal proposal is eligible for execution; it does not create proposals or execute deletion.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, removal proposal; 14-safety user-owned/unknown-object protection and authorization scope.
+DOWNSTREAM_CONSUMERS: 05-interaction removal workflow; 13-drawing reconciliation/postcondition evidence; 15-persistence audit.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Safe System-Drawing Removal Gate
+
+## 1. Responsibility
+
+This gate determines whether one exact removal proposal for a system-managed drawing may proceed to the interaction layer. It does not discover invalid drawings, create proposals, issue safety grants, or perform deletion.
+
+## 2. Mandatory predicates
+
+All predicates MUST pass:
+- removal proposal is current and immutable;
+- managed drawing identity and expected revision match the observed chart state;
+- ownership evidence is SYSTEM_MANAGED_VERIFIED for the exact object and chart generation;
+- object is not USER_OWNED_VERIFIED, UNKNOWN, or CONFLICTED;
+- validity/cleanup policy declares removal eligible;
+- no unresolved dependent-object or revision-lineage conflict exists;
+- 14-safety user-owned/unknown-object protection policies are satisfied;
+- exact action authorization and required human confirmation, if the action class requires it, are valid and bound to this proposal/target;
+- current target window/chart generation is verified.
+
+## 3. Gate outcomes
+
+Return exactly one:
+- PASS: all removal predicates are positively established.
+- DENY: a mandatory predicate failed or policy prohibits removal.
+- UNKNOWN: required ownership, target, state, or authorization evidence cannot be established.
+
+Only PASS may be handed to 05-interaction. UNKNOWN is non-permissive.
+
+## 4. Revalidation
+
+Ownership, revision, chart generation, and authorization must be revalidated immediately before dispatch. Any change invalidates the gate result and requires a new evaluation. PASS is not reusable for a different object or revision.
+
+## 5. Failure behavior
+
+No missing/ambiguous evidence may be treated as PASS. The gate MUST fail closed on user-owned, unknown, conflicted, stale, or mismatched objects.
+
+## 6. Dependency direction
+
+removal proposal + ownership/validity/revision evidence + 14-safety policy/grant → safe-removal gate → 05-interaction removal workflow
+
+This gate does not depend on interaction execution.
+
+## 7. Required verification
+
+Test all-pass, user-owned, unknown, conflicted, stale revision, chart-generation mismatch, expired grant, changed target, and no dispatch from DENY/UNKNOWN.
+

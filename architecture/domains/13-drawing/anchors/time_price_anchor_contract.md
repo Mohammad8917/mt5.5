@@ -13,7 +13,7 @@ SUBDOMAIN: anchors
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Chart coordinate transformation ownership, drawing geometry calcul
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity/coordinate, drawing identity, ownership, reconciliation, and evidence contracts only.
+ALLOWED_DEPENDENCIES: 08-chart chart identity/coordinate mapping, 09-market-data normalized time/price observations, 10-market-structure reference IDs, and 13-drawing managed identity only.
 FORBIDDEN_DEPENDENCIES: Market-structure detection, order execution, platform input injection internals, and persistence backend implementation.
-DEPENDENCY_DIRECTION: Drawing models consume chart coordinates and market-structure references and publish managed drawing metadata through public contracts.
-UPSTREAM_DEPENDENCIES: Approved chart coordinate, drawing identity, ownership, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, visibility, and presentation consumers.
+DEPENDENCY_DIRECTION: Defines semantic time/price anchors consumed by drawing proposals; pixel mapping is performed later by 08-chart at interaction time.
+UPSTREAM_DEPENDENCIES: 08-chart time-price coordinate mapping; 09-market-data resolved time/observed price; 10-market-structure qualified reference IDs; 13-drawing managed identity.
+DOWNSTREAM_CONSUMERS: Drawing creation/update proposals, validity/revalidation, reconciliation, and 05-interaction coordinate dispatch.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Time/Price Anchor Contract
+
+## 1. Responsibility
+
+This contract defines semantic time/price anchors for a managed drawing. It does not own screen pixels, chart coordinate transforms, or market-structure detection.
+
+## 2. Anchor representation
+
+Each anchor MUST bind:
+- anchor identity and role within the drawing type;
+- exact chart identity and terminal/chart generation;
+- symbol and timeframe context;
+- resolved chart-time instant with explicit timezone-resolution provenance;
+- exact canonical decimal price value with precision reference;
+- source observation or qualified market-structure reference;
+- anchor validity and provenance state.
+
+Time values and prices remain semantic values. Pixel coordinates are transient interaction inputs and MUST NOT replace semantic anchors in the managed drawing record.
+
+## 3. Mapping boundary
+
+08-chart owns transformation between semantic time/price and current screen coordinates. Mapping requires the exact chart snapshot, geometry generation, viewport generation, and coordinate-space declaration. A stale mapping cannot be used for input dispatch.
+
+## 4. Drawing-type cardinality
+
+Each drawing type declares its required anchor roles and cardinality in its approved drawing-type catalog. This contract does not infer a drawing's required anchors from its rendered appearance. Missing, duplicate, or incompatible anchors make the proposal invalid/ambiguous.
+
+## 5. Failure behavior
+
+Unresolved time, price precision, symbol/timeframe mismatch, stale chart generation, or missing provenance prevents a valid anchor. The system MUST NOT estimate anchors from pixels alone or round values silently.
+
+## 6. Dependency direction
+
+09 observed time/price + 10 qualified structure reference + 08 chart identity/mapping + 13 managed ID → semantic anchors → drawing proposals → 08 current pixel mapping at interaction time
+
+This contract does not depend on interaction execution.
+
+## 7. Required verification
+
+Test exact decimal preservation, timezone resolution, chart-generation mismatch, missing anchors, drawing-type cardinality, stale pixel mapping, and semantic/pixel separation.
+

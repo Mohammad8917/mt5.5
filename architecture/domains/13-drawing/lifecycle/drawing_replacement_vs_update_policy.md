@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Concrete update/removal proposal schemas, reconciliation algorithm
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, ownership evidence, validity, revision lineage, authorization, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity state, revision lineage, anchors/style/type contracts, and 08-chart current chart state only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and unverified ownership assumptions.
-DEPENDENCY_DIRECTION: Drawing lifecycle policy consumes ownership/validity/authorization contracts and publishes proposals to interaction workflows.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, ownership, validity, revision, and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, audit history, and presentation consumers.
+DEPENDENCY_DIRECTION: Chooses update versus replacement semantics from verified current drawing state and desired state; proposal and interaction layers consume the decision.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity/ownership/validity/revision/anchor/style; 08-chart current chart state.
+DOWNSTREAM_CONSUMERS: 13-drawing update/replacement/removal proposals and revision lineage; 05-interaction execution; 15-persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Update-versus-Replacement Policy
+
+## 1. Responsibility
+
+This policy decides whether a desired drawing change is an in-place update of the same managed drawing or a replacement with a new managed identity. It does not create the proposal or mutate the chart.
+
+## 2. Preconditions
+
+The current drawing must be SYSTEM_MANAGED_VERIFIED, uniquely correlated, current, and bound to the exact chart/terminal generation. UNKNOWN, CONFLICTED, or USER_OWNED_VERIFIED objects cannot be updated or replaced by the system.
+
+## 3. In-place update
+
+Choose UPDATE only when:
+- the drawing type and native-object semantics remain compatible;
+- the logical object identity can be preserved and uniquely verified;
+- the desired change can be applied without losing required anchors/properties;
+- current revision and ownership evidence are valid;
+- the 08-chart mapping supports the required new anchors.
+
+The update creates a new revision under the same managed drawing ID.
+
+## 4. Replacement
+
+Choose REPLACE only when the drawing type/native-object semantics change or the existing object cannot be safely transformed in place, and the old object is positively system-managed.
+
+Replacement creates a new managed drawing ID linked to the old one. The new object must be created and postcondition-verified before the old object is proposed for removal. If new creation fails or is UNKNOWN, the old object remains untouched.
+
+## 5. Prohibited behavior
+
+- No replacement to bypass unknown ownership.
+- No delete-and-recreate shortcut for an ordinary update.
+- No removal of the old object before the replacement is verified.
+- No silent change to identity, anchors, or style.
+- No replacement decision based only on visual similarity or object title.
+
+## 6. Output
+
+The policy returns UPDATE, REPLACE, or BLOCKED with the exact current/desired drawing references, reason, ownership/validity evidence, and rulebook/policy version.
+
+## 7. Dependency direction
+
+verified current state + desired state + ownership/validity/revision → update-vs-replace decision → proposal/lifecycle workflows
+
+The policy does not depend on interaction execution or authorization implementation.
+
+## 8. Required verification
+
+Test compatible in-place update, incompatible type replacement, unverified ownership block, create-before-remove ordering, failed replacement preservation, and revision lineage.
+

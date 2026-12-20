@@ -13,7 +13,7 @@ SUBDOMAIN: verification
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Interaction sequencing, screen capture adapter, and drawing state 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, validity, timeframe grouping/visibility, chart state, interaction postcondition, and evidence contracts only.
+ALLOWED_DEPENDENCIES: 06-observation captured visual evidence, 08-chart chart-state verification, and 13-drawing proposal/identity/anchor/style/ownership/reconciliation contracts only.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing validity/verification/visibility models are consumed by drawing lifecycle, reconciliation, and presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, chart state, timeframe, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Drawing monitoring, lifecycle, reconciliation, and chart presentation consumers.
+DEPENDENCY_DIRECTION: Evaluates whether one drawing operation's expected object state is proven by fresh chart evidence; 05-interaction consumes the resulting evidence.
+UPSTREAM_DEPENDENCIES: 06-observation capture/evidence; 08-chart chart-state verification; 13-drawing managed identity, proposal, anchors, style, ownership, and reconciliation.
+DOWNSTREAM_CONSUMERS: 05-interaction common postcondition workflow; 13-drawing reconciliation/lifecycle; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Postcondition Evidence Contract
+
+## 1. Responsibility
+
+This contract defines drawing-specific evidence required to prove a create, update, or removal operation's expected chart-object postcondition. It does not dispatch input or acquire screenshots.
+
+## 2. Required evidence
+
+A verification record MUST bind:
+- exact action/proposal ID and operation type;
+- managed drawing logical ID and expected revision;
+- exact chart identity and terminal/chart generation;
+- pre-action and post-action chart snapshots;
+- 06-observation frame/evidence references and freshness/integrity results;
+- ownership evidence and native-object correlation where applicable;
+- expected drawing type, anchor roles/values, style token, visibility, and relevant attributes;
+- observed post-action values and comparison method/version.
+
+## 3. Operation-specific postconditions
+
+- CREATE: exactly one matching system-managed object is observed with the proposed identity, drawing type, anchors, style, and target chart.
+- UPDATE: the same managed logical identity is observed at the expected new revision/attributes; no unrelated object changed.
+- REMOVE: the exact previously verified system-managed object is absent from a complete, fresh relevant chart scope, and no user/unknown object was affected.
+
+A dispatch result alone cannot satisfy any postcondition.
+
+## 4. Verdicts
+
+Return VERIFIED, NOT_VERIFIED, or UNKNOWN. UNKNOWN is mandatory when evidence is stale, cropped, ambiguous, duplicated, mismatched, or unable to prove ownership/identity.
+
+## 5. Failure behavior
+
+Missing capture, incomplete viewport, object correlation ambiguity, wrong chart generation, or uncertain ownership prevents VERIFIED. The workflow MUST reconcile current state before retrying a possibly state-changing operation.
+
+## 6. Dependency direction
+
+proposal + 06 visual evidence + 08 chart-state verification + 13 ownership/anchor/style expectations → drawing postcondition evidence → 05-interaction common postcondition / reconciliation
+
+This contract does not depend on 05 interaction workflow implementation.
+
+## 7. Required verification
+
+Test create/update/remove success, partial/unknown dispatch, cropped viewport, duplicate object, wrong generation, unknown ownership, and no success inference from input dispatch.
+

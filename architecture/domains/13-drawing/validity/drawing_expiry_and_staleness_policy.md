@@ -13,7 +13,7 @@ SUBDOMAIN: validity
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Structural invalidation triggers, revalidation procedure, and safe
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style, palette, chart geometry, and market-structure evidence contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/validity state model, 04-platform monotonic clock, 09-market-data freshness, and 10-market-structure timeframe/source context only.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct chart mutation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing validity policies consume chart/market evidence and publish validity state to lifecycle, reconciliation, and visibility consumers.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, chart/market structure evidence, and validity-state contracts.
-DOWNSTREAM_CONSUMERS: Drawing monitoring, refresh, cleanup, reconciliation, and visibility consumers.
+DEPENDENCY_DIRECTION: Evaluates explicit age/context expiry and staleness conditions and emits a validity trigger; it does not define state vocabulary or perform cleanup.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity/validity state model; 04-platform monotonic clock; 09-market-data freshness; 10-market-structure timeframe/source context.
+DOWNSTREAM_CONSUMERS: 13-drawing lifecycle/cleanup/revalidation workflows; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Expiry and Staleness Policy
+
+## 1. Responsibility
+
+This policy determines whether a managed drawing is stale or expired because of elapsed age or a declared context/freshness condition. Structural invalidation triggers are owned by the separate invalidation-trigger policy.
+
+## 2. Required inputs
+
+Inputs are managed drawing ID/revision, creation/last-validation evidence timestamps, 04-platform monotonic elapsed-age evidence within the same runtime, 09-market-data freshness verdicts where the drawing depends on market observations, timeframe/source context, and an approved expiry profile.
+
+## 3. Staleness versus expiry
+
+- STALE means the drawing's evidence is too old or its source freshness/context cannot currently satisfy the declared use profile. Revalidation may restore current use if the source remains valid.
+- EXPIRED means an explicit expiry condition or maximum validity period defined by the drawing type/policy has been reached. Expiry is terminal for that revision.
+- UNKNOWN means age, clock relation, source freshness, or policy cannot be established.
+
+A stale capture or clock-domain mismatch MUST NOT be converted into EXPIRED. A structural break/invalidation is not an age-based expiry.
+
+## 4. Threshold ownership
+
+Maximum age, timeframe-relative age, and expiry conditions MUST be explicit versioned policy parameters per drawing type/use. This file defines no universal time limit. Missing or unapproved thresholds yield UNKNOWN; no default duration is invented.
+
+## 5. Clock rules
+
+Elapsed age uses the 04-platform monotonic clock within the same runtime/clock domain. Persisted monotonic readings MUST NOT be compared across restart or machines. Cross-runtime age evaluation requires trusted wall-clock timestamps with explicit source/trust status; if trust is unknown, the result is UNKNOWN.
+
+## 6. Outputs and failure behavior
+
+Output is STALE, EXPIRED, or UNKNOWN with drawing/revision ID, policy version, measured age where valid, source freshness references, and reason codes. STALE alone does not authorize removal. EXPIRED becomes cleanup-eligible only through the separate cleanup policy and ownership/removal gates.
+
+## 7. Dependency direction
+
+drawing identity + approved age profile + 04 monotonic age + 09 freshness → expiry/staleness trigger → 13 lifecycle/cleanup consumers
+
+This policy does not depend on cleanup execution or interaction workflows.
+
+## 8. Required verification
+
+Test fresh/stale/expired/unknown, missing profile, monotonic clock-domain mismatch, process restart, market-data freshness UNKNOWN, and no cleanup from STALE alone.
+

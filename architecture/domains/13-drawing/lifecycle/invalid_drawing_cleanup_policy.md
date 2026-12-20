@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Ownership determination, safe removal authorization gate, and low-
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, ownership evidence, validity, revision lineage, authorization, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity/invalidation/expiry verdicts, revision lineage, and 08-chart current chart state only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and unverified ownership assumptions.
-DEPENDENCY_DIRECTION: Drawing lifecycle policy consumes ownership/validity/authorization contracts and publishes proposals to interaction workflows.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, ownership, validity, revision, and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, audit history, and presentation consumers.
+DEPENDENCY_DIRECTION: Identifies eligible system-managed drawings for cleanup and emits cleanup/removal proposals; safe-removal and interaction gates remain separate.
+UPSTREAM_DEPENDENCIES: 13-drawing ownership evidence, validity/invalidation/expiry state, revision lineage, managed identity; 08-chart current chart state.
+DOWNSTREAM_CONSUMERS: 13-drawing removal proposal and safe-removal gate; 05-interaction; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Invalid Drawing Cleanup Policy
+
+## 1. Responsibility
+
+This policy identifies when an application-managed drawing is eligible to be proposed for cleanup because its source reference is invalid, expired, superseded, or no longer permitted for current use. It does not decide ownership, authorize deletion, or perform removal.
+
+## 2. Required inputs
+
+Inputs are managed drawing identity/revision, ownership evidence, validity/invalidation/expiry verdicts, source structure references, chart identity/generation, revision lineage, and cleanup policy version.
+
+## 3. Cleanup eligibility
+
+A cleanup candidate may be proposed only when:
+- ownership is SYSTEM_MANAGED_VERIFIED for the exact object and chart generation;
+- the current validity state is INVALIDATED, EXPIRED, or SUPERSEDED under an explicit policy;
+- the triggering evidence and source reference are retained;
+- no unresolved replacement, dependency, or revision conflict exists;
+- current chart state is sufficiently fresh to identify the exact object.
+
+STALE alone does not imply immediate removal. It may require revalidation first. UNKNOWN/CONFLICTED ownership, missing current chart evidence, or ambiguous identity blocks cleanup.
+
+## 4. Output
+
+Output is an immutable cleanup-eligibility verdict and, when eligible, a removal-proposal reference. The policy never calls the interaction layer and never deletes objects.
+
+## 5. Safety separation
+
+The safe-system-removal gate and 14-safety authorization remain mandatory after a cleanup proposal is created. Cleanup eligibility is not permission.
+
+## 6. Failure behavior
+
+Missing ownership proof, stale/ambiguous chart state, unresolved source invalidation, or dependent-object conflict returns BLOCKED/UNKNOWN. No user-owned or unknown object is included in cleanup.
+
+## 7. Dependency direction
+
+ownership + validity/invalidation/expiry + revision lineage + current chart evidence → cleanup eligibility → removal proposal → safe-removal gate → 05-interaction
+
+This policy does not depend on authorization or interaction execution.
+
+## 8. Required verification
+
+Test invalidated/expired/superseded candidates, stale-only deferral, user/unknown ownership block, unresolved dependency block, and no direct deletion.
+

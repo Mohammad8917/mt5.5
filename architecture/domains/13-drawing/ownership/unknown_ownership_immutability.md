@@ -13,7 +13,7 @@ SUBDOMAIN: ownership
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Ownership evidence acquisition, duplicate detection, and cleanup p
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing ownership-evidence outcomes and managed drawing identity; 14-safety unknown-object protection invariant only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, presentation, persistence, and validation consumers.
+DEPENDENCY_DIRECTION: Defines 13-drawing lifecycle handling for UNKNOWN/CONFLICTED ownership; 14-safety remains the normative owner of the non-mutation invariant.
+UPSTREAM_DEPENDENCIES: 13-drawing ownership-evidence model and managed drawing identity; 14-safety unknown-object protection policy.
+DOWNSTREAM_CONSUMERS: 13-drawing update/removal/cleanup/reconciliation workflows; 05-interaction; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Unknown Ownership Immutability Enforcement
+
+## 1. Responsibility
+
+This contract defines how 13-drawing represents and enforces the lifecycle treatment of objects whose ownership is UNKNOWN or CONFLICTED. 14-safety owns the normative prohibition on modifying/removing such objects; this file defines drawing-domain enforcement.
+
+## 2. Required inputs
+
+Inputs are an ownership-evidence record, observed object identity/reference, chart identity/generation, and the 14-safety unknown-object protection invariant.
+
+## 3. Enforcement rules
+
+- UNKNOWN and CONFLICTED objects are immutable to all managed drawing update/removal/cleanup workflows.
+- They MUST NOT be adopted into the managed registry, renamed, restyled, moved, grouped, or deleted by the system.
+- Duplicate detection may report a possible duplicate but MUST NOT merge, remove, or rewrite an object with unresolved ownership.
+- Reclassification requires new positive evidence and a new immutable ownership-evidence record.
+- A prior SYSTEM_MANAGED_VERIFIED result does not survive a chart-generation mismatch or contradictory current observation without revalidation.
+
+## 4. State handling
+
+The drawing lifecycle records PROTECTED_UNKNOWN or PROTECTED_CONFLICTED as enforcement states linked to the original ownership outcome. These are not new ownership claims and do not transfer ownership to the system.
+
+## 5. Outputs and failure behavior
+
+Output is an immutable protection decision: MUTATION_BLOCKED, REVALIDATION_REQUIRED, or NOT_APPLICABLE. Missing ownership evidence, evaluator failure, or unknown chart generation defaults to MUTATION_BLOCKED.
+
+## 6. Dependency direction
+
+ownership evidence + 14-safety protection invariant → 13-drawing immutability enforcement → all drawing mutation/cleanup workflows
+
+This file does not depend on interaction execution or deletion mechanics.
+
+## 7. Required verification
+
+Test UNKNOWN/CONFLICTED object update/delete/cleanup rejection, duplicate-object ambiguity, stale chart generation, reclassification only with new evidence, and no silent ownership adoption.
+
