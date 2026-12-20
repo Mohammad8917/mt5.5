@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Elliott Wave Annotation Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native Elliott Wave drawing/annotation tools only. It does not define Elliott Wave theory, wave-count methodology, wave validation, forecasting, or trade decisions.
+
+## 2. Membership and identity
+
+Membership requires authoritative evidence that a native tool is specifically intended for Elliott Wave annotation. The name alone is not proof. Each member resolves to one canonical drawing-tool identity and one primary family assignment.
+
+## 3. Required member metadata
+
+Record canonical identity, graphical-object type, annotation/label capability references, anchor model and count as evidenced, configurable sequence/label properties, supported operations, provenance, and metadata version. The metadata describes what the UI tool can represent, not whether an annotation is analytically correct.
+
+## 4. Invariants and failure behavior
+
+Tool support never establishes a valid wave count. No market interpretation or wave-count rule may be embedded in this catalog. Unknown annotation behavior remains unknown; ambiguous identity blocks publication.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + capability vocabulary → Elliott Wave tool metadata → availability / suitability / 13-drawing consumers`
+
+This family does not depend on wave-analysis results, application forecasts, or runtime drawing records.
+
+## 6. Verification
+
+Verify source-backed identity, annotation properties, anchor model, taxonomy resolution, no market-theory logic, and unique family assignment.
