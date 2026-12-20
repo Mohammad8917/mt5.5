@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Canonical symbol identity, broker symbol availability, market data
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal verified target/symbol availability, 08-chart chart/symbol state, 09-market-data canonical symbol identity, 05 target/focus/keyboard-allowlist/authorization/expiry/timing/postcondition contracts, 04-platform input adapter, and 14-safety authorization only.
+ALLOWED_DEPENDENCIES: 07-terminal verified target binding, 06-observation visible UI evidence, 08-chart chart/symbol state, 09-market-data canonical symbol identity, 05 target/focus/keyboard-allowlist/authorization/expiry/timing/postcondition contracts, 04-platform input adapter, and 14-safety authorization only.
 FORBIDDEN_DEPENDENCIES: Inventing unavailable symbols, changing broker/account state, external market feeds, order execution, and direct terminal APIs.
 DEPENDENCY_DIRECTION: Interaction performs only the requested UI symbol switch; terminal owns selected symbol state and observation verifies the visible result.
-UPSTREAM_DEPENDENCIES: 07-terminal verified target and available-symbol evidence; 08-chart current chart/symbol state; 09-market-data canonical symbol identity; 05 target/focus/keyboard allowlist/authorization/expiry/timing/postcondition; 04-platform input adapter; 14-safety authorization.
+UPSTREAM_DEPENDENCIES: 07-terminal verified target binding; 06-observation visible UI evidence; 08-chart current chart/symbol state; 09-market-data canonical symbol identity; 05 target/focus/keyboard allowlist/authorization/expiry/timing/postcondition; 04-platform input adapter; 14-safety authorization.
 DOWNSTREAM_CONSUMERS: 08-chart symbol/timeframe observation, 09-market-data observation context, and 16-application analysis workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

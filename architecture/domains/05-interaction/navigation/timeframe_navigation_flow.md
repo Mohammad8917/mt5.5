@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Supported timeframe catalogue ownership, timeframe role assignment
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal verified target/timeframe capability, 08-chart chart/timeframe state, 09-market-data timeframe identity, 05 target/focus/keyboard-allowlist/authorization/expiry/timing/postcondition contracts, 04-platform input adapter, and 14-safety authorization only.
+ALLOWED_DEPENDENCIES: 07-terminal verified target binding, 06-observation visible UI evidence, 08-chart chart/timeframe state, 09-market-data timeframe identity, 05 target/focus/keyboard-allowlist/authorization/expiry/timing/postcondition contracts, 04-platform input adapter, and 14-safety authorization only.
 FORBIDDEN_DEPENDENCIES: Inventing unsupported intervals, altering symbol selection, market interpretation, order execution, and direct terminal APIs.
 DEPENDENCY_DIRECTION: Interaction performs the requested timeframe UI switch; chart/terminal state owners publish the resulting selection and market-data observes its time context.
-UPSTREAM_DEPENDENCIES: 07-terminal verified target and supported timeframe evidence; 08-chart current chart/timeframe state; 09-market-data timeframe identity; 05 target/focus/keyboard allowlist/authorization/expiry/timing/postcondition; 04-platform input adapter; 14-safety authorization.
+UPSTREAM_DEPENDENCIES: 07-terminal verified target binding; 06-observation visible UI evidence; 08-chart current chart/timeframe state; 09-market-data timeframe identity; 05 target/focus/keyboard allowlist/authorization/expiry/timing/postcondition; 04-platform input adapter; 14-safety authorization.
 DOWNSTREAM_CONSUMERS: 08-chart timeframe/viewport state, 09-market-data time context, and 16-application multi-timeframe workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
