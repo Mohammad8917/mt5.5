@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level orchestration of one bounded terminal-observation cycle and its evidence handoff.
+SCOPE: Observation cycle initiation, readiness check, invocation order of capture and extraction capabilities, freshness/completeness checks using returned verdicts, and delivery of observation references to consumers.
+OUT_OF_SCOPE: Capture scheduling internals, screenshot/OCR implementation, chart geometry extraction, market interpretation, persistence storage mechanics, and terminal input actions.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 07-terminal read-only observation contracts, 06-observation capture/extraction contracts, evidence/provenance contracts, and application lifecycle/readiness interfaces only.
+FORBIDDEN_DEPENDENCIES: Direct screen/window APIs, direct OCR, external market-data injection, treating stale/incomplete frames as current, and any order or prohibited terminal action.
+DEPENDENCY_DIRECTION: Application sequences observation services through public contracts; 06-observation owns evidence and extraction semantics; 07-terminal owns terminal state access.
+UPSTREAM_DEPENDENCIES: 07-terminal read-only observation interfaces; 06-observation capture, freshness, OCR, and evidence contracts; 03-contracts observation/evidence references.
+DOWNSTREAM_CONSUMERS: Observe-terminal use case, chart-analysis workflow, and evidence persistence handoff.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns observation-cycle sequencing and handoff. 06-observation owns observation quality/provenance; 07-terminal owns terminal read-only state access; persistence owns durable storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

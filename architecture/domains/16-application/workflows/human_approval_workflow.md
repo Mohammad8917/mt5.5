@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines application coordination for a human approval request before a protected application operation may proceed.
+SCOPE: Approval request creation from a scoped proposal, presentation handoff, waiting/cancellation/expiry coordination, binding the response to the original request, and recording the resulting workflow outcome.
+OUT_OF_SCOPE: Normative confirmation invariant, UI widgets/input capture, authorization policy decision, audit-record persistence, and terminal action execution.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 14-safety confirmation/authorization policies, 05-interaction human-confirmation interface, canonical proposal/action identity contracts, and application workflow lifecycle contracts only.
+FORBIDDEN_DEPENDENCIES: Treating timeout or missing response as approval, changing the approved action after confirmation, accepting stale approval, bypassing 14-safety gates, and dispatching terminal actions directly.
+DEPENDENCY_DIRECTION: Application coordinates the approval lifecycle; 05-interaction obtains the human response; 14-safety defines validity and scope; terminal dispatch remains separately guarded.
+UPSTREAM_DEPENDENCIES: 14-safety human-confirmation and authorization invariants; 05-interaction confirmation flow; 03-contracts action/proposal identity; application lifecycle.
+DOWNSTREAM_CONSUMERS: Protected use cases awaiting approval and guarded terminal action adapters after all independent gates pass.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns approval workflow orchestration and request/response correlation. 14-safety owns approval validity policy; 05-interaction owns user interaction; persistence owns audit storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

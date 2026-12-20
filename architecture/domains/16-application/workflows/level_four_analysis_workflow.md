@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level sequence and coordination of the approved multi-domain Level-4 chart-analysis workflow.
+SCOPE: Analysis request lifecycle, ordered invocation of observation, chart context, market-structure, analysis-tool suitability, and intelligence reporting capabilities, provenance propagation, partial-result handling, and final report handoff.
+OUT_OF_SCOPE: Market-structure rule definitions, indicator selection algorithms, analysis scoring, report schema/content ownership, trading recommendations, and drawing execution.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 06-observation, 08-chart, 10-market-structure, 11-intelligence, and 12-analysis-tools public contracts; canonical analysis/evidence contracts; 14-safety product boundaries only.
+FORBIDDEN_DEPENDENCIES: Implementing analysis algorithms, fabricating missing observations, bypassing uncertainty/quality gates, issuing buy/sell instructions, order execution, and direct chart mutation.
+DEPENDENCY_DIRECTION: Application sequences independently owned analysis capabilities and passes their typed results/provenance; each domain retains exclusive ownership of its algorithm and output semantics.
+UPSTREAM_DEPENDENCIES: Observation/chart snapshot contracts; 10-market-structure analysis outputs; 12-analysis-tools suitability outputs; 11-intelligence analysis/report contracts; 14-safety restrictions.
+DOWNSTREAM_CONSUMERS: Analyze-chart use case, report presentation, and separately gated drawing-proposal use case.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns Level-4 workflow sequencing, correlation, and partial-result orchestration. Analysis rules/results and report semantics remain owned by 10-market-structure, 12-analysis-tools, and 11-intelligence respectively.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

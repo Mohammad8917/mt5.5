@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application use case for requesting, validating, and handing off a proposed managed-chart drawing operation.
+SCOPE: Accepting a drawing proposal request, checking application-level preconditions and authorization status, invoking the drawing domain's public proposal port, and returning the proposal outcome.
+OUT_OF_SCOPE: Drawing geometry/anchors, duplicate detection, ownership verification, drawing validity/reconciliation, chart mutation, and final drawing lifecycle decisions.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Drawing proposal and chart-object identity contracts, chart snapshot/anchor contracts, 13-drawing public proposal port, 14-safety authorization/ownership invariants, and application use-case contracts only.
+FORBIDDEN_DEPENDENCIES: Direct chart-object mutation, generating market-structure conclusions, treating unknown ownership as system-owned, bypassing human confirmation, and implementing drawing lifecycle rules.
+DEPENDENCY_DIRECTION: Application coordinates proposal creation through 13-drawing; 13-drawing validates and owns drawing semantics; terminal mutation is separately gated and is not authorized by proposal creation.
+UPSTREAM_DEPENDENCIES: 03-contracts drawing proposal and chart identity contracts; 13-drawing proposal/ownership interfaces; 14-safety human-confirmation and unknown-object protection.
+DOWNSTREAM_CONSUMERS: Human approval workflow and 13-drawing proposal evaluation; no direct terminal drawing action.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns proposal-request orchestration and handoff. 13-drawing owns proposal semantics and drawing lifecycle; 14-safety owns authorization constraints; terminal adapters own any approved mutation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

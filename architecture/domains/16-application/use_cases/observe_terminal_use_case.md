@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application use case that coordinates a bounded request to observe the current MetaTrader terminal state.
+SCOPE: Observation request validation, readiness preconditions, selection of approved observation capabilities, invocation of terminal/observation public ports, and return of timestamped observation references.
+OUT_OF_SCOPE: Window discovery implementation, screenshot capture, OCR, chart parsing, market interpretation, terminal input actions, and observation persistence internals.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 07-terminal read-only state contracts, 06-observation capture/OCR interfaces, visual observation/evidence contracts, application readiness state, and 14-safety privacy constraints only.
+FORBIDDEN_DEPENDENCIES: Order or other prohibited state-changing actions, direct OS/window APIs, direct screen capture/OCR implementation, injecting external market data, and inferring facts not present in observation results.
+DEPENDENCY_DIRECTION: Application coordinates only approved read-only observation ports; terminal and observation domains own acquisition and evidence semantics.
+UPSTREAM_DEPENDENCIES: 07-terminal read-only observation contracts; 06-observation capture and visual evidence contracts; 14-safety observation/privacy boundaries; application runtime readiness.
+DOWNSTREAM_CONSUMERS: Observation workflow, analyze-chart use case, and evidence-aware application consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns observation request orchestration and correlation. 07-terminal owns terminal state access; 06-observation owns captured/derived visual observations and provenance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
