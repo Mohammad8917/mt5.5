@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines recognition and classification rules for multi-bar or multi-swing chart formations across a visible price structure.
-SCOPE: Formation geometry, constituent swing relationships, pattern boundaries, and completion/invalidity criteria.
-OUT_OF_SCOPE: Single-candle formations, trend/channel candidate validation, and trade execution decisions.
+SCOPE: Formation geometry, constituent swing relationships, pattern boundaries, completion criteria, invalidation criteria, and candidate classification.
+OUT_OF_SCOPE: Single- or few-candle patterns, single trendline/channel validation, and trading strategy selection.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level models, and market-structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, and chart UI implementation.
-DEPENDENCY_DIRECTION: Pattern rules consume normalized visible market observations and publish candidate classifications to structure/intelligence consumers.
-UPSTREAM_DEPENDENCIES: Approved visible candle/price observations and qualified reference-level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, confirmed swing classifications, qualified level references, and market-structure rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, indicator calculation/attachment, hidden order-flow inference, order execution, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes visible price structure and confirmed swings to classify chart formations; individual candle-pattern recognition and trendline validation remain separate.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision; swing detection/confirmation/classification; qualified level references; rulebook version.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, 11-intelligence alternatives/confluence/confidence, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible structural candidate semantics; raw candle/price observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns multi-bar/multi-swing chart pattern definitions and classification. Candle facts and confirmed swing source records remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

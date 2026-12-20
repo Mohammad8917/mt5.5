@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines classification of confirmed swing points into major and minor structural significance.
-SCOPE: Major/minor classification criteria, context window, structural relevance, and evidence thresholds.
-OUT_OF_SCOPE: Swing candidate detection, swing confirmation, and trend-state classification.
+SCOPE: Major/minor classification criteria, context window, structural relevance, hierarchy constraints, and evidence thresholds.
+OUT_OF_SCOPE: Swing candidate detection, swing confirmation, trend-state classification, and market forecasting.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, and versioned market-structure rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible market observations and publish validated swing/trend structures to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/level evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Confirmed swing records, timeframe/analysis context, subsequent structural break evidence where applicable, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: Generating swing candidates, confirming unconfirmed pivots, changing raw observations, external market feeds, and order execution.
+DEPENDENCY_DIRECTION: Consumes confirmed swing points and classifies their structural significance; detection and confirmation remain independent prior stages.
+UPSTREAM_DEPENDENCIES: Swing candidate detection and confirmation; 09-market-data normalized price/timeframe observations; rulebook version.
+DOWNSTREAM_CONSUMERS: BOS/CHoCH rules, trend classification/transition, dealing-range selection, and support/resistance detection.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns swing/trend/channel classification semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns major/minor swing significance classification. Candidate generation and confirmation are separate structure-owned responsibilities; raw observations remain 09-market-data owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how a valid dealing range is selected from qualified visible swing boundaries.
-SCOPE: Range anchor eligibility, boundary selection, timeframe scope, range validity, and ambiguity handling.
-OUT_OF_SCOPE: Premium/discount calculation, swing detection implementation, and trading strategy selection.
+PRIMARY_RESPONSIBILITY: Defines how a valid dealing range is selected from qualified visible swing boundaries for a specified analysis context.
+SCOPE: Range anchor eligibility, high/low boundary selection, timeframe and analysis-cycle scope, range validity, and ambiguity handling.
+OUT_OF_SCOPE: Swing detection, premium/discount calculation, liquidity assessment, and trading strategy selection.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, swing/level classifications, and market-structure rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish versioned structural classifications to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and qualified swing/range evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Confirmed swing and major/minor classifications, analysis timeframe context, normalized price/precision contracts, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, arbitrary range anchors, order execution, position sizing, and chart drawing implementation.
+DEPENDENCY_DIRECTION: Consumes qualified swing boundaries and selects one defensible range; derived premium/discount regions are calculated by a separate rule.
+UPSTREAM_DEPENDENCIES: 09-market-data visible candle/price and precision; swing detection/confirmation/major-minor classification; timeframe role context; rulebook version.
+DOWNSTREAM_CONSUMERS: Premium/discount calculation, visible liquidity references, 11-intelligence timeframe analysis, and drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns dealing-range and rulebook semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns dealing-range selection criteria and selected range semantics. Swing facts and source prices remain owned by their producing contracts/domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

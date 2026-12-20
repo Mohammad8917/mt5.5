@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines version identity, compatibility, approval, and migration rules for the market-structure rulebook.
-SCOPE: Rulebook version identifiers, change classes, compatibility, supersession, and reproducibility of historical classifications.
-OUT_OF_SCOPE: Individual market-structure rule definitions, software release versioning, and analysis report versioning.
+SCOPE: Rulebook version identifiers, change classification, compatibility, approval requirements, supersession, and reproducibility of historical classifications.
+OUT_OF_SCOPE: Individual market-structure rules, application software release versioning, and intelligence analysis/report versioning.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, swing/level classifications, and market-structure rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish versioned structural classifications to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and qualified swing/range evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 01-foundation ADR/change-control policy, canonical rulebook identity/version contracts, and validation evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Changing rule definitions without version increment/approval, rewriting historical classification provenance, and controlling unrelated application/package versions.
+DEPENDENCY_DIRECTION: All market-structure rules declare and emit the applicable rulebook version; this policy governs their shared version identity without owning rule content.
+UPSTREAM_DEPENDENCIES: 01-foundation architecture/change governance; 03-contracts version identity/compatibility contracts; 18-validation rulebook conformance evidence.
+DOWNSTREAM_CONSUMERS: All 10-market-structure rule files, 11-intelligence analysis-cycle reproducibility, persistence, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns dealing-range and rulebook semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns market-structure rulebook versioning and compatibility policy. Individual rule files own their criteria; foundation owns general ADR governance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines calculation and classification of premium and discount regions relative to an already selected dealing range.
-SCOPE: Range midpoint, premium/discount boundaries, normalization, precision, and invalid-range handling.
-OUT_OF_SCOPE: Dealing-range selection, liquidity analysis, and entry/position-sizing recommendations.
+PRIMARY_RESPONSIBILITY: Defines calculation and classification of premium and discount regions relative to an already selected valid dealing range.
+SCOPE: Range midpoint, premium/discount boundary calculation, price normalization/precision, region membership, and invalid-range handling.
+OUT_OF_SCOPE: Dealing-range selection, liquidity analysis, entry/position sizing recommendations, and drawing implementation.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, swing/level classifications, and market-structure rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish versioned structural classifications to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and qualified swing/range evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Selected dealing-range contract, 09-market-data price precision, and market-structure rulebook version only.
+FORBIDDEN_DEPENDENCIES: Selecting or changing range anchors, external market data, order execution, and UI/chart-object mutation.
+DEPENDENCY_DIRECTION: Consumes an immutable selected dealing range and derives normalized regions; it does not select or revise the range itself.
+UPSTREAM_DEPENDENCIES: Dealing-range selection output; 09-market-data price precision; rulebook version.
+DOWNSTREAM_CONSUMERS: 11-intelligence descriptive state and multi-timeframe analysis; Level Four report; optional drawing proposal through application.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns dealing-range and rulebook semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns premium/discount calculation semantics and derived region outputs. The dealing-range selector owns range identity and boundaries; 09-market-data owns price precision.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
