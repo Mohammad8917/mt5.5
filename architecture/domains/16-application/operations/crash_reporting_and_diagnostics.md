@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level response workflow for converting an observed application crash into a bounded, correlated crash report.
+SCOPE: Crash-report trigger handling, incident identity assignment, diagnostic reference association, report completeness checks, and handoff to authorized support processes.
+OUT_OF_SCOPE: Crash detection/process supervision, durable crash artifact storage, diagnostic bundle assembly, redaction/export authorization, and root-cause analysis.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Runtime crash event and diagnostic/evidence reference contracts, application correlation contracts, 14-safety redaction/export authorization, and 15-persistence crash-artifact repository ports only.
+FORBIDDEN_DEPENDENCIES: Detecting process termination, storing crash artifacts directly, bypassing redaction/authorization, collecting unbounded raw data, and deciding automatic restart.
+DEPENDENCY_DIRECTION: Platform/runtime reports crash facts; application coordinates a report from references; persistence stores artifacts and safety policy governs disclosure.
+UPSTREAM_DEPENDENCIES: 04-platform/runtime crash events; 03-contracts diagnostic/evidence references; 14-safety privacy/export policies; 15-persistence crash artifact repository.
+DOWNSTREAM_CONSUMERS: Diagnostic bundle assembly, diagnostic/support workflow, and operator-facing incident reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns crash-report coordination and report-level correlation only. Crash detection belongs to platform/runtime; durable artifacts to persistence; disclosure policy to safety.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

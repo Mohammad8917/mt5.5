@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-domain rules for emitting structured log events at orchestration boundaries.
+SCOPE: Application log event categories, required correlation fields, severity mapping, event context limits, and rules for logging application lifecycle/use-case outcomes.
+OUT_OF_SCOPE: Global diagnostic schema ownership, privacy/redaction policy, storage/rotation, exporter configuration, and trace/metric semantics.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Canonical diagnostic/log event contracts, correlation context contracts, platform logging interface, and 14-safety redaction policy only.
+FORBIDDEN_DEPENDENCIES: Defining global log schema, bypassing redaction, writing directly to log files, including secrets or raw sensitive payloads, and owning domain event semantics.
+DEPENDENCY_DIRECTION: Application emits structured events through the platform logging abstraction and applies 14-safety constraints; platform owns sinks and persistence owns durable storage where configured.
+UPSTREAM_DEPENDENCIES: 03-contracts diagnostic/log event and correlation contracts; 04-platform logging interface; 14-safety redaction/privacy rules.
+DOWNSTREAM_CONSUMERS: Platform logging adapters, diagnostic collection/correlation, and authorized operational support workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns application-specific logging semantics and required orchestration context. 14-safety owns redaction policy; 04-platform owns log transport/sinks; source domains own their events.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

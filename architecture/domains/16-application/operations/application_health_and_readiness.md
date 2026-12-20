@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level health and readiness evaluation that reports whether the composed application can safely accept its supported workloads.
+SCOPE: Aggregation of component health signals, readiness prerequisites, dependency availability interpretation, health state transitions, and health verdict reporting.
+OUT_OF_SCOPE: Component-specific health probes, terminal readiness detection, safety authorization decisions, process supervision, and UI presentation.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Platform health/readiness interfaces, domain component health contracts, application lifecycle state, and safety gate verdict contracts only.
+FORBIDDEN_DEPENDENCIES: Implementing component probes, overriding safety denials, equating liveness with readiness, direct terminal inspection, and persistence backend access.
+DEPENDENCY_DIRECTION: Components publish health facts; application aggregates them without redefining component-specific health semantics or safety policy.
+UPSTREAM_DEPENDENCIES: 04-platform health interfaces; domain health/readiness contracts; 07-terminal readiness contract; 14-safety fail-closed gate; application runtime lifecycle.
+DOWNSTREAM_CONSUMERS: Operational status reporting, startup/release readiness orchestration, and presentation health views.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns aggregate application health/readiness state and composition-level verdict. Component health facts remain with component owners; safety authorization remains 14-safety owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

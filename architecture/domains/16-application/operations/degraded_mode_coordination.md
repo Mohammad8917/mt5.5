@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines application-level coordination of explicitly approved reduced-capability operation when one or more non-critical dependencies or capabilities are unavailable.
+SCOPE: Degraded-mode eligibility aggregation, capability suppression decisions within approved policy, user-visible operational state facts, recovery-trigger coordination, and exit criteria.
+OUT_OF_SCOPE: Safety policy, component fault detection, capability implementation, retry algorithms, terminal control, and presentation rendering.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Component health/failure contracts, capability lifecycle contracts, application readiness state, 14-safety invariants, and runtime recovery interfaces only.
+FORBIDDEN_DEPENDENCIES: Overriding fail-closed safety gates, enabling prohibited actions, inventing fallback data, mutating domain-private state, and uncontrolled retries.
+DEPENDENCY_DIRECTION: Application coordinates only predefined degraded modes; source components own failure facts, safety owns non-negotiable constraints, and domain owners define safe capability behavior.
+UPSTREAM_DEPENDENCIES: Component health/failure contracts; capability lifecycle states; 14-safety fail-closed and prohibited-action policies; platform/runtime lifecycle interfaces.
+DOWNSTREAM_CONSUMERS: Application health/readiness reporting, recovery orchestration, and presentation status consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns cross-capability degraded-mode coordination and aggregate mode state. Domain owners define capability-safe behavior; 14-safety constraints cannot be relaxed.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

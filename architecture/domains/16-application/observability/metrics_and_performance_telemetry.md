@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level metric catalogue and measurement semantics for use-case execution and orchestration performance.
+SCOPE: Application-owned metric names, units, dimensions, sampling boundaries, aggregation meaning, latency and resource measurement points, and metric interpretation constraints.
+OUT_OF_SCOPE: Low-level platform instrumentation/exporter implementation, domain-specific business metric ownership, structured logging, trace topology, and alert delivery.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application use-case/orchestration contracts, platform metrics interface, canonical metric/telemetry contracts, and performance requirement baselines only.
+FORBIDDEN_DEPENDENCIES: Defining domain business KPIs, embedding exporter/vendor APIs, logging raw sensitive values, and controlling runtime scheduling or application flow.
+DEPENDENCY_DIRECTION: Application defines metrics only for application-owned orchestration behavior; domain owners define business metrics and platform owns collection/export mechanics.
+UPSTREAM_DEPENDENCIES: 03-contracts telemetry/metric conventions; 04-platform metrics interfaces; 16-application use-case contracts; approved performance requirements.
+DOWNSTREAM_CONSUMERS: Operational status reporting, dashboards/presentation adapters, and platform telemetry exporters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns application orchestration metric definitions and semantic units. Domain-specific business metrics remain with their domains; platform owns metric collection/export mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
