@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: 13-drawing owns the identity meaning, generation, uniqueness scope, and lifecycle of managed drawing identifiers; 03-contracts owns the canonical interoperable identifier representation and guarantees; chart identity and market facts remain owned by their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
