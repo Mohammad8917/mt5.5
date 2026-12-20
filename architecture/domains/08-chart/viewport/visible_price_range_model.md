@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the model for the currently visible minimum and maximum chart prices represented in the viewport.
-SCOPE: Visible price lower/upper bounds, scale reference, precision, source evidence, and validity semantics.
-OUT_OF_SCOPE: Visible time range, raw price-axis observation extraction, and price-scale adjustment policy.
+SCOPE: Visible lower/upper price bounds, price-axis/scale reference, precision linkage, source geometry generation, and range validity/uncertainty.
+OUT_OF_SCOPE: Raw price-axis observation extraction, price precision resolution, inferred market levels, and price-scale adjustment policy.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, navigation, and viewport contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and terminal identity internals.
-DEPENDENCY_DIRECTION: Chart state/viewport models compose chart-owned submodels and publish verified state through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, and navigation contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing anchors, and analysis consumers.
+ALLOWED_DEPENDENCIES: Viewport state, chart geometry/price-axis/scale, time-price coordinate mapping, and 09-market-data observed price/precision contracts only.
+FORBIDDEN_DEPENDENCIES: Market support/resistance interpretation, external market feeds, direct terminal input, and persistence implementation.
+DEPENDENCY_DIRECTION: The model describes the visible chart price interval; 09-market-data extracts numeric values from that interval and 10-market-structure interprets them.
+UPSTREAM_DEPENDENCIES: Viewport state; chart geometry and price scale; time-price coordinate mapping; 09-market-data observed price/precision contracts.
+DOWNSTREAM_CONSUMERS: 09-market-data visible price-axis observation and completeness checks; 10-market-structure; 13-drawing anchors; chart fit policy.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart aggregate/viewport state semantics; market data and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns visible price-range bounds and viewport linkage. 09-market-data owns observed numeric prices and precision; 10-market-structure owns inferred levels.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

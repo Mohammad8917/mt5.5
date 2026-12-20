@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the canonical chart viewport state model describing the currently visible chart region.
-SCOPE: Visible viewport bounds, axis references, generation linkage, and viewport completeness/validity.
-OUT_OF_SCOPE: Price/time range submodels, viewport adjustment policy, and coordinate transformation implementation.
+SCOPE: Visible viewport bounds, axis references, generation linkage, geometry association, and viewport completeness/validity state.
+OUT_OF_SCOPE: Price/time range submodels, viewport adjustment policy, navigation input execution, and coordinate transformation implementation.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, navigation, and viewport contracts only.
+ALLOWED_DEPENDENCIES: Chart geometry, axis/scale, navigation state, viewport generation, and visible price/time range models only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and terminal identity internals.
-DEPENDENCY_DIRECTION: Chart state/viewport models compose chart-owned submodels and publish verified state through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, and navigation contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing anchors, and analysis consumers.
+DEPENDENCY_DIRECTION: Viewport state composes chart-owned visible-region facts; price/time range models define axis-specific bounds and navigation workflows cause state transitions.
+UPSTREAM_DEPENDENCIES: Chart geometry and axis/scale; navigation state; viewport generation; visible price/time range models.
+DOWNSTREAM_CONSUMERS: Chart state/snapshot, coordinate mapping, 09-market-data extraction, 13-drawing anchors, and viewport adjustment workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart aggregate/viewport state semantics; market data and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns canonical viewport state and visible-region composition. Axis-specific bounds are owned by price/time range models; market values remain 09-market-data owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

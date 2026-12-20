@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the model for the currently visible minimum and maximum chart times represented in the viewport.
-SCOPE: Visible time lower/upper bounds, time-axis reference, precision/granularity, source evidence, and validity semantics.
-OUT_OF_SCOPE: Visible price range, raw time-axis observation extraction, market session interpretation, and viewport navigation input sequence.
+SCOPE: Visible lower/upper time bounds, time-axis reference, timeframe/granularity, source geometry generation, and range validity/uncertainty.
+OUT_OF_SCOPE: Raw time-axis label extraction, timestamp/timezone resolution, market-session interpretation, and navigation input sequencing.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart viewport, time-axis, coordinate, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Chart viewport models consume chart/observation contracts and publish visible-range state to chart consumers.
-UPSTREAM_DEPENDENCIES: Approved chart viewport and time-axis observation contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data extraction, drawing anchors, and analysis consumers.
+ALLOWED_DEPENDENCIES: Viewport state, chart geometry/time-axis/scale, time-price coordinate mapping, and 09-market-data time-axis/timeframe contracts only.
+FORBIDDEN_DEPENDENCIES: Market-session inference, external market feeds, system clock substitution, platform input implementation, and persistence backend internals.
+DEPENDENCY_DIRECTION: The model describes the visible chart time interval; 09-market-data resolves visible labels to timestamps and market-structure analyzes the resulting observations.
+UPSTREAM_DEPENDENCIES: Viewport state; chart geometry/time-axis; time-price coordinate mapping; 09-market-data time-axis and timeframe contracts.
+DOWNSTREAM_CONSUMERS: 09-market-data visible time-axis observation and completeness checks; 10-market-structure timeframe analysis; 13-drawing time anchors.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns visible viewport time-range semantics; underlying market timestamps remain market-data owned.
+DATA_OWNERSHIP: 08-chart owns visible time-range bounds and viewport linkage. 09-market-data owns timestamp interpretation and market observations; 04-platform owns locale/time primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
