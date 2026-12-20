@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Defining individual quality criteria, running CI jobs, release rea
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 01-foundation quality policy, 18-validation architecture/contract/acceptance/evidence verdicts, 14-safety policy/contract versions as conformance subjects, and an approved exception-governance contract only.
+ALLOWED_DEPENDENCIES: 01-foundation quality policy including exception governance, 18-validation architecture/contract/acceptance/evidence verdicts, and 14-safety policy/contract versions as conformance subjects only.
 FORBIDDEN_DEPENDENCIES: Treating missing or stale results as passing, bypassing failed mandatory gates, modifying source code, and granting deployment/release permission.
 DEPENDENCY_DIRECTION: Individual validators own their criteria and evidence; quality gate enforcement aggregates authoritative results and blocks progression when required evidence is absent or failing.
-UPSTREAM_DEPENDENCIES: 01-foundation quality policy; 18-validation architecture/contract/acceptance/evidence verdicts including conformance results for 14-safety invariants; approved exception-governance contract.
+UPSTREAM_DEPENDENCIES: 01-foundation quality policy including exception governance; 18-validation architecture/contract/acceptance/evidence verdicts including conformance results for 14-safety invariants.
 DOWNSTREAM_CONSUMERS: 16-application release readiness workflow, architecture governance, and engineering promotion controls.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -107,7 +107,7 @@ Inputs are the approved 01-foundation quality policy/version, required gate regi
 - Exceptions must be scoped, time-bounded, reasoned, approved by the authorized owner, and recorded. Exceptions cannot waive prohibited actions, human-confirmation invariants, privacy constraints, integrity requirements, or other non-waivable safety rules.
 - A gate result cannot be reused after a relevant source/contract/baseline change.
 
-Until an approved exception-governance contract is available, no exception may satisfy or waive a mandatory gate; any proposed exception is BLOCKED.
+An exception is valid only when its complete record and approval satisfy the 01-foundation quality-gate exception policy. An incomplete, expired, or out-of-scope exception remains BLOCKED.
 
 ## 4. Aggregate outcomes
 
