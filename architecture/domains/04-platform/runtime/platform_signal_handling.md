@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Application shutdown sequencing, terminal recovery policy, process
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Windows process/session signal adapter, platform runtime lifecycle, event envelope, and application shutdown request contracts only.
+ALLOWED_DEPENDENCIES: Windows process/session signal adapter, platform runtime lifecycle, and 03-contracts event/shutdown signal contracts only.
 FORBIDDEN_DEPENDENCIES: Executing complex business logic in signal handlers, direct resource cleanup inside OS callbacks, order execution, and application workflow ownership.
 DEPENDENCY_DIRECTION: OS adapters translate native signals into platform events; application coordinates shutdown and components perform their own bounded cleanup.
 UPSTREAM_DEPENDENCIES: Windows process/session capabilities; platform runtime lifecycle; 03-contracts event/shutdown request contracts.
