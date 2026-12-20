@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the policy for withholding a market conclusion when evidence is insufficient, contradictory, stale, or outside the system's supported scope.
-SCOPE: No-conclusion conditions, mandatory abstention outcomes, and constraints against forced interpretation.
-OUT_OF_SCOPE: Abstention reason taxonomy, market structure detection rules, and user-facing report layout.
+SCOPE: Mandatory no-conclusion conditions, decision precedence, handling of unresolved/unknown inputs, abstention outcome requirements, and prohibition on forced interpretation.
+OUT_OF_SCOPE: Reason identifier taxonomy, source-data freshness calculation, market-structure detection, and user-facing report layout.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, market-structure classifications, evidence/provenance, and analysis contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes market-data and market-structure facts and publishes qualified analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation, structure, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, reporting, and persistence consumers through public contracts.
+ALLOWED_DEPENDENCIES: Abstention reason taxonomy, approved observation quality/freshness verdicts, market-structure classifications, evidence/provenance contracts, and analysis-cycle context only.
+FORBIDDEN_DEPENDENCIES: Creating missing market facts, weakening source-quality failures, converting unknown evidence into positive confirmation, order execution, and trade recommendations.
+DEPENDENCY_DIRECTION: The policy consumes source-owned quality and structure facts and decides whether intelligence may form a conclusion; it emits a reason-coded abstention when criteria are not met.
+UPSTREAM_DEPENDENCIES: Abstention reason taxonomy; 06-observation and 09-market-data quality/freshness contracts; 10-market-structure classifications; evidence provenance.
+DOWNSTREAM_CONSUMERS: Confidence assessment, multi-timeframe synthesis, Level Four report generation, and application workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/abstention/context semantics; raw observations and structural facts remain owned by source domains.
+DATA_OWNERSHIP: 11-intelligence owns the no-conclusion decision policy and abstention verdict. Source domains own input quality/facts; this file does not own the reason taxonomy or acquisition mechanisms.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines how plausible competing interpretations of the same visible market evidence are represented without prematurely selecting one.
-SCOPE: Alternative hypothesis identity, supporting/opposing evidence references, plausibility state, and unresolved alternatives.
-OUT_OF_SCOPE: Market structure detection, confidence calibration, and trading recommendation.
+SCOPE: Alternative hypothesis identity, interpretation statement, supporting/opposing/missing evidence references, plausibility status, and unresolved alternatives.
+OUT_OF_SCOPE: Market structure detection, hypothesis-generation algorithms, confidence calibration, and trading recommendation.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, market-structure classifications, evidence/provenance, and analysis contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes market-data and market-structure facts and publishes qualified analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation, structure, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, reporting, and persistence consumers through public contracts.
+ALLOWED_DEPENDENCIES: Descriptive market-state output, market-structure classifications, evidence polarity/provenance contracts, analysis-cycle context, and timeframe analysis contracts only.
+FORBIDDEN_DEPENDENCIES: External market data, inventing evidence, collapsing unresolved alternatives into certainty, order execution, and presentation implementation.
+DEPENDENCY_DIRECTION: The model consumes independently owned observations and classifications and represents competing interpretations for later synthesis; it does not alter source facts or select a trade.
+UPSTREAM_DEPENDENCIES: 06-observation and 09-market-data observation contracts; 10-market-structure classification outputs; supporting/opposing/missing evidence model; analysis-cycle context.
+DOWNSTREAM_CONSUMERS: Evidence confluence, confidence assessment, multi-timeframe synthesis, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/abstention/context semantics; raw observations and structural facts remain owned by source domains.
+DATA_OWNERSHIP: 11-intelligence owns alternative-interpretation records and their evidence linkage. Raw observations and structural classifications remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

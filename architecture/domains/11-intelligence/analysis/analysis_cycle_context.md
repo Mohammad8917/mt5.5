@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the context identity and lifecycle metadata for one bounded market-analysis cycle.
-SCOPE: Analysis cycle identity, input snapshot references, rulebook versions, timeframe scope, and cycle status.
-OUT_OF_SCOPE: Analysis algorithm orchestration, final report formatting, and persistence implementation.
+PRIMARY_RESPONSIBILITY: Defines the identity and immutable input-context metadata for one bounded market-analysis cycle.
+SCOPE: Analysis cycle identifier, input observation/snapshot references, selected symbol and timeframe set, rulebook/model version references, start context, and cycle lineage.
+OUT_OF_SCOPE: Analysis execution scheduling, market-state interpretation, cycle result scoring, and persistence implementation.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, market-structure classifications, evidence/provenance, and analysis contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes market-data and market-structure facts and publishes qualified analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation, structure, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, reporting, and persistence consumers through public contracts.
+ALLOWED_DEPENDENCIES: Canonical analysis-cycle and snapshot/evidence-reference contracts, market-data identity/time contracts, rulebook version contracts, and application request correlation only.
+FORBIDDEN_DEPENDENCIES: Acquiring market data, mutating source snapshots, owning rulebook contents, scheduling application workflows, and directly writing persistence stores.
+DEPENDENCY_DIRECTION: The context records which immutable inputs and versions a cycle used; application orchestrates cycle execution and persistence stores records through repository ports.
+UPSTREAM_DEPENDENCIES: 03-contracts analysis/snapshot/evidence identity; 09-market-data symbol/time context; 10-market-structure rulebook version; 16-application analysis request correlation.
+DOWNSTREAM_CONSUMERS: All intelligence analysis outputs, confidence/confluence records, timeframe synthesis, reporting, and persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/abstention/context semantics; raw observations and structural facts remain owned by source domains.
+DATA_OWNERSHIP: 11-intelligence owns analysis-cycle identity and interpretation-context metadata. Source domains own observation snapshots and rulebooks; application owns execution scheduling; persistence owns durable storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

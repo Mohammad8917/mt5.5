@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the descriptive market-state representation that records observed and classified market conditions without issuing a forecast or action recommendation.
-SCOPE: Current descriptive state, directional/range/volatility descriptors, evidence links, and unresolved attributes.
-OUT_OF_SCOPE: Predictive interpretation, confidence calibration, and trade action selection.
+SCOPE: Evidence-qualified descriptive state labels, directional/range/volatility descriptors, current structural context references, and explicitly unresolved attributes.
+OUT_OF_SCOPE: Predictive interpretation, trend-transition assessment, confidence calibration, and trade action selection.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure evidence, alternative interpretation, and analysis context contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified interpretations to analysis/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis synthesis, confidence assessment, and reporting consumers.
+ALLOWED_DEPENDENCIES: Approved visible market observations, 10-market-structure classifications, evidence/provenance references, and analysis-cycle context only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, inventing unobserved values, predictive claims unsupported by evidence, order execution, position sizing, and presentation rendering.
+DEPENDENCY_DIRECTION: The descriptive state consumes source-owned observations and classifications and provides a neutral input to intelligence synthesis; it does not redefine structural facts.
+UPSTREAM_DEPENDENCIES: 06-observation/09-market-data visible observation contracts; 10-market-structure classification outputs; evidence/provenance contracts; analysis-cycle context.
+DOWNSTREAM_CONSUMERS: Alternative interpretation, supporting/opposing evidence, timeframe analysis, confidence assessment, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns descriptive interpretation/confidence semantics; source observations and structural facts remain owned by their domains.
+DATA_OWNERSHIP: 11-intelligence owns the descriptive interpretation model and its qualified state representation. Raw observations and formal structure classifications remain owned by their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the controlled taxonomy of reasons why an analysis process must abstain from producing a substantive conclusion.
-SCOPE: Abstention reason identifiers, severity/impact classes, and traceability semantics.
-OUT_OF_SCOPE: Decision threshold selection, evidence quality ownership, and presentation wording.
+SCOPE: Stable abstention reason identifiers, reason categories, severity/impact classes, and traceability semantics for each reason.
+OUT_OF_SCOPE: Decision thresholds and triggering conditions, evidence-quality ownership, abstention workflow behavior, and presentation wording.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observations, market-structure classifications, evidence/provenance, and analysis contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes market-data and market-structure facts and publishes qualified analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation, structure, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, reporting, and persistence consumers through public contracts.
+ALLOWED_DEPENDENCIES: No-conclusion policy, analysis/evidence contracts, observation freshness/completeness verdicts, and market-structure result classifications only.
+FORBIDDEN_DEPENDENCIES: Market-data acquisition, defining analysis sufficiency thresholds, order execution, position sizing, trade recommendations, and UI presentation implementation.
+DEPENDENCY_DIRECTION: The taxonomy supplies normalized reason identifiers to the no-conclusion policy and analysis/report consumers; it does not decide when abstention is required.
+UPSTREAM_DEPENDENCIES: No-conclusion policy; canonical analysis and evidence contracts; source-domain observation quality and structure verdicts.
+DOWNSTREAM_CONSUMERS: Analysis-cycle outcomes, Level Four report semantics, persistence records, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/abstention/context semantics; raw observations and structural facts remain owned by source domains.
+DATA_OWNERSHIP: 11-intelligence owns abstention reason identifiers and their semantic definitions. Source domains own the facts that may trigger a reason; the no-conclusion policy owns the decision to abstain.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
