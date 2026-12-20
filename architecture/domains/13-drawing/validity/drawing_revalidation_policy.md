@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity and visibility semantics; chart state and source evidence remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns revalidation eligibility/verdict semantics and the new immutable validity-record reference produced by this policy; prior validity records, ownership evidence, chart state, and source evidence remain owned by their respective source contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
