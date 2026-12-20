@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy for native MT5 graphical object types and their common object-level capabilities.
-SCOPE: Graphical object categories, common properties, object identity classes, and capability family relationships.
-OUT_OF_SCOPE: Specific tool family definitions, object reconciliation, and chart rendering implementation.
+PRIMARY_RESPONSIBILITY: Defines the shared taxonomy and common capability metadata for native MT5 graphical object types.
+SCOPE: Graphical object categories, common object-level properties, identity class references, and relationships between graphical object families.
+OUT_OF_SCOPE: Authoritative native tool inventory, family-specific capabilities, object reconciliation, and chart rendering.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved catalog schema/version policy, target-build inventory evidence, and native tool availability contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Catalog indexes are consumed by family metadata, availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved catalog schema/version compatibility and target-build evidence.
-DOWNSTREAM_CONSUMERS: Native tool family catalogs, availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing tool catalog, catalog version policy, family metadata contracts, and target-build availability evidence only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, external market feeds, order execution, chart-object mutation, and platform rendering internals.
+DEPENDENCY_DIRECTION: Provides shared graphical-object classification consumed by specific family catalogs; it does not replace the canonical native drawing-tool inventory.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog schema; catalog version compatibility; target-build inventory evidence.
+DOWNSTREAM_CONSUMERS: Arrows/markers, shapes, line, channel, Fibonacci, Gann, pitchfork, Elliott and other drawing family catalogs.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns canonical catalog taxonomy/index; actual terminal build evidence remains terminal/availability sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns shared graphical-object taxonomy and common capability metadata. Specific family files own their family-specific properties; 13-drawing owns managed instances.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

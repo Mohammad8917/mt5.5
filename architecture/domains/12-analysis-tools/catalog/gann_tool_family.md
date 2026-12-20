@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native Gann drawing tools.
-SCOPE: Gann tool identities, angle/grid/box tool capabilities, configurable properties, and build availability references.
-OUT_OF_SCOPE: Gann analytical methodology, market interpretation, and drawing execution.
+SCOPE: Gann angle/grid/box tool identities, anchor/property capabilities, configuration metadata, and target-build availability references.
+OUT_OF_SCOPE: Gann analytical methodology, time/price interpretation, market forecasting, and drawing execution.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved catalog schema/version policy, target-build inventory evidence, and native tool availability contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Catalog indexes are consumed by family metadata, availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved catalog schema/version compatibility and target-build evidence.
-DOWNSTREAM_CONSUMERS: Native tool family catalogs, availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing catalog schema/version policy, target-build inventory/availability evidence, and shared drawing tool capability metadata only.
+FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation algorithms, and drawing lifecycle implementation.
+DEPENDENCY_DIRECTION: Family metadata describes native Gann tool capabilities only; any market interpretation belongs to an approved analysis domain.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; catalog version compatibility; target-build inventory and availability evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, 13-drawing proposal/lifecycle, and presentation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns canonical catalog taxonomy/index; actual terminal build evidence remains terminal/availability sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns Gann tool taxonomy and capability metadata only. It does not own Gann analysis methodology or market conclusions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

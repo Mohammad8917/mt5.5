@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the authoritative inventory schema and membership index for native MT5 indicators.
-SCOPE: Canonical indicator entries, stable catalog identifiers, family references, and catalog completeness rules.
-OUT_OF_SCOPE: Indicator family semantics, target-build availability evidence, indicator calculation, and attachment lifecycle.
+SCOPE: Canonical indicator identifiers, family membership references, catalog inclusion/exclusion, stable identity, and inventory completeness semantics.
+OUT_OF_SCOPE: Per-family indicator semantics, target-build evidence collection, runtime availability, indicator calculation, and attachment lifecycle.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved catalog schema/version policy, target-build inventory evidence, and native tool availability contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Catalog indexes are consumed by family metadata, availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved catalog schema/version compatibility and target-build evidence.
-DOWNSTREAM_CONSUMERS: Native tool family catalogs, availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Catalog version compatibility, indicator family metadata, target-build inventory evidence, and indicator identity contracts only.
+FORBIDDEN_DEPENDENCIES: Assuming local availability from catalog membership, external indicator registries as proof of local support, market interpretation, and indicator runtime mutation.
+DEPENDENCY_DIRECTION: Canonical catalog lists indicator identities and family references; build inventory/availability evaluate what is actually supported in the target environment.
+UPSTREAM_DEPENDENCIES: Catalog version policy; indicator family metadata; actual target-build inventory evidence; indicator identity contract.
+DOWNSTREAM_CONSUMERS: Indicator availability/compatibility, suitability/selection, lifecycle management, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns canonical catalog taxonomy/index; actual terminal build evidence remains terminal/availability sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns the canonical native indicator inventory schema and membership index. Family files own detailed indicator metadata; terminal/evidence domains own build facts/proof.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

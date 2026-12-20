@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the authoritative inventory schema and membership index for native MT5 drawing tools.
-SCOPE: Canonical drawing tool entries, stable catalog identifiers, family references, and catalog completeness rules.
-OUT_OF_SCOPE: Per-family capability semantics, actual build verification evidence, and drawing execution lifecycle.
+SCOPE: Canonical drawing-tool identifiers, family membership references, catalog inclusion/exclusion, stable identity, and inventory completeness semantics.
+OUT_OF_SCOPE: Per-family capability detail, target-build evidence collection, runtime availability, and drawing lifecycle.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved catalog schema/version policy, target-build inventory evidence, and native tool availability contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Catalog indexes are consumed by family metadata, availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved catalog schema/version compatibility and target-build evidence.
-DOWNSTREAM_CONSUMERS: Native tool family catalogs, availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Catalog version compatibility, graphical object taxonomy, family metadata references, and target-build inventory evidence only.
+FORBIDDEN_DEPENDENCIES: Assuming local availability from catalog membership, external tool registries as proof of local support, market interpretation, and drawing mutation.
+DEPENDENCY_DIRECTION: Canonical catalog lists tool identities and references family metadata; build inventory/availability evaluate what is actually supported in a target environment.
+UPSTREAM_DEPENDENCIES: Catalog version policy; shared graphical object taxonomy; family metadata; actual target-build inventory evidence.
+DOWNSTREAM_CONSUMERS: Tool availability/compatibility, suitability/selection, drawing lifecycle, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns canonical catalog taxonomy/index; actual terminal build evidence remains terminal/availability sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns the canonical native drawing tool inventory schema and membership index. Family files own detailed capability metadata; terminal/evidence domains own build facts/proof.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
