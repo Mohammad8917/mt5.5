@@ -12,7 +12,7 @@ DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -33,13 +33,13 @@ PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
+INPUTS: Normative inputs defined below; canonical typed schema remains 03-contracts-owned and pending.
+OUTPUTS: Normative semantic output defined below; canonical typed schema remains 03-contracts-owned and pending.
+PRECONDITIONS: See normative specification below; executable enforcement pending implementation.
+POSTCONDITIONS: See normative specification below; executable enforcement pending implementation.
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
 DATA_OWNERSHIP: 10-market-structure owns breakout-versus-false-breakout classification. Source price evidence and reference-level definitions remain owned by their respective domains.
 
 INVARIANTS: TBD
@@ -55,14 +55,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
+TEST_REQUIREMENTS: Acceptance scenarios below are specification-level; executable test IDs and implementation tests remain pending.
 UNIT_TESTS: TBD
 INTEGRATION_TESTS: TBD
 CONTRACT_TESTS: TBD
 REGRESSION_TESTS: TBD
 NEGATIVE_TESTS: TBD
 EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+ACCEPTANCE_CRITERIA: See normative acceptance scenarios below; independent acceptance review pending.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -87,3 +87,34 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative specification — breakout and false-breakout outcome
+
+### Ownership boundary
+This file owns the outcome classification of an identified break attempt around a qualified reference level. It does not own level discovery, touch geometry, generic reaction/rejection, retest classification, liquidity sweep detection, or BOS semantics.
+
+### Break-attempt identity and inputs
+A break attempt must reference one qualified level ID, direction, initiating observation ID, timeframe, source provenance, and rulebook version. It consumes normalized visible price observations, canonical touch/crossing evidence, reaction evidence, optional retest evidence, and freshness state. It MUST NOT independently recalculate level bounds or touch geometry.
+
+### Outcome rules
+- attempt_observed: price has crossed the configured outer boundary in the declared direction, but the acceptance window is incomplete.
+- sustained_breakout: the configured acceptance condition beyond the reference and the required follow-through condition are both satisfied using admissible observations.
+- failed_breakout: the configured failure condition is satisfied, including return to the pre-break side within the declared observation window.
+- indeterminate: evidence is incomplete, contradictory, stale, or the observation window expires without satisfying either sustained or failed criteria.
+- unavailable: required source/reference evidence is invalid or absent.
+
+Acceptance, follow-through, failure, and time-window parameters MUST be explicit, versioned rulebook parameters. No numeric thresholds may be inferred or hard-coded by this file. A retest is optional supporting evidence unless the active rulebook explicitly requires it; the classifier must not reimplement retest criteria.
+
+### Separation from BOS and sweep
+A generic breakout is not automatically a BOS. BOS remains the separate classification of a confirmed structural swing break. A sweep candidate is not automatically a failed breakout, and a failed breakout is not automatically a sweep. Both classifiers may describe the same visible episode when their independent predicates are met; their outputs must retain a shared episode correlation key and distinct classification identities.
+
+### Output and lineage
+The outcome must preserve break-attempt identity, level ID, direction, initiating and follow-through observation IDs, consumed touch/reaction/retest IDs, observation window, freshness, provenance, and rulebook version. It must not erase or rewrite the source evidence or a parallel sweep classification. Canonical event identity/schema remains governed by 03-contracts and structure event semantics.
+
+### Acceptance scenarios
+- Boundary crossing with incomplete acceptance window remains attempt_observed.
+- Acceptance and follow-through meeting the rulebook yields sustained_breakout.
+- Return to the pre-break side meeting failure criteria yields failed_breakout.
+- Stale, contradictory, or insufficient evidence yields indeterminate/unavailable.
+- A generic breakout does not create BOS without the BOS rule's confirmed swing predicate.
+- A sweep candidate and failed breakout may coexist only as distinct classifications linked to the same episode, not as interchangeable labels.
