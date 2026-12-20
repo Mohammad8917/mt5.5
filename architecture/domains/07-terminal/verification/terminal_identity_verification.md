@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: verification
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Terminal Identity Verification Contract
+
+
+## 1. Responsibility
+
+This contract evaluates whether observed terminal attributes and evidence match one expected stable terminal identity. It owns verification predicates and verdicts, not canonical identity construction or target binding.
+
+## 2. Verdicts
+
+Return exactly one:
+- `MATCH`: authoritative, current evidence matches the expected terminal identity without unresolved conflict.
+- `MISMATCH`: authoritative evidence positively establishes that the observed terminal is a different identity.
+- `INDETERMINATE`: evidence is missing, stale, conflicting, ambiguous, or cannot establish a match/mismatch.
+
+Only MATCH may be used as a precondition for target binding.
+
+## 3. Required inputs
+
+Expected terminal identity, observed installation/process attributes, current generation reference where applicable, source evidence/provenance, and verification-policy version.
+
+Broker/server and build metadata may support consistency checks but cannot replace terminal installation identity.
+
+## 4. Verification rules
+
+- Compare observed attributes against the exact expected identity and declared uniqueness scope.
+- Require evidence from approved 04-platform/06-observation sources.
+- Preserve conflicting evidence and return INDETERMINATE until resolved.
+- Do not modify the expected identity to force a match.
+- A title/name match alone is insufficient.
+- A terminal process from an earlier generation cannot satisfy current-generation verification.
+
+## 5. Output and failure behavior
+
+Output an immutable verification record with expected/observed identity references, generation, checked predicates, evidence references, verdict, policy version, and timestamp.
+
+Missing/untrusted evidence produces INDETERMINATE. Positive contradictory evidence produces MISMATCH. Verification exceptions produce explicit failure and never MATCH.
+
+## 6. Dependency direction
+
+`expected terminal identity + observed identity/process evidence → identity verification → target binding / readiness consumers`
+
+Target binding consumes MATCH but does not feed back into identity verification.
+
+## 7. Required verification
+
+Test exact match, positive mismatch, missing evidence, stale generation, ambiguous candidates, conflicting source attributes, and no title-only match.
