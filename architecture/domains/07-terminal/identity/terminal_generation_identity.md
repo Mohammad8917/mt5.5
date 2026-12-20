@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: identity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,57 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Terminal Generation Identity Contract
+
+
+## 1. Responsibility
+
+This contract defines a unique identity for one runtime incarnation of a stable terminal installation and the rules for advancing generation across restart/replacement boundaries.
+
+## 2. Generation record
+
+Each generation MUST contain:
+- generation identity;
+- stable terminal identity reference;
+- process-incarnation reference;
+- generation start/observation timestamp;
+- lifecycle event/reference that established the boundary;
+- generation status;
+- generation schema version.
+
+The generation token is owned by 07-terminal. Raw process IDs and process creation evidence remain owned by 04-platform.
+
+## 3. Generation advancement
+
+A new generation is required when authoritative evidence establishes a new terminal process incarnation, an explicit terminal restart/replacement boundary, or a terminal replacement that invalidates prior runtime bindings.
+
+A build metadata refresh for the same running process does not automatically create a new runtime generation; it creates a new build-metadata revision. If the process-to-installation relationship is uncertain, generation is UNKNOWN until reverified.
+
+Generation identity MUST never be reused after a generation ends.
+
+## 4. Stale-reference rules
+
+Chart, window, target, capture, and runtime-state references bound to an earlier generation MUST be rejected for current-generation operations unless their owning contract explicitly declares them historical/read-only.
+
+A new generation requires revalidation of terminal identity and target binding. Prior authorization grants and ALLOW_ONCE decisions cannot be carried across generations.
+
+## 5. Inputs and outputs
+
+Inputs are stable terminal identity, process-incarnation evidence, terminal lifecycle events, and approved clock/timestamp facts.
+
+Output is an immutable generation record and explicit outcome: CURRENT, ENDED, or UNKNOWN.
+
+## 6. Failure behavior
+
+Missing process-incarnation evidence, conflicting lifecycle events, or uncertain restart boundary produces UNKNOWN. Consumers must not assume continuity from a reused PID or window handle.
+
+## 7. Dependency direction
+
+`stable terminal identity + 04-platform process evidence + lifecycle event → terminal generation → build/target/chart/observation scope checks`
+
+The generation contract does not create OS process IDs or supervise processes.
+
+## 8. Required verification
+
+Test process restart advances generation, same process does not spuriously advance, reused PID does not imply continuity, ended generations cannot be reused, and stale target/authorization references are rejected.
