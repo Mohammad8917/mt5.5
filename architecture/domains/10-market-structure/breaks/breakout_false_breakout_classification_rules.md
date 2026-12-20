@@ -24,10 +24,10 @@ OUT_OF_SCOPE: BOS definition, liquidity sweep candidate generation, support/resi
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, qualified level references from strength assessment, confirmed swing references, level reaction/retest evidence, structure invalidation, and rulebook version only.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, qualified level references from strength assessment, confirmed swing references, level reaction/retest evidence, structure evidence freshness, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book claims, order execution, position sizing, and chart presentation implementation.
 DEPENDENCY_DIRECTION: Consumes an already identified break attempt and classifies its subsequent visible outcome; it does not own initial level discovery or BOS semantics.
-UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance candidate generation and strength/qualification; level-retest evidence; structure evidence freshness; rulebook version.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance candidate generation and strength/qualification; level reaction/rejection and level-retest evidence; structure evidence freshness; rulebook version.
 DOWNSTREAM_CONSUMERS: Structure conflict handling, trend transition classification, liquidity sweep interpretation, and 11-intelligence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
