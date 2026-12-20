@@ -109,6 +109,8 @@ Inputs are the approved 01-foundation quality policy/version, required gate regi
 
 An exception is valid only when its complete record and approval satisfy the 01-foundation quality-gate exception policy. An incomplete, expired, or out-of-scope exception remains BLOCKED.
 
+A valid exception is a separate, auditable governance disposition; it MUST NOT replace, rewrite, or upgrade the underlying gate verdict. In particular, an exception does not convert FAIL, BLOCKED, UNKNOWN, missing, stale, or baseline-mismatched results into PASS. The criterion remains unsatisfied for aggregation unless its registered validator independently returns PASS against the current approved criterion and exact baseline. Exception validity is necessary for recording the disposition, but is never sufficient to satisfy a mandatory gate.
+
 ## 4. Aggregate outcomes
 
 Return PASS, BLOCKED, or FAIL:
