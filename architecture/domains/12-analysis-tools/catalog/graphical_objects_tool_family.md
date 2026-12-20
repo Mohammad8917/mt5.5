@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,76 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Shared Graphical Object Taxonomy Contract
+
+## 1. Responsibility
+
+Despite the historical filename, this document owns the shared taxonomy and common semantic classification of native MT5 graphical object types. It is the base vocabulary consumed by the native drawing-tool catalog and family metadata.
+
+It does not own drawing-tool catalog membership, family-specific capabilities, managed drawing identities, ownership evidence, drawing reconciliation, chart rendering, or object mutation.
+
+## 2. Taxonomy purpose
+
+The taxonomy classifies the kind of graphical object represented by a platform object type, independently of which drawing tool can create or manipulate it. A drawing tool may produce one or more object types; multiple tools may share an object type.
+
+The taxonomy MUST distinguish:
+- object type identity;
+- semantic category;
+- geometry/anchor model class;
+- common property groups;
+- source/provenance for the platform type declaration.
+
+The exact native platform type names and values must be established from approved MT5/platform evidence. This document does not invent an exhaustive platform object enumeration.
+
+## 3. Common semantic property groups
+
+The taxonomy may classify common properties under these groups:
+- geometry and anchor coordinates;
+- line/border style;
+- fill/background style;
+- text/label content and formatting;
+- marker/symbol appearance;
+- visibility and selection state;
+- object-level interaction capabilities.
+
+A property group is a semantic classification only. The taxonomy MUST NOT claim that every object type supports every property. Exact supported properties are declared by family/capability metadata and verified against the target build.
+
+## 4. Taxonomy entry requirements
+
+Each taxonomy entry MUST contain:
+- stable object-type identity/reference;
+- exact native platform type name/value as sourced from approved platform evidence;
+- one primary semantic category;
+- geometry/anchor model reference where applicable;
+- applicable common property-group references;
+- source/provenance reference;
+- taxonomy version.
+
+Unknown platform types may be retained as unclassified observations for review, but MUST NOT be promoted to an approved taxonomy entry without authoritative source evidence.
+
+## 5. Inputs and outputs
+
+Inputs are approved native platform object-type definitions and source/provenance references.
+
+Outputs are an immutable, versioned object-type taxonomy and deterministic lookup by platform type identity.
+
+The taxonomy MUST NOT publish tool availability, tool suitability, drawing ownership, or lifecycle state.
+
+## 6. Failure behavior
+
+Duplicate object-type identity, conflicting platform name/value mapping, missing provenance, invalid taxonomy version, or unresolved category semantics invalidates the entry. Fuzzy name matching is forbidden.
+
+## 7. Dependency direction
+
+`approved platform object-type vocabulary → shared graphical-object taxonomy → native drawing catalog and family metadata`
+
+The taxonomy MUST NOT depend on native drawing catalog membership, family metadata, target-build inventory, availability, 13-drawing, or 17-presentation. This makes it a stable base vocabulary and removes the previous catalog/taxonomy dependency cycle.
+
+## 8. Required verification
+
+Tests must prove unique object-type identity, exact platform type mapping, valid category resolution, property-group references, no unsupported property inference, immutable taxonomy versions, and absence of dependencies on drawing lifecycle or rendering implementation.
+
+## 9. Readiness limitation
+
+The authoritative native platform object-type source and its version must be identified before enumerating concrete MT5 object types. Until then, only the taxonomy contract is defined; the concrete membership list remains unverified.
