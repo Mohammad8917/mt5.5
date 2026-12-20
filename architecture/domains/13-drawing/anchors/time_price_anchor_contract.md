@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only the semantic time/price anchor representation, anchor-role binding, and anchor validity/provenance references required by drawing contracts. Managed drawing identity and revision lineage are owned by their respective contracts; chart coordinate transforms/geometry by 08-chart; observed prices and market-structure source facts by 09-market-data and 10-market-structure.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
