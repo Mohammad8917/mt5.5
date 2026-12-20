@@ -13,7 +13,7 @@ SUBDOMAIN: operations
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Secret reference syntax, external vault implementation, and genera
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Canonical secret-reference/configuration contracts, approved secret-provider boundary contracts, and sensitive-data redaction policy only.
+ALLOWED_DEPENDENCIES: 14-safety sensitive-data redaction policy only.
 FORBIDDEN_DEPENDENCIES: Secret-provider/vault implementation, configuration parsing implementation, raw secret persistence, logging of secret material, and market-analysis logic.
 DEPENDENCY_DIRECTION: 14-safety defines safe runtime exposure and handling constraints. Configuration/provider adapters resolve references; consumers receive only the minimum secret material needed and must not persist or disclose it.
-UPSTREAM_DEPENDENCIES: Canonical secret-reference/configuration contracts and approved secret-provider boundary contracts.
-DOWNSTREAM_CONSUMERS: 02-configuration secret resolution, 04-platform provider adapters, 16-application runtime composition, diagnostic/logging consumers, and 18-validation.
+UPSTREAM_DEPENDENCIES: 14-safety sensitive-data redaction policy.
+DOWNSTREAM_CONSUMERS: 02-configuration secret-reference policy; future approved 04-platform secret-provider adapter; 16-application runtime composition; diagnostic/logging consumers; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Runtime Secret Handling and Exposure Policy
+
+## 1. Responsibility
+
+14-safety defines constraints for safe runtime exposure and handling of secret material. It does not define secret-reference syntax, operate a vault/provider, or implement configuration loading.
+
+## 2. Acquisition boundary
+
+Secret material may be obtained only through an explicitly approved provider interface and an authorized, purpose-bound request. A configuration value is an opaque reference, never plaintext secret material. The provider owns storage and resolution; the consuming component owns minimizing its use.
+
+No approved provider-boundary contract currently exists. Runtime secret acquisition MUST remain disabled/blocked until the provider interface, authorization model, version/rotation semantics, and verification evidence are approved.
+
+## 3. Exposure minimization
+
+A secret is exposed only to the smallest authorized component and for the shortest necessary duration. Do not copy secret material into configuration snapshots, persisted records, caches, command envelopes, screenshots, crash dumps, traces, metrics, or support exports.
+
+Long-lived caching is prohibited unless a separately approved policy defines scope, lifetime, invalidation, rotation, and revocation behavior.
+
+## 4. Redaction
+
+Raw secret values MUST never appear in logs, exception messages, user-facing errors, diagnostic artifacts, telemetry, or audit descriptions. Redaction must occur before data crosses any logging/diagnostic/export boundary. Redaction failure is non-permissive.
+
+## 5. Authorization and lifecycle
+
+A reference does not grant access. Resolution requires a valid authorized consumer/purpose and exact secret scope. Expired, revoked, denied, missing, or uncertain secret material blocks the dependent operation; no empty/default/previous-secret fallback is allowed.
+
+Rotation or revocation invalidates affected cached/in-memory references according to the provider contract. A resolved secret is not proof that future use remains authorized.
+
+## 6. Failure behavior
+
+Provider unavailable, authorization denied, reference mismatch, expiry, revocation, or unknown resolution status yields BLOCKED/UNKNOWN. No secret is logged to aid diagnosis. The system reports only a stable reason code and opaque reference identity.
+
+## 7. Dependency direction
+
+14-safety redaction/privacy constraints → runtime secret-handling policy → 02 secret-reference policy / future provider adapter / 16 consumers
+
+This policy does not depend on configuration reference syntax or provider implementation.
+
+## 8. Required verification
+
+Test unauthorized access, least-privilege scope, provider unavailable, expiry/revocation, no plaintext configuration, no logs/dumps/screenshots, redaction failure, and blocked behavior while the provider contract is absent.
