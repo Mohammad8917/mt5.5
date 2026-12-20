@@ -195,7 +195,7 @@ The field names above define semantic slots only. Their serialized field names, 
 - One MDI maps to at most one logical managed drawing.
 - An MDI is immutable for the lifetime of that logical drawing.
 - An in-place update to the same logical drawing preserves MDI; Revision Lineage owns creation, validation, ordering, and status of its distinct revision references.
-- A distinct replacement receives a new MDI and an explicit lineage link.
+- A distinct replacement receives a new MDI; downstream Revision Lineage records the explicit relationship.
 - MDI and native MT5 object identity are never interchangeable.
 - No identifier is inferred from visual similarity, name similarity, geometry, or object type.
 - No duplicate or unresolved identifier is eligible for update, removal, cleanup, or ownership promotion.
@@ -209,8 +209,8 @@ These are specification-level acceptance cases. They are **not reported as execu
 | ID | Class | Scenario | Expected result |
 |---|---|---|---|
 | MDI-P01 | Positive | One canonical stable ID resolves to one registered logical drawing | RESOLVED |
-| MDI-P02 | Positive | In-place update creates a new revision for the same MDI | MDI unchanged; revision differs |
-| MDI-P03 | Positive | Distinct replacement is registered with a newly allocated MDI and lineage link | Two distinct identities; explicit link |
+| MDI-P02 | Positive | In-place update preserves MDI while downstream Revision Lineage records a new immutable revision | MDI unchanged; revision differs |
+| MDI-P03 | Positive | Distinct replacement receives a new MDI and downstream Revision Lineage records the replacement link | Two distinct identities; explicit link |
 | MDI-N01 | Negative | Missing identifier on lookup | INVALID; no generated fallback |
 | MDI-N02 | Negative | Canonical 03-contracts validator rejects the identifier | INVALID |
 | MDI-N03 | Negative | Two logical records claim the same MDI | DUPLICATE; no winner or mutation |
@@ -230,8 +230,8 @@ These are specification-level acceptance cases. They are **not reported as execu
 - Update proposal: requires exact MDI plus expected revision supplied/validated by Revision Lineage; MDI supplies only the stable identity and does not validate revision state. Downstream behavioral dependency.
 - Removal proposal: requires exact MDI, expected revision supplied/validated by Revision Lineage, and exact target correlation. MDI supplies only the stable identity and does not validate revision state. Downstream behavioral dependency.
 - Safe removal gate: consumes resolved MDI plus separately validated revision-bound evidence from the owning contracts; it does not allocate or redefine identity. Downstream behavioral dependency.
-- Reconciliation: compares observed object correlation against MDI/revision binding. Behavioral dependency.
-- Postcondition evidence: binds the expected MDI and revision to post-action evidence. Behavioral dependency.
+- Reconciliation: compares observed object correlation against MDI and consumes any required revision reference from Revision Lineage; MDI does not validate revision state. Downstream behavioral dependency.
+- Postcondition evidence: binds the expected MDI to post-action evidence and consumes any revision reference validated by Revision Lineage; MDI does not validate revision state. Downstream behavioral dependency.
 - Unknown ownership immutability: uses MDI resolution as one input; unresolved identity is non-permissive. Behavioral dependency.
 - Revision Lineage: consumes MDI as an opaque identity reference; it owns revision references, revision ordering, lineage graph, and transition validation. MDI has no dependency on its schema or outputs. Downstream reference dependency.
 - Ownership Evidence Model: consumes the canonical MDI reference and MDI resolution semantics to bind its ownership assessment to one logical managed drawing; it does not provide ownership evidence or classification back to MDI. Downstream behavioral dependency.
