@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Event field model, event transport, subscription lifecycle, and do
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Domain event envelope model, event envelope conformance contract, stable identifier, and foundation compatibility/deprecation policy only.
+ALLOWED_DEPENDENCIES: Stable identifier and foundation compatibility/deprecation policy only.
 FORBIDDEN_DEPENDENCIES: Changing schema without versioning, silently breaking consumers, owning payload business meaning, and platform transport implementation.
-DEPENDENCY_DIRECTION: Producers publish versioned schemas and consumers declare compatibility; this policy governs evolution while envelope model defines fields.
-UPSTREAM_DEPENDENCIES: Domain event envelope; event envelope conformance; stable identifiers; foundation compatibility/deprecation policy.
-DOWNSTREAM_CONSUMERS: All event producers/consumers, platform dispatch compatibility, persistence replay, and validation.
+DEPENDENCY_DIRECTION: This policy independently governs evolution of versioned event envelope and payload schemas; the envelope model defines fields, the conformance contract defines producer/consumer obligations, producers publish versioned schemas, and consumers declare compatibility.
+UPSTREAM_DEPENDENCIES: Stable identifiers; foundation compatibility/deprecation policy.
+DOWNSTREAM_CONSUMERS: Domain event envelope model, event envelope conformance contract, all event producers/consumers, platform dispatch compatibility, persistence replay, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
