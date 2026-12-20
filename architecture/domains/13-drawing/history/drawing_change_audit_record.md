@@ -13,7 +13,7 @@ SUBDOMAIN: history
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Full drawing revision lineage, persistence backend, and drawing st
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity/coordinate, drawing identity, ownership, reconciliation, and evidence contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier/trace context, 06-observation evidence/provenance, 13-drawing managed identity/revision lineage/proposals, and 14-safety authorization references only.
 FORBIDDEN_DEPENDENCIES: Market-structure detection, order execution, platform input injection internals, and persistence backend implementation.
-DEPENDENCY_DIRECTION: Drawing models consume chart coordinates and market-structure references and publish managed drawing metadata through public contracts.
-UPSTREAM_DEPENDENCIES: Approved chart coordinate, drawing identity, ownership, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, visibility, and presentation consumers.
+DEPENDENCY_DIRECTION: Defines the immutable audit record for a managed drawing change; persistence consumes the record through its public port.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier/trace context; 06-observation evidence/provenance; 13-drawing identity/revision/proposals; 14-safety authorization references.
+DOWNSTREAM_CONSUMERS: 15-persistence audit storage; 16-application audit/query workflows; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Change Audit Record Contract
+
+## 1. Responsibility
+
+This contract defines the immutable audit record for each accepted managed-drawing state change. It does not own revision lineage, authorization policy, or persistence storage.
+
+## 2. Required fields
+
+Each audit record MUST bind:
+- audit record ID and event type;
+- managed drawing ID and prior/new revision references;
+- operation/proposal ID and accepted postcondition evidence;
+- actor identity and 14-safety authorization/confirmation references where applicable;
+- exact chart/terminal generation;
+- before/after state references or explicit absence for create/remove;
+- reason, source analysis/structure references, and timestamp provenance;
+- trace/correlation context and schema version.
+
+## 3. Immutability
+
+Audit records are append-only and immutable. Corrections are represented by a new compensating/correction record referencing the original; prior records are never edited or deleted by the drawing domain.
+
+A proposal or dispatched action without verified postcondition does not create an accepted state-change audit record. It may create a separate attempt/failure record under the generic operational event contract.
+
+## 4. Privacy and minimization
+
+Store only identifiers and evidence references required for accountability. Do not copy full screenshots, private window titles, account secrets, or unrelated chart content into the audit record. Evidence bytes remain owned by their evidence/storage domain.
+
+## 5. Inputs and outputs
+
+Input is an accepted drawing state transition and its verified provenance/authorization references.
+
+Output is one immutable drawing-change audit record and reference for 15-persistence.
+
+## 6. Dependency direction
+
+accepted drawing revision transition + 03 trace/identity + 06 evidence + 14 authorization refs → drawing audit record → 15-persistence / 16-application / 18-validation
+
+This contract does not depend on persistence implementation.
+
+## 7. Required verification
+
+Test create/update/replace/remove records, failed/unverified action exclusion, append-only correction, target/generation binding, and privacy minimization.
+

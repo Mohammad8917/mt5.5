@@ -13,7 +13,7 @@ SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Semantic color meaning, timeframe-to-color mapping, and color pers
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style token, palette registry, theme, and persistence contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing palette registry, timeframe color mapping, semantic style tokens, and current chart-theme observation only.
 FORBIDDEN_DEPENDENCIES: Market-analysis logic, drawing geometry, terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing style policies are consumed by managed drawing lifecycle and presentation; persistence adapters implement the declared persistence boundary.
-UPSTREAM_DEPENDENCIES: Approved drawing identity/timeframe grouping and style/palette contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, chart rendering/presentation, and persistence consumers.
+DEPENDENCY_DIRECTION: Resolves logical palette/style tokens into theme-compatible rendered attributes for presentation; it does not change logical mapping or persisted identity.
+UPSTREAM_DEPENDENCIES: 13-drawing palette registry, timeframe color mapping, semantic style tokens; 08-chart current theme/background observation.
+DOWNSTREAM_CONSUMERS: 13-drawing drawing renderer/presentation; chart readability/clutter validation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,42 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Color Contrast and Theme Adaptation Contract
+
+## 1. Responsibility
+
+This contract resolves logical palette/style tokens into rendered attributes that remain legible on the active chart theme. It does not assign timeframe tokens or change semantic meaning.
+
+## 2. Required inputs
+
+Inputs are logical timeframe color token, semantic style token, active chart theme/background observation, palette release, and contrast policy version.
+
+## 3. Adaptation rules
+
+- The timeframe token remains the source of base color identity.
+- Theme adaptation may select the corresponding light/dark theme value or an approved contrast-safe variant from the same logical token family.
+- Adaptation MUST NOT map one timeframe token to another timeframe's token.
+- Semantic style dimensions remain independent of the timeframe color.
+- If the active theme or palette variant is unknown, the renderer returns UNKNOWN/UNAVAILABLE rather than choosing an arbitrary color.
+
+Contrast requirements and any numerical thresholds must be explicitly versioned and backed by visual validation evidence. This file does not invent color values or threshold numbers.
+
+## 4. Outputs
+
+Output is an immutable resolved-render-style record containing logical token IDs, rendered theme variant/value, contrast validation status, and policy/palette versions.
+
+## 5. Failure behavior
+
+Missing theme, palette token, or contrast evidence prevents a VERIFIED style result. A fallback is permitted only when explicitly registered in the palette release.
+
+## 6. Dependency direction
+
+palette + timeframe mapping + semantic token + chart theme → theme-adapted rendered style → presentation
+
+This contract does not mutate logical mapping or persistence records.
+
+## 7. Required verification
+
+Test light/dark themes, contrast evidence, token identity stability, unknown theme, missing palette value, and semantic/timeframe separation.
+

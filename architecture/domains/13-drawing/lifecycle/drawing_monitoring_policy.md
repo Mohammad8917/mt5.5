@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Refresh execution workflow, drawing validity state schema, and cha
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart coordinate, drawing identity/ownership, validity, style, reconciliation, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing identity/ownership/validity/visibility/reconciliation, 06-observation evidence, 08-chart chart state, 09-market-data freshness, and 04-platform monotonic scheduling primitives only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing lifecycle consumes chart/market structure references and publishes managed drawing proposals/state to interaction and presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, validity, and interaction contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, persistence, and presentation consumers.
+DEPENDENCY_DIRECTION: Defines when managed drawings are observed/reviewed and which non-mutating checks are run; lifecycle proposals are downstream.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership, validity, visibility, reconciliation; 06-observation evidence; 08-chart state; 09-market-data freshness; 04-platform monotonic clock.
+DOWNSTREAM_CONSUMERS: 13-drawing refresh/validity/reconciliation/cleanup policies; 15-persistence; 17-presentation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,55 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Monitoring Policy
+
+## 1. Responsibility
+
+This policy defines the scope and triggers for monitoring managed drawings for validity, visibility, freshness, ownership, and state consistency. It does not refresh, update, or remove drawings.
+
+## 2. Monitoring triggers
+
+A monitoring evaluation may be triggered by:
+- a new verified chart snapshot or terminal/chart generation;
+- active chart timeframe/symbol change;
+- a new relevant market-structure result;
+- source invalidation/supersession event;
+- a versioned periodic schedule bounded by 04-platform monotonic time;
+- an explicit operator-requested review.
+
+The schedule/cadence is policy data and must be explicit. No arbitrary polling interval is invented.
+
+## 3. Required checks
+
+Each monitoring run records applicable outcomes for:
+- ownership evidence and target-generation match;
+- validity/staleness/expiry;
+- timeframe grouping and visibility;
+- reconciliation against current visible chart state;
+- duplicate/overlap findings;
+- source freshness and provenance;
+- clutter/readability budget.
+
+Not every check is applicable to every drawing; applicability is explicit in the monitoring profile.
+
+## 4. Output
+
+Output is an immutable monitoring result with drawing IDs/revisions, chart snapshot/generation, check outcomes, source evidence, policy version, and recommended next workflow (no-op, revalidate, update proposal, removal proposal, or manual review).
+
+A recommendation is not authorization or execution.
+
+## 5. Failure behavior
+
+Stale/incomplete capture, unknown ownership, missing policy, or unavailable chart state yields UNKNOWN for the affected check. The monitor MUST NOT convert UNKNOWN into valid or trigger cleanup.
+
+## 6. Dependency direction
+
+chart/market evidence + managed drawing state + monitoring profile → monitoring result → refresh/revalidation/cleanup/reconciliation workflows
+
+Monitoring does not depend on interaction execution.
+
+## 7. Required verification
+
+Test each trigger, bounded cadence, stale evidence, unknown ownership, missing policy, and no mutation from monitoring.
+

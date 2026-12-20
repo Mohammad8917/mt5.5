@@ -13,7 +13,7 @@ SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Timeframe mapping decisions, semantic style meaning, and per-drawi
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style, palette, chart geometry, and market-structure evidence contracts only.
+ALLOWED_DEPENDENCIES: None; this file is the authoritative owner of palette token definitions and palette release identity.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct chart mutation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing validity policies consume chart/market evidence and publish validity state to lifecycle, reconciliation, and visibility consumers.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, chart/market structure evidence, and validity-state contracts.
-DOWNSTREAM_CONSUMERS: Drawing monitoring, refresh, cleanup, reconciliation, and visibility consumers.
+DEPENDENCY_DIRECTION: Publishes immutable palette/color-token definitions consumed by timeframe mapping and theme adaptation.
+UPSTREAM_DEPENDENCIES: None.
+DOWNSTREAM_CONSUMERS: Timeframe color mapping; color contrast/theme adaptation; color persistence; drawing presentation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe Palette Registry
+
+## 1. Responsibility
+
+This registry owns stable palette release identities and the available color-token definitions used for timeframe grouping. It does not assign tokens to timeframes or interpret semantic drawing meaning.
+
+## 2. Palette record
+
+Each palette release MUST define:
+- immutable palette ID and version;
+- supported theme variants;
+- stable color-token IDs;
+- rendered color values for each supported theme variant;
+- foreground/background contrast validation evidence;
+- compatibility status and release approval.
+
+A color token is a logical palette identity. A rendered RGB/hex value is a theme-specific representation, not the persisted identity.
+
+## 3. Completeness and safety
+
+A palette release is usable only when every referenced token has a valid value for the active supported theme or an explicitly approved fallback. Missing token/theme values produce UNKNOWN/UNAVAILABLE; no arbitrary color substitution is permitted.
+
+Palette IDs and token IDs are immutable after release. Changes to values or token meaning require a new version and compatibility review.
+
+## 4. Separation
+
+This registry does not know which timeframe uses a token. The timeframe mapping policy owns that assignment. Semantic style tokens do not select palette tokens.
+
+## 5. Inputs and outputs
+
+Input is an approved palette release definition.
+
+Output is an immutable palette registry version and token lookup contract.
+
+## 6. Dependency direction
+
+palette release → timeframe mapping / theme adaptation / persistence consumers
+
+The registry has no upstream drawing or market-analysis dependency.
+
+## 7. Required verification
+
+Test unique token IDs, theme completeness, missing-value rejection, immutable release versions, contrast evidence presence, and separation from timeframe mapping.
+

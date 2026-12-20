@@ -13,7 +13,7 @@ SUBDOMAIN: requirements
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Individual color token schemas, drawing state reconciliation algor
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+ALLOWED_DEPENDENCIES: None; this file is the normative requirement source for 13-drawing color/timeframe/cleanup/readability capabilities.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, presentation, persistence, and validation consumers.
+DEPENDENCY_DIRECTION: Defines normative drawing requirements consumed by 13-drawing contracts and independently checked by 18-validation.
+UPSTREAM_DEPENDENCIES: None.
+DOWNSTREAM_CONSUMERS: All 13-drawing style/grouping/visibility/ownership/validity/cleanup/readability contracts; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Section 33 — Colors, Timeframes, Cleanup, and Chart Maintenance Requirements
+
+## 1. Responsibility
+
+This file is the normative requirement source for drawing color semantics, timeframe association/visibility, ownership-safe cleanup, and chart readability. It does not define implementation algorithms or storage.
+
+## 2. Timeframe identity and grouping
+
+Every managed drawing MUST retain its originating timeframe and chart context independently from the active chart timeframe. Changing the active chart timeframe MUST NOT rewrite the drawing's source timeframe or identity.
+
+## 3. Timeframe color requirements
+
+- Each supported timeframe MUST resolve through one approved, versioned timeframe-to-palette mapping.
+- Different timeframe groups MUST remain distinguishable under every supported chart theme.
+- The same timeframe MUST retain its logical color-token identity across different semantic drawing types.
+- Semantic meaning MUST be represented independently through non-timeframe style dimensions.
+- Missing/unknown timeframe or palette mapping MUST NOT trigger guessed color assignment.
+- Theme adaptation may alter rendered values only through an approved palette variant; it MUST NOT change logical mapping identity.
+- Logical color assignment and mapping/palette versions MUST survive application/terminal restart through the persistence boundary.
+
+Concrete color values and mapping assignments require a reviewed palette release and visual validation; this requirement does not invent them.
+
+## 4. Visibility and readability
+
+Drawing visibility MUST be determined by an explicit versioned source-timeframe/active-timeframe policy. Chart clutter must be measured against an approved profile. OVER_BUDGET may trigger visibility/presentation review but MUST NOT automatically delete drawings.
+
+## 5. Ownership and cleanup
+
+- Only SYSTEM_MANAGED_VERIFIED drawings may enter system update/removal/cleanup workflows.
+- USER_OWNED_VERIFIED, UNKNOWN, and CONFLICTED objects MUST remain immutable to system mutation.
+- Invalid/expired managed drawings require explicit validity evidence, removal proposal, safe-removal gate, 14-safety authorization, and verified postcondition.
+- Duplicate detection is evidence-only and MUST NOT merge or delete objects.
+- Every accepted drawing change MUST retain immutable revision lineage and audit evidence.
+
+## 6. Acceptance conditions
+
+The requirement is satisfied only when:
+- timeframe identity, mapping, semantic style, and theme adaptation are separate contracts;
+- color mapping is deterministic and versioned;
+- mapping/palette state restores without relying on raw rendered color alone;
+- unknown ownership blocks mutation;
+- cleanup is proposal/gate/authorization/postcondition controlled;
+- visibility/clutter decisions do not silently delete drawings;
+- audit and revision history are immutable and traceable.
+
+## 7. Verification
+
+18-validation must verify requirement-to-contract coverage, negative ownership cases, theme/mapping compatibility, persistence restoration, cleanup safety, and chart readability evidence before implementation is approved.
+

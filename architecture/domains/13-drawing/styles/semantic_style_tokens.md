@@ -13,7 +13,7 @@ SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Timeframe color assignment, palette registry, rendering implementa
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style token, palette registry, theme, and persistence contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing timeframe-versus-semantic separation invariant only.
 FORBIDDEN_DEPENDENCIES: Market-analysis logic, drawing geometry, terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing style policies are consumed by managed drawing lifecycle and presentation; persistence adapters implement the declared persistence boundary.
-UPSTREAM_DEPENDENCIES: Approved drawing identity/timeframe grouping and style/palette contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, chart rendering/presentation, and persistence consumers.
+DEPENDENCY_DIRECTION: Defines semantic non-color style tokens; drawing proposals/renderers consume them while timeframe mapping remains independent.
+UPSTREAM_DEPENDENCIES: 13-drawing timeframe-versus-semantic separation invariant.
+DOWNSTREAM_CONSUMERS: 13-drawing creation/update proposals; contrast/theme adaptation; chart rendering/presentation; 15-persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Semantic Drawing Style Tokens
+
+## 1. Responsibility
+
+This contract defines stable tokens that express what a drawing means visually without selecting its timeframe color. It does not own market-structure detection or actual rendering.
+
+## 2. Token dimensions
+
+A semantic style token may select:
+- line pattern class;
+- width class;
+- marker/shape class;
+- label class;
+- fill/border treatment where supported.
+
+It MUST NOT select the timeframe palette token or persist a raw rendered color.
+
+## 3. Semantic vocabulary
+
+The registry must support distinct semantic categories required by approved drawing types, including support, resistance, swing high/low, BOS, CHoCH, fair-value-gap, order-block, liquidity reference, and invalid/obsolete status where applicable.
+
+Each token has a stable token ID, semantic purpose, supported drawing types, style-dimension values, version, and compatibility status. The vocabulary is additive/versioned; removing or changing token meaning is a breaking semantic change.
+
+## 4. Validation
+
+Every drawing type must reference a registered semantic token. Unknown tokens are not silently mapped to a similar style. Token values must remain independent of timeframe identity and theme.
+
+## 5. Inputs and outputs
+
+Input is a registered semantic category/drawing type.
+
+Output is an immutable semantic style-token reference and its non-color style dimensions.
+
+## 6. Dependency direction
+
+timeframe/semantic separation invariant → semantic style token registry → drawing proposals/rendering/theme adaptation
+
+## 7. Required verification
+
+Test semantic token stability across timeframes, no timeframe-color mutation, unknown-token rejection, supported drawing-type compatibility, and version migration.
+

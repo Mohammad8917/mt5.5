@@ -13,7 +13,7 @@ SUBDOMAIN: grouping
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Timeframe color mapping, visibility policy, and drawing geometry/v
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity/coordinate, drawing identity, ownership, reconciliation, and evidence contracts only.
+ALLOWED_DEPENDENCIES: 07-terminal verified terminal/chart context, 08-chart chart identity, 09-market-data timeframe identity, and 13-drawing managed drawing identity only.
 FORBIDDEN_DEPENDENCIES: Market-structure detection, order execution, platform input injection internals, and persistence backend implementation.
-DEPENDENCY_DIRECTION: Drawing models consume chart coordinates and market-structure references and publish managed drawing metadata through public contracts.
-UPSTREAM_DEPENDENCIES: Approved chart coordinate, drawing identity, ownership, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, visibility, and presentation consumers.
+DEPENDENCY_DIRECTION: Associates each managed drawing with its immutable originating timeframe and chart context; visibility/color policies consume the grouping.
+UPSTREAM_DEPENDENCIES: 07-terminal verified terminal/chart context; 08-chart chart identity; 09-market-data timeframe identity; 13-drawing managed drawing ID.
+DOWNSTREAM_CONSUMERS: Timeframe color mapping/persistence; timeframe visibility; drawing lifecycle/reconciliation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,42 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe Drawing Grouping Contract
+
+## 1. Responsibility
+
+This contract binds a managed drawing to the timeframe and chart context from which its semantic anchors/source evidence originated. It does not assign color or determine visibility.
+
+## 2. Required fields
+
+Each group association records managed drawing ID/revision, originating timeframe identity, chart identity, symbol, terminal/chart generation, source analysis/observation reference, grouping policy version, and provenance.
+
+The source timeframe is immutable for a drawing revision. Changing the active chart timeframe does not change the drawing's originating timeframe.
+
+## 3. Grouping rules
+
+- Group identity is based on canonical timeframe identity, not display text or color.
+- Two drawings from different source timeframes MUST NOT be merged into one timeframe group.
+- Unknown or unsupported timeframe identity produces UNKNOWN grouping.
+- Replacement drawings receive a new group association only when their new source context is explicitly established.
+- The active chart timeframe is a separate input to visibility policy and does not overwrite source timeframe.
+
+## 4. Output
+
+Output is an immutable drawing-to-timeframe-group association and group reference.
+
+## 5. Failure behavior
+
+Missing source timeframe, chart identity mismatch, or unverified terminal generation prevents a verified group association. No inference from current chart selection or color is permitted.
+
+## 6. Dependency direction
+
+managed drawing identity + verified chart context + source timeframe → timeframe group → color mapping / visibility / persistence consumers
+
+The grouping contract does not depend on reconciliation or interaction execution.
+
+## 7. Required verification
+
+Test stable source timeframe after chart navigation, separate groups across timeframes, unknown timeframe, replacement lineage, and color/visibility independence.
+

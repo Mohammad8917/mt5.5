@@ -13,7 +13,7 @@ SUBDOMAIN: readability
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Drawing semantic importance scoring, timeframe visibility policy, 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 08-chart viewport/geometry, 13-drawing managed identity/style/visibility/validity/grouping, and approved drawing-priority references only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, presentation, persistence, and validation consumers.
+DEPENDENCY_DIRECTION: Evaluates visible drawing density/readability against a versioned clutter profile and emits an overload assessment; it does not choose market importance or delete drawings.
+UPSTREAM_DEPENDENCIES: 08-chart viewport/geometry; 13-drawing identity/style/visibility/validity/grouping; approved priority references from owning domains.
+DOWNSTREAM_CONSUMERS: 13-drawing visibility/presentation/monitoring; 17-presentation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Chart Clutter Budget Contract
+
+## 1. Responsibility
+
+This contract measures visible managed-drawing density/readability against an approved profile. It does not assign market importance, hide/delete objects, or authorize cleanup.
+
+## 2. Required inputs
+
+Inputs are current 08-chart viewport geometry, active timeframe, visible drawing identities, visibility/style states, drawing group membership, optional priority references from the owning analysis domain, and a versioned clutter profile.
+
+## 3. Measurement
+
+A clutter profile may define limits for visible object count, overlapping labels, occupied chart area, line/marker density, and priority distribution. Every threshold and measurement method must be explicit and versioned. No universal object-count or pixel-density limit is invented.
+
+The evaluator must distinguish visible objects from stored but currently hidden drawings. It must not treat a cropped viewport as complete chart-wide coverage.
+
+## 4. Outcomes
+
+Return WITHIN_BUDGET, OVER_BUDGET, or UNKNOWN, with measured dimensions, profile version, chart snapshot/generation, and evidence references.
+
+## 5. Response boundary
+
+OVER_BUDGET may recommend a visibility-policy review or presentation simplification. It MUST NOT directly delete, restyle, or hide an object. Any visibility change requires an explicit policy decision; removal requires ownership proof and the safe-removal gate.
+
+## 6. Failure behavior
+
+Missing viewport geometry, unknown visibility, stale evidence, or missing profile yields UNKNOWN. No arbitrary prioritization is inferred.
+
+## 7. Dependency direction
+
+08 viewport + 13 drawing visibility/style/grouping + approved priority refs → clutter assessment → visibility/presentation/monitoring consumers
+
+## 8. Required verification
+
+Test within/over budget, cropped viewport, hidden versus visible objects, overlapping labels, missing profile, and no automatic deletion.
+

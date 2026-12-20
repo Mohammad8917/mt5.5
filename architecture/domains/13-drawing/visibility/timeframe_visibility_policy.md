@@ -13,7 +13,7 @@ SUBDOMAIN: visibility
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Timeframe color mapping, chart timeframe navigation, and drawing l
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, validity, timeframe grouping/visibility, chart state, interaction postcondition, and evidence contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/grouping/validity state and 08-chart active chart/timeframe state only.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing validity/verification/visibility models are consumed by drawing lifecycle, reconciliation, and presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, chart state, timeframe, and evidence contracts.
-DOWNSTREAM_CONSUMERS: Drawing monitoring, lifecycle, reconciliation, and chart presentation consumers.
+DEPENDENCY_DIRECTION: Determines the visibility state of each managed drawing for the active chart timeframe; presentation and interaction workflows consume the result.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity/grouping/validity; 08-chart active chart/timeframe state.
+DOWNSTREAM_CONSUMERS: 13-drawing presentation/rendering and chart-clutter policy; 05-interaction postcondition/reconciliation workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe Drawing Visibility Policy
+
+## 1. Responsibility
+
+This policy determines whether a managed drawing should be visible on the active chart timeframe. It does not create/remove drawings, navigate timeframes, or assign colors.
+
+## 2. Required inputs
+
+Inputs are managed drawing ID/revision, source timeframe group, active chart timeframe, drawing validity state, and an approved visibility-profile version.
+
+## 3. Visibility outcomes
+
+Return exactly one:
+- VISIBLE: the profile requires the drawing to be rendered in the current chart context.
+- HIDDEN: the profile explicitly excludes it from the current chart context.
+- DIMMED: the profile permits a reduced-emphasis presentation while retaining visibility.
+- UNKNOWN: timeframe/group/profile/validity context is insufficient or incompatible.
+
+The visibility profile must explicitly define behavior for each supported source/active timeframe relationship. No universal hide/show assumption is made by this contract.
+
+INVALIDATED, EXPIRED, or UNKNOWN validity states cannot be presented as current valid analysis. Their visibility, if retained for audit/history, must be explicitly marked as historical/invalid rather than normal.
+
+## 4. Separation
+
+Visibility is independent from timeframe color mapping and semantic style. Hiding an object does not remove it or change its identity. Color mapping does not imply visibility.
+
+## 5. Output and failure behavior
+
+Output is an immutable visibility decision with drawing ID/revision, active timeframe, profile version, validity reference, and reason. Missing profile or unknown timeframe yields UNKNOWN; no drawing mutation is implied.
+
+## 6. Dependency direction
+
+managed drawing group + validity + active chart timeframe + visibility profile → visibility decision → presentation/rendering/clutter consumers
+
+This policy does not depend on interaction postcondition or chart mutation.
+
+## 7. Required verification
+
+Test each configured source/active timeframe pair, unknown profile, stale/invalid drawing, visibility-color independence, and no removal from HIDDEN state.
+

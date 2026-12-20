@@ -13,7 +13,7 @@ SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Timeframe-to-color assignment decisions, palette selection, semant
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style token, palette registry, theme, and persistence contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/timeframe grouping/color mapping/palette versions and 15-persistence public persistence contracts only.
 FORBIDDEN_DEPENDENCIES: Market-analysis logic, drawing geometry, terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing style policies are consumed by managed drawing lifecycle and presentation; persistence adapters implement the declared persistence boundary.
-UPSTREAM_DEPENDENCIES: Approved drawing identity/timeframe grouping and style/palette contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, chart rendering/presentation, and persistence consumers.
+DEPENDENCY_DIRECTION: Defines the logical timeframe-color state that must survive restart; 15-persistence stores/restores it through its public port.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, timeframe grouping, color mapping, palette registry; 15-persistence persistence contract.
+DOWNSTREAM_CONSUMERS: 13-drawing restoration/reconciliation; 15-persistence adapters; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,37 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe Color Persistence Policy
+
+## 1. Responsibility
+
+This policy defines the logical timeframe-color state that must be retained and restored for managed drawings. It does not implement storage or assign colors.
+
+## 2. Persisted identity
+
+Persist:
+- managed drawing ID and revision;
+- source timeframe identity/group;
+- timeframe mapping ID/version;
+- palette ID/version and logical color-token ID;
+- compatibility/migration status.
+
+Do not persist only a rendered RGB/hex value as the identity of the timeframe assignment. Theme-specific rendered values are resolved at presentation time from the active palette/theme.
+
+## 3. Restore behavior
+
+On restore, the system validates drawing identity, mapping version, palette version, and timeframe support. If compatible, it restores the logical token and resolves the current theme representation.
+
+If the mapping/palette version is missing, incompatible, or unavailable, the color state is UNKNOWN/UNAVAILABLE and must not be silently remapped. Historical persisted versions remain traceable; migration requires an explicit versioned migration policy.
+
+## 4. Dependency direction
+
+13-drawing logical color assignment + 15-persistence public contract → persistence adapter → drawing restore/reconciliation
+
+This policy does not depend on storage implementation details.
+
+## 5. Required verification
+
+Test restart persistence, mapping/palette version mismatch, theme change, missing token, managed drawing replacement lineage, and no raw-color-only identity.
+

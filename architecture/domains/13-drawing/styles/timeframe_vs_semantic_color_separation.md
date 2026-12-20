@@ -13,7 +13,7 @@ SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Concrete timeframe-to-color mapping, semantic token catalog, and t
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style, palette, chart geometry, and market-structure evidence contracts only.
+ALLOWED_DEPENDENCIES: None; this is the foundational style-dimension separation invariant.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct chart mutation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing validity policies consume chart/market evidence and publish validity state to lifecycle, reconciliation, and visibility consumers.
-UPSTREAM_DEPENDENCIES: Approved drawing identity, chart/market structure evidence, and validity-state contracts.
-DOWNSTREAM_CONSUMERS: Drawing monitoring, refresh, cleanup, reconciliation, and visibility consumers.
+DEPENDENCY_DIRECTION: Defines the independent timeframe-color and semantic-style dimensions consumed by style/mapping policies.
+UPSTREAM_DEPENDENCIES: None.
+DOWNSTREAM_CONSUMERS: Semantic style tokens; timeframe color mapping; palette/theme adaptation; drawing proposal/style validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe-versus-Semantic Color Separation
+
+## 1. Responsibility
+
+This contract enforces the separation between a drawing's originating timeframe and its semantic meaning. It does not define concrete colors or detect market structures.
+
+## 2. Primary invariant
+
+Timeframe identity owns the drawing's base color assignment. Semantic meaning MUST NOT overwrite or redefine that timeframe color.
+
+Semantic meaning is expressed through non-timeframe dimensions such as:
+- line pattern/style;
+- line width class;
+- marker/shape;
+- label/text token;
+- fill/border treatment where supported.
+
+A style renderer may combine these dimensions, but it MUST preserve their independent identities.
+
+## 3. Prohibited coupling
+
+- A semantic token MUST NOT select or mutate the timeframe palette token.
+- A timeframe mapping MUST NOT redefine semantic meaning.
+- Theme adaptation may transform rendered color values for contrast, but MUST NOT change the logical timeframe-to-palette mapping.
+- Persistence stores logical tokens/versions, not a rendered color interpreted as semantic meaning.
+
+## 4. Failure behavior
+
+If timeframe identity or mapping is unknown, the renderer MUST NOT guess a color from semantic meaning. If semantic style is unknown, it MUST NOT change the timeframe color. The unresolved dimension remains UNKNOWN and is reported explicitly.
+
+## 5. Dependency direction
+
+independent style-dimension invariant → semantic style tokens / timeframe mapping / theme adaptation → drawing rendering
+
+This invariant is foundational and has no upstream dependency.
+
+## 6. Required verification
+
+Test timeframe color stability across semantic types, semantic style stability across timeframes, theme adaptation without mapping changes, and unknown-dimension handling.
+

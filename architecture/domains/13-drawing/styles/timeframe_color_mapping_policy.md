@@ -13,7 +13,7 @@ SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Color token meaning, palette definitions, per-object color persist
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved drawing identity, timeframe grouping, semantic style token, palette registry, theme, and persistence contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing timeframe grouping, palette registry, and timeframe-versus-semantic separation invariant only.
 FORBIDDEN_DEPENDENCIES: Market-analysis logic, drawing geometry, terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing style policies are consumed by managed drawing lifecycle and presentation; persistence adapters implement the declared persistence boundary.
-UPSTREAM_DEPENDENCIES: Approved drawing identity/timeframe grouping and style/palette contracts.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, chart rendering/presentation, and persistence consumers.
+DEPENDENCY_DIRECTION: Maps each supported source timeframe identity to one approved palette token; drawing lifecycle and theme adaptation consume the mapping.
+UPSTREAM_DEPENDENCIES: 13-drawing timeframe grouping; timeframe palette registry; timeframe-versus-semantic separation invariant.
+DOWNSTREAM_CONSUMERS: Drawing proposals/rendering; theme adaptation; color persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe-to-Color Mapping Policy
+
+## 1. Responsibility
+
+This policy defines deterministic assignment from a drawing's originating timeframe identity to one logical palette color token. It does not define palette values or semantic style.
+
+## 2. Mapping requirements
+
+Every supported timeframe identity must map to exactly one palette token in an immutable mapping release. The mapping release records:
+- mapping ID/version;
+- supported timeframe IDs;
+- palette ID/version;
+- one token assignment per timeframe;
+- uniqueness/contrast constraints;
+- compatibility and validation evidence.
+
+The mapping must cover every timeframe supported by the approved terminal/chart context. A newly supported timeframe without an approved mapping is UNMAPPED, not assigned a guessed or reused token.
+
+## 3. Distinction and stability
+
+Distinct timeframe groups must remain distinguishable under every supported theme. The same timeframe retains its logical token across semantic drawing types. Theme adaptation may change the rendered value but not the mapping.
+
+## 4. Failure behavior
+
+Unknown timeframe, missing mapping, palette incompatibility, or duplicate assignment violating the release constraints produces UNAVAILABLE/UNKNOWN. No semantic token or prior timeframe's color may be used as fallback.
+
+## 5. Inputs and outputs
+
+Input is a source timeframe identity and approved mapping/palette versions.
+
+Output is one immutable timeframe-to-palette-token assignment with mapping version.
+
+## 6. Dependency direction
+
+timeframe grouping + palette registry + separation invariant → timeframe color mapping → drawing proposals/rendering/theme/persistence
+
+## 7. Required verification
+
+Test complete timeframe coverage, deterministic assignment, distinct timeframe tokens, semantic-type independence, theme invariance, and unmapped-timeframe rejection.
+

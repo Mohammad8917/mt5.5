@@ -13,7 +13,7 @@ SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Monitoring policy, drawing update proposal schema, and low-level c
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart coordinate, drawing identity/ownership, validity, style, reconciliation, and interaction contracts only.
+ALLOWED_DEPENDENCIES: 13-drawing monitoring/validity/ownership/identity/anchors/style/reconciliation/revision policies, 08-chart chart state, 09-market-data observations, and 10-market-structure source results only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Drawing lifecycle consumes chart/market structure references and publishes managed drawing proposals/state to interaction and presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, validity, and interaction contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, persistence, and presentation consumers.
+DEPENDENCY_DIRECTION: Orchestrates the non-mutating decision sequence for re-evaluating an existing managed drawing and emits a proposal or no-change result.
+UPSTREAM_DEPENDENCIES: 13-drawing monitoring, ownership, validity, identity, anchors/style, reconciliation, revision lineage; 08-chart state; 09 observations; 10 source results.
+DOWNSTREAM_CONSUMERS: 13-drawing update/replacement/removal proposals; 05-interaction only for authorized execution; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Refresh Cycle Contract
+
+## 1. Responsibility
+
+This contract defines the ordered decision workflow for refreshing/re-evaluating an existing managed drawing from current chart and market evidence. It does not execute chart mutations.
+
+## 2. Refresh triggers
+
+A refresh may start from a monitoring finding, new accepted market-structure result, source invalidation/revalidation event, chart identity/context change, or explicit operator request. A trigger does not imply that an update is required.
+
+## 3. Ordered cycle
+
+1. Capture and verify the current chart/terminal generation and viewport.
+2. Resolve the exact managed drawing identity and ownership evidence.
+3. Reconcile current visible object state with the last accepted revision.
+4. Evaluate validity, freshness, expiry, source-reference status, and visibility.
+5. If STALE/UNKNOWN, run the separate revalidation policy; do not mutate while unresolved.
+6. Compare the current drawing with the newly approved desired semantic state.
+7. Return NO_CHANGE when the accepted state remains correct.
+8. Otherwise apply update-versus-replacement policy and create an immutable proposal.
+9. Hand the proposal to 05-interaction only after the required ownership/safety/authorization gates.
+10. Require fresh postcondition evidence and reconciliation before accepting a new revision.
+
+## 4. Concurrency and idempotency
+
+One refresh cycle per managed drawing/revision is active at a time. Every proposal binds the expected current revision. A competing update/replacement makes stale proposals fail compare-and-swap; last-write-wins is forbidden.
+
+## 5. Outputs
+
+Output is NO_CHANGE, UPDATE_PROPOSAL, REPLACEMENT_PROPOSAL, REMOVAL_PROPOSAL, BLOCKED, or UNKNOWN, with exact source/revision/evidence references and reason codes.
+
+## 6. Failure behavior
+
+Unknown ownership, stale evidence, chart-generation mismatch, unresolved source state, or uncertain prior action blocks mutation and requires reconciliation/manual review.
+
+## 7. Dependency direction
+
+monitoring + chart/market evidence + managed state → refresh decision → immutable proposal → 05-interaction → postcondition/reconciliation
+
+The refresh cycle does not depend on interaction implementation.
+
+## 8. Required verification
+
+Test no-change, update, replacement, stale proposal conflict, unknown ownership, partial prior action, chart-generation change, and no mutation from refresh evaluation.
+
