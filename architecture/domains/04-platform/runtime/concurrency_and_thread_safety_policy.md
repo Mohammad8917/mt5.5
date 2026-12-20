@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Worker/task lifecycle, queue capacity/backpressure, event delivery
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation concurrency rules, Python runtime guarantees, worker/task lifecycle, and resource ownership contracts only.
+ALLOWED_DEPENDENCIES: Foundation concurrency rules, Python runtime guarantees, and platform resource ownership contracts only.
 FORBIDDEN_DEPENDENCIES: Domain-private state mutation, presentation synchronization logic, event payload ownership, and concrete scheduler/queue implementation details.
 DEPENDENCY_DIRECTION: Platform concurrency rules constrain all runtime primitives and adapters; domain owners apply their own state-specific concurrency rules on top.
-UPSTREAM_DEPENDENCIES: Foundation concurrency policy; Python runtime compatibility; worker/task lifecycle; platform resource lifecycle.
+UPSTREAM_DEPENDENCIES: Foundation concurrency policy; Python runtime compatibility; platform resource lifecycle.
 DOWNSTREAM_CONSUMERS: All platform runtime primitives, Windows adapters, application runtime, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
