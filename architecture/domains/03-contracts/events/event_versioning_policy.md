@@ -13,7 +13,7 @@ SUBDOMAIN: events
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Event field model, event transport, subscription lifecycle, and do
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Stable identifier and foundation compatibility/deprecation policy only.
+ALLOWED_DEPENDENCIES: Stable identifier contract only; this policy owns event schema compatibility and deprecation.
 FORBIDDEN_DEPENDENCIES: Changing schema without versioning, silently breaking consumers, owning payload business meaning, and platform transport implementation.
 DEPENDENCY_DIRECTION: This policy independently governs evolution of versioned event envelope and payload schemas; the envelope model defines fields, the conformance contract defines producer/consumer obligations, producers publish versioned schemas, and consumers declare compatibility.
-UPSTREAM_DEPENDENCIES: Stable identifiers; foundation compatibility/deprecation policy.
+UPSTREAM_DEPENDENCIES: Stable identifier contract only.
 DOWNSTREAM_CONSUMERS: Domain event envelope model, event envelope conformance contract, all event producers/consumers, platform dispatch compatibility, persistence replay, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
