@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing reconciliation truth, object ownership, geometry/style rul
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing ownership/reconciliation contracts, 08-chart adjustment recovery and postconditions, 06-observation fresh capture, and 14-safety fail-closed interaction rules only.
+ALLOWED_DEPENDENCIES: 13-drawing ownership/reconciliation/postcondition contracts, 08-chart chart state/geometry, 06-observation fresh capture, 05-interaction timing/cancellation/postcondition contracts, and 14-safety fail-closed rules only.
 FORBIDDEN_DEPENDENCIES: Blind repeated clicks, deleting objects to force consistency, modifying user-owned/unknown objects, and direct drawing-state mutation.
 DEPENDENCY_DIRECTION: Interaction stops and requests fresh verification/reconciliation; 13-drawing determines object state and safe remediation while terminal/platform execute only approved input.
-UPSTREAM_DEPENDENCIES: 13-drawing ownership/reconciliation and safe-removal contracts; 08-chart postconditions/recovery; 06-observation capture; 14-safety authorization.
+UPSTREAM_DEPENDENCIES: 13-drawing ownership/reconciliation/postcondition evidence; 08-chart chart state/geometry; 06-observation capture/integrity; 05 timing/cancellation and common postcondition; 14-safety fail-closed policy.
 DOWNSTREAM_CONSUMERS: Application drawing workflow and 13-drawing reconciliation/cleanup proposals.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Drawing Post-Action Recovery Flow
+
+## 1. Responsibility
+
+This flow coordinates safe recovery when a drawing input sequence leaves the chart in a failed, partial, or uncertain state. It stops input and requests fresh evidence; it does not decide object ownership or perform repair.
+
+## 2. Immediate stop invariant
+
+On PARTIAL, UNKNOWN, focus loss, timeout, cancellation, or failed postcondition:
+- stop all remaining input events;
+- do not replay the sequence;
+- retain exact action/proposal/target/revision and last known event index;
+- invalidate any stale focus/authorization continuation;
+- request a fresh 06-observation capture and 08-chart state verification.
+
+## 3. Reconciliation sequence
+
+1. Capture the current relevant chart scope with integrity/freshness evidence.
+2. Revalidate terminal/chart generation and target window.
+3. Invoke 13-drawing ownership evidence and reconciliation for the exact managed drawing.
+4. Classify the observed state as unchanged, fully applied, partially applied, duplicate, missing, drifted, ambiguous, or unknown.
+5. If the state is positively reconciled, return a recovery outcome to 16-application/13-drawing.
+6. If state is ambiguous or ownership is unknown, stop and require manual review; no mutation is permitted.
+7. A new action may be considered only after a new proposal/authorization and only when reconciliation proves the prior action did not already take effect.
+
+## 4. Operation-specific safeguards
+
+- CREATE: do not create again if a matching managed object may already exist; require unique ownership correlation.
+- UPDATE: do not replay fields until the current revision and applied subset are reconciled.
+- REMOVE: do not repeat deletion unless fresh complete evidence proves the exact managed object remains and the removal proposal/gate are revalidated.
+
+## 5. Outcomes
+
+Return RECONCILED_NO_CHANGE, RECONCILED_APPLIED, PARTIAL_STATE, MANUAL_REVIEW_REQUIRED, or UNKNOWN with evidence/provenance references. These outcomes do not themselves authorize another action.
+
+## 6. Failure behavior
+
+Capture failure, stale chart generation, incomplete viewport, ownership ambiguity, or reconciliation conflict returns UNKNOWN/MANUAL_REVIEW_REQUIRED. No blind retry or fallback target is permitted.
+
+## 7. Dependency direction
+
+failed input result + 06 fresh capture + 08 chart state → 13 ownership/reconciliation → recovery outcome → 16 application / new proposal workflow
+
+This flow does not depend on chart mutation or drawing ownership policy implementation.
+
+## 8. Required verification
+
+Test partial create/update/remove, object already applied, object unchanged, duplicate/ambiguous state, focus loss, capture failure, and no blind retry.
+

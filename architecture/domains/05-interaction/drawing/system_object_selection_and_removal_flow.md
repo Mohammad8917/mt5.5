@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Ownership determination, safe-removal policy, object identity sche
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing managed-object identity/ownership/safe-removal contracts, 08-chart chart identity/coordinates, 14-safety authorization, and post-action verification only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/ownership/removal proposal/safe-removal gate/postcondition contracts, 08-chart chart identity/coordinates, 05 target/focus/allowlist/authorization/expiry/timing/postcondition contracts, and 14-safety protection/authorization only.
 FORBIDDEN_DEPENDENCIES: Selecting/deleting user-owned or unknown objects, inferring ownership from appearance alone, direct object APIs, and bypassing confirmation.
 DEPENDENCY_DIRECTION: Interaction targets only a positively identified managed object and delegates deletion eligibility to 13-drawing/14-safety before permitted UI input.
-UPSTREAM_DEPENDENCIES: 13-drawing identity/ownership evidence/safe-removal gate; 14-safety unknown-object protection and authorization; 08-chart coordinate mapping.
+UPSTREAM_DEPENDENCIES: 13-drawing identity/ownership evidence/removal proposal/safe-removal gate/postcondition; 14-safety user/unknown-object protection and authorization; 08-chart chart state/coordinates; 05 target/focus/allowlist/authorization/expiry/timing.
 DOWNSTREAM_CONSUMERS: 13-drawing removal proposal/reconciliation and 16-application drawing workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# System-Managed Drawing Selection and Removal Flow
+
+## 1. Responsibility
+
+This flow selects and removes one exact positively identified system-managed drawing through the MT5 UI after the independent 13-drawing removal gate and 14-safety authorization pass. It does not determine ownership or cleanup eligibility.
+
+## 2. Mandatory preconditions
+
+- A current immutable removal proposal identifies the exact managed drawing ID/revision and chart generation.
+- Ownership evidence is SYSTEM_MANAGED_VERIFIED and uniquely correlated to the visible object.
+- The 13-drawing safe-system-removal gate returns PASS.
+- 14-safety authorization and any required human confirmation are valid for this exact removal.
+- Target window/chart is verified, selected, focused, and current.
+- The object-selection mapping is registered and the target coordinates are derived from fresh chart geometry.
+
+USER_OWNED_VERIFIED, UNKNOWN, CONFLICTED, stale, duplicate, or ambiguous objects MUST NOT be selected for removal.
+
+## 3. Ordered removal sequence
+
+1. Revalidate target window, chart generation, proposal revision, ownership, gate PASS, and authorization.
+2. Select the exact object using its positively verified visual correlation; do not select by approximate proximity or title alone.
+3. Revalidate selection identity and current ownership before invoking the registered remove action.
+4. Dispatch only the authorized removal action through the 04-platform input adapter.
+5. Capture fresh evidence with complete coverage of the relevant chart scope.
+6. Ask 13-drawing postcondition/reconciliation to verify that the exact object is absent and no unrelated/user/unknown object was affected.
+
+## 4. Completion semantics
+
+Only a VERIFIED removal postcondition yields VERIFIED_REMOVED. Dispatch acceptance alone yields DISPATCHED_AWAITING_VERIFICATION. Cropped/incomplete evidence, ambiguous selection, or uncertain absence yields UNKNOWN.
+
+## 5. Failure behavior
+
+Any failed precondition, focus loss, expired grant, ownership mismatch, partial/unknown dispatch, or incomplete capture stops the flow. No repeated delete action is permitted without fresh reconciliation and a new authorization.
+
+## 6. Dependency direction
+
+13 removal proposal + ownership proof + safe-removal PASS + 14 grant + 05 target/focus → UI selection/removal → 06 evidence → 13 removal postcondition
+
+This flow never mutates user-owned or unknown objects.
+
+## 7. Required verification
+
+Test user-owned/unknown/duplicate rejection, exact object selection, stale proposal, expired grant, cropped viewport, partial dispatch, and verified absence without collateral removal.
+
