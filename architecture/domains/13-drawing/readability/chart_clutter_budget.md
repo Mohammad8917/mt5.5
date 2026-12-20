@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only chart-clutter measurement dimensions, versioned clutter-profile constraints, and WITHIN_BUDGET/OVER_BUDGET/UNKNOWN evaluation evidence. Drawing identity, visibility, semantic priority, and validity remain owned by their respective contracts; viewport geometry and market facts remain owned by their source domains. This policy does not own visibility or removal decisions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
