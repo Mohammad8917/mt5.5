@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Supported timeframe catalogue ownership, timeframe role assignment
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal target binding, 08-chart timeframe/navigation state, 09-market-data timeframe identity contract, input allowlists, and 14-safety authorization only.
+ALLOWED_DEPENDENCIES: 07-terminal verified target/timeframe capability, 08-chart chart/timeframe state, 09-market-data timeframe identity, 05 target/focus/keyboard-allowlist/authorization/expiry/timing/postcondition contracts, 04-platform input adapter, and 14-safety authorization only.
 FORBIDDEN_DEPENDENCIES: Inventing unsupported intervals, altering symbol selection, market interpretation, order execution, and direct terminal APIs.
 DEPENDENCY_DIRECTION: Interaction performs the requested timeframe UI switch; chart/terminal state owners publish the resulting selection and market-data observes its time context.
-UPSTREAM_DEPENDENCIES: 07-terminal target binding/readiness; 08-chart timeframe state; 09-market-data timeframe identity; 14-safety authorization.
+UPSTREAM_DEPENDENCIES: 07-terminal verified target and supported timeframe evidence; 08-chart current chart/timeframe state; 09-market-data timeframe identity; 05 target/focus/keyboard allowlist/authorization/expiry/timing/postcondition; 04-platform input adapter; 14-safety authorization.
 DOWNSTREAM_CONSUMERS: 08-chart timeframe/viewport state, 09-market-data time context, and 16-application multi-timeframe workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Timeframe Navigation Interaction Flow
+
+## 1. Responsibility
+
+This flow changes the active chart timeframe through the verified MT5 user interface and verifies the visible result. It does not own timeframe identity, supported interval catalogues, or analysis-role assignment.
+
+## 2. Preconditions
+
+- Requested interval has a canonical 09-market-data timeframe identity.
+- The active terminal/UI positively exposes the exact requested interval as supported.
+- Current symbol, chart identity, terminal generation, and timeframe are observed.
+- Target window/chart is verified and FOCUSED.
+- A registered keyboard/mouse mapping exists for the requested interval.
+- 14-safety authorization/required confirmation is valid and bound to the exact target/action.
+
+Unsupported or unobserved intervals are rejected. The workflow MUST NOT invent a custom interval or substitute a nearby interval.
+
+## 3. Ordered sequence
+
+1. Validate requested timeframe identity and terminal capability evidence.
+2. Capture pre-action chart state, including current symbol and timeframe.
+3. Select/focus the exact terminal window/chart.
+4. Obtain authorization and validate expiry.
+5. Dispatch the registered timeframe-selection UI sequence.
+6. Capture fresh post-action evidence.
+7. Verify through 08-chart that the exact requested timeframe is displayed and the symbol/terminal generation did not change.
+
+## 4. Completion semantics
+
+Return VERIFIED_CHANGED, VERIFIED_UNCHANGED, REJECTED_UNSUPPORTED, FAILED, or UNKNOWN. Only VERIFIED_CHANGED proves a timeframe switch. A nearby interval is never accepted as equivalent.
+
+## 5. Failure behavior
+
+Unsupported interval, focus loss, target mismatch, expired grant, stale capture, or partial/unknown dispatch stops the flow. Do not retry with another interval automatically.
+
+## 6. Dependency direction
+
+09 timeframe identity + 07 terminal capability + 08 chart state + 14 grant + 05/04 input boundary → timeframe navigation → 08 visible timeframe verification → 09 observation context / 16 multi-timeframe workflow
+
+## 7. Required verification
+
+Test every supported interval, unsupported interval rejection, exact displayed timeframe, preserved symbol, focus loss, and no substitution.
+

@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Symbol/timeframe switching, zoom-level changes, viewport fit/recen
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal verified target binding, 08-chart viewport/navigation state and scroll settings, mouse/keyboard allowlists, and postcondition verification only.
+ALLOWED_DEPENDENCIES: 07-terminal verified target, 08-chart viewport/scroll state, 05 target/focus/mouse-keyboard allowlists/authorization/expiry/timing/postcondition contracts, 04-platform input adapter, 06-observation capture, and 14-safety authorization only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, direct chart-state mutation, drawing lifecycle, and platform input implementation internals.
 DEPENDENCY_DIRECTION: Interaction submits approved scroll input to the platform and requests fresh chart verification; 08-chart owns resulting viewport state.
-UPSTREAM_DEPENDENCIES: 07-terminal target binding; 08-chart viewport/scroll state; 04-platform input adapter; 14-safety authorization.
+UPSTREAM_DEPENDENCIES: 07-terminal verified target; 08-chart viewport/scroll state; 05 target/focus/allowlists/authorization/expiry/timing/postcondition; 04-platform input adapter; 06-observation capture; 14-safety authorization.
 DOWNSTREAM_CONSUMERS: 08-chart viewport state, 06-observation post-action capture, and 16-application chart workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,43 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Chart Scroll Navigation Flow
+
+## 1. Responsibility
+
+This flow moves the active chart viewport through an explicitly permitted MT5 UI scroll action. It does not change symbol/timeframe, choose zoom, or infer market data outside the visible chart.
+
+## 2. Preconditions
+
+The exact chart/window/terminal generation is verified and focused. Current symbol, timeframe, viewport boundaries, scroll mode, and geometry generation are observed. Requested direction/extent is bounded by an approved navigation profile. The mouse/keyboard mapping and exact 14-safety authorization are valid.
+
+## 3. Ordered sequence
+
+1. Capture the current chart snapshot and visible time/price ranges.
+2. Validate scroll direction/extent and ensure the request is chart-scoped.
+3. Revalidate target/focus, session state, and authorization expiry.
+4. Dispatch the registered scroll/pan input through the 04-platform adapter.
+5. Capture fresh evidence and verify the resulting viewport through 08-chart.
+6. Recompute coordinate mapping before any subsequent chart-coordinate action.
+
+## 4. Invariants
+
+Scroll MUST preserve symbol and timeframe. It MUST NOT be interpreted as zoom or price-scale change. Data outside the newly observed visible viewport remains unavailable until it is actually rendered and captured; no external or hidden history is substituted.
+
+## 5. Outcomes
+
+Return VERIFIED_CHANGED, VERIFIED_UNCHANGED, REJECTED_OUT_OF_PROFILE, FAILED, or UNKNOWN. Only fresh viewport verification proves the scroll result.
+
+## 6. Failure behavior
+
+Focus loss, target mismatch, stale viewport, expired grant, partial/unknown dispatch, or incomplete capture stops the flow. Do not repeat scroll blindly; reconcile current viewport first.
+
+## 7. Dependency direction
+
+08 current viewport + approved scroll intent + 14 grant + 05/04 input boundary → scroll navigation → 06 evidence / 08 viewport verification
+
+## 8. Required verification
+
+Test both directions, bounded extent, symbol/timeframe preservation, no zoom side effect, newly loaded visible evidence, stale mapping, focus loss, and partial dispatch.
+
