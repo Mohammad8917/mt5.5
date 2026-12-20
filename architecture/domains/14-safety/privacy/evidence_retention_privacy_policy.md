@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Persistence retention/deletion execution, legal hold mechanics, an
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, authorization, evidence, diagnostic, and persistence retention contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and privacy policy ownership by non-safety domains.
-DEPENDENCY_DIRECTION: Safety/privacy policies constrain source and consumer domains; implementation and retention mechanics remain with designated owners.
-UPSTREAM_DEPENDENCIES: Foundational safety invariants and applicable evidence/authorization/retention contracts.
-DOWNSTREAM_CONSUMERS: Interaction, application, reporting, persistence, observability, and validation consumers.
+ALLOWED_DEPENDENCIES: Foundational privacy classification, evidence/provenance contracts, and the persistence-owned retention lifecycle contract only.
+FORBIDDEN_DEPENDENCIES: Retention scheduling/deletion implementation, legal-hold state ownership, repository/storage mechanics, and diagnostic field transformation.
+DEPENDENCY_DIRECTION: 14-safety defines privacy constraints only. 15-persistence owns retention lifecycle state and execution; evidence-producing domains retain ownership of source artifacts.
+UPSTREAM_DEPENDENCIES: Foundational privacy classification, evidence/provenance contracts, and persistence retention lifecycle contract.
+DOWNSTREAM_CONSUMERS: 15-persistence retention implementation, 06-observation evidence producers, 13-drawing evidence consumers where applicable, diagnostic/export consumers, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns privacy constraints; evidence records, diagnostic records, and retention execution remain source-domain owned.
+DATA_OWNERSHIP: 14-safety owns privacy and minimization constraints. 15-persistence owns retention/deletion/legal-hold lifecycle and storage execution; source domains own their evidence records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

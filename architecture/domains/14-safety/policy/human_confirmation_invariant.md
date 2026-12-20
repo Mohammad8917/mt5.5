@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Interaction confirmation presentation flow, authorization expiry, 
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, authorization, evidence, diagnostic, and persistence retention contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and privacy policy ownership by non-safety domains.
-DEPENDENCY_DIRECTION: Safety/privacy policies constrain source and consumer domains; implementation and retention mechanics remain with designated owners.
-UPSTREAM_DEPENDENCIES: Foundational safety invariants and applicable evidence/authorization/retention contracts.
-DOWNSTREAM_CONSUMERS: Interaction, application, reporting, persistence, observability, and validation consumers.
+ALLOWED_DEPENDENCIES: Foundational safety invariants and canonical action/authorization contracts only.
+FORBIDDEN_DEPENDENCIES: Confirmation UI implementation, input dispatch, market-analysis decisions, and authorization audit storage implementation.
+DEPENDENCY_DIRECTION: This file owns the normative confirmation invariant. 05-interaction owns the user-facing confirmation workflow; application orchestration consumes both without redefining the invariant.
+UPSTREAM_DEPENDENCIES: Foundational safety invariants and canonical action/authorization contracts.
+DOWNSTREAM_CONSUMERS: 05-interaction confirmation workflows, 16-application orchestration, 07-terminal action adapters, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns privacy constraints; evidence records, diagnostic records, and retention execution remain source-domain owned.
+DATA_OWNERSHIP: 14-safety owns the confirmation invariant. Interaction owns presentation and collection of the human decision; audit storage owns persisted records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Future trading phase gate governance, chart navigation, and non-or
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, privacy classification, secret-reference/configuration contracts, and diagnostic/evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and unauthorized external data transfer.
-DEPENDENCY_DIRECTION: Safety constraints apply across all consuming domains; source domains retain ownership of their records and secret references.
-UPSTREAM_DEPENDENCIES: Foundational safety/privacy policies and applicable configuration/secret/evidence contracts.
-DOWNSTREAM_CONSUMERS: Configuration, application, observability, diagnostic export, and validation consumers.
+ALLOWED_DEPENDENCIES: Foundational product-scope invariants, prohibited-action policy, and approved terminal/action contracts only.
+FORBIDDEN_DEPENDENCIES: Order execution implementations, trading strategy/market analysis, UI presentation internals, and persistence implementation.
+DEPENDENCY_DIRECTION: This invariant is authoritative safety policy. Terminal and interaction adapters must enforce it; application workflows may compose it but cannot override it.
+UPSTREAM_DEPENDENCIES: Foundational product-scope decisions and the canonical action/terminal contracts.
+DOWNSTREAM_CONSUMERS: 07-terminal action adapters, 05-interaction workflows, 16-application orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns operational privacy/security constraints; source data and secret stores remain owned by designated domains/providers.
+DATA_OWNERSHIP: 14-safety owns the prohibition policy and its change control. Terminal/action adapters own enforcement mechanics; no order-execution capability is authorized by this document.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Diagnostic-specific field transformation, secret vault implementat
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, authorization, evidence, diagnostic, and persistence retention contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and privacy policy ownership by non-safety domains.
-DEPENDENCY_DIRECTION: Safety/privacy policies constrain source and consumer domains; implementation and retention mechanics remain with designated owners.
-UPSTREAM_DEPENDENCIES: Foundational safety invariants and applicable evidence/authorization/retention contracts.
-DOWNSTREAM_CONSUMERS: Interaction, application, reporting, persistence, observability, and validation consumers.
+ALLOWED_DEPENDENCIES: Foundational privacy/data-classification decisions and canonical data/evidence/diagnostic contracts only.
+FORBIDDEN_DEPENDENCIES: Source data ownership, secret-vault implementation, diagnostic-specific transformation mechanics, and retention/deletion execution.
+DEPENDENCY_DIRECTION: 14-safety defines mandatory redaction policy. Source and consumer domains apply it at their output boundaries without transferring ownership of source records.
+UPSTREAM_DEPENDENCIES: Foundational privacy/data-classification decisions and canonical data/evidence/diagnostic contracts.
+DOWNSTREAM_CONSUMERS: 04-platform logging facilities, 06-observation evidence outputs, 11-intelligence reporting, 15-persistence serialization/export, 16-application outputs, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns privacy constraints; evidence records, diagnostic records, and retention execution remain source-domain owned.
+DATA_OWNERSHIP: 14-safety owns cross-channel redaction requirements and classification policy. Each source domain owns its data; each output boundary owns applying the policy before disclosure.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

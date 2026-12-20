@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Permitted keyboard/mouse action allowlists, UI navigation workflow
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, authorization, evidence, diagnostic, and persistence retention contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, raw secret persistence, and privacy policy ownership by non-safety domains.
-DEPENDENCY_DIRECTION: Safety/privacy policies constrain source and consumer domains; implementation and retention mechanics remain with designated owners.
-UPSTREAM_DEPENDENCIES: Foundational safety invariants and applicable evidence/authorization/retention contracts.
-DOWNSTREAM_CONSUMERS: Interaction, application, reporting, persistence, observability, and validation consumers.
+ALLOWED_DEPENDENCIES: Foundational product-scope decisions and canonical terminal/action contracts only.
+FORBIDDEN_DEPENDENCIES: Permitted-action allowlist ownership, navigation workflow sequencing, direct input dispatch, and market-analysis logic.
+DEPENDENCY_DIRECTION: This file is the sole normative owner of the prohibited-action policy. Interaction and terminal adapters enforce it; they must not maintain conflicting copies.
+UPSTREAM_DEPENDENCIES: Foundational product-scope decisions and canonical terminal/action contracts.
+DOWNSTREAM_CONSUMERS: 05-interaction input workflows, 07-terminal adapters, 16-application orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns privacy constraints; evidence records, diagnostic records, and retention execution remain source-domain owned.
+DATA_OWNERSHIP: 14-safety owns prohibited-action classifications and policy precedence. Interaction and terminal domains own enforcement mechanisms, not policy duplication.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
