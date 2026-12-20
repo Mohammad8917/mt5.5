@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Indicator calculation, signal interpretation, attachment lifecycle
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native indicator catalog schema, indicator metadata contract, catalog version policy, and target-build availability references only.
+ALLOWED_DEPENDENCIES: Native indicator catalog identity/schema, catalog version policy, and approved indicator capability vocabulary only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation, and runtime indicator implementation internals.
 DEPENDENCY_DIRECTION: Family taxonomy specializes the canonical indicator catalog; availability and suitability consume its metadata without redefining family membership.
-UPSTREAM_DEPENDENCIES: Native indicator catalog; indicator metadata contract; catalog version compatibility; target-build inventory/availability.
-DOWNSTREAM_CONSUMERS: Indicator availability, tool suitability/selection, indicator lifecycle, and application analysis workflows.
+UPSTREAM_DEPENDENCIES: Native indicator catalog identity/schema; catalog version compatibility; approved indicator capability vocabulary.
+DOWNSTREAM_CONSUMERS: Indicator metadata, availability, tool suitability/selection, indicator lifecycle, and application analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
