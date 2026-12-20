@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Analysis execution scheduling, market-state interpretation, cycle 
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Canonical analysis-cycle and snapshot/evidence-reference contracts, market-data identity/time contracts, rulebook version contracts, and application request correlation only.
+ALLOWED_DEPENDENCIES: Canonical analysis-cycle, request/correlation, snapshot/evidence-reference contracts, market-data identity/time contracts, and rulebook version contracts only.
 FORBIDDEN_DEPENDENCIES: Acquiring market data, mutating source snapshots, owning rulebook contents, scheduling application workflows, and directly writing persistence stores.
 DEPENDENCY_DIRECTION: The context records which immutable inputs and versions a cycle used; application orchestrates cycle execution and persistence stores records through repository ports.
-UPSTREAM_DEPENDENCIES: 03-contracts analysis/snapshot/evidence identity; 09-market-data symbol/time context; 10-market-structure rulebook version; 16-application analysis request correlation.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identity/request/trace and snapshot/evidence references; 09-market-data symbol/time context; 10-market-structure rulebook version.
 DOWNSTREAM_CONSUMERS: All intelligence analysis outputs, confidence/confluence records, timeframe synthesis, reporting, and persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -149,7 +149,7 @@ Output is one immutable, versioned analysis-cycle context with explicit source r
 
 ## 7. Dependency direction
 
-`16-application request + 07-terminal identity + 08-chart snapshot + 09-market observations + rule/model versions → analysis-cycle context → 12-analysis-tools selection and 11-intelligence analysis`
+`03-contracts request/correlation + 07-terminal identity + 08-chart snapshot + 09-market observations + rule/model versions → analysis-cycle context → 12-analysis-tools selection and 11-intelligence analysis`
 
 This context is upstream of tool selection and analysis. It MUST NOT depend on selection results, tool availability outcomes, attachment state, or later analysis results.
 
