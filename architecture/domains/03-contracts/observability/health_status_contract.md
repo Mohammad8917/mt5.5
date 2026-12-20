@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for reporting the health state of a component or subsystem.
-SCOPE: Health subject identity, status vocabulary, observation time, reason/evidence references, and freshness semantics.
-OUT_OF_SCOPE: Health-check scheduling, remediation, and user-interface presentation.
+PRIMARY_RESPONSIBILITY: Defines the common public schema and semantics for reporting an observed health state of a component or subsystem.
+SCOPE: Health subject identity, status vocabulary, observation timestamp, reason/evidence references, and health-fact freshness.
+OUT_OF_SCOPE: Health probe scheduling, application readiness aggregation, remediation, and user-interface presentation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced message, event, correlation, and diagnostic contracts only.
-FORBIDDEN_DEPENDENCIES: Transport implementations, domain-private state, presentation implementations, and ownership of other observability signals.
-DEPENDENCY_DIRECTION: Message producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public envelope/correlation contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, domain handlers, and observability consumers as applicable.
+ALLOWED_DEPENDENCIES: Stable identifier, domain error, evidence/provenance, and runtime readiness reference contracts only.
+FORBIDDEN_DEPENDENCIES: Declaring product readiness, implementing health checks, changing source health facts, and embedding remediation decisions in the status record.
+DEPENDENCY_DIRECTION: Components publish health facts using this contract; application aggregates them into readiness and presentation projects them without changing meaning.
+UPSTREAM_DEPENDENCIES: Stable identifier; domain error taxonomy; evidence/provenance; runtime readiness contract.
+DOWNSTREAM_CONSUMERS: 04-platform dependency health, 07-terminal readiness, 16-application health aggregation, 17-presentation status views.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; command/query intent and diagnostic facts remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns health-status schema and vocabulary. Each component owns its health facts; 16-application owns aggregate readiness.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

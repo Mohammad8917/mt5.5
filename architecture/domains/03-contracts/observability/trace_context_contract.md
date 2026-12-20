@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the propagation contract for distributed or cross-component trace context and causal correlation.
-SCOPE: Trace/span identifiers, parent-child relationships, sampling metadata, propagation and trust constraints.
-OUT_OF_SCOPE: Span creation implementation, trace storage backend, log schema, and metric measurement semantics.
+PRIMARY_RESPONSIBILITY: Defines the interoperable trace-context schema and causal propagation semantics across component and process boundaries.
+SCOPE: Trace/span identity, parent-child relationships, correlation propagation, sampling metadata, and trust/validation constraints.
+OUT_OF_SCOPE: Span creation and timing instrumentation, trace storage/export backend, log record schema, and metric measurement semantics.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced observability identity, event, and trace-correlation contracts only.
-FORBIDDEN_DEPENDENCIES: Telemetry/logging/metrics backend implementations, presentation components, domain-private state, and ownership of other signal schemas.
-DEPENDENCY_DIRECTION: Signal producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite stable identifier/correlation contracts.
-DOWNSTREAM_CONSUMERS: Observability producers, processors, and authorized telemetry consumers.
+ALLOWED_DEPENDENCIES: Stable identifier, event envelope, command/query correlation, and approved tracing interoperability conventions only.
+FORBIDDEN_DEPENDENCIES: Using trace identifiers as authorization credentials, embedding sensitive business payloads, and coupling the contract to a tracing vendor SDK.
+DEPENDENCY_DIRECTION: Producers/consumers propagate validated trace context through public boundaries; platform tracing adapters create/export spans without changing causal meaning.
+UPSTREAM_DEPENDENCIES: Stable identifier; event envelope; command/query correlation; foundation observability conventions.
+DOWNSTREAM_CONSUMERS: All event/message/log/metric/diagnostic contracts, 04-platform tracing adapters, and application observability.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; measured facts and source events remain owned by their originating domains.
+DATA_OWNERSHIP: 03-contracts owns trace-context schema and causal propagation semantics. Platform owns instrumentation/export; source domains own operation/event facts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

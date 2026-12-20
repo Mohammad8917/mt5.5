@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the envelope contract for a telemetry record that packages operational measurements or observations for export/processing.
-SCOPE: Telemetry record identity, source, timestamp, payload typing, privacy classification, and batch/correlation metadata.
-OUT_OF_SCOPE: Individual metric semantics, structured log schema, telemetry transport, and backend storage.
+PRIMARY_RESPONSIBILITY: Defines the common envelope for packaging one or more typed operational telemetry measurements/observations for processing or export.
+SCOPE: Telemetry record identity, source reference, timestamp, payload type/reference, privacy classification, batch/correlation metadata, and completeness.
+OUT_OF_SCOPE: Individual metric/log/diagnostic schemas, collection scheduling, transport protocol, and telemetry backend storage.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced observability identity, event, and trace-correlation contracts only.
-FORBIDDEN_DEPENDENCIES: Telemetry/logging/metrics backend implementations, presentation components, domain-private state, and ownership of other signal schemas.
-DEPENDENCY_DIRECTION: Signal producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite stable identifier/correlation contracts.
-DOWNSTREAM_CONSUMERS: Observability producers, processors, and authorized telemetry consumers.
+ALLOWED_DEPENDENCIES: Metric measurement, structured log, diagnostic event, trace context, stable identifier, and 14-safety privacy classification contracts only.
+FORBIDDEN_DEPENDENCIES: Redefining payload schemas, embedding transport/vendor protocol, bypassing redaction, and mixing telemetry packaging with business data records.
+DEPENDENCY_DIRECTION: Typed telemetry payloads remain defined by their source contracts; this envelope packages references and metadata for platform/export consumers.
+UPSTREAM_DEPENDENCIES: Metric, structured log, diagnostic event, trace context, stable identifier, and privacy classification contracts.
+DOWNSTREAM_CONSUMERS: 04-platform telemetry export/collection, 15-persistence telemetry records, 16-application telemetry orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; measured facts and source events remain owned by their originating domains.
+DATA_OWNERSHIP: 03-contracts owns telemetry packaging envelope. Metric/log/diagnostic payload semantics remain owned by their respective contracts; platform owns transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

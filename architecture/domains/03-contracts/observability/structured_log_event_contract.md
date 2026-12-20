@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the schema and semantic requirements for structured log records emitted by project components.
-SCOPE: Log record fields, severity, event timestamp, component identity, safe attributes, and correlation references.
-OUT_OF_SCOPE: Log transport, retention/storage policy, diagnostic event lifecycle, and metric aggregation.
+PRIMARY_RESPONSIBILITY: Defines the canonical structured log record schema and required semantic fields for component-emitted log events.
+SCOPE: Record identity, severity, event timestamp, component/source identity, safe attributes, correlation references, and message-template semantics.
+OUT_OF_SCOPE: Diagnostic event payload semantics, log emission policy, redaction implementation, transport, and retention/storage.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced observability identity, event, and trace-correlation contracts only.
-FORBIDDEN_DEPENDENCIES: Telemetry/logging/metrics backend implementations, presentation components, domain-private state, and ownership of other signal schemas.
-DEPENDENCY_DIRECTION: Signal producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite stable identifier/correlation contracts.
-DOWNSTREAM_CONSUMERS: Observability producers, processors, and authorized telemetry consumers.
+ALLOWED_DEPENDENCIES: Stable identifier, trace context, domain error taxonomy, diagnostic event contract, and 14-safety redaction policy only.
+FORBIDDEN_DEPENDENCIES: Raw secrets/personal data, transport-specific fields in the canonical schema, direct file writes, and duplicating diagnostic payload semantics.
+DEPENDENCY_DIRECTION: Components emit records conforming to this schema; 14-safety constrains content; platform transports and persistence stores where configured.
+UPSTREAM_DEPENDENCIES: Stable identifier; trace context; domain error/diagnostic event contracts; 14-safety redaction policy.
+DOWNSTREAM_CONSUMERS: 04-platform logging adapters, 16-application structured logging policy, 15-persistence diagnostic storage, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; measured facts and source events remain owned by their originating domains.
+DATA_OWNERSHIP: 03-contracts owns structured log record schema. Source components own event facts; 14-safety owns redaction policy; platform owns transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

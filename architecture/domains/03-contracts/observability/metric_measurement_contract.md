@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for a typed numeric measurement emitted for monitoring or quantitative operational analysis.
-SCOPE: Metric identity, value type/unit, dimensions, timestamp, aggregation semantics, and cardinality constraints.
-OUT_OF_SCOPE: Metric collection scheduling, storage backend, dashboard presentation, and diagnostic event classification.
+PRIMARY_RESPONSIBILITY: Defines the typed schema and semantic requirements for one numeric measurement emitted for monitoring or quantitative operational analysis.
+SCOPE: Metric identity, numeric value/type, unit, dimensions, timestamp, aggregation meaning, and cardinality constraints.
+OUT_OF_SCOPE: Metric calculation/source truth, collection scheduling, storage/export backend, dashboard rendering, and diagnostic event classification.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced observability identity, event, and trace-correlation contracts only.
-FORBIDDEN_DEPENDENCIES: Telemetry/logging/metrics backend implementations, presentation components, domain-private state, and ownership of other signal schemas.
-DEPENDENCY_DIRECTION: Signal producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite stable identifier/correlation contracts.
-DOWNSTREAM_CONSUMERS: Observability producers, processors, and authorized telemetry consumers.
+ALLOWED_DEPENDENCIES: Stable identifier, trace/correlation context, time contract, and approved metric unit/dimension conventions only.
+FORBIDDEN_DEPENDENCIES: Embedding domain-specific metric calculation algorithms, unbounded/high-cardinality dimensions, sensitive values, and transport/vendor APIs.
+DEPENDENCY_DIRECTION: Source domains own what is measured and its calculation; this contract standardizes representation; platform owns collection/export mechanics.
+UPSTREAM_DEPENDENCIES: Stable identifier; trace context; timestamp contract; foundation observability conventions.
+DOWNSTREAM_CONSUMERS: 04-platform metrics adapters, 16-application orchestration telemetry, domain metric producers, and 17-presentation monitoring views.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; measured facts and source events remain owned by their originating domains.
+DATA_OWNERSHIP: 03-contracts owns metric measurement schema and interoperability. Producing domains own measurement meaning/value; platform owns collection/export.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
