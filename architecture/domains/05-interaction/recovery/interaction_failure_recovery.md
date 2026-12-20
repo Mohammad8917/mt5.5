@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Domain-specific recovery algorithms, platform resource/process rec
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 14-safety fail-closed authorization, 07-terminal target binding/readiness, 06-observation fresh capture, 08-chart adjustment recovery, and interaction postcondition contracts only.
+ALLOWED_DEPENDENCIES: 14-safety fail-closed authorization, 07-terminal target binding/readiness, 06-observation fresh capture, 08-chart state verification, and 05 interaction timing/cancellation/postcondition contracts only.
 FORBIDDEN_DEPENDENCIES: Blind repeated input, retrying after target-generation change, assuming success without evidence, direct process restart, and bypassing safety denial.
 DEPENDENCY_DIRECTION: Interaction recovery stops uncertain sequences and coordinates re-observation; application orchestrates broader recovery and source domains decide their own state validity.
-UPSTREAM_DEPENDENCIES: 14-safety fail-closed gate; 07-terminal target binding/readiness; 06-observation capture freshness; 08-chart recovery; postcondition contract.
+UPSTREAM_DEPENDENCIES: 14-safety fail-closed gate; 07-terminal target binding/readiness; 06-observation capture freshness/integrity; 08-chart state verification; 05 timing/cancellation/postcondition contracts.
 DOWNSTREAM_CONSUMERS: All interaction workflows and 16-application operational/recovery orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,59 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Interaction Failure Recovery Contract
+
+## 1. Responsibility
+
+This contract defines the common interaction-layer response to failed, partial, or uncertain UI input. It stops unsafe continuation and coordinates re-observation; domain-specific recovery decisions remain with their owning domains.
+
+## 2. Recovery triggers
+
+Enter recovery on any of:
+- native dispatch FAILED, PARTIAL, or UNKNOWN;
+- target/window/chart generation mismatch;
+- focus loss, desktop-session lock/disconnect, or target disappearance;
+- authorization expiry/revocation;
+- monotonic deadline expiry or cancellation;
+- postcondition NOT_VERIFIED/UNKNOWN;
+- capture/evidence integrity or freshness failure.
+
+## 3. Immediate response
+
+1. Stop all remaining input events.
+2. Cancel the active sequence and invalidate any continuation token.
+3. Do not replay or repeat the action.
+4. Retain action/proposal ID, exact target/generation, authorization reference, event index, dispatch result, and failure reason.
+5. Request fresh 06-observation evidence and revalidate the 07-terminal target.
+6. Invoke the owning domain's state verification (08-chart, 13-drawing, or other relevant owner).
+7. Return a recovery outcome to 16-application/operator orchestration.
+
+## 4. Recovery outcomes
+
+Return one:
+- REOBSERVATION_REQUIRED;
+- STATE_RECONCILED_NO_CHANGE;
+- STATE_RECONCILED_APPLIED;
+- MANUAL_REVIEW_REQUIRED;
+- TARGET_UNAVAILABLE;
+- UNKNOWN.
+
+This common contract does not decide whether a domain-specific action should be retried. A new action may be considered only after the owning domain proves the prior effect and a new proposal/authorization is obtained.
+
+## 5. Retry restrictions
+
+No automatic retry after PARTIAL/UNKNOWN. A retry is eligible for consideration only if fresh evidence proves the prior action did not take effect, the exact target/generation remains valid, the original action intent is still applicable, and a new authorization is obtained. A changed target or payload requires a new action intent.
+
+## 6. Failure behavior
+
+If capture, target verification, or source-domain reconciliation fails, return UNKNOWN/MANUAL_REVIEW_REQUIRED. No fallback target, process restart, or safety bypass is permitted.
+
+## 7. Dependency direction
+
+failed dispatch + 06 fresh evidence + 07 target verification + owning-domain state check → common recovery outcome → 16 application/operator orchestration
+
+## 8. Required verification
+
+Test every failure trigger, immediate cancellation, partial dispatch, no replay, fresh evidence, target-generation change, and manual escalation on UNKNOWN.
+

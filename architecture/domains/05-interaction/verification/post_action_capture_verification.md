@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Screen capture implementation, OCR semantics, common postcondition
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Interaction postcondition contract, 06-observation capture/provenance/freshness, 07-terminal target binding, and 08-chart verification interfaces only.
+ALLOWED_DEPENDENCIES: 05 interaction postcondition contract, 06-observation capture/provenance/freshness/integrity, 07-terminal target binding, 08-chart state verification, and 13-drawing postcondition evidence where applicable only.
 FORBIDDEN_DEPENDENCIES: Reusing pre-action frames as proof, accepting stale/invalid captures, direct screen APIs, and interpreting market semantics.
 DEPENDENCY_DIRECTION: Requests fresh evidence through 06-observation and evaluates action-specific observable outcomes; source state owners retain semantic authority.
-UPSTREAM_DEPENDENCIES: Interaction postcondition contract; 06-observation capture/evidence/freshness/integrity; 07-terminal target binding; 08-chart state verification.
+UPSTREAM_DEPENDENCIES: 05 interaction postcondition contract; 06-observation capture/evidence/freshness/integrity; 07-terminal target binding; 08-chart state verification; 13-drawing postcondition evidence where applicable.
 DOWNSTREAM_CONSUMERS: All interaction workflows, 13-drawing reconciliation handoff, and 16-application workflow results.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,43 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Post-Action Capture and Verification Workflow
+
+## 1. Responsibility
+
+This workflow obtains and correlates fresh visual evidence after an interaction and submits it to the relevant state owner for postcondition evaluation. It does not implement screen capture or own market/chart/drawing semantics.
+
+## 2. Required inputs
+
+Inputs are exact action/proposal ID, dispatch completion boundary, selected target/window and terminal generation, declared postcondition, pre-action evidence reference, required capture region/coverage, and owning-domain verification contract.
+
+## 3. Capture protocol
+
+1. Confirm the input sequence has terminated or been cancelled.
+2. Revalidate exact target/window/terminal generation through 07-terminal.
+3. Request a new capture through 06-observation with a capture boundary after the dispatch result.
+4. Validate capture provenance, integrity, freshness, and required region coverage.
+5. Reject any frame captured before the action or from a different target/generation.
+6. Correlate the fresh evidence with the exact action and pre-action state.
+7. Submit the evidence to 08-chart, 13-drawing, or the appropriate owning domain.
+8. Apply the common 05 interaction postcondition verdict semantics.
+
+## 4. Verification outcomes
+
+Return VERIFIED, NOT_VERIFIED, or UNKNOWN with evidence references and reason codes. VERIFIED requires positive evidence from the owning domain; a fresh screenshot alone is not automatically proof.
+
+## 5. Failure behavior
+
+Capture failure, stale/invalid evidence, wrong target, incomplete region coverage, or unavailable domain verifier yields UNKNOWN. The workflow MUST NOT reuse pre-action frames or infer success from dispatch acceptance.
+
+## 6. Dependency direction
+
+interaction result + 07 target + 06 fresh capture + owning-domain verifier → postcondition verdict → interaction workflow / 16 application
+
+This workflow does not depend on the actions it verifies.
+
+## 7. Required verification
+
+Test post-action capture boundary, stale pre-action frame rejection, target mismatch, incomplete viewport, evidence integrity failure, owning-domain UNKNOWN, and dispatch-success-not-equal-postcondition.
+
