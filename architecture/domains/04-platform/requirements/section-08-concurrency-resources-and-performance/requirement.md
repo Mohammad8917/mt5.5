@@ -87,3 +87,58 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Section 08 — Concurrency, Resource, and Performance Acceptance Requirements
+
+## 1. Responsibility
+
+This requirement defines evidence and acceptance criteria for platform concurrency safety, bounded resource use, and runtime performance. It does not implement runtime primitives or set feature-domain algorithm targets.
+
+## 2. Concurrency acceptance
+
+Every shared mutable platform state MUST have an explicit ownership/synchronization model. Verification MUST cover race-sensitive transitions, lock ordering, callback reentrancy, cancellation, native-handle affinity, and shutdown behavior.
+
+Correctness MUST NOT rely on incidental interpreter serialization. Thread-safety claims require evidence on each supported interpreter/runtime configuration and must identify the tested environment.
+
+## 3. Resource boundedness
+
+Production queues, worker pools, task registries, native handles, temporary files, and caches MUST have explicit finite limits or an approved, evidence-backed bound.
+
+Each resource budget MUST identify scope, measurement method, baseline, soft/hard thresholds, owner, and escalation behavior. Numeric limits are approved parameters derived from workload evidence; missing limits remain UNVERIFIED and MUST NOT be invented by an implementation.
+
+Sustained resource growth, cleanup failure, and unbounded backlog MUST be observable. Detection and cleanup ownership remain separate.
+
+## 4. Deadline and latency requirements
+
+Operations with bounded execution expectations MUST use monotonic deadlines. Wall-clock time, local timezone, and market timestamps MUST NOT drive elapsed-time timeout calculations.
+
+Each critical operation class requires an approved latency/deadline target, measurement method, workload profile, and percentile/maximum interpretation. This requirement does not invent numerical targets. A missing target prevents a performance-compliance claim.
+
+## 5. Required load and fault evidence
+
+Validation evidence MUST include:
+- representative steady-state and peak workload;
+- burst/overload and backpressure behavior;
+- long-duration soak and resource-growth trend;
+- concurrent producer/consumer and cancellation races;
+- worker failure, dependency failure, and shutdown under load;
+- disk/memory/handle/thread pressure where relevant;
+- recovery after interrupted or timed-out operations.
+
+Record exact commit SHA, interpreter/OS/architecture, dependency environment, workload profile, command, tool version, raw result, and evidence reference.
+
+## 6. Acceptance and failure behavior
+
+A platform capability is accepted only when all mandatory measurements are current and meet approved thresholds. Missing, stale, non-reproducible, or environment-mismatched evidence is UNKNOWN/BLOCKED, never PASS.
+
+A hard resource limit breach, data-loss behavior, deadlock, unbounded growth, or unsafe cancellation is FAIL. A warning threshold breach requires explicit disposition and does not erase the underlying measurement.
+
+## 7. Dependency direction
+
+Foundation quality policy + platform concurrency/resource/clock/queue contracts + approved application performance targets → platform acceptance requirements → runtime implementations and independent validation.
+
+This requirement does not own runtime mechanisms or quality-gate aggregation.
+
+## 8. Required verification
+
+Test concurrency races, lock-order behavior, bounded queues, resource ceilings, sustained-growth detection, deadline compliance, overload recovery, shutdown under pressure, and evidence reproducibility across supported environments.
