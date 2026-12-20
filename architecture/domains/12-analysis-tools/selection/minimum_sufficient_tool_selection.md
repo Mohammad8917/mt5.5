@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Individual tool suitability scoring, tool availability evidence, a
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Versioned analysis task/context, eligible disposition results, normalized per-tool suitability assessments, capability metadata, and validated parameter references only.
+ALLOWED_DEPENDENCIES: Versioned analysis task/context, eligible disposition results, normalized suitability assessment model/results, capability metadata, and validated parameter references only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and unverified tool capabilities.
 DEPENDENCY_DIRECTION: Suitability and selection consume verified tool metadata and analysis context and publish selection decisions to application/analysis consumers.
-UPSTREAM_DEPENDENCIES: Per-tool suitability assessments; disposition results; capability metadata; validated parameter references; authoritative analysis-context contract.
+UPSTREAM_DEPENDENCIES: Per-tool suitability decision rules and assessment model/results; disposition results; capability metadata; validated parameter references; authoritative analysis-context contract.
 DOWNSTREAM_CONSUMERS: Application orchestration, chart/drawing, and analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
