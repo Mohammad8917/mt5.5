@@ -142,6 +142,10 @@ Permitted transitions are:
 - `REMOVAL_UNVERIFIED → DETACHED` only after fresh evidence proves absence
 - `REMOVAL_UNVERIFIED → ACTIVE` only after fresh evidence proves the same instance remains active
 - `DETACHED → RETIRED` after the lifecycle record is closed
+- `STATE_UNKNOWN → ACTIVE` only with fresh, positive, identity-matched evidence
+- `STATE_UNKNOWN → DETACHED` only with fresh, positive evidence that the exact instance is absent
+- `STATE_UNKNOWN → ATTACHMENT_UNVERIFIED` only when an identified pending attach attempt remains unresolved
+- `STATE_UNKNOWN → REMOVAL_UNVERIFIED` only when an identified pending removal attempt remains unresolved
 
 Any observation that cannot establish a legal transition moves the recorded knowledge state to `STATE_UNKNOWN` or retains the prior state with an explicit stale/unknown observation marker; it MUST NOT fabricate a successful transition.
 
@@ -173,6 +177,7 @@ A transition to ACTIVE requires positive, fresh, identity-matched post-attach ev
 - DETACHED requires successful post-removal evidence.
 - ATTACHMENT_UNVERIFIED and REMOVAL_UNVERIFIED are not success states.
 - STATE_UNKNOWN is never interpreted as ACTIVE or DETACHED.
+- STATE_UNKNOWN may be resolved only by fresh evidence supporting a legal transition; elapsed time, missing UI elements, or a retry command alone cannot resolve it.
 - A hidden instance remains attached unless removal is independently verified.
 - A state transition cannot alter catalog metadata or parameter schema.
 - The state machine cannot authorize an attach/remove operation; authorization is owned by the relevant safety and interaction contracts.
