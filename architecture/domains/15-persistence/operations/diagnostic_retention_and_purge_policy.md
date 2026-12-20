@@ -13,7 +13,7 @@ SUBDOMAIN: operations
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Privacy retention constraints, diagnostic redaction, and generic e
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 14-safety evidence-retention privacy constraints, diagnostic record contracts, repository contracts, and legal-hold authorization contracts only.
+ALLOWED_DEPENDENCIES: 14-safety privacy constraints, 15-persistence canonical retention/deletion lifecycle, diagnostic artifact metadata, and evidence integrity only.
 FORBIDDEN_DEPENDENCIES: Privacy classification ownership, diagnostic redaction, diagnostic content generation, and unapproved deletion of source-domain records.
 DEPENDENCY_DIRECTION: 15-persistence owns retention scheduling and purge execution. 14-safety defines privacy/retention constraints and legal-hold policy; source domains retain record ownership and supply deletion eligibility constraints.
-UPSTREAM_DEPENDENCIES: 14-safety retention/privacy policy, diagnostic record contracts, repository contracts, and legal-hold authorization contracts.
-DOWNSTREAM_CONSUMERS: Diagnostic/evidence repositories, backup/recovery, application retention orchestration, privacy review, and 18-validation.
+UPSTREAM_DEPENDENCIES: 14-safety privacy constraints; 15-persistence data retention/deletion policy; diagnostic artifact metadata; evidence integrity.
+DOWNSTREAM_CONSUMERS: Diagnostic purge/storage adapters; 15-persistence deletion audit; backup/recovery; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,38 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Diagnostic Artifact Retention and Purge Policy
+
+## 1. Responsibility
+
+This policy applies the canonical 15-persistence retention/deletion lifecycle to diagnostic artifacts. It does not define retention durations, legal authority, or low-level file rotation.
+
+## 2. Required inputs
+
+Inputs are diagnostic artifact identity/metadata, source retention class, canonical retention decision, 14-safety privacy constraints, evidence integrity status, and legal-hold state/reference.
+
+## 3. Purge eligibility
+
+A diagnostic artifact may be purged only when the canonical retention service returns ELIGIBLE_FOR_PURGE, no active/uncertain legal hold exists, integrity/incident preservation constraints permit deletion, and the exact artifact identity is verified.
+
+An artifact with unresolved integrity mismatch or active recovery dependency is quarantined/preserved, not purged.
+
+## 4. Execution boundary
+
+This policy emits an immutable diagnostic purge command/reference for the diagnostic storage adapter. The adapter performs the file/object deletion and returns verifiable outcome. This policy does not directly delete files.
+
+## 5. Outcomes and failure behavior
+
+Return RETAIN, HOLD, ELIGIBLE_FOR_PURGE, PURGED_VERIFIED, BLOCKED, or UNKNOWN. Missing schedule/hold/identity evidence, repository failure, or partial deletion yields BLOCKED/UNKNOWN. No wildcard directory purge is allowed.
+
+## 6. Dependency direction
+
+canonical retention decision + diagnostic metadata + 14 privacy/hold constraints + integrity status → diagnostic purge command → storage adapter → deletion audit
+
+This policy does not depend on repository implementation.
+
+## 7. Required verification
+
+Test expired eligible artifact, unexpired artifact, active/unknown hold, integrity quarantine, exact-target deletion, partial purge, and no wildcard purge.
+

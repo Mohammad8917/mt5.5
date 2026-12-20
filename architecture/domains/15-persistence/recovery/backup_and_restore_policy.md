@@ -13,7 +13,7 @@ SUBDOMAIN: recovery
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Backup and Restore Policy
+
+## 1. Responsibility
+
+This policy defines consistent backup, integrity verification, and controlled restore of persisted project data/evidence. It does not define retention schedules or domain-specific record semantics.
+
+## 2. Backup manifest
+
+Each backup manifest MUST record:
+- backup ID and creation time with UTC/source provenance;
+- source repository/store identities and consistency boundary;
+- included schema IDs/versions and record/artifact counts;
+- evidence manifest/hash references and verification results;
+- retention class and legal-hold references;
+- backup tool/policy version and completion outcome.
+
+A backup is not VERIFIED merely because a copy operation completed.
+
+## 3. Consistent backup protocol
+
+1. Establish a consistent snapshot boundary across database records and artifact storage.
+2. Record the snapshot identity and included schema versions.
+3. Copy immutable records/artifacts to the approved backup destination.
+4. Verify counts, identities, artifact hashes, manifests, and required relationships.
+5. Mark backup VERIFIED only after every required component passes.
+6. Retain the prior verified backup until the new backup is accepted.
+
+## 4. Restore protocol
+
+Restore into an isolated staging environment first. Verify schema compatibility, hashes, evidence references, record counts, transaction states, and legal-hold/retention metadata. Only after independent validation may the restored state be promoted.
+
+Restore MUST NOT overwrite the current known-good store before validation. A failed restore leaves the active store unchanged and the staged restore quarantined.
+
+## 5. Recovery objectives
+
+Recovery point objective, recovery time objective, backup frequency, and backup retention are explicit approved policy parameters. This contract does not invent numeric values.
+
+## 6. Security and privacy
+
+Backup encryption/access control and key custody must use an approved platform security/key-management contract. Backup/export must honor 14-safety privacy and legal-hold constraints. No claim of encrypted backup is made until the key-management dependency is verified.
+
+## 7. Dependency direction
+
+repository/storage contracts + schema migration + integrity/immutability + 04 atomic filesystem → backup/restore policy → 16 application operations / 18 validation
+
+## 8. Required verification
+
+Test consistent snapshot, missing artifact, hash mismatch, schema mismatch, staged restore failure, legal hold, backup replacement safety, and no promotion before verification.
+

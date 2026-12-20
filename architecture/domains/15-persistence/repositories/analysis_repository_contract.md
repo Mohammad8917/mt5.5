@@ -13,7 +13,7 @@ SUBDOMAIN: repositories
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Analysis proposal schema ownership, generic repository port semant
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Analysis record contract, generic repository port contract, persistence transaction contract, and schema migration/retention policies only.
+ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 03-contracts generic repository/stable identity contracts, 15-persistence analysis storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: Analysis proposal/interpretation rules, market data acquisition, chart presentation, and concrete database engine implementation.
 DEPENDENCY_DIRECTION: 11-intelligence defines analysis record meaning and lifecycle semantics; 15-persistence defines the storage-facing repository contract and adapters. Application services depend on the port, not backend internals.
-UPSTREAM_DEPENDENCIES: Analysis record contract, generic repository port, and persistence transaction/schema lifecycle contracts.
-DOWNSTREAM_CONSUMERS: 11-intelligence analysis services, 16-application orchestration, and 15-persistence adapters implementing this port.
+UPSTREAM_DEPENDENCIES: 11 analysis record schema; 03 generic repository/stable identity; 15-persistence analysis storage model, transaction boundary, schema migration, and retention policy.
+DOWNSTREAM_CONSUMERS: 11-intelligence analysis services; 16-application orchestration; 15-persistence analysis repository adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Analysis Repository Contract
+
+## 1. Responsibility
+
+This contract defines storage-facing operations for immutable analysis records and their revision/supersession history. It does not own analysis semantics, scoring, or workflow orchestration.
+
+## 2. Operations
+
+The repository port MUST provide:
+- append a new analysis record/revision;
+- retrieve by stable analysis ID and revision;
+- query by request/correlation, symbol/timeframe, source references, and rulebook/model versions;
+- retrieve revision/supersession lineage;
+- retrieve the latest accepted revision under an explicit query policy;
+- submit retention-authorized deletion and retrieve its audit result.
+
+## 3. Write semantics
+
+Append is idempotent by operation/record identity. A revision update must include the expected prior revision; concurrent changes return a conflict. The repository MUST NOT overwrite an accepted analysis record or choose business meaning for the latest record.
+
+## 4. Read semantics
+
+Queries preserve source schema version, exact timestamps, source evidence references, and rulebook/model/tool versions. Incompatible records return explicit compatibility status rather than being silently reinterpreted.
+
+## 5. Ownership and retention
+
+11-intelligence owns logical analysis record schema and semantics. 15-persistence owns repository and storage guarantees. Retention/deletion is executed only through the 15-persistence retention lifecycle and applicable 14-safety constraints.
+
+## 6. Dependency direction
+
+11 analysis schema + 03 generic repository/identity + 15 analysis storage/transaction/schema/retention → analysis repository port → 11/16 consumers and persistence adapters
+
+## 7. Required verification
+
+Test append-only revisions, expected-version conflict, lineage retrieval, exact query semantics, schema compatibility, and retention authorization.
+

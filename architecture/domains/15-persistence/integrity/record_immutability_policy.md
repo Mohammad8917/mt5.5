@@ -13,7 +13,7 @@ SUBDOMAIN: integrity
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Domain data ownership, record schema definitions, and backup/resto
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Canonical record identity/version contracts, repository contracts, evidence integrity policy, and retention lifecycle policy only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier/version contracts, 15-persistence evidence hash integrity, and transaction-boundary policy only.
 FORBIDDEN_DEPENDENCIES: Domain-specific record field definitions, domain decision semantics, backup transport, and UI presentation.
 DEPENDENCY_DIRECTION: 15-persistence owns persisted-record immutability and append/correction mechanics. Source domains own record meaning and schema; corrections must preserve the original audit trail.
-UPSTREAM_DEPENDENCIES: Canonical record identity/version and repository contracts plus evidence integrity and retention policies.
-DOWNSTREAM_CONSUMERS: Analysis/evidence/observation repositories, persistence storage models, migration/recovery, and 18-validation.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier/version contracts; 15-persistence evidence hash integrity and transaction-boundary policy.
+DOWNSTREAM_CONSUMERS: 15-persistence storage models/repositories/migration/retention/backup; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,42 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Persisted Record Immutability Policy
+
+## 1. Responsibility
+
+This policy defines append-only and immutability requirements for persisted records whose history must remain auditable. It does not define domain fields or retention schedules.
+
+## 2. Immutable record classes
+
+Evidence manifests, observation records/batches, analysis revisions, drawing audit records, authorization/audit references, and recovery checkpoints are immutable after commit unless their owning domain explicitly defines a mutable projection separate from the historical record.
+
+## 3. Correction and supersession
+
+A correction MUST create a new record/version referencing the prior record and recording the reason, actor/source, and provenance. The original content and identity remain unchanged. Supersession does not erase the prior record.
+
+No last-write-wins update is permitted for immutable records. Concurrent writes must use an expected-version/compare-and-swap condition; conflicts are explicit.
+
+## 4. Deletion separation
+
+Immutability prohibits in-place alteration, not an authorized retention deletion. Deletion is a separate lifecycle operation governed exclusively by the 15-persistence retention/deletion policy and applicable 14-safety constraints. Deletion must be audited and verified; it must not rewrite surviving records to conceal the deletion.
+
+## 5. Integrity binding
+
+Immutable evidence records retain the hash/manifest references required by the evidence-integrity policy. A hash mismatch quarantines the record; it does not authorize rewriting the expected digest.
+
+## 6. Failure behavior
+
+Missing identity/version, concurrent revision conflict, failed integrity check, or incomplete commit prevents the record from being exposed as committed. Recovery must preserve the prior committed version.
+
+## 7. Dependency direction
+
+03 stable identity/version + evidence integrity + transaction guarantees → immutability policy → repositories/storage/retention/migration consumers
+
+This policy does not depend on repository implementations or retention schedules.
+
+## 8. Required verification
+
+Test append-only corrections, supersession, concurrent-write conflicts, deletion separation, hash mismatch quarantine, and preservation of prior committed records.
+

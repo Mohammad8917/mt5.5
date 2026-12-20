@@ -13,7 +13,7 @@ SUBDOMAIN: repositories
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Observation schema ownership, visual extraction implementation, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Observation record/batch contracts, evidence/provenance references, generic repository port, and persistence transaction/schema/retention policies only.
+ALLOWED_DEPENDENCIES: 06-observation observation/batch contracts, 03-contracts evidence/provenance and generic repository port, 15-persistence observation storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: OCR/capture implementation, observation interpretation, market-structure analysis, chart presentation, and concrete storage backend internals.
 DEPENDENCY_DIRECTION: 06-observation owns observation schema and semantics; 15-persistence owns the storage-facing repository contract and adapters. Consumers query through the port without depending on storage internals.
-UPSTREAM_DEPENDENCIES: Canonical observation record/batch and evidence/provenance contracts plus generic repository and transaction contracts.
-DOWNSTREAM_CONSUMERS: 06-observation producers, 09-market-data consumers, 10-market-structure and 11-intelligence consumers, 16-application orchestration, and persistence adapters.
+UPSTREAM_DEPENDENCIES: 06 observation/batch schema; 03 evidence/provenance and generic repository port; 15-persistence observation storage model, transaction boundary, schema migration, and retention policy.
+DOWNSTREAM_CONSUMERS: 06-observation producers; 09-market-data/10-market-structure/11-intelligence consumers; 16-application; 15-persistence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Observation Repository Contract
+
+## 1. Responsibility
+
+This contract defines persistence operations for immutable normalized observation records and batches. It does not own observation semantics, extraction, or market interpretation.
+
+## 2. Operations
+
+The repository port MUST provide:
+- append one complete observation batch;
+- retrieve a batch or record by stable identity;
+- query records by canonical symbol/timeframe/time/source references;
+- retrieve batch completeness/schema/integrity status;
+- retrieve source evidence/provenance references;
+- submit retention-authorized deletion and retrieve its audit result.
+
+## 3. Write semantics
+
+Batch append is atomic and idempotent by batch/operation identity. A committed batch is immutable. A duplicate identity with different payload is a conflict. The repository MUST preserve source field values, precision, ordering, and schema version.
+
+## 4. Read semantics
+
+Queries return only committed records and preserve exact timestamp/precision/source references. Partial batches, integrity failures, and schema incompatibilities are explicit outcomes, never silently filtered into apparently complete results.
+
+## 5. Ownership and retention
+
+06-observation owns logical observation schema and provenance. 15-persistence owns repository operations. Retention/deletion is executed only through the 15-persistence retention lifecycle and applicable 14-safety constraints.
+
+## 6. Dependency direction
+
+06 observation schema + 03 evidence/repository references + 15 observation storage/transaction/schema/retention → observation repository port → 09/10/11/16 consumers
+
+## 7. Required verification
+
+Test atomic batch append, duplicate conflict, query precision/order, committed-only reads, source evidence linkage, schema migration, and retention authorization.
+

@@ -13,7 +13,7 @@ SUBDOMAIN: operations
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Crash Artifact Storage and Integrity Contract
+
+## 1. Responsibility
+
+This contract defines durable handling of crash diagnostics and associated evidence. It does not define crash detection, runtime recovery decisions, or application logging semantics.
+
+## 2. Accepted artifacts
+
+Only explicitly approved crash artifacts may be persisted: bounded diagnostic records, crash metadata, approved stack/context snapshots, and referenced evidence artifacts. Each item must have a purpose, schema version, source/runtime identity, timestamp provenance, integrity manifest, and privacy classification.
+
+Screenshots, window metadata, account context, and memory-derived data may contain sensitive content. Collection and persistence must be minimized and constrained by 14-safety privacy rules. Secrets, credentials, authentication tokens, and unrelated personal/account data MUST NOT be included.
+
+## 3. Integrity and atomicity
+
+Crash artifacts use the 15-persistence evidence hash-integrity and transaction-boundary policies. Artifact bytes and metadata are committed as one logical bundle. Only COMMITTED, integrity-verified artifacts are available to normal diagnostic queries.
+
+## 4. Recovery separation
+
+A crash artifact is evidence, not a recovery command. Recovery decisions are made by the owning runtime/application workflow using verified checkpoint and state contracts. Persisting a crash record MUST NOT automatically replay an action or restart a terminal interaction.
+
+## 5. Retention and export
+
+Retention and deletion follow the canonical 15-persistence lifecycle and 14-safety privacy constraints. Export requires an explicit authorized purpose and must preserve integrity/provenance references while minimizing unrelated content.
+
+## 6. Failure behavior
+
+Integrity mismatch, incomplete bundle, unknown source, privacy classification failure, or partial commit quarantines the artifact. No false COMMITTED status is permitted.
+
+## 7. Dependency direction
+
+04 runtime crash context + 03 evidence/provenance + 15 integrity/transaction + 14 privacy → crash artifact storage → diagnostic/backup/recovery consumers
+
+## 8. Required verification
+
+Test complete crash bundle, crash during persistence, hash mismatch, sensitive-content exclusion, retention/hold, and no automatic action replay.
+

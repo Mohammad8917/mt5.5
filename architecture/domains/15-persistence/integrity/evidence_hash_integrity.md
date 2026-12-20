@@ -13,7 +13,7 @@ SUBDOMAIN: integrity
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Evidence capture provenance, evidence reference contract shape, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Evidence/provenance contracts, evidence storage model, approved cryptographic algorithm registry, and platform atomic-write guarantees only.
+ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts and 04-platform atomic-filesystem operations only.
 FORBIDDEN_DEPENDENCIES: Evidence capture/interpretation, source-domain evidence semantics, UI presentation, and privacy-policy ownership.
 DEPENDENCY_DIRECTION: 15-persistence owns the integrity mechanism and verification lifecycle. Evidence producers supply immutable source bytes and metadata through the approved contract; consumers verify without rewriting source evidence.
-UPSTREAM_DEPENDENCIES: Evidence/provenance contracts, evidence storage model, approved cryptographic algorithm registry, and platform atomic-write guarantees.
-DOWNSTREAM_CONSUMERS: Evidence repository, evidence storage, backup/recovery, diagnostic export verification, and 18-validation.
+UPSTREAM_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts; 04-platform atomic-filesystem operations.
+DOWNSTREAM_CONSUMERS: 15-persistence evidence storage/repository/backup; authorized export verification; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Evidence Hash Integrity Contract
+
+## 1. Responsibility
+
+This contract defines content and metadata integrity hashing for persisted evidence. It does not own evidence provenance, storage layout, retention, or cryptographic key management.
+
+## 2. Hash profile
+
+The initial mandatory digest algorithm is SHA-256. Every digest record MUST retain an explicit algorithm identifier and profile version so that future algorithm migration is possible without rewriting historical evidence.
+
+For each artifact, compute:
+- artifact_hash: SHA-256 over the exact immutable artifact bytes;
+- metadata_hash: SHA-256 over the canonical metadata bytes;
+- manifest_hash: SHA-256 over a canonical manifest binding artifact identity, byte length, media type, artifact hash, metadata hash, provenance reference, capture-time reference, and schema/profile versions.
+
+Canonical metadata serialization MUST be deterministic: UTF-8, stable field ordering, fixed number/string encoding, no NaN/infinity, and a declared canonicalization-profile version. Hash input bytes are never normalized or re-encoded after capture.
+
+## 3. Verification
+
+Verification recomputes the artifact, metadata, and manifest digests and compares them with the immutable stored values. Return VERIFIED, MISMATCH, UNAVAILABLE, or UNKNOWN with the exact artifact/manifest reference and algorithm profile.
+
+A mismatch MUST quarantine the artifact from normal consumption and raise an integrity incident. It MUST NOT be silently repaired by overwriting the expected hash.
+
+## 4. Security limits
+
+A digest proves byte consistency only relative to a trusted expected digest. It does not, by itself, prove authenticity against an actor able to rewrite both artifact and metadata. Digital signatures/MACs require a separately approved key-management contract; this policy MUST NOT claim authenticity without it.
+
+## 5. Algorithm migration
+
+A new algorithm/profile is additive and versioned. Existing digests remain immutable. Migration computes and stores a new digest record linked to the prior digest after verifying the original bytes. No historical hash is replaced in place.
+
+## 6. Dependency direction
+
+03 evidence reference/provenance + exact artifact bytes + 04 atomic filesystem guarantees → hash/verification contract → 15 storage/repository/backup consumers
+
+This policy does not depend on the storage model that persists its outputs.
+
+## 7. Required verification
+
+Test exact-byte hashing, metadata canonicalization, manifest binding, tamper mismatch, missing bytes, algorithm-version mismatch, and no authenticity claim from a bare digest.
+

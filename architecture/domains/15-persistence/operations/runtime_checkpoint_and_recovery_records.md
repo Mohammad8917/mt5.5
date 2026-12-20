@@ -13,7 +13,7 @@ SUBDOMAIN: operations
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Runtime recovery algorithm, process supervision, and application-s
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Runtime lifecycle/checkpoint contracts, domain state snapshot contracts, repository contracts, and record immutability policy only.
+ALLOWED_DEPENDENCIES: 04-platform runtime lifecycle/clock context, source-domain state snapshot contracts, 03-contracts stable identity/trace references, and 15-persistence immutability/integrity/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: Runtime state machine ownership, process supervision, application recovery decisions, and market-analysis logic.
 DEPENDENCY_DIRECTION: 15-persistence owns the durable checkpoint/recovery record format and persistence semantics. Runtime domains define the state being checkpointed; application/runtime orchestration decides when and how to resume.
-UPSTREAM_DEPENDENCIES: Runtime lifecycle/checkpoint contracts, source-domain snapshot contracts, and repository/immutability policies.
-DOWNSTREAM_CONSUMERS: 04-platform runtime lifecycle, 16-application recovery orchestration, persistence repositories, diagnostics, and 18-validation.
+UPSTREAM_DEPENDENCIES: 04-platform runtime lifecycle/clock context; source-domain snapshot contracts; 03 stable identity/trace; 15-persistence immutability/integrity/UTC timestamp.
+DOWNSTREAM_CONSUMERS: 16-application recovery orchestration; 15-persistence checkpoint repository/adapters; diagnostics; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Runtime Checkpoint and Recovery Record Contract
+
+## 1. Responsibility
+
+This contract defines durable checkpoint/recovery record content and state semantics. It does not decide when the application should restart or replay an interaction.
+
+## 2. Checkpoint content
+
+A checkpoint MUST bind:
+- checkpoint ID, schema version, and runtime/process generation;
+- application/configuration/contract versions;
+- current workflow/correlation identity;
+- last known committed domain-state references;
+- observation/evidence/analysis references required to reconstruct context;
+- UTC timestamp provenance and source clock status;
+- outstanding operation IDs and their explicit state (never inferred complete);
+- integrity/commit status.
+
+Secrets, credentials, and unbounded in-memory snapshots MUST NOT be persisted.
+
+## 3. In-flight operation rule
+
+An action that was dispatched but lacks a verified postcondition MUST be checkpointed as PARTIAL/UNKNOWN/PENDING_RECONCILIATION, never as completed. Recovery MUST re-observe and reconcile the target before considering any continuation. No automatic replay of state-changing input is permitted.
+
+## 4. Restore protocol
+
+Restore validates checkpoint integrity, schema compatibility, runtime generation, source references, and current terminal/chart state. Any target/window/authorization reference from the prior process must be revalidated; prior focus or authorization is not carried forward.
+
+## 5. Outcomes
+
+Return RESTORE_READY, RESTORE_BLOCKED, RECOVERY_REQUIRED, or UNKNOWN with exact checkpoint and validation references.
+
+## 6. Failure behavior
+
+Corrupt checkpoint, incompatible schema, missing source evidence, uncertain operation state, or target-generation mismatch blocks restore. The prior committed checkpoint remains immutable.
+
+## 7. Dependency direction
+
+04 runtime lifecycle + 03 identity/trace + 15 immutability/time/integrity → checkpoint record contract → 16 application recovery consumers and 15 repository adapters
+
+## 8. Required verification
+
+Test clean checkpoint, crash during checkpoint, in-flight input, schema mismatch, stale target, missing evidence, and no automatic replay.

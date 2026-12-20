@@ -13,7 +13,7 @@ SUBDOMAIN: storage
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Analysis semantics, repository operation contract, and analysis wo
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 15-persistence analysis repository contract, generic record identity/version contracts, and migration/integrity policies only.
+ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 03-contracts stable identifier/version references, and 15-persistence immutability/transaction/schema-migration/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: Analysis scoring/interpretation, report presentation, workflow orchestration, and concrete database engine internals.
 DEPENDENCY_DIRECTION: 11-intelligence owns logical analysis record fields and meaning; 15-persistence owns their physical persisted representation and indexes. Repository adapters implement this model without redefining analysis semantics.
-UPSTREAM_DEPENDENCIES: 11-intelligence analysis record contract, persistence repository contract, record identity/version contracts, and migration/integrity policies.
-DOWNSTREAM_CONSUMERS: 15-persistence analysis repository adapters, backup/recovery, migrations, and 18-validation.
+UPSTREAM_DEPENDENCIES: 11-intelligence analysis record contract; 03-contracts stable identity/version references; 15-persistence immutability, transaction, schema-migration, and UTC timestamp policies.
+DOWNSTREAM_CONSUMERS: 15-persistence analysis repository contract/adapters, backup/recovery, migrations, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Analysis Record Storage Model
+
+## 1. Responsibility
+
+This model defines the physical persistence representation of analysis records. 11-intelligence owns the logical analysis record schema and semantic meaning.
+
+## 2. Persisted representation
+
+The storage model preserves:
+- stable analysis record ID and immutable revision/version;
+- analysis-cycle/request/correlation references;
+- symbol/timeframe/chart/terminal context references;
+- source observation/evidence references;
+- market-structure/rulebook/model/tool-catalog version references;
+- analysis outcome and confidence/status fields exactly as defined by 11-intelligence;
+- created/observed/completed timestamps with source provenance;
+- schema version, integrity status, and supersession lineage.
+
+Domain payloads are stored according to the owning 11-intelligence schema version. 15-persistence MUST NOT reinterpret analysis meaning or calculate confidence.
+
+## 3. Immutability and lineage
+
+Accepted analysis records are append-only. A revised analysis creates a new revision linked to the prior record; a new analysis cycle creates a new identity when the owning 11 contract requires it. No in-place semantic rewrite is permitted.
+
+## 4. Query/index requirements
+
+The physical model may index stable ID, revision, request/correlation, symbol/timeframe, creation time, source references, and rulebook/model versions. Indexes must preserve exact query semantics and must not imply that the latest record is automatically authoritative.
+
+## 5. Failure behavior
+
+Missing required source references, incompatible schema version, duplicate identity, or integrity failure prevents COMMITTED status. Unknown analysis outcome remains explicit and is not converted into success.
+
+## 6. Dependency direction
+
+11 analysis record schema + 03 identity/version + 15 immutability/transaction/time/migration → analysis storage model → analysis repository contract/adapters
+
+## 7. Required verification
+
+Test schema preservation, immutable revisions, supersession, exact source references, version compatibility, and integrity failure.
+
