@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 16-application
 SUBDOMAIN: workflows
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,92 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Level-Four Analysis Workflow Contract
+
+
+## 1. Responsibility
+
+This workflow coordinates the ordered execution of the approved Level-Four chart-analysis use case. It owns sequencing, correlation, provenance propagation, partial-result handling, and final report handoff only.
+
+It does not own observation extraction, chart-state interpretation, market-structure rules, tool suitability/selection algorithms, intelligence scoring, report semantics, drawing mutation, or trading decisions.
+
+## 2. Required request context
+
+The workflow requires:
+- a stable analysis-request identity and correlation reference;
+- an explicit analysis scope and requested output set;
+- explicit required analysis/tool capability references where tool selection is needed;
+- terminal/chart identity and user-authorized observation scope;
+- applicable rulebook/model versions or an explicit version-resolution policy;
+- product/safety policy version.
+
+The workflow MUST NOT infer a required tool set from a market conclusion that has not yet been produced. Required capabilities are declared by the request/context before selection.
+
+## 3. Ordered stages
+
+1. **Validate request** — resolve request identity, scope, requested outputs, and policy constraints.
+2. **Observe** — invoke 06-observation through public contracts; require valid frame integrity, freshness, and provenance for any observation used.
+3. **Resolve chart context** — obtain 08-chart identity, aggregate state, snapshot, and verification result. A chart snapshot not verified for the requested purpose is not promoted to complete context.
+4. **Normalize market observations** — consume 09-market-data batches bound to the same chart/terminal/time context.
+5. **Evaluate market structure** — invoke 10-market-structure using the approved observation/context references and rulebook version.
+6. **Create analysis-cycle context** — publish the immutable 11-intelligence cycle context containing exact source snapshots, symbol/timeframes, rulebook/model versions, and the explicit required capability/output references.
+7. **Evaluate tool eligibility and selection** — invoke 12-analysis-tools availability/disposition/suitability/minimum-sufficient selection. The selector receives the same versioned analysis context and may return SELECTED, INSUFFICIENT_COVERAGE, INDETERMINATE, or AMBIGUOUS_MINIMUM_SET.
+8. **Perform intelligence analysis** — invoke 11-intelligence analysis using only accepted source references and any valid tool-selection result permitted by the analysis request.
+9. **Assemble report** — pass domain-owned result references and completeness/uncertainty metadata to the report contract and presentation use case.
+
+Each stage MUST use public typed contracts. The workflow MUST preserve the exact source/version references across handoffs.
+
+## 4. Selection and lifecycle separation
+
+The selection result is a planning input. This workflow MUST NOT attach indicators, mutate chart objects, or execute terminal state-changing actions. Any later attachment/drawing workflow is a separate use case with its own 14-safety authorization, human confirmation, fail-closed gate, interaction, and postcondition verification.
+
+The workflow MUST NOT consume the runtime instance state produced by an attachment operation in the same selection cycle. A later analysis cycle may consume a persisted, versioned state snapshot as a new input.
+
+## 5. Partial-result semantics
+
+The workflow returns one aggregate outcome:
+- `COMPLETE`: every required stage completed with valid, sufficiently fresh, consistent inputs and required outputs.
+- `PARTIAL`: at least one optional/non-critical stage is unavailable and the request policy explicitly permits a partial report; all omissions are listed.
+- `BLOCKED`: a required stage was rejected, failed, or could not establish a safety/quality prerequisite.
+- `INDETERMINATE`: the outcome of a required stage or source state cannot be established.
+
+A PARTIAL or INDETERMINATE report MUST NOT be labeled a complete Level-Four analysis. Missing observations, unavailable tools, unknown selection, and conflicting evidence must remain visible; the workflow cannot fabricate substitutes.
+
+If tool selection is required and returns anything other than SELECTED, the workflow must not claim tool-supported analysis was completed. It may continue only independent analysis stages explicitly permitted by request policy and must preserve the blocked selection outcome.
+
+## 6. Inputs and outputs
+
+Inputs are the analysis request, observation/evidence references, chart snapshot/verification, market observation batch, market-structure outputs, analysis-cycle context, tool-selection result, rulebook/model versions, and safety/product policy references.
+
+Output is an immutable workflow result containing:
+- request/cycle identity and correlation;
+- aggregate outcome;
+- ordered stage outcomes;
+- domain result references;
+- source/evidence and version lineage;
+- missing/partial/blocked reason codes;
+- final report reference where produced;
+- workflow version and timestamps.
+
+The workflow does not embed domain-owned payloads or rewrite their semantics.
+
+## 7. Failure behavior
+
+- Invalid request: reject before invoking domains.
+- Required observation/chart verification failure: BLOCKED or INDETERMINATE; no fabricated input.
+- Domain operation rejection/failure: preserve operation result and stop dependent stages.
+- Unknown operation outcome: stop dependent state-changing work and reconcile.
+- Tool selection non-success: do not claim tool-supported analysis.
+- Report persistence/publication failure: do not report COMPLETE.
+- Cancellation: preserve completed stage references and return explicit CANCELLED/partial outcome according to the operation-result contract.
+
+## 8. Dependency direction
+
+`request → observation/chart/market data → market structure + analysis context → tool selection → intelligence analysis → report handoff`
+
+The application coordinates public ports. Domain algorithms and invariants remain exclusively owned by their domains. The workflow does not create dependencies from domains back into application orchestration.
+
+## 9. Required verification
+
+Tests must prove stage ordering, same-context reference propagation, no tool requirement inference, selection non-success handling, partial/blocked/indeterminate distinction, no chart mutation or attachment in this workflow, no same-cycle lifecycle feedback, and no COMPLETE result when any required stage lacks valid evidence.
