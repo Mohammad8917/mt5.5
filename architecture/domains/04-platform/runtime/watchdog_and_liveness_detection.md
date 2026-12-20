@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Watchdog and Liveness Detection Contract
+
+## 1. Responsibility and boundary
+
+This contract defines detection and reporting of runtime-worker liveness from explicit heartbeat/progress evidence. It does not restart workers, declare application readiness, or infer business correctness from process responsiveness.
+
+## 2. Liveness registration
+
+Each monitored worker declares an identity/generation, owner, heartbeat/progress source, expected reporting interval, permitted grace policy, and monotonic deadline rule. The watchdog MUST NOT monitor an unidentified or stale worker generation.
+
+A heartbeat proves only that the reporting point executed. It does not prove that downstream work, persistence, market analysis, or business postconditions completed.
+
+## 3. Detection semantics
+
+The watchdog evaluates observations using monotonic time and reports:
+- HEALTHY: a current heartbeat/progress observation satisfies the registered liveness rule;
+- LATE: the expected interval/grace boundary has been exceeded but failure is not established;
+- UNRESPONSIVE: the approved liveness deadline has expired with current identity/evidence;
+- UNKNOWN: heartbeat source, identity, clock, or observation freshness cannot be established;
+- STOPPED: the worker lifecycle contract reports a verified terminal state.
+
+The policy MUST account for scheduler delay, system load, suspension, debugger pauses, and expected blocking operations to reduce false positives. A missing heartbeat alone does not establish a business failure.
+
+## 4. Evidence and freshness
+
+Each verdict binds worker identity/generation, last heartbeat/progress time, detection time, deadline policy version, observation source, and confidence/reason. Stale evidence is not reused as current health.
+
+Clock anomalies or generation changes invalidate the prior liveness assessment and return UNKNOWN until a new valid observation is obtained.
+
+## 5. Escalation boundary
+
+The watchdog emits liveness facts/events to process supervision, dependency health, diagnostics, and application health consumers. It does not select restart, terminate processes, cancel unrelated tasks, or modify domain state.
+
+## 6. Failure behavior
+
+Unavailable heartbeat source, invalid clock, duplicate/stale generation, or conflicting observations produce UNKNOWN. The watchdog MUST NOT convert UNKNOWN into HEALTHY or automatically initiate restart.
+
+## 7. Dependency direction
+
+Monotonic clock/deadline + worker/task lifecycle + process identity + signal/event contracts → watchdog liveness assessment → process supervision and application health consumers.
+
+Process supervision consumes watchdog facts; the watchdog does not depend on restart mechanics.
+
+## 8. Required verification
+
+Test healthy/late/unresponsive thresholds, scheduler delay, load spikes, system suspend/resume, clock anomalies, stale generation, heartbeat source failure, and proof that watchdog verdicts do not authorize restart.
