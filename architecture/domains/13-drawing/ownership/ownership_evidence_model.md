@@ -285,12 +285,12 @@ These are specification-level acceptance cases. They are **not reported as execu
 |---|---|---|---|
 | OWN-P01 | Positive | Complete, unique, current evidence chain binds one MDI/revision to one observed object in verified terminal/chart context | SYSTEM_MANAGED_VERIFIED; HIGH |
 | OWN-P02 | Positive | New current evidence re-establishes the same logical object after a context refresh | New immutable assessment; prior record unchanged |
-| OWN-N01 | Negative | No evidence supplied | UNKNOWN; no mutation |
+| OWN-N01 | Negative | Mandatory request slots are present, but no source-validated evidence establishes the exact managed-object relationship | UNKNOWN; no mutation |
 | OWN-N02 | Negative | Visual similarity/name/color/type is the only evidence | UNKNOWN; no mutation |
-| OWN-N03 | Negative | MDI missing, invalid, or duplicate | UNKNOWN/CONFLICTED; no mutation |
-| OWN-N04 | Negative | Revision missing or inconsistent | UNKNOWN/CONFLICTED; no mutation |
-| OWN-N05 | Negative | Terminal generation missing, invalid, or mismatched | UNKNOWN; no mutation |
-| OWN-N06 | Negative | Chart snapshot/geometry missing, invalid, stale, or mismatched | UNKNOWN; no mutation |
+| OWN-N03 | Negative | MDI request slot omitted | INVALID_REQUEST; no assessment; no mutation. Supplied but unresolvable MDI | UNKNOWN. Duplicate authoritative MDI mapping | CONFLICTED |
+| OWN-N04 | Negative | Required revision slot omitted | INVALID_REQUEST. Supplied revision cannot be resolved | UNKNOWN. Authoritative lineage conflict | CONFLICTED. No mutation in all cases |
+| OWN-N05 | Negative | Supplied terminal-generation reference is invalid/unresolvable or mismatches the target context | UNKNOWN, or CONFLICTED for contradictory authoritative claims; no mutation |
+| OWN-N06 | Negative | Supplied chart snapshot/geometry is unavailable, invalid, stale, or inconsistent with the target | UNKNOWN, or CONFLICTED for contradictory authoritative claims; no mutation |
 | OWN-N07 | Negative | Evidence reference or provenance cannot be validated | UNKNOWN; no mutation |
 | OWN-N08 | Negative | Current authoritative evidence contradicts prior positive evidence | CONFLICTED; prior assessment retained |
 | OWN-N09 | Negative | Evaluator throws/fails or source contract is unavailable | UNKNOWN; no mutation |
@@ -322,12 +322,12 @@ A consumer's reference to a managed ID or revision is not, by itself, a dependen
 
 ## 12. Safety control
 
-For any of the following conditions, the ownership result MUST be UNKNOWN or CONFLICTED and destructive or mutating action MUST be blocked:
+For any of the following evidence conditions, the ownership result MUST be UNKNOWN or CONFLICTED and destructive or mutating action MUST be blocked. If a mandatory request slot is omitted or malformed, the evaluator returns INVALID_REQUEST with no assessment; consumers MUST still block the action:
 - ownership is UNKNOWN or evidence conflicts;
 - chart snapshot, chart identity, or chart generation is invalid or cannot be verified;
 - terminal generation is invalid or cannot be verified;
-- revision is missing, stale, duplicate, or cannot be resolved;
-- MDI is missing, duplicate, invalid, or cannot be resolved;
+- revision evidence is stale, duplicate, or cannot be resolved;
+- MDI evidence is duplicate, invalid, or cannot be resolved;
 - provenance/evidence reference is missing, invalid, unavailable, or stale;
 - the exact observed native object cannot be uniquely correlated.
 
