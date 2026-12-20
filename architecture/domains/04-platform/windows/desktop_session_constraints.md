@@ -87,3 +87,60 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Windows Interactive Desktop Session Constraints
+
+## 1. Responsibility and boundary
+
+This contract reports whether the current Windows desktop session is suitable for explicitly authorized visual observation or interaction. It does not authorize an action, identify a trading target, or decide application workflow readiness.
+
+## 2. Required session facts
+
+A session assessment MUST bind:
+- operating-system session identity and generation;
+- interactive user/session association;
+- session connection and lock state;
+- active desktop/input desktop availability;
+- process integrity/elevation relationship where relevant;
+- target process/window session association;
+- observation time and evidence freshness.
+
+A session result is valid only for the exact session generation and assessment interval. Logoff, lock/unlock, reconnect, desktop switch, or user/session change invalidates prior suitability evidence.
+
+## 3. Session states
+
+The platform reports one explicit state:
+- AVAILABLE: interactive session is connected, unlocked, and the required desktop is accessible;
+- LOCKED: session is locked or secure desktop prevents normal interaction;
+- DISCONNECTED: interactive session is disconnected or no longer attached;
+- NON_INTERACTIVE: service/session context has no permitted interactive desktop;
+- UNSUPPORTED: OS/session mode is outside the approved support matrix;
+- UNKNOWN: required facts are missing, stale, conflicting, or unverifiable.
+
+Only AVAILABLE may satisfy the platform prerequisite for a visual interaction/capture request. Every other state blocks that request. No attempt may bypass lock screen, secure desktop, session isolation, or operating-system access controls.
+
+## 4. Capture and input separation
+
+A session marked AVAILABLE is only a platform precondition. 05-interaction and 14-safety still independently validate exact target identity, authorization, permitted action, and human confirmation. Session availability MUST NOT be interpreted as consent or authorization.
+
+Capture and input operations must be bound to the same user session and approved desktop context. A mismatch between target process/window session and the assessed session returns BLOCKED/UNKNOWN.
+
+## 5. Reassessment and invalidation
+
+Reassess immediately before a protected interaction or evidence capture when session state may have changed. Invalidate the result after lock, disconnect, reconnect, user switch, desktop switch, or relevant process/window generation change.
+
+The platform MUST NOT reuse an AVAILABLE result beyond its declared freshness boundary or across session generations.
+
+## 6. Failure behavior
+
+Unavailable session APIs, access denied, ambiguous session identity, stale observations, and conflicting session facts produce UNKNOWN or BLOCKED. The operation MUST stop without attempting alternate desktops, privilege escalation, input injection, or policy bypass.
+
+## 7. Dependency direction
+
+Windows OS support + process/window/session capabilities → desktop-session assessment → 05-interaction, 06-observation, 07-terminal, and 16-application consumers.
+
+Consumers cannot depend on UI interaction to establish session suitability.
+
+## 8. Required verification
+
+Test locked/unlocked session, disconnect/reconnect, logoff, user switch, non-interactive service context, secure desktop, target/session mismatch, stale assessment, and proof that AVAILABLE does not grant authorization.
