@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Specifies long-duration soak and resource-leak verification cases.
-SCOPE: Defines soak duration classes, resource measurements, leak thresholds, and cleanup assertions.
-OUT_OF_SCOPE: Resource lifecycle implementation and platform resource ownership.
+PRIMARY_RESPONSIBILITY: Defines long-duration soak test scenarios for measuring platform resource stability and detecting leaks across repeated lifecycle cycles.
+SCOPE: Soak profiles, workload repetition, memory/handle/thread/file resource measurements, cleanup verification, and bounded growth thresholds.
+OUT_OF_SCOPE: Resource acquisition/release implementation, platform budget policy, and process-wide monitoring implementation.
 OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
-FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 04-platform resource budget/lifecycle/cleanup contracts, 03-contracts resource lifecycle, and deterministic test environment only.
+FORBIDDEN_DEPENDENCIES: Unbounded live-system soak tests, resource cleanup outside test ownership, and accepting unexplained monotonic growth.
+DEPENDENCY_DIRECTION: Tests measure resource behavior over controlled repeated cycles and assert declared budgets; resource owners implement cleanup and platform owns measurement primitives.
+UPSTREAM_DEPENDENCIES: 04-platform resource budget/leak detection and cleanup registry; 03-contracts resource lifecycle; test environment contract.
+DOWNSTREAM_CONSUMERS: CI scheduled soak suites, 18-validation performance evidence, and resource-owning domains.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Test specification owns resource soak/leak scenarios and thresholds references. 04-platform owns resource measurement primitives; component owners own cleanup.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

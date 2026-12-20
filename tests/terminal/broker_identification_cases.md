@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Specifies observable-evidence cases for identifying the connected MT5 broker/server context.
-SCOPE: Defines evidence inputs and expected identification outcomes for broker and server identity.
-OUT_OF_SCOPE: Terminal identity production model and broker connection implementation.
+PRIMARY_RESPONSIBILITY: Defines evidence-based test cases for verifying correct identification of the broker organization and trading-server endpoint associated with an MT5 terminal.
+SCOPE: Observed broker/server labels, ambiguous aliases, demo/live distinctions when evidenced, stale/conflicting identity evidence, and expected match/mismatch/indeterminate verdicts.
+OUT_OF_SCOPE: Broker/server identity production models, terminal connection implementation, and external broker directory discovery.
 OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
-FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 07-terminal broker/server identity and verification contracts, 06-observation visual evidence, and deterministic terminal test fixtures only.
+FORBIDDEN_DEPENDENCIES: Tests that connect to or trade a live account, rely on external broker directories as proof, or infer identity from unverified labels.
+DEPENDENCY_DIRECTION: Tests compare controlled terminal-observed evidence to expected identity contracts and preserve unknown/conflict outcomes.
+UPSTREAM_DEPENDENCIES: 07-terminal broker/server identity and verification; 06-observation evidence; terminal test environment contract.
+DOWNSTREAM_CONSUMERS: CI terminal identity tests, 18-validation evidence review, and terminal adapter owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Test specification owns broker/server identification cases and expected verdicts. 07-terminal owns identity semantics; 06-observation owns evidence capture.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

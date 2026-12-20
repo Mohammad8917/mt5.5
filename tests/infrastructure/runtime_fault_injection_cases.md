@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Specifies controlled runtime fault-injection scenarios and expected containment outcomes.
-SCOPE: Defines injectable runtime faults, containment expectations, and recovery assertions.
-OUT_OF_SCOPE: Production recovery policy ownership and generic test-runner infrastructure.
+PRIMARY_RESPONSIBILITY: Defines controlled fault-injection scenarios for verifying platform runtime containment and recovery behavior.
+SCOPE: Injectable process/task/queue/clock/filesystem/event faults, fault timing, expected containment, explicit failure outcomes, and recovery assertions.
+OUT_OF_SCOPE: Production recovery policy, fault-injection engine implementation, and application business workflows.
 OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
-FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 04-platform runtime/process/resource contracts, 03-contracts failure/operation result contracts, and isolated platform test fixtures only.
+FORBIDDEN_DEPENDENCIES: Fault injection against real broker accounts, unbounded destructive operations, nondeterministic fault timing, and silent failure acceptance.
+DEPENDENCY_DIRECTION: Tests inject bounded faults in isolated environments and verify contract outcomes; production mechanisms remain owned by platform/application domains.
+UPSTREAM_DEPENDENCIES: 04-platform runtime/worker/queue/process/resource contracts; 03-contracts failure/operation result; platform test environment.
+DOWNSTREAM_CONSUMERS: CI resilience suites, 18-validation evidence review, and platform/application runtime owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Test specification owns runtime fault scenarios and expected outcomes. 04-platform owns primitives; 16-application owns workflow recovery.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
