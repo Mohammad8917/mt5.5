@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines which visible chart structures may be treated as candidate liquidity reference pools.
-SCOPE: Eligible reference structures, equal/high-low clustering criteria, evidence sufficiency, and visibility constraints.
-OUT_OF_SCOPE: Liquidity sweep detection, hidden order-book liquidity, and external market depth.
+SCOPE: Eligible reference structures such as confirmed swing extremes and qualified equal highs/lows, clustering criteria, evidence sufficiency, and visibility constraints.
+OUT_OF_SCOPE: Liquidity sweep detection, hidden order-book liquidity, broker depth, and external market liquidity estimation.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level models, and market-structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, and chart UI implementation.
-DEPENDENCY_DIRECTION: Pattern rules consume normalized visible market observations and publish candidate classifications to structure/intelligence consumers.
-UPSTREAM_DEPENDENCIES: Approved visible candle/price observations and qualified reference-level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data visible candle/price observations and precision, confirmed swing outputs, qualified support/resistance levels, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, hidden order-book or DOM claims, order execution, and chart UI implementation.
+DEPENDENCY_DIRECTION: Produces candidate visible liquidity references consumed by sweep-candidate rules; it does not classify subsequent price interaction with those references.
+UPSTREAM_DEPENDENCIES: 09-market-data visible candle/price and precision contracts; confirmed swing classification; support/resistance level detection; rulebook version.
+DOWNSTREAM_CONSUMERS: Liquidity sweep candidate rules, structure conflict handling, 11-intelligence confluence and reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible structural candidate semantics; raw candle/price observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns visible liquidity-reference eligibility and candidate semantics. Source price observations and precision remain 09-market-data owned; hidden liquidity is out of scope.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

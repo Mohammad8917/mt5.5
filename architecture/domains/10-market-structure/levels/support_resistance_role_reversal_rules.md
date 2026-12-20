@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines when an established support or resistance level is reclassified as the opposite role after a confirmed transition.
-SCOPE: Role transition prerequisites, break/retest evidence, role state, and invalidation of prior role.
-OUT_OF_SCOPE: Initial level detection, generic breakout classification, and trade recommendation.
+PRIMARY_RESPONSIBILITY: Defines when an established support or resistance level changes to the opposite structural role after a confirmed break and qualifying retest.
+SCOPE: Prior level role, confirmed break prerequisite, retest/reaction evidence, role transition state, and reversal invalidation.
+OUT_OF_SCOPE: Initial level detection, breakout-versus-false-breakout classification, and trade-entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, price precision, swing, level-touch, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish qualified levels/classifications to structure and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Qualified support/resistance identity, BOS and breakout classification, level-touch/reaction/retest outputs, and structure evidence freshness only.
+FORBIDDEN_DEPENDENCIES: Changing level identity without evidence, inferring reversal from a single touch, external market feeds, order execution, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes established level and independently classified break/retest evidence to determine role transition; does not detect the initial level or the breakout itself.
+UPSTREAM_DEPENDENCIES: Support/resistance level detection; BOS/breakout classification; level touch, reaction, and retest evidence; freshness policy.
+DOWNSTREAM_CONSUMERS: Support/resistance strength assessment, structure conflict handling, 11-intelligence interpretation, and drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns support/resistance classification; raw market observations and time/session source facts remain separately owned.
+DATA_OWNERSHIP: 10-market-structure owns support/resistance role-reversal criteria and transition state. Initial level identity and raw price observations remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

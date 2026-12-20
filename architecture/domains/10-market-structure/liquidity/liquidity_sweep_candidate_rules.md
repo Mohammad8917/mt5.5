@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines criteria for identifying candidate liquidity sweeps around visible swing highs/lows or other qualified reference levels.
-SCOPE: Sweep candidate conditions, wick/close evidence, reference-level interaction, and uncertainty classification.
-OUT_OF_SCOPE: Confirmed breakout/false-breakout verdict, order-flow inference, and trade entry decisions.
+SCOPE: Sweep candidate conditions, wick/close evidence, reference-level interaction, subsequent rejection evidence, and candidate/ambiguous classification.
+OUT_OF_SCOPE: Confirmed breakout/false-breakout verdict, hidden order-flow inference, actual liquidity measurement, and trade entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level models, and market-structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, and chart UI implementation.
-DEPENDENCY_DIRECTION: Pattern rules consume normalized visible market observations and publish candidate classifications to structure/intelligence consumers.
-UPSTREAM_DEPENDENCIES: Approved visible candle/price observations and qualified reference-level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data visible candle/price observations, confirmed swing and qualified level references, level-touch/reaction evidence, and structure freshness only.
+FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book or institutional-flow claims, order execution, position sizing, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes visible reference pools and price interaction evidence to identify a sweep candidate; final intelligence interpretation and any breakout classification remain separate.
+UPSTREAM_DEPENDENCIES: 09-market-data visible candle/price observations; visible liquidity references; confirmed swings and qualified levels; touch/reaction evidence.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, 11-intelligence alternative/confluence/confidence models, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible structural candidate semantics; raw candle/price observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns visible liquidity-sweep candidate criteria and classifications. It does not claim access to hidden resting orders or actual institutional liquidity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

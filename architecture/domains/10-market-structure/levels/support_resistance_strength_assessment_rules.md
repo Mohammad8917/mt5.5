@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the scoring and classification of support/resistance level strength from accumulated visible evidence.
-SCOPE: Strength factors, evidence weighting boundaries, strength classes, and uncertainty/insufficient-evidence handling.
-OUT_OF_SCOPE: Initial candidate generation, reaction event detection, and trade sizing/entry decisions.
+PRIMARY_RESPONSIBILITY: Defines the assessment of relative support/resistance level strength from accumulated, qualified visible interaction evidence.
+SCOPE: Strength factors, touch/reaction quality inputs, evidence independence constraints, strength classes, and insufficient-evidence/uncertain outcomes.
+OUT_OF_SCOPE: Candidate level discovery, individual touch/reaction detection, role reversal, and trade sizing/entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, price precision, swing, level-touch, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish qualified levels/classifications to structure and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Qualified support/resistance levels, level-touch and reaction assessments, retest/role-reversal history, and evidence freshness/provenance only.
+FORBIDDEN_DEPENDENCIES: Counting correlated touches as independent without justification, inventing volume/order-flow evidence, external market feeds, and order execution.
+DEPENDENCY_DIRECTION: Consumes independently owned level interaction facts and evaluates aggregate strength; it does not modify the source touch or reaction records.
+UPSTREAM_DEPENDENCIES: Support/resistance detection; touch evidence; reaction/rejection assessment; retest/role reversal; structure evidence freshness.
+DOWNSTREAM_CONSUMERS: Market-structure conflict handling, 11-intelligence confluence/confidence, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns support/resistance classification; raw market observations and time/session source facts remain separately owned.
+DATA_OWNERSHIP: 10-market-structure owns level strength criteria and classification. Source observations and individual interaction evidence remain owned by their producing rules/domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

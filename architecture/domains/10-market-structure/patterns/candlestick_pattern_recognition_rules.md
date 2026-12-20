@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines recognition and classification rules for patterns formed by one or a small number of individual visible candles.
-SCOPE: Candle anatomy, candle-to-candle formation rules, pattern identity, and visible evidence requirements.
-OUT_OF_SCOPE: Multi-swing chart formations, trend/channel geometry, and trading recommendations.
+SCOPE: Candle anatomy, body/wick relationships, single- and multi-candle formation geometry, pattern identity, timeframe context, and evidence sufficiency.
+OUT_OF_SCOPE: Multi-swing chart formations, trend/channel geometry, indicator divergence, and trading recommendations.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level models, and market-structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, and chart UI implementation.
-DEPENDENCY_DIRECTION: Pattern rules consume normalized visible market observations and publish candidate classifications to structure/intelligence consumers.
-UPSTREAM_DEPENDENCIES: Approved visible candle/price observations and qualified reference-level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized OHLC observations, symbol precision, candle/timeframe identity, and market-structure rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, indicator calculation/attachment, hidden order-flow inference, order execution, and chart presentation implementation.
+DEPENDENCY_DIRECTION: Consumes normalized candle observations and emits pattern classifications; larger chart formations and their context are owned by separate pattern/trend rules.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision contracts; market-structure rulebook version.
+DOWNSTREAM_CONSUMERS: Chart-pattern recognition, structure conflict handling, 11-intelligence alternative/confluence/confidence and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible structural candidate semantics; raw candle/price observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns candlestick pattern definitions and classification results. 09-market-data owns normalized candle facts and provenance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
