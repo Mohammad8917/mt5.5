@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Observation-specific frame drop decisions, event-specific retry po
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Concurrency/thread-safety policy, worker/task lifecycle, timeout/cancellation, and resource budget contracts only.
+ALLOWED_DEPENDENCIES: Concurrency/thread-safety policy, timeout/cancellation primitives, and resource budget contracts only.
 FORBIDDEN_DEPENDENCIES: Unbounded queues, silent data loss policy, domain-specific payload semantics, and queue consumer business logic.
 DEPENDENCY_DIRECTION: Platform exposes bounded queue primitives; 06-observation and event delivery define their own domain-specific drop/retry decisions.
-UPSTREAM_DEPENDENCIES: Concurrency/thread-safety policy; worker/task lifecycle; resource budget; timeout/cancellation.
+UPSTREAM_DEPENDENCIES: Concurrency/thread-safety policy; timeout/cancellation primitives; resource budget.
 DOWNSTREAM_CONSUMERS: Event dispatch/delivery, observation stream backpressure, worker pools, and platform task handoffs.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
