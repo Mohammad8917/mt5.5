@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Span creation and timing instrumentation, trace storage/export bac
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Stable identifier, event envelope, command/query correlation, and approved tracing interoperability conventions only.
+ALLOWED_DEPENDENCIES: Stable identifier and approved W3C tracing interoperability conventions only.
 FORBIDDEN_DEPENDENCIES: Using trace identifiers as authorization credentials, embedding sensitive business payloads, and coupling the contract to a tracing vendor SDK.
 DEPENDENCY_DIRECTION: Producers/consumers propagate validated trace context through public boundaries; platform tracing adapters create/export spans without changing causal meaning.
-UPSTREAM_DEPENDENCIES: Stable identifier; event envelope; command/query correlation; foundation observability conventions.
+UPSTREAM_DEPENDENCIES: Stable identifier; approved W3C tracing interoperability conventions.
 DOWNSTREAM_CONSUMERS: All event/message/log/metric/diagnostic contracts, 04-platform tracing adapters, and application observability.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
