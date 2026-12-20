@@ -13,7 +13,7 @@ SUBDOMAIN: input
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Input Timing and Cancellation Contract
+
+## 1. Responsibility
+
+This contract defines bounded pacing, deadline, cancellation, and serialization semantics for sequences of simulated user input. It does not authorize actions or implement native input dispatch.
+
+## 2. Required inputs
+
+Inputs are a registered interaction sequence, exact authorized-action/grant reference and expiry, 04-platform monotonic clock/deadline primitive, cancellation signal, target-focus verdict, and action-specific pacing profile.
+
+## 3. Timing rules
+
+- Every sequence and every wait is bounded by a monotonic deadline.
+- Wall-clock changes MUST NOT extend a sequence or authorization lifetime.
+- Pacing values are explicit policy parameters; no unbounded sleep or arbitrary retry loop is permitted.
+- A sequence must stop before authorization expiry, not at an estimated wall-clock time.
+- The next event is dispatched only after the previous event's native result and required focus/session checkpoints are known.
+- Timing must not be used to simulate confirmation or imply that an action succeeded.
+
+## 4. Cancellation and serialization
+
+Cancellation is checked before the first event, between events, after focus/session changes, and before any retry. Only one state-changing input sequence may be active for the same target at a time.
+
+On cancellation, timeout, focus loss, authorization expiry, session lock, or partial/unknown dispatch, the sequence stops. Remaining events are discarded. The workflow captures/reconciles current state before any new action is considered.
+
+A PARTIAL or UNKNOWN dispatch outcome MUST NOT be replayed automatically because some events may already have taken effect.
+
+## 5. Outputs
+
+The sequence result distinguishes COMPLETED_DISPATCH, CANCELLED, TIMED_OUT, AUTHORIZATION_EXPIRED, FOCUS_LOST, SESSION_UNAVAILABLE, PARTIAL, FAILED, and UNKNOWN. This is a dispatch-sequence result, not a verified business postcondition.
+
+## 6. Dependency direction
+
+04-platform monotonic clock/input primitives + 14-safety grant/expiry + 05 action allowlists → bounded interaction sequence → postcondition verification
+
+This policy does not depend on a specific navigation/drawing workflow.
+
+## 7. Required verification
+
+Test monotonic deadline expiry, wall-clock adjustment, cancellation between events, focus loss, session lock, authorization expiry, overlapping sequence rejection, and no automatic replay after partial/unknown dispatch.
+

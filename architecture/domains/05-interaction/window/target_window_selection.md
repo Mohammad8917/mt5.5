@@ -13,7 +13,7 @@ SUBDOMAIN: window
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,7 +24,7 @@ OUT_OF_SCOPE: OS window enumeration, terminal identity verification, focus activ
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal verified terminal target binding, 04-platform window identity/inspection interfaces, and window-focus policy only.
+ALLOWED_DEPENDENCIES: 07-terminal verified terminal target binding and 04-platform process/window identity and inspection contracts only.
 FORBIDDEN_DEPENDENCIES: Selecting an unverified terminal, guessing among ambiguous windows, direct OS window APIs, and input dispatch.
 DEPENDENCY_DIRECTION: Interaction resolves the platform window reference from a verified terminal binding; platform performs inspection and focus operations.
 UPSTREAM_DEPENDENCIES: 07-terminal verified target binding/window association; 04-platform window identity and inspection contracts.
@@ -87,3 +87,46 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Target Window Selection Contract
+
+## 1. Responsibility
+
+This contract resolves exactly one native window reference for an already verified MT5 terminal target. It does not discover operating-system windows, verify terminal installation identity, activate focus, or dispatch input.
+
+## 2. Required inputs
+
+Inputs are a verified 07-terminal target-binding reference, its exact process-incarnation reference, 04-platform window observations, desktop-session state, and observation freshness/provenance.
+
+The terminal binding must be VERIFIED and must identify the intended terminal generation. A process ID or window title alone is not sufficient.
+
+## 3. Selection rules
+
+- Candidate windows must be associated with the exact process incarnation in the verified terminal binding.
+- A window reference must identify one exact HWND/window incarnation, not a reusable handle alone.
+- The selected window must satisfy the binding's declared window role/association evidence.
+- If exactly one candidate satisfies all predicates, it may be selected.
+- If no candidate satisfies the predicates, return NOT_FOUND or UNAVAILABLE.
+- If multiple candidates satisfy them and the binding does not distinguish one, return AMBIGUOUS. The selector MUST NOT choose by enumeration order, title similarity, largest dimensions, or last-focused status.
+- A title may be corroborating metadata but MUST NOT be the sole identity proof.
+
+## 4. Output
+
+The selection record retains terminal-binding ID/generation, process-incarnation reference, exact platform window reference, observation timestamp/freshness, selection evidence, and one outcome: SELECTED, NOT_FOUND, AMBIGUOUS, STALE, or UNAVAILABLE.
+
+Selection does not imply focus or authorization.
+
+## 5. Failure behavior
+
+Stale process/window references, process mismatch, unknown desktop session, ambiguous candidates, or unverified terminal binding block selection. No fallback to another terminal/window is permitted.
+
+## 6. Dependency direction
+
+07-terminal verified binding + 04-platform process/window observations → 05-interaction selected target → window-focus policy / interaction workflows
+
+Target selection does not depend on focus policy; focus policy consumes its output.
+
+## 7. Required verification
+
+Test exact process/window incarnation binding, reused HWND, multiple matching windows, title-only mismatch, stale observations, missing terminal verification, and no arbitrary fallback.
+

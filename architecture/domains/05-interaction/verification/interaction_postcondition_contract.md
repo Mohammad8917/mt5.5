@@ -13,7 +13,7 @@ SUBDOMAIN: verification
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Interaction Postcondition Contract
+
+## 1. Responsibility
+
+This contract defines the common semantics for deciding whether an interaction action's intended postcondition has been observed. It does not define action-specific business outcomes or acquire screenshots.
+
+## 2. Required inputs
+
+Inputs are:
+- exact action-intent and authorized-action references;
+- selected target-window and terminal-generation references;
+- declared action-specific expected postcondition;
+- pre-action state/evidence reference;
+- post-action 06-observation frame/evidence reference;
+- relevant 07-terminal or 08-chart state verification result;
+- capture freshness/integrity and provenance verdicts.
+
+## 3. Verdicts
+
+Return exactly one:
+- VERIFIED: fresh, integrity-checked evidence proves the declared postcondition for the exact target/generation.
+- NOT_VERIFIED: fresh evidence proves the postcondition did not occur or the target state contradicts it.
+- UNKNOWN: evidence is missing, stale, ambiguous, mismatched, or insufficient.
+- NOT_APPLICABLE: the action has no observable state-changing postcondition and its contract explicitly declares that fact.
+
+Dispatch acceptance, absence of an error, elapsed delay, or a successful focus request MUST NOT be treated as postcondition proof.
+
+## 4. Evidence binding
+
+The verdict retains action ID, target/generation, pre/post evidence references, verification method/version, capture freshness, and reason codes. Evidence from a different target, chart generation, or action cannot satisfy the postcondition.
+
+## 5. Failure behavior
+
+If post-action capture fails or evidence is stale/ambiguous, the result is UNKNOWN. The workflow MUST NOT retry a potentially state-changing action until the current state has been re-observed and reconciled.
+
+## 6. Dependency direction
+
+action intent + target + pre-state + 06-observation evidence + 07/08 verification → postcondition verdict → 05 workflow / 16-application orchestration
+
+This contract does not depend on action dispatch implementation or market-analysis interpretation.
+
+## 7. Required verification
+
+Test verified success, verified non-occurrence, stale capture, wrong target/generation, missing pre-state, capture failure, and no success inference from dispatch acceptance.
+

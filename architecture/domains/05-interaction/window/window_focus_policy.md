@@ -13,7 +13,7 @@ SUBDOMAIN: window
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,43 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Window Focus Policy
+
+## 1. Responsibility
+
+This policy defines the focus precondition and safe-abort behavior required before and during interaction with the selected terminal window. It does not discover/select windows, implement OS focus APIs, or authorize semantic actions.
+
+## 2. Required inputs
+
+Inputs are a selected target-window record, the matching verified 07-terminal binding, 04-platform foreground/focus observations and focus operation, desktop-session state, a bounded monotonic deadline, and the applicable 14-safety authorization outcome for the focus operation.
+
+## 3. Focus protocol
+
+1. Revalidate the exact selected window incarnation and its process association.
+2. Confirm the desktop session is interactive and unlocked.
+3. Request foreground activation through the 04-platform adapter.
+4. Obtain a fresh foreground observation for the same window incarnation.
+5. Proceed only when the observed foreground target exactly matches the selected target.
+6. Revalidate focus immediately before every input sequence and at required sequence checkpoints.
+
+A dispatched or accepted focus request is not proof of focus. Only a fresh foreground observation can establish FOCUSED.
+
+## 4. Outcomes
+
+Return one of FOCUSED, FOCUS_DENIED, TARGET_STALE, SESSION_UNAVAILABLE, AUTHORIZATION_DENIED, TIMED_OUT, or UNKNOWN. UNKNOWN is non-permissive.
+
+## 5. Safe-abort invariant
+
+If focus is lost, unknown, denied, or associated with a different window, no keyboard/mouse event may be dispatched. The active sequence is cancelled; the system must not redirect input to another window or retry indefinitely.
+
+## 6. Dependency direction
+
+selected target + 07-terminal binding + 04-platform focus/session observations + 14-safety authorization → focus verdict → input/navigation/drawing workflows
+
+Target selection is upstream; focus policy does not feed back into target selection.
+
+## 7. Required verification
+
+Test successful focus observation, Windows foreground denial, focus loss between events, HWND reuse, process mismatch, locked/disconnected session, timeout, and no input after UNKNOWN.
+

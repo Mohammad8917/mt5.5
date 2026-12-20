@@ -13,7 +13,7 @@ SUBDOMAIN: input
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Mouse action permissions, authorization grant policy, input timing
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 14-safety prohibited-action/authorization contracts, 04-platform keyboard input capability contract, and canonical action identity only.
+ALLOWED_DEPENDENCIES: 14-safety prohibited-action policy, 03-contracts authorized-action/action identity contracts, and 04-platform Windows input dispatch primitive contract only.
 FORBIDDEN_DEPENDENCIES: Unlisted key combinations, order/trade shortcuts, direct injection APIs, and treating allowlist membership as authorization.
 DEPENDENCY_DIRECTION: Workflows may request only allowlisted keyboard actions and must still obtain action-specific safety authorization; platform performs the injection.
-UPSTREAM_DEPENDENCIES: 14-safety prohibited-action policy; 04-platform keyboard adapter contract; canonical action identity.
+UPSTREAM_DEPENDENCIES: 14-safety prohibited-action policy; 03-contracts authorized-action/action identity; 04-platform input-device adapter.
 DOWNSTREAM_CONSUMERS: Navigation, chart adjustment, terminal interaction workflows, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Keyboard Action Allowlist
+
+## 1. Responsibility
+
+This allowlist defines the semantic keyboard action vocabulary that 05-interaction workflows may request. It does not define authorization grants, human confirmation, or native keyboard injection.
+
+## 2. Permitted action classes
+
+The current product scope permits only explicitly registered, tested mappings for:
+- symbol navigation;
+- timeframe navigation;
+- chart zoom in/out;
+- chart scrolling/panning;
+- chart-object selection and drawing-tool navigation where the active workflow requires it.
+
+An action class is not executable merely because it appears in this list. Each concrete mapping must be registered against supported MT5 build/locale context, bound to an exact target and payload, and pass 14-safety authorization.
+
+## 3. Prohibited action classes
+
+The following are prohibited and MUST NOT be exposed by this allowlist:
+- buy, sell, close position, modify position, cancel/close order, place/modify/delete pending order;
+- one-click trading, order submission, trade-panel shortcuts, volume/lot-size entry for order placement;
+- account funding/withdrawal/transfer or other account-changing operations;
+- any unregistered key, key combination, macro, script, or shortcut whose effect is unknown.
+
+No future action can be added by wildcard or undocumented mapping. Order execution remains prohibited regardless of UI state or authorization grant.
+
+## 4. Mapping requirements
+
+Every active keyboard mapping must declare semantic action ID, exact key sequence, supported terminal build/locale, target context, parameter constraints, cancellation behavior, and verification evidence. If a mapping is unknown, untested, or build-incompatible, it is unavailable.
+
+The allowlist MUST NOT hard-code guessed MT5 shortcuts as universal behavior. Build/locale-specific mapping evidence is required before activation.
+
+## 5. Authorization separation
+
+Allowlist membership is necessary but not sufficient. The workflow must obtain an exact-action authorization and any required human confirmation. The platform adapter receives only the resulting authorized-action exchange.
+
+## 6. Failure behavior
+
+Unknown mapping, prohibited action, unsupported build/locale, missing target, or missing authorization is rejected before dispatch. No fallback key sequence is permitted.
+
+## 7. Dependency direction
+
+14-safety prohibited policy + 03 action identity + 04 low-level input capability → 05 keyboard allowlist → interaction workflow → authorized-action exchange → 04 dispatch
+
+## 8. Required verification
+
+Test every active mapping on supported terminal builds/locales, reject unregistered combinations, verify prohibited order shortcuts remain unavailable, and prove allowlist membership alone cannot dispatch input.
+
