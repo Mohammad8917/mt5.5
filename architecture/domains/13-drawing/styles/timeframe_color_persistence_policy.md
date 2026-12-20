@@ -20,7 +20,7 @@ SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines how a drawing's assigned timeframe color mapping is retained and restored across application/terminal restarts and chart sessions.
 SCOPE: Persistence key/association requirements, restoration behavior, mapping version compatibility, and missing/corrupt color state handling.
-OUT_OF_SCOPE: Timeframe-to-color assignment decisions, palette selection, semantic color tokens, and drawing storage implementation.
+OUT_OF_SCOPE: Semantic style-token vocabulary and meaning, timeframe-to-palette assignment decisions, palette/token definitions, rendered theme adaptation, and physical drawing storage implementation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns drawing style semantics and timeframe mapping; theme rendering and persistence storage remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only the persistence-facing logical timeframe-color assignment record for a managed drawing, including its retained identity/version references and restoration-compatibility outcome. Semantic style-token vocabulary/meaning is owned by semantic_style_tokens.md; timeframe-to-palette assignment is owned by timeframe_color_mapping_policy.md; palette/token definitions are owned by timeframe_palette_registry.md; rendered theme resolution is owned by color_contrast_and_theme_adaptation.md; physical storage is owned by 15-persistence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
