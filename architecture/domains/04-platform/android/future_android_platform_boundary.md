@@ -87,3 +87,65 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Future Android Platform Boundary
+
+## 1. Purpose and non-authorization
+
+This document preserves a platform-neutral architecture boundary for a possible future Android adapter. It does not authorize Android implementation, mobile release, remote operation, or changes to the current Windows desktop product scope.
+
+Android remains DEFERRED until a separate, approved phase decision satisfies the prerequisites in this contract. Presence of this document is not evidence of platform support.
+
+## 2. Platform-neutral core requirements
+
+Core contracts, domain logic, application use cases, persistence semantics, and safety policy MUST NOT import Android SDK types or depend on Android lifecycle/UI classes.
+
+Platform-specific behavior is isolated behind approved 03-contracts interfaces and 04-platform adapter boundaries. A future adapter may implement those interfaces only when its capabilities and limitations are explicitly declared and validated.
+
+## 3. Capability negotiation
+
+A future Android adapter must report explicit capability states for:
+- application lifecycle and background execution;
+- foreground interaction and user-presence requirements;
+- screen capture/observation availability and permission status;
+- input dispatch capability and its authorization constraints;
+- durable storage, encryption, backup, and recovery;
+- notifications, network availability, and connectivity transitions;
+- resource limits, process termination, and cancellation behavior.
+
+UNAVAILABLE, DENIED, RESTRICTED, and UNKNOWN are distinct outcomes. The core MUST NOT assume a Windows capability exists on Android or silently emulate a missing capability with a weaker security guarantee.
+
+## 4. Security and user-consent boundary
+
+Any Android permission or user-consent flow must be explicit, purpose-bound, revocable where the platform allows, and represented as a platform capability result. A permission grant is not application authorization for a protected action.
+
+Remote command execution, unattended terminal control, credential collection, and automated order execution are not implied by this platform boundary. They remain subject to the existing 14-safety prohibitions and separately approved future phase gates.
+
+## 5. Storage and lifecycle constraints
+
+A future adapter must define scoped-storage behavior, backup exclusions, encryption/key custody, data deletion, and process-death recovery before claiming persistence compatibility. It must not weaken 15-persistence integrity/retention guarantees or expose private storage paths as domain identifiers.
+
+Android process suspension or termination is an expected lifecycle event. Recovery must use explicit durable checkpoints and must not infer that an interrupted operation completed.
+
+## 6. Approval and validation prerequisites
+
+Before implementation, an approved ADR and future-platform phase decision must identify:
+- exact Android versions/devices and support lifecycle;
+- capability mapping for every required public interface;
+- security/privacy threat assessment and permission model;
+- storage/integrity/backup/key-management design;
+- lifecycle, background execution, and recovery behavior;
+- independent contract, security, compatibility, and usability evidence;
+- release and support ownership.
+
+If any mandatory capability or safety property is unavailable or unverified, the platform remains UNSUPPORTED for that capability and the dependent workflow is BLOCKED.
+
+## 7. Dependency direction
+
+Platform-neutral contracts + 14-safety constraints + approved future-platform phase gate → separately isolated Android adapter → public application interfaces.
+
+Core/domain/application layers MUST NOT depend on this future adapter.
+
+## 8. Required verification
+
+Verify that no Android SDK dependency enters core/domain layers, unsupported capabilities remain explicit, permission denial fails closed, process death cannot fabricate completion, and no Android support claim is made before independent approval and evidence.
