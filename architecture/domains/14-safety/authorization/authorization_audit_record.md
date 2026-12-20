@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Interaction workflow sequence, general diagnostic logging schema, 
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, authorization/action contracts, domain error taxonomy, and evidence/provenance contracts only.
-FORBIDDEN_DEPENDENCIES: Direct terminal input implementation, market-analysis logic, trading/order execution implementation, and UI presentation internals.
-DEPENDENCY_DIRECTION: Safety policy and gates are consumed by interaction/application workflows; safety rules do not depend on workflow implementation.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved authorization/action contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, application orchestration, and validation.
+ALLOWED_DEPENDENCIES: Authorization decision contracts, canonical action identity contracts, and evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Human-confirmation UI, terminal dispatch, general diagnostic event schema, and storage/repository implementation.
+DEPENDENCY_DIRECTION: 14-safety owns the normative authorization audit-record schema and semantic requirements. 15-persistence owns durable storage and retention; interaction/application produce decision facts through the approved contract.
+UPSTREAM_DEPENDENCIES: Canonical authorization/action identity and evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: 05-interaction authorization workflows, 16-application orchestration, 15-persistence audit repository, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns authorization scope/audit and execution guard policy; action execution remains platform/interaction owned.
+DATA_OWNERSHIP: 14-safety owns the authorization audit record definition and required fields. 15-persistence owns durable record storage/retention; action and user identity references remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

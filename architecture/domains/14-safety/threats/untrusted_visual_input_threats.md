@@ -24,11 +24,11 @@ OUT_OF_SCOPE: OCR engine implementation, market observation extraction, and char
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, platform/observation trust boundaries, evidence/provenance, and authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Treating visual input as trusted authority, order execution, market-data externalization, and implementation details of non-safety domains.
-DEPENDENCY_DIRECTION: Threat requirements constrain observation, terminal, interaction, and application domains through approved safety boundaries.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved platform/observation/evidence contracts.
-DOWNSTREAM_CONSUMERS: Security reviewers, observation, terminal, interaction, application, and validation owners.
+ALLOWED_DEPENDENCIES: Visual observation/evidence contracts, platform trust-boundary contracts, authorization contracts, and foundational safety/privacy policies only.
+FORBIDDEN_DEPENDENCIES: OCR/capture implementation, chart interpretation, market-signal generation, and treating OCR or pixels as authorization authority.
+DEPENDENCY_DIRECTION: 14-safety owns threat scenarios and required trust constraints. 06-observation validates and labels observations; consuming domains must treat visual content as untrusted evidence, never as executable authority.
+UPSTREAM_DEPENDENCIES: Visual observation/evidence contracts, platform trust-boundary contracts, and foundational safety/privacy policies.
+DOWNSTREAM_CONSUMERS: 06-observation capture/OCR, 07-terminal, 09-market-data, 10-market-structure, 11-intelligence, 16-application, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns threat classification and mitigation requirements; source observations and platform mechanisms remain owned by their domains.
+DATA_OWNERSHIP: 14-safety owns untrusted-visual-input threat requirements. 06-observation owns captured/derived observation records and their provenance; interpretation domains own their derived conclusions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Future product expansion approvals, detailed interaction workflows
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy policies, authorization, product capability, and evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Trading/order execution implementation, unsupported capability claims, and direct ownership of non-safety domain internals.
-DEPENDENCY_DIRECTION: Normative safety requirements constrain all product domains and are consumed through controlled governance.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved product/safety decisions.
-DOWNSTREAM_CONSUMERS: All domain owners, product governance, reviewers, and validation.
+ALLOWED_DEPENDENCIES: Approved product-scope decisions, canonical terminal/action contracts, and safety requirement traceability conventions only.
+FORBIDDEN_DEPENDENCIES: Implementation details of terminal/interaction adapters, market-analysis algorithms, and future-scope approval records.
+DEPENDENCY_DIRECTION: This file is the normative owner of current product-scope and MT5 prohibition requirements. Every domain must conform; implementation details remain with the relevant domain owners.
+UPSTREAM_DEPENDENCIES: Approved product-scope decisions and canonical terminal/action contracts.
+DOWNSTREAM_CONSUMERS: All 18 domain owners, product governance, architecture review, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns product safety and capability boundary requirements; feature implementations remain owned by their domains.
+DATA_OWNERSHIP: 14-safety owns the normative product-scope and prohibition requirements. Each domain owns its implementation and capability evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

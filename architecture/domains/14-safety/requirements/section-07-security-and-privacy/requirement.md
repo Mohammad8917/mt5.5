@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Threat-specific mitigation implementation, diagnostic redaction me
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy policies, authorization, product capability, and evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Trading/order execution implementation, unsupported capability claims, and direct ownership of non-safety domain internals.
-DEPENDENCY_DIRECTION: Normative safety requirements constrain all product domains and are consumed through controlled governance.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved product/safety decisions.
-DOWNSTREAM_CONSUMERS: All domain owners, product governance, reviewers, and validation.
+ALLOWED_DEPENDENCIES: Approved security/privacy classification, authorization, evidence/provenance, and persistence-retention contracts only.
+FORBIDDEN_DEPENDENCIES: Threat-specific mitigation implementation, diagnostic transformation code, secret-provider implementation, and storage lifecycle mechanics.
+DEPENDENCY_DIRECTION: This file is the normative cross-product security/privacy requirement set. Domain owners implement controls within their boundaries; 14-safety does not take ownership of their source data or mechanisms.
+UPSTREAM_DEPENDENCIES: Approved security/privacy classification, authorization, evidence/provenance, and persistence-retention contracts.
+DOWNSTREAM_CONSUMERS: All domain owners, security reviewers, product governance, persistence, observability, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns product safety and capability boundary requirements; feature implementations remain owned by their domains.
+DATA_OWNERSHIP: 14-safety owns normative security/privacy requirements. Source domains own data and implementation; 15-persistence owns storage/retention mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

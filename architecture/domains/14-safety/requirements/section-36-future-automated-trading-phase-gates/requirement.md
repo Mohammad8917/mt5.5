@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Current product operation, trading strategy design, and order exec
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy policies, authorization, product capability, and evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Trading/order execution implementation, unsupported capability claims, and direct ownership of non-safety domain internals.
-DEPENDENCY_DIRECTION: Normative safety requirements constrain all product domains and are consumed through controlled governance.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved product/safety decisions.
-DOWNSTREAM_CONSUMERS: All domain owners, product governance, reviewers, and validation.
+ALLOWED_DEPENDENCIES: Current product-scope prohibitions, foundational safety invariants, validation governance, and evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Trading strategy, signal generation, order execution, broker integration, and runtime activation implementation.
+DEPENDENCY_DIRECTION: 14-safety owns the normative phase-gate requirements. Passing this requirement is not authorization to build or activate trading; a separately approved decision and architecture are mandatory.
+UPSTREAM_DEPENDENCIES: Current product-scope prohibitions, foundational safety invariants, validation governance, and evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: Product governance, 16-application release governance, and 18-validation only.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns product safety and capability boundary requirements; feature implementations remain owned by their domains.
+DATA_OWNERSHIP: 14-safety owns phase-gate requirements and safety approval criteria. No trading capability, strategy, order, or broker data is owned here.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

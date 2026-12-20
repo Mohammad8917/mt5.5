@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Detailed mitigation implementation, security test cases, and runti
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety/privacy invariants, platform/observation trust boundaries, evidence/provenance, and authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Treating visual input as trusted authority, order execution, market-data externalization, and implementation details of non-safety domains.
-DEPENDENCY_DIRECTION: Threat requirements constrain observation, terminal, interaction, and application domains through approved safety boundaries.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved platform/observation/evidence contracts.
-DOWNSTREAM_CONSUMERS: Security reviewers, observation, terminal, interaction, application, and validation owners.
+ALLOWED_DEPENDENCIES: Foundational security/privacy policies, approved platform and observation trust-boundary contracts, authorization contracts, and evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Implementation details of mitigations in other domains, untrusted-input bypasses, market-data externalization, and order execution.
+DEPENDENCY_DIRECTION: 14-safety owns threat identification, risk framing, and mitigation ownership assignment. Each affected domain owns and implements its mitigation; safety review verifies evidence without taking over implementation.
+UPSTREAM_DEPENDENCIES: Foundational security/privacy policies and approved platform/observation/authorization/evidence contracts.
+DOWNSTREAM_CONSUMERS: All affected domain owners, security review, architecture governance, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns threat classification and mitigation requirements; source observations and platform mechanisms remain owned by their domains.
+DATA_OWNERSHIP: 14-safety owns threat scenarios, risk classification, and mitigation requirements. Assets, source records, and technical controls remain owned by their designated domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
