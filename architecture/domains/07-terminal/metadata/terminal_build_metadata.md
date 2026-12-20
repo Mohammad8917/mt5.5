@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: metadata
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,64 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Terminal Build Metadata Contract
+
+## 1. Responsibility
+
+This contract defines the normalized facts describing the product version/build of one specific MT5 terminal installation or running instance. It owns terminal build metadata and uncertainty semantics.
+
+It does not own terminal identity, executable discovery, version-string parsing implementation, tool compatibility, tool inventory, or update installation.
+
+## 2. Identity binding
+
+Every build metadata record MUST bind to exactly one terminal identity/generation reference and identify whether the facts describe an installed executable or a running process. Installed-file facts and running-instance facts MUST NOT be conflated.
+
+## 3. Required metadata
+
+The record MUST include:
+- terminal identity/generation reference;
+- source kind (`INSTALLED_EXECUTABLE` or `RUNNING_INSTANCE`);
+- product name/vendor where observed;
+- normalized product version where established;
+- build number/channel where observed;
+- source observation reference and timestamp;
+- raw source-attribute reference/value as permitted by 04-platform;
+- normalization-policy version;
+- per-field resolution state (`RESOLVED`, `MISSING`, `AMBIGUOUS`, or `UNTRUSTED`);
+- metadata schema version.
+
+Raw executable/file metadata remains owned by 04-platform. This record stores normalized facts and source references.
+
+## 4. Normalization and authority
+
+- Build facts MUST originate from the exact terminal installation/process being described.
+- External build registries or product marketing pages MUST NOT be used as proof of the local build.
+- A normalized value must retain its source reference and normalization policy version.
+- Raw version text and normalized version are distinct; normalization must be reproducible.
+- Unknown fields remain explicitly unknown; no guessed build number or release channel is allowed.
+- A running process may not be assumed to match an installed executable if the terminal generation/process binding is unresolved.
+
+## 5. Inputs and outputs
+
+Inputs are terminal identity/generation, platform-observed executable/process attributes, source timestamps, and version-normalization policy.
+
+Output is an immutable terminal-build metadata record and deterministic lookup by terminal generation/source kind.
+
+## 6. Failure behavior
+
+Missing terminal identity, ambiguous process-to-installation binding, untrusted source attributes, or failed normalization produces an explicit unresolved field or invalid record. Consumers requiring an exact build MUST fail closed if the build number/version cannot be resolved.
+
+## 7. Dependency direction
+
+`terminal identity + 04-platform executable/process observations + normalization policy → terminal build metadata → 12-analysis-tools compatibility/inventory consumers`
+
+12-analysis-tools consumes this record but does not mutate or redefine terminal build facts.
+
+## 8. Required verification
+
+Tests must prove installed-versus-running distinction, terminal-generation binding, raw/normalized source traceability, unknown field preservation, normalization reproducibility, rejection of external registry proof, and no inferred build number.
+
+## 9. Readiness limitation
+
+The terminal identity/generation, platform metadata observation, and version-normalization contracts must be typed and cross-tested before this metadata is implementation-ready.
