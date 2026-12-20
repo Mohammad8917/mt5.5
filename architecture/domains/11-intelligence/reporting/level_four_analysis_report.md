@@ -12,7 +12,7 @@ DOMAIN: 11-intelligence
 SUBDOMAIN: reporting
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -33,13 +33,13 @@ PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
+INPUTS: Normative inputs defined below; canonical typed schema remains 03-contracts-owned and pending.
+OUTPUTS: Normative semantic output defined below; canonical typed schema remains 03-contracts-owned and pending.
+PRECONDITIONS: See normative specification below; executable enforcement pending implementation.
+POSTCONDITIONS: See normative specification below; executable enforcement pending implementation.
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
 DATA_OWNERSHIP: 11-intelligence owns Level Four report semantic schema and content requirements. Application owns workflow sequencing; presentation owns visual rendering; source domains own original facts.
 
 INVARIANTS: TBD
@@ -55,14 +55,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
+TEST_REQUIREMENTS: Acceptance scenarios below are specification-level; executable test IDs and implementation tests remain pending.
 UNIT_TESTS: TBD
 INTEGRATION_TESTS: TBD
 CONTRACT_TESTS: TBD
 REGRESSION_TESTS: TBD
 NEGATIVE_TESTS: TBD
 EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+ACCEPTANCE_CRITERIA: See normative acceptance scenarios below; independent acceptance review pending.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -87,3 +87,34 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative specification — evidence-safe market-structure reporting
+
+### Ownership boundary
+This report specification owns the semantic presentation of analysis findings and their evidence limitations. It does not recalculate market-structure predicates, change source classifications, resolve domain conflicts, access the terminal/chart, or produce trade instructions.
+
+### Required distinction in report language
+The report MUST preserve the source classification state and use language that does not overstate it:
+- candidate MUST be reported as a candidate, never as confirmed structure;
+- pending MUST disclose that the required observation window is incomplete;
+- ambiguous and indeterminate MUST remain unresolved, not be converted into a directional conclusion;
+- confirmed may be reported only when the owning rule explicitly emitted that state;
+- stale, unavailable, or out-of-viewport evidence MUST be disclosed as unavailable for current inference.
+
+A liquidity sweep candidate MUST be described as a visible price interaction with a qualified chart reference. It MUST NOT be described as proof of actual liquidity consumption, hidden resting orders, institutional activity, or broker order-book state.
+
+A generic breakout and BOS MUST be reported as separate concepts. A sweep candidate and failed breakout may coexist as distinct classifications when each owning rule independently supports it. The report MUST NOT force one label to replace the other.
+
+### Evidence and traceability
+Each reported finding must include, or link to, its classification identity, source rule and rulebook version, symbol/instrument, timeframe, qualified reference identity where relevant, source observation/evidence IDs, observation window, candle-finality status, freshness/provenance, and conflict disposition. The report must distinguish direct observations from derived classifications and higher-level interpretation.
+
+### Confidence and abstention
+Confidence language must be bounded by evidence quality and the approved calibration policy. The report MUST NOT invent numeric probabilities or imply calibrated certainty when calibration prerequisites are absent. When required evidence is missing, stale, contradictory, or outside the visible viewport, the report must state the limitation and abstain from the unsupported conclusion.
+
+### Acceptance scenarios
+- Candidate sweep appears explicitly as candidate with reference and evidence lineage.
+- Penetration without reclaim is not reported as a confirmed sweep.
+- BOS and generic breakout appear as separate findings.
+- Coexisting sweep and failed-breakout classifications are both retained with their shared episode reference.
+- Conflicts without approved precedence are shown as unresolved.
+- No report asserts hidden liquidity, institutional orders, or trading recommendations from chart-visible evidence alone.
