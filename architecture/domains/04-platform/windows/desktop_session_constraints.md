@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines constraints imposed by the active Windows desktop session on interactive application operation.
-SCOPE: Session availability, lock/disconnect state, integrity level, interactive desktop access, and session-change implications.
-OUT_OF_SCOPE: Window discovery, input synthesis, screen capture implementation, and application-specific user workflows.
+PRIMARY_RESPONSIBILITY: Defines the Windows interactive desktop-session conditions and restrictions under which platform UI automation/capture is permitted.
+SCOPE: Session lock/disconnect state, interactive desktop availability, integrity level, user-session association, and safe unavailability outcomes.
+OUT_OF_SCOPE: Supported Windows OS versions, window identity schema, input synthesis, and application authorization policy.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral adapter contracts, and Windows API capability boundaries only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, and trading internals; direct ownership of sibling process/window/input/display adapter concerns.
-DEPENDENCY_DIRECTION: Windows adapters implement platform boundaries consumed through approved interfaces; domain/application layers must not depend on unrelated adapter internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral adapter contracts.
-DOWNSTREAM_CONSUMERS: Platform services and application interaction/runtime consumers.
+ALLOWED_DEPENDENCIES: Windows OS support policy, Windows process/window adapter contracts, and approved desktop-session APIs only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, domain business state, bypassing locked/disconnected session restrictions, and direct application workflow implementation.
+DEPENDENCY_DIRECTION: Platform reports desktop-session facts and constraints; terminal/interaction/application consumers must stop or defer when the session is unsuitable.
+UPSTREAM_DEPENDENCIES: Windows version support policy; Windows process/window adapter contracts; approved OS desktop-session capabilities.
+DOWNSTREAM_CONSUMERS: Window/process/input/screen-capture adapters, 07-terminal readiness, 05-interaction focus policy, and 16-application health.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the Windows adapter boundary; application and domain state remain owned by their respective domains.
+DATA_OWNERSHIP: 04-platform owns desktop-session capability facts and platform restrictions. 07-terminal owns terminal readiness; 05-interaction owns safe interaction response.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the adapter boundary for reading Windows display topology and monitor metadata.
-SCOPE: Monitor identity, resolution, scaling/DPI, orientation, bounds, and display-change observation.
-OUT_OF_SCOPE: Chart coordinate transforms, screenshot capture, and user-interface layout decisions.
+PRIMARY_RESPONSIBILITY: Defines the Windows adapter contract for acquiring monitor/display topology and metadata.
+SCOPE: Monitor enumeration, stable display identity, resolution, DPI/scaling, orientation, bounds, and display-change notifications.
+OUT_OF_SCOPE: Chart plot-area geometry, chart coordinate mapping, screenshot acquisition, and presentation layout decisions.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral adapter contracts, and Windows API capability boundaries only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, and trading internals; direct ownership of sibling process/window/input/display adapter concerns.
-DEPENDENCY_DIRECTION: Windows adapters implement platform boundaries consumed through approved interfaces; domain/application layers must not depend on unrelated adapter internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral adapter contracts.
-DOWNSTREAM_CONSUMERS: Platform services and application interaction/runtime consumers.
+ALLOWED_DEPENDENCIES: Windows OS/display APIs, platform display metadata contract, and platform resource lifecycle only.
+FORBIDDEN_DEPENDENCIES: Market-data interpretation, chart state ownership, OCR, input dispatch, and direct presentation toolkit dependencies.
+DEPENDENCY_DIRECTION: Adapter exposes raw display facts through a platform-neutral contract; 08-chart and 06-observation consume them without depending on Windows APIs.
+UPSTREAM_DEPENDENCIES: Windows OS support policy; platform-neutral display metadata contract; platform resource lifecycle.
+DOWNSTREAM_CONSUMERS: 08-chart geometry/coordinate mapping, 06-observation capture validation, 17-presentation display adaptation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the Windows adapter boundary; application and domain state remain owned by their respective domains.
+DATA_OWNERSHIP: 04-platform owns Windows display metadata acquisition and adapter behavior. 08-chart owns chart geometry; 17-presentation owns layout/rendering.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the adapter boundary for observing and controlling the lifecycle and metadata of operating-system processes.
-SCOPE: Process identity, executable metadata, process state, launch/termination observation, and process-level failure reporting.
-OUT_OF_SCOPE: Window enumeration/focus/geometry, input events, and application-level restart policy.
+PRIMARY_RESPONSIBILITY: Defines the Windows adapter contract for observing and controlling operating-system process instances.
+SCOPE: Process enumeration within approved scope, PID/creation-time identity, executable metadata, liveness/exit observation, and permitted launch/termination primitives.
+OUT_OF_SCOPE: Terminal logical identity, terminal generation semantics, application restart sequencing, and window focus/input.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral adapter contracts, and Windows API capability boundaries only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, and trading internals; direct ownership of sibling process/window/input/display adapter concerns.
-DEPENDENCY_DIRECTION: Windows adapters implement platform boundaries consumed through approved interfaces; domain/application layers must not depend on unrelated adapter internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral adapter contracts.
-DOWNSTREAM_CONSUMERS: Platform services and application interaction/runtime consumers.
+ALLOWED_DEPENDENCIES: Windows process APIs, platform process identity/lifecycle contracts, and platform resource lifecycle only.
+FORBIDDEN_DEPENDENCIES: Market analysis, direct domain state access, arbitrary process termination, and owning MT5-specific target selection/recovery policy.
+DEPENDENCY_DIRECTION: Adapter exposes raw process facts/primitives; 07-terminal binds them to MT5 identity and 16-application/platform supervision coordinates authorized lifecycle actions.
+UPSTREAM_DEPENDENCIES: Windows OS support policy; platform process identity/lifecycle contracts; platform resource lifecycle.
+DOWNSTREAM_CONSUMERS: 07-terminal discovery/identity/generation; generic process supervision; application bootstrap/restart; diagnostics.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the Windows adapter boundary; application and domain state remain owned by their respective domains.
+DATA_OWNERSHIP: 04-platform owns native process adapter behavior and raw process facts. 07-terminal owns terminal-to-process identity; 16-application owns restart workflow sequencing.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

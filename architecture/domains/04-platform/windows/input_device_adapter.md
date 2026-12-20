@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the platform adapter boundary for observing and issuing permitted keyboard and mouse input events.
-SCOPE: Input device capability, normalized input event representation, focus prerequisites, and platform input failure outcomes.
-OUT_OF_SCOPE: Authorization policy, human confirmation, action allowlists, and application interaction workflows.
+PRIMARY_RESPONSIBILITY: Defines the Windows adapter contract for issuing explicitly authorized keyboard and mouse input events to a verified foreground target.
+SCOPE: Input event normalization, supported device capabilities, target/focus preconditions, dispatch result, and native input failure mapping.
+OUT_OF_SCOPE: Action allowlist policy, authorization, human confirmation, interaction workflow sequencing, and chart coordinate mapping.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral adapter contracts, and Windows API capability boundaries only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, and trading internals; direct ownership of sibling process/window/input/display adapter concerns.
-DEPENDENCY_DIRECTION: Windows adapters implement platform boundaries consumed through approved interfaces; domain/application layers must not depend on unrelated adapter internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral adapter contracts.
-DOWNSTREAM_CONSUMERS: Platform services and application interaction/runtime consumers.
+ALLOWED_DEPENDENCIES: 05-interaction approved input event contract, 07-terminal verified target binding, 04-platform focus/window APIs, and platform resource lifecycle only.
+FORBIDDEN_DEPENDENCIES: Unapproved input injection, order/trade shortcuts, direct domain logic, market analysis, and bypassing focus/authorization checks.
+DEPENDENCY_DIRECTION: Adapter performs only already-authorized normalized input events; 05-interaction decides the workflow and 14-safety controls permission.
+UPSTREAM_DEPENDENCIES: 05-interaction input contracts and allowlists; 07-terminal target binding; Windows window adapter; desktop-session constraints.
+DOWNSTREAM_CONSUMERS: 05-interaction navigation/drawing/focus workflows and post-action verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the Windows adapter boundary; application and domain state remain owned by their respective domains.
+DATA_OWNERSHIP: 04-platform owns Windows input injection adapter and native result semantics. 05-interaction owns permitted action vocabulary/workflow; 14-safety owns authorization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

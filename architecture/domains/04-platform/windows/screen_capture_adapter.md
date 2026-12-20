@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the Windows platform adapter boundary for acquiring desktop/window image frames.
-SCOPE: Capture source selection, frame metadata, pixel format, capture freshness, access failure, and resource-release guarantees.
-OUT_OF_SCOPE: OCR, chart observation interpretation, evidence retention, and screenshot analysis algorithms.
+PRIMARY_RESPONSIBILITY: Defines the Windows adapter contract for acquiring raw pixel frames from an explicitly identified desktop/window/region target.
+SCOPE: Capture source and target binding, pixel payload/format/dimensions, capture timestamp, resource ownership, and native capture failure outcomes.
+OUT_OF_SCOPE: OCR, image quality/market interpretation, observation region semantics, evidence provenance policy, and screenshot persistence.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral adapter contracts, and Windows capture/window APIs only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, and trading internals; OCR/interpretation logic; direct ownership of sibling adapter concerns.
-DEPENDENCY_DIRECTION: Windows adapters implement platform boundaries consumed through approved interfaces; domain/application layers must not depend on unrelated adapter internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral adapter contracts.
-DOWNSTREAM_CONSUMERS: Observation, terminal, and application services through approved capture/window interfaces.
+ALLOWED_DEPENDENCIES: 06-observation capture request/target contracts, 07-terminal verified window binding, Windows display/window adapters, and platform resource lifecycle only.
+FORBIDDEN_DEPENDENCIES: Capturing an unverified target, external market-data acquisition, OCR/analysis, direct evidence retention, and terminal input dispatch.
+DEPENDENCY_DIRECTION: Adapter returns raw frame bytes and capture metadata; 06-observation validates, interprets, and records provenance through separate contracts.
+UPSTREAM_DEPENDENCIES: 06-observation capture request and target validation; 07-terminal verified window binding; Windows display/window metadata; platform resource lifecycle.
+DOWNSTREAM_CONSUMERS: 06-observation frame integrity/freshness/quality/OCR pipeline and authorized evidence persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the Windows adapter boundary; captured content and business interpretation remain owned by observation/consumer domains.
+DATA_OWNERSHIP: 04-platform owns Windows screen-capture implementation and raw frame acquisition contract. 06-observation owns evidence interpretation/provenance; 15-persistence owns durable storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
