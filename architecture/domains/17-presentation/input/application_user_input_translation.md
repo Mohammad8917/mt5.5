@@ -13,7 +13,7 @@ SUBDOMAIN: input
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Authorization decisions, human-confirmation validity, business val
 OWNER: 17-presentation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Public application command/query contracts, presentation view models, interaction event contracts, and approved input validation rules only.
+ALLOWED_DEPENDENCIES: 03-contracts public command/query/action envelopes, 05-interaction input semantics, and 16-application public command/query interfaces only.
 FORBIDDEN_DEPENDENCIES: Calling terminal APIs, invoking domain-private methods, deciding authorization, interpreting raw UI input as consent for protected actions, and bypassing application use cases.
 DEPENDENCY_DIRECTION: Presentation translates input into application requests through public interfaces; application validates business preconditions and safety; domain services remain independent of UI event structures.
-UPSTREAM_DEPENDENCIES: 03-contracts application request/action contracts; 05-interaction input semantics; application use-case public interfaces; presentation view models.
+UPSTREAM_DEPENDENCIES: 03-contracts command/query/action envelopes; 05-interaction input semantics; 16-application public command/query interfaces.
 DOWNSTREAM_CONSUMERS: Application command/query handlers and application use cases.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Application User-Input Translation Contract
+
+## 1. Responsibility
+
+This contract translates raw presentation events into typed application commands or queries. It does not authorize actions, validate business rules, dispatch terminal input, or execute domain workflows.
+
+## 2. Input normalization
+
+Each UI event is checked for syntactic validity, supported control/action identity, required fields, and correlation context. Raw widget/event objects are not passed into application/domain services.
+
+Translation preserves the user's explicit intent and exact selected values. It MUST NOT infer consent, confirmation, trade intent, or permission from navigation, focus, selection, or generic UI interaction.
+
+## 3. Output
+
+Output is one public 03-contracts command/query envelope with typed payload, request/correlation identity, source-view/control identity where permitted, and explicit locale-independent canonical values.
+
+No command is emitted for malformed, unsupported, ambiguous, or incomplete input. Such events produce a presentation validation result and reason code.
+
+## 4. Authorization boundary
+
+Protected/state-changing requests are only intents. 14-safety owns authorization and human-confirmation policy; 05-interaction owns permitted input dispatch; 16-application owns workflow sequencing. Presentation MUST NOT create grants or mark an action authorized.
+
+## 5. Privacy and security
+
+Do not place credentials, secrets, or unnecessary personal/account content in command payloads or telemetry. Input is validated against the public schema and is never used to call private domain methods or terminal APIs.
+
+## 6. Failure behavior
+
+Unknown control/action, schema mismatch, invalid value, missing correlation, or unsupported request returns REJECTED with no application command. No silent coercion or fallback action is permitted.
+
+## 7. Dependency direction
+
+raw UI event → presentation validation/translation → 03 typed envelope → 16 application use case → 14/05 controlled action workflow
+
+Application/domain services do not depend on UI event structures.
+
+## 8. Required verification
+
+Test malformed inputs, unknown controls, exact value preservation, no inferred consent, missing correlation, protected-action intent without grant, and no direct terminal/domain calls.
+
