@@ -55,7 +55,7 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: MDI-P01..P03, MDI-N01..N06, MDI-E01..E03, MDI-C01..C02 defined in body; not executed.
+TEST_REQUIREMENTS: MDI-P01..P03, MDI-N01..N06, MDI-E01..E04, MDI-C01..C02 defined in body; not executed.
 UNIT_TESTS: Positive, negative and edge acceptance cases defined in body; execution pending implementation.
 INTEGRATION_TESTS: BLOCKED on 03-contracts canonical identifier and 13-drawing revision-lineage schemas; target-bound integration additionally BLOCKED on 07-terminal and 08-chart reference contracts.
 CONTRACT_TESTS: MDI-C01 and MDI-C02; BLOCKED on upstream schemas.
