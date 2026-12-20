@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for selecting and removing a project-managed drawing object from the chart.
-SCOPE: Target identification, selection confirmation, removal action sequencing, and post-removal verification handoff.
-OUT_OF_SCOPE: Object identity model, deletion authorization policy, and chart object storage.
+PRIMARY_RESPONSIBILITY: Defines the user-input sequence for selecting a positively identified project-managed drawing object and requesting its removal.
+SCOPE: Managed-object identity binding, selection input, pre-removal ownership/authorization handoff, removal input, and post-action verification handoff.
+OUT_OF_SCOPE: Ownership determination, safe-removal policy, object identity schema, unknown-object handling, and actual reconciliation decision.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction action contracts, drawing object identity contracts, and chart/window interaction interfaces only.
-FORBIDDEN_DEPENDENCIES: Drawing geometry/style ownership, market-analysis logic, safety authorization policy implementation, and platform input internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume drawing/chart contracts and authorized input interfaces; they do not own drawing state or platform adapters.
-UPSTREAM_DEPENDENCIES: Approved drawing/chart contracts and authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and chart-interaction services.
+ALLOWED_DEPENDENCIES: 13-drawing managed-object identity/ownership/safe-removal contracts, 08-chart chart identity/coordinates, 14-safety authorization, and post-action verification only.
+FORBIDDEN_DEPENDENCIES: Selecting/deleting user-owned or unknown objects, inferring ownership from appearance alone, direct object APIs, and bypassing confirmation.
+DEPENDENCY_DIRECTION: Interaction targets only a positively identified managed object and delegates deletion eligibility to 13-drawing/14-safety before permitted UI input.
+UPSTREAM_DEPENDENCIES: 13-drawing identity/ownership evidence/safe-removal gate; 14-safety unknown-object protection and authorization; 08-chart coordinate mapping.
+DOWNSTREAM_CONSUMERS: 13-drawing removal proposal/reconciliation and 16-application drawing workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns user-action sequencing; drawing objects and chart state remain owned by drawing/chart domains.
+DATA_OWNERSHIP: 05-interaction owns selection/removal input sequence. 13-drawing owns managed-object identity and removal eligibility; 14-safety owns non-mutation protection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

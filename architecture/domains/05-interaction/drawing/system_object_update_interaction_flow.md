@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for updating an existing project-managed drawing object through permitted chart controls.
-SCOPE: Object targeting, update intent, field-level interaction sequence, cancellation, and verification handoff.
-OUT_OF_SCOPE: Drawing model ownership, geometry/style policy, and reconciliation algorithm.
+PRIMARY_RESPONSIBILITY: Defines the user-input sequence for updating an existing positively identified project-managed drawing object.
+SCOPE: Managed-object target binding, approved field-change input, cancellation, completion, and post-update verification handoff.
+OUT_OF_SCOPE: Drawing model/geometry/style ownership, update-versus-replace decision, ownership verification, and reconciliation policy.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction action contracts, drawing object identity contracts, and chart/window interaction interfaces only.
-FORBIDDEN_DEPENDENCIES: Drawing geometry/style ownership, market-analysis logic, safety authorization policy implementation, and platform input internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume drawing/chart contracts and authorized input interfaces; they do not own drawing state or platform adapters.
-UPSTREAM_DEPENDENCIES: Approved drawing/chart contracts and authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and chart-interaction services.
+ALLOWED_DEPENDENCIES: 13-drawing managed-object identity/update proposal/anchor/style contracts, 08-chart coordinate mapping, 14-safety authorization, and post-action verification only.
+FORBIDDEN_DEPENDENCIES: Updating user-owned or unknown objects, inventing geometry, direct object APIs, and changing fields outside the approved proposal.
+DEPENDENCY_DIRECTION: Interaction applies only the approved update proposal through permitted controls; 13-drawing determines desired state and reconciles the result.
+UPSTREAM_DEPENDENCIES: 13-drawing update proposal, ownership and anchor/style contracts; 08-chart coordinate mapping; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: 13-drawing reconciliation/verification and 16-application drawing workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns user-action sequencing; drawing objects and chart state remain owned by drawing/chart domains.
+DATA_OWNERSHIP: 05-interaction owns update input sequencing. 13-drawing owns managed object state and desired update semantics; 14-safety owns authorization constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

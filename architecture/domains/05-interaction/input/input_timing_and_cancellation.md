@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines timing, pacing, interruption, and cancellation requirements for sequences of simulated user input.
-SCOPE: Input delay classes, pacing constraints, cancellation checkpoints, and prevention of stale or overlapping input sequences.
-OUT_OF_SCOPE: Keyboard/mouse action authorization, platform input injection, and application-specific navigation flows.
+PRIMARY_RESPONSIBILITY: Defines pacing, timing, interruption, and cancellation requirements for sequences of simulated user input.
+SCOPE: Input delay classes, bounded pacing, cancellation checkpoints, timeout behavior, and prevention of overlapping/stale input sequences.
+OUT_OF_SCOPE: Action authorization, keyboard/mouse allowlist membership, platform input injection, and workflow-specific business logic.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved safety authorization contracts, human-confirmation interfaces, and platform input adapter contracts only.
-FORBIDDEN_DEPENDENCIES: Direct input injection implementation, authorization policy ownership, and workflow-specific business logic.
-DEPENDENCY_DIRECTION: Interaction policy is consumed by workflows; workflows depend on platform input interfaces and safety authorization contracts.
-UPSTREAM_DEPENDENCIES: Approved platform input and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: 04-platform monotonic clock/cancellation/input interfaces, 14-safety authorization grant constraints, and keyboard/mouse action allowlists only.
+FORBIDDEN_DEPENDENCIES: Unbounded input loops, ignoring cancellation, extending authorization lifetime, direct device injection, and hidden background actions.
+DEPENDENCY_DIRECTION: All interaction workflows apply this policy to sequence timing; platform provides clock/input primitives and safety controls whether the action may proceed.
+UPSTREAM_DEPENDENCIES: 04-platform monotonic clock/cancellation/input contracts; 14-safety authorization/expiry; keyboard and mouse allowlists.
+DOWNSTREAM_CONSUMERS: All 05-interaction navigation, drawing, focus, and verification workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns the permitted action/timing policy; platform input devices and safety decisions remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns input pacing/cancellation semantics. 04-platform owns clock and injection primitives; 14-safety owns authorization validity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the explicit set and semantic constraints of keyboard actions that interaction workflows may request.
-SCOPE: Permitted key/action classes, prohibited key combinations, parameter constraints, and review requirements for allowlist changes.
-OUT_OF_SCOPE: Mouse action permissions, authorization decisions, keyboard injection implementation, and workflow sequencing.
+PRIMARY_RESPONSIBILITY: Defines the explicit keyboard action vocabulary that interaction workflows are permitted to request.
+SCOPE: Approved key/action identifiers, parameter constraints, prohibited key classes/combinations, and controlled allowlist change requirements.
+OUT_OF_SCOPE: Mouse action permissions, authorization grant policy, input timing, and keyboard injection implementation.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved safety authorization contracts, human-confirmation interfaces, and platform input adapter contracts only.
-FORBIDDEN_DEPENDENCIES: Direct input injection implementation, authorization policy ownership, and workflow-specific business logic.
-DEPENDENCY_DIRECTION: Interaction policy is consumed by workflows; workflows depend on platform input interfaces and safety authorization contracts.
-UPSTREAM_DEPENDENCIES: Approved platform input and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: 14-safety prohibited-action/authorization contracts, 04-platform keyboard input capability contract, and canonical action identity only.
+FORBIDDEN_DEPENDENCIES: Unlisted key combinations, order/trade shortcuts, direct injection APIs, and treating allowlist membership as authorization.
+DEPENDENCY_DIRECTION: Workflows may request only allowlisted keyboard actions and must still obtain action-specific safety authorization; platform performs the injection.
+UPSTREAM_DEPENDENCIES: 14-safety prohibited-action policy; 04-platform keyboard adapter contract; canonical action identity.
+DOWNSTREAM_CONSUMERS: Navigation, chart adjustment, terminal interaction workflows, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns the permitted action/timing policy; platform input devices and safety decisions remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns the keyboard action vocabulary and allowlist. 14-safety owns prohibited-action policy; 04-platform owns keyboard injection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

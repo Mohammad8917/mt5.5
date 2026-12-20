@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the explicit set and semantic constraints of mouse actions that interaction workflows may request.
-SCOPE: Permitted pointer/button/scroll action classes, prohibited actions, coordinate parameter constraints, and review requirements for allowlist changes.
-OUT_OF_SCOPE: Keyboard action permissions, authorization decisions, mouse injection implementation, and workflow sequencing.
+PRIMARY_RESPONSIBILITY: Defines the explicit mouse action vocabulary that interaction workflows are permitted to request.
+SCOPE: Approved pointer movement, click/drag/scroll action identifiers, coordinate/button parameter constraints, prohibited mouse actions, and controlled allowlist change requirements.
+OUT_OF_SCOPE: Keyboard permissions, authorization policy, coordinate mapping, and mouse injection implementation.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved safety authorization contracts, human-confirmation interfaces, and platform input adapter contracts only.
-FORBIDDEN_DEPENDENCIES: Direct input injection implementation, authorization policy ownership, and workflow-specific business logic.
-DEPENDENCY_DIRECTION: Interaction policy is consumed by workflows; workflows depend on platform input interfaces and safety authorization contracts.
-UPSTREAM_DEPENDENCIES: Approved platform input and safety authorization contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: 14-safety prohibited-action/authorization contracts, 04-platform mouse input capability contract, 08-chart coordinate mapping, and canonical action identity only.
+FORBIDDEN_DEPENDENCIES: Unlisted button/action combinations, one-click trading/order controls, unverified coordinate targets, direct injection APIs, and treating allowlist membership as authorization.
+DEPENDENCY_DIRECTION: Workflows may request only allowlisted mouse actions using current verified coordinates and must still obtain action-specific safety authorization; platform performs injection.
+UPSTREAM_DEPENDENCIES: 14-safety prohibited-action policy; 04-platform mouse adapter; 08-chart coordinate mapping; canonical action identity.
+DOWNSTREAM_CONSUMERS: Navigation/drawing/focus workflows and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns the permitted action/timing policy; platform input devices and safety decisions remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns mouse action vocabulary and allowlist. 14-safety owns prohibited-action policy; 08-chart owns coordinates; 04-platform owns mouse injection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
