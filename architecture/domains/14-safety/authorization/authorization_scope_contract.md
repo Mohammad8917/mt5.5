@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Human confirmation presentation, action execution, and authorizati
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Canonical protected-action contracts, identity/resource references, and foundational safety invariants only.
+ALLOWED_DEPENDENCIES: 14-safety action classification/prohibited-action policy, stable identifier and resource references, and foundational safety invariants only.
 FORBIDDEN_DEPENDENCIES: Human-confirmation presentation, terminal dispatch, authorization audit persistence, and market-analysis logic.
 DEPENDENCY_DIRECTION: 14-safety owns authorization scope semantics. Interaction/application request authorization; terminal adapters enforce a valid grant but cannot broaden its scope.
-UPSTREAM_DEPENDENCIES: Canonical protected-action contracts and foundational safety invariants.
+UPSTREAM_DEPENDENCIES: 14-safety action classification/prohibited-action policy; stable identifier/resource references; foundational safety invariants.
 DOWNSTREAM_CONSUMERS: 05-interaction authorization/confirmation workflows, 07-terminal guarded adapters, 16-application orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
