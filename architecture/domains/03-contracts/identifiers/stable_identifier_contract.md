@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: identifiers
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,69 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Stable Identifier Contract
+
+## 1. Responsibility
+
+This contract defines the interoperable representation and guarantees for identifiers exchanged across domain boundaries or persisted across process lifetimes. It does not define what a domain entity means, how an identifier is generated for a particular entity, or how the entity is stored.
+
+## 2. Canonical typed representation
+
+A public identifier MUST be represented as a typed pair:
+
+| Field | Type | Meaning |
+|---|---|---|
+| namespace | registered, case-sensitive identifier namespace | Declares the entity type and uniqueness scope |
+| value | non-empty opaque string | Identifies one entity within that namespace |
+
+The namespace is a registered token owned by 03-contracts. Domain owners propose and own the semantic meaning and lifecycle of their entity namespaces. A namespace declaration MUST state its owner, entity kind, uniqueness scope, and whether identifiers are externally assigned or internally generated.
+
+The `value` is opaque to consumers. Consumers MUST NOT parse business meaning from it, derive entity type from its prefix, or construct it from mutable display fields.
+
+This contract deliberately does not prescribe UUID, ULID, database key, or another generation algorithm. The entity-owning domain selects and documents a generation strategy that satisfies the guarantees below. That strategy is not part of the public identifier semantics.
+
+## 3. Uniqueness and stability
+
+- A value MUST be unique within its registered namespace and declared uniqueness scope.
+- An identifier MUST remain stable for the lifetime of the entity and across process restart.
+- An identifier MUST NOT be reused for a different entity after deletion, retirement, or archival.
+- A display-name, symbol, timeframe, file path, database row number, or mutable attribute MUST NOT be the sole basis of a durable public identity unless the owning domain explicitly guarantees its immutability and uniqueness.
+- Different entity kinds MUST use different namespaces even when their values happen to be equal.
+- If the namespace's declared uniqueness scope cannot be established, the identifier is not valid for cross-domain use.
+
+## 4. Canonicalization and validation
+
+- Namespace comparison is exact and case-sensitive.
+- Value comparison follows the exact canonical representation defined by the owning namespace; generic consumers treat the value as opaque and exact.
+- Empty values, whitespace-only values, malformed namespaces, and unregistered namespaces are invalid.
+- Consumers MUST NOT silently trim, lowercase, normalize, or rewrite an identifier value.
+- Public identifiers MUST NOT contain secrets, credentials, personal data, or sensitive implementation details.
+- A domain may expose a human-readable label alongside an identifier, but the label is not an identifier.
+
+## 5. Inputs and outputs
+
+Inputs are a registered namespace and an entity-owner-supplied opaque value.
+
+Outputs are a validated typed identifier pair and validation outcome. Validation confirms representation and namespace registration only; it does not prove that the referenced entity currently exists or is authorized for access.
+
+## 6. Failure behavior
+
+- Unregistered namespace: invalid identifier.
+- Empty/malformed value: invalid identifier.
+- Namespace/value mismatch or scope violation: invalid identifier.
+- Duplicate value within declared uniqueness scope: entity-owner integrity failure; no arbitrary winner.
+- Unknown entity lookup: NOT_FOUND belongs to the lookup operation, not to identifier parsing.
+- A consumer unable to validate an identifier MUST NOT substitute a display name or another entity's ID.
+
+## 7. Dependency direction
+
+This contract has no domain-specific upstream dependency. Domain owners define entity meaning and generation; this contract defines interoperable representation and guarantees. Domain identity contracts consume this contract.
+
+## 8. Required verification
+
+Tests must prove namespace registration, exact comparison, empty/malformed rejection, scope-specific uniqueness, non-reuse, restart stability, no display-name substitution, and no leakage of secrets or implementation keys.
+
+## 9. Readiness limitation
+
+The namespace registry and the per-domain generation/uniqueness declarations must be populated by the owning domains. This generic representation contract does not invent concrete entity IDs or namespace names.
