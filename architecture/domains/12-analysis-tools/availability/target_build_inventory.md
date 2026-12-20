@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: 07-terminal target build identity, native tool/indicator c
 FORBIDDEN_DEPENDENCIES: Assuming unobserved tools exist, using external build registries as proof of local availability, order execution, and indicator implementation internals.
 DEPENDENCY_DIRECTION: Inventory composes terminal-owned build facts and catalog identities; availability/compatibility services evaluate individual entries using its references.
 UPSTREAM_DEPENDENCIES: 07-terminal target build metadata; native tool/indicator catalog/version; actual build inventory evidence package.
-DOWNSTREAM_CONSUMERS: Native tool compatibility and tool/indicator availability; disposition/suitability consume only derived verdicts, not raw inventory assumptions.
+DOWNSTREAM_CONSUMERS: Tool/indicator availability; disposition and suitability consume derived verdicts, not raw inventory assumptions.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
