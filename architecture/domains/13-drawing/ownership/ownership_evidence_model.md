@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns the drawing-ownership evidence record and its classification outcome; 06-observation owns captured visual evidence and provenance, 07-terminal owns verified terminal-generation facts, 08-chart owns chart snapshot/geometry, and 13-drawing identity/revision contracts own managed drawing identity and lineage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
