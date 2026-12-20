@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the internal chart geometry model representing plot area and axis-region boundaries after detection.
-SCOPE: Normalized geometry components, coordinate references, validity state, and geometry-generation linkage.
-OUT_OF_SCOPE: Public geometry contract schema, geometry detection algorithm, and platform display topology.
+SCOPE: Normalized geometry components, coordinate references, validity/uncertainty state, and geometry-generation linkage.
+OUT_OF_SCOPE: Public geometry contract, plot-area detection algorithm, physical window metrics, and chart snapshot composition.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, chart identity, terminal identity, and visual observation contracts only.
+ALLOWED_DEPENDENCIES: Plot-area detection result, chart identity, visual evidence reference, and geometry-generation identity only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform window adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart models consume terminal and observation interfaces and publish chart identity/geometry through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and visual observation contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot, chart state, market-data extraction, drawing, and analysis consumers.
+DEPENDENCY_DIRECTION: Internal model stores the normalized result of geometry detection; public geometry contract publishes it to other domains without exposing detection internals.
+UPSTREAM_DEPENDENCIES: Chart plot-area detection; chart identity; 06-observation visual evidence; geometry generation policy.
+DOWNSTREAM_CONSUMERS: Chart geometry contract, coordinate transforms, chart snapshot, viewport, and 09-market-data extraction.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart identity and geometry semantics; terminal identity and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns normalized chart geometry model and semantics. 06-observation owns captured frames; platform owns native window metrics; contract file owns public exposure.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

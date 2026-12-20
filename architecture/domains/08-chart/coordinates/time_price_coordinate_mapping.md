@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the mapping between market time/price coordinates and chart pixel coordinates.
-SCOPE: Time/price-to-pixel mapping semantics, axis calibration inputs, interpolation constraints, and mapping uncertainty.
-OUT_OF_SCOPE: Chart geometry detection, raw axis observation, and market time-series interpretation.
+PRIMARY_RESPONSIBILITY: Defines the mapping between market time/price coordinates and pixel coordinates within a specific chart geometry and viewport generation.
+SCOPE: Time/price axis calibration, mapping direction, interpolation constraints, precision, uncertainty, and generation-bound validity.
+OUT_OF_SCOPE: Generic coordinate transform mathematics, axis OCR extraction, market-time normalization, and drawing anchor lifecycle.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, viewport, axis, coordinate, and generation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform display adapter internals, and chart UI interaction sequences.
-DEPENDENCY_DIRECTION: Coordinate services consume chart geometry/axis/viewport models and publish mappings to chart, drawing, and observation consumers through public interfaces.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, axis, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart rendering/observation, drawing anchor, and viewport consumers.
+ALLOWED_DEPENDENCIES: Generic coordinate transform, chart geometry/axis/scale/viewport contracts, visible time/price range models, and geometry generation identity only.
+FORBIDDEN_DEPENDENCIES: External market data, market interpretation, drawing ownership decisions, platform input APIs, and use of stale geometry mappings.
+DEPENDENCY_DIRECTION: Composes generic coordinate transformation with chart-specific time/price calibration; consumers receive a generation-bound mapping and must check validity before use.
+UPSTREAM_DEPENDENCIES: Generic coordinate transform; chart geometry and axis/scale models; viewport and visible ranges; geometry generation.
+DOWNSTREAM_CONSUMERS: 09-market-data axis/candle mapping, 13-drawing time-price anchors, chart observation and verification consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart coordinate semantics; market time/price facts and platform pixel acquisition remain separately owned.
+DATA_OWNERSHIP: 08-chart owns time-price-to-pixel mapping semantics and calibration. 09-market-data owns observed time/price facts; 13-drawing owns managed drawing anchor records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the detection procedure for locating the chart's actual plot area within a captured chart view.
-SCOPE: Plot-area visual cues, boundary detection outcomes, confidence/ambiguity handling, and detection failure conditions.
-OUT_OF_SCOPE: Geometry model schema, time/price coordinate transformation, and OCR interpretation.
+SCOPE: Visual boundary cues, plot-area candidate generation, axis/toolbar exclusion, detection confidence, ambiguity, and failure outcomes.
+OUT_OF_SCOPE: Normalized geometry model schema, time/price coordinate transformation, OCR label interpretation, and viewport policy.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, chart identity, terminal identity, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform window adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart models consume terminal and observation interfaces and publish chart identity/geometry through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and visual observation contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot, chart state, market-data extraction, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: 06-observation captured frames and visual evidence, 07-terminal chart/window context, and chart identity references only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, drawing ownership, terminal input dispatch, and direct window API implementation.
+DEPENDENCY_DIRECTION: Consumes captured visual evidence and chart context and emits a detection result; geometry model normalizes it and platform owns window acquisition.
+UPSTREAM_DEPENDENCIES: 06-observation screenshot/frame evidence; 07-terminal chart/window context; chart identity observation.
+DOWNSTREAM_CONSUMERS: Internal chart geometry model, geometry generation, chart geometry contract, and coordinate mapping.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart identity and geometry semantics; terminal identity and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns plot-area detection criteria and result semantics. 06-observation owns captured image evidence; 07-terminal owns terminal/window identity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

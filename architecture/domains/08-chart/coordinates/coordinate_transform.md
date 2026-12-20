@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the mathematical transformation between chart-domain coordinate spaces and screen/pixel coordinate spaces.
-SCOPE: Coordinate spaces, transform direction, axis scaling inputs, precision expectations, and transform validity.
-OUT_OF_SCOPE: Time/price mapping policy, geometry acquisition, and coordinate invalidation triggers.
+SCOPE: Coordinate-space definitions, transform direction, affine/nonlinear transform semantics, scale inputs, precision, and transform validity.
+OUT_OF_SCOPE: Time/price-specific mapping policy, geometry acquisition, mapping invalidation, and viewport state ownership.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, viewport, axis, coordinate, and generation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform display adapter internals, and chart UI interaction sequences.
-DEPENDENCY_DIRECTION: Coordinate services consume chart geometry/axis/viewport models and publish mappings to chart, drawing, and observation consumers through public interfaces.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, axis, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart rendering/observation, drawing anchor, and viewport consumers.
+ALLOWED_DEPENDENCIES: Chart geometry model/contract, chart scale and axis models, viewport state, and geometry-generation identity only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform window API internals, and input workflow sequencing.
+DEPENDENCY_DIRECTION: Provides reusable chart-to-pixel transformation mechanics; time/price-specific mapping composes this transform and owns domain-specific calibration.
+UPSTREAM_DEPENDENCIES: Chart geometry and scale models; axis contracts; viewport and geometry generation.
+DOWNSTREAM_CONSUMERS: Time-price coordinate mapping, coordinate consumers in 09-market-data and 13-drawing, and chart verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart coordinate semantics; market time/price facts and platform pixel acquisition remain separately owned.
+DATA_OWNERSHIP: 08-chart owns generic coordinate transformation semantics. Platform owns physical pixel acquisition; 09-market-data owns observed time/price values; drawing owns its anchors.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
