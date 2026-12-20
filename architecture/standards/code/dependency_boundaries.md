@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines allowed dependency direction and forbidden cross-domain dependency patterns.
-SCOPE: Defines dependency direction, permitted boundary crossings, and prohibited dependency relationships.
-OUT_OF_SCOPE: Per-file dependency lists and concrete implementation imports.
+PRIMARY_RESPONSIBILITY: Defines source-code dependency and import constraints that enforce the approved architectural layer/domain graph.
+SCOPE: Allowed package/import directions, public-interface-only cross-domain references, forbidden dependency patterns, and cycle prevention.
+OUT_OF_SCOPE: Global architectural layer policy, per-file dependency declarations, and individual module path naming.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 01-foundation dependency-direction/domain-isolation policies and approved public contracts only.
+FORBIDDEN_DEPENDENCIES: Cross-domain private imports, circular imports, platform/UI dependencies in core domains, and duplicated contract definitions.
+DEPENDENCY_DIRECTION: Code imports must implement the foundation dependency graph; domain collaboration occurs only through published interfaces/contracts.
+UPSTREAM_DEPENDENCIES: 01-foundation dependency-direction and isolation rules; domain public contracts; module import standard.
+DOWNSTREAM_CONSUMERS: All Python packages/modules and 18-validation architecture rule enforcement.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own source-level dependency/import conformance rules. 01-foundation owns global policy; domains own their declared dependency boundaries.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

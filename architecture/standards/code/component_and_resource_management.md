@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines architecture-level lifecycle and ownership rules for components and resources.
-SCOPE: Defines component ownership and architecture-level rules for resource acquisition, lifetime, release, and cleanup.
-OUT_OF_SCOPE: Platform-specific resource implementations and feature behavior.
+PRIMARY_RESPONSIBILITY: Defines code-level ownership and lifecycle obligations for components and the resources they acquire.
+SCOPE: Single component/resource owner, acquisition/release pairing, transfer semantics, deterministic cleanup, and testable lifecycle boundaries.
+OUT_OF_SCOPE: Platform-specific handle APIs, generic lifecycle contract schema, global shutdown ordering, and domain feature behavior.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 03-contracts resource lifecycle contract, 04-platform resource lifecycle primitives, and 01-foundation ownership invariants only.
+FORBIDDEN_DEPENDENCIES: Unowned resources, multiple cleanup owners, implicit lifetime extension, unmanaged background tasks, and cleanup hidden in destructors without guarantees.
+DEPENDENCY_DIRECTION: Components acquire resources through explicit owners and release them through defined lifecycle boundaries; platform implements OS primitives.
+UPSTREAM_DEPENDENCIES: Resource lifecycle contract; platform resource lifecycle/cleanup registry; engineering invariants.
+DOWNSTREAM_CONSUMERS: All runtime components, Windows adapters, application shutdown, and resource validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own code-level component/resource lifecycle conventions. 04-platform owns OS primitives; each component owns acquired resources.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines single-responsibility and ownership requirements applied to repository files.
-SCOPE: Defines the repository-wide rule set for assigning exactly one primary responsibility and owner to each file.
-OUT_OF_SCOPE: Individual responsibility definitions assigned to specific files.
+PRIMARY_RESPONSIBILITY: Defines the repository-wide standard for assigning one primary responsibility, one owner, and explicit boundaries to each controlled file.
+SCOPE: Single primary responsibility, scope/out-of-scope declaration, allowed/forbidden dependencies, ownership, change rationale, and review status requirements.
+OUT_OF_SCOPE: Individual file responsibility content, domain ownership decisions, and architecture governance approval.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 01-foundation ownership governance, source-file header schema, and approved domain map only.
+FORBIDDEN_DEPENDENCIES: Multiple primary responsibilities, generic boilerplate ownership, ownerless files, and using file count as proof of architectural quality.
+DEPENDENCY_DIRECTION: Every file declares one narrow responsibility and its exclusive owner; reviewers detect overlap and owners approve changes to their file boundary.
+UPSTREAM_DEPENDENCIES: 01-foundation ownership policy; source-file header standard; domain map and change control.
+DOWNSTREAM_CONSUMERS: All 432 controlled Markdown files and future source artifacts; 18-validation ownership checks.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own the file-responsibility standard. Individual file owners own their actual responsibility declarations; foundation governs ownership.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

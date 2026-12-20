@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines mandatory conventions for constructing and organizing project components.
-SCOPE: Defines project-wide conventions for component construction, composition, naming, and structural consistency.
-OUT_OF_SCOPE: Runtime behavior, domain-specific feature design, and implementation code.
+PRIMARY_RESPONSIBILITY: Defines project-wide conventions for constructing and composing objects/services without leaking construction concerns into domain behavior.
+SCOPE: Constructor/factory responsibilities, dependency injection through explicit parameters, immutable construction inputs, validation at construction boundaries, and prohibition on hidden service locators.
+OUT_OF_SCOPE: Resource lifecycle ownership, application composition-root location, dependency injection framework selection, and domain-specific algorithms.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 01-foundation composition-root/dependency rules, public contracts, and 04-platform construction/runtime interfaces only.
+FORBIDDEN_DEPENDENCIES: Global mutable registries, hidden service locators, service construction inside domain entities, and builder abstractions without a concrete invariant need.
+DEPENDENCY_DIRECTION: Composition root/factories construct services through public interfaces; constructed components do not depend on their builders.
+UPSTREAM_DEPENDENCIES: Composition-root boundary; dependency-direction rules; public interfaces; platform runtime contracts.
+DOWNSTREAM_CONSUMERS: All Python component/service construction, 16-application composition root, and code review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own construction conventions. 16-application owns composition root; domain owners own service semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

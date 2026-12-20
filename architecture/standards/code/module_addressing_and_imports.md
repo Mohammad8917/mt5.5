@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines module naming, addressing, and import-boundary conventions.
-SCOPE: Defines stable module paths, import forms, and package-boundary rules.
-OUT_OF_SCOPE: Business logic, runtime package implementations, and external API behavior.
+PRIMARY_RESPONSIBILITY: Defines canonical module path, package addressing, and import syntax conventions for Python source artifacts.
+SCOPE: Package/module naming, absolute import conventions, public module entrypoints, package boundaries, and stable import-path rules.
+OUT_OF_SCOPE: Dependency direction, module metadata schema, and business responsibility assignment.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Python runtime policy, dependency-boundary standard, and foundation module/domain map only.
+FORBIDDEN_DEPENDENCIES: Relative-import ambiguity, importing private internals across domains, dynamic import registries, and filesystem paths used as module identities.
+DEPENDENCY_DIRECTION: Modules are addressed through stable package paths and imported only through approved public package interfaces.
+UPSTREAM_DEPENDENCIES: Dependency-boundary standard; Python compatibility policy; foundation domain/package map.
+DOWNSTREAM_CONSUMERS: All Python source modules, tooling, tests, and static architecture validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own module addressing/import syntax. Foundation owns dependency direction; domain owners own public package interfaces.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
