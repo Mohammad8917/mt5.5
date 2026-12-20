@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Trendline analysis/validation, drawing identity/ownership, drawing
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, canonical tool descriptor, shared graphical-object taxonomy, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, external feeds, order execution, drawing state mutation, and UI rendering implementation.
 DEPENDENCY_DIRECTION: Family metadata describes native line tools; market-structure validates line candidates and drawing owns managed object lifecycle.
 UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
