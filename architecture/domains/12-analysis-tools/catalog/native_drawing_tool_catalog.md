@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,72 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native MT5 Drawing Tool Catalog Contract
+
+## 1. Responsibility
+
+This contract defines the canonical, versioned membership inventory for native MT5 chart drawing tools. It owns stable drawing-tool identities, canonical naming, family membership, and references to the shared graphical-object taxonomy.
+
+It does not own family-specific capability details, build inventory evidence, compatibility verdicts, current-environment availability, suitability, drawing proposals, or chart-object lifecycle.
+
+## 2. Identity separation
+
+A drawing-tool catalog identity identifies a native tool capability, not a drawing object created by that tool. It MUST NOT be reused as:
+- a managed drawing identifier owned by 13-drawing;
+- a chart-object runtime identifier;
+- a chart or terminal identity;
+- a drawing proposal or lifecycle record identifier.
+
+The identity representation follows the shared stable-identifier contract; this catalog owns the meaning and uniqueness scope of drawing-tool identities.
+
+## 3. Catalog entry requirements
+
+Each entry MUST include:
+- stable drawing-tool identity;
+- canonical name and display label;
+- one canonical family identifier;
+- one or more shared graphical-object type references, where applicable;
+- catalog schema/content version;
+- lifecycle status (active, deprecated, or withdrawn);
+- authoritative source/provenance references.
+
+The catalog owns the family identifier vocabulary and each tool's family membership. Family files specialize entries with capability metadata; they do not redefine catalog identity or membership.
+
+Capability flags, anchor behavior, configurable properties, build requirements, and runtime availability MUST NOT be duplicated in the catalog entry. Those belong to family/capability metadata and separate evaluation contracts.
+
+## 4. Membership rules
+
+1. Catalog membership means only that the tool identity is recognized by the approved catalog snapshot.
+2. Catalog membership does not prove presence in a particular terminal build or current environment.
+3. A tool belongs to exactly one primary family in a given catalog version. Secondary tags may be used only if explicitly defined and must not create multiple ownership.
+4. Every graphical-object type reference must resolve to the shared taxonomy.
+5. Similar display names do not establish identity equivalence.
+6. Deprecated entries remain resolvable for historical interpretation but are not newly selectable unless a versioned policy explicitly allows it.
+7. Actual supported tool membership for a target build is established separately by the target-build inventory evidence and availability contracts.
+
+## 5. Inputs and outputs
+
+Inputs are approved drawing-tool identity/source references, family identifiers, graphical-object taxonomy references, and catalog change proposals.
+
+Outputs are immutable catalog snapshots, stable identity lookup, family membership lookup, and explicit outcomes `FOUND`, `NOT_FOUND`, `AMBIGUOUS`, or `INVALID_CATALOG`.
+
+The catalog MUST NOT return a build-compatibility, availability, suitability, or selection verdict.
+
+## 6. Failure behavior
+
+Duplicate identities, multiple primary-family assignments, unresolved graphical-object type references, missing provenance, or invalid catalog version invalidate the affected entry or snapshot. Unknown names must not be fuzzy-matched. An incomplete authoritative catalog snapshot cannot be used for completeness claims.
+
+## 7. Dependency direction
+
+`shared graphical-object taxonomy + stable identity + catalog version policy → native drawing catalog → family capability metadata → compatibility/availability → suitability/selection → 13-drawing lifecycle`
+
+The catalog MUST NOT depend on family capability metadata or target-build inventory/evidence. This avoids a cycle because family metadata and build inventory both consume catalog identities.
+
+## 8. Required verification
+
+Tests must prove identity uniqueness, exactly one primary family, taxonomy reference integrity, no capability/availability field duplication, stable identity across display-name changes, historical snapshot lookup, and no inference of local availability from catalog membership.
+
+## 9. Readiness limitation
+
+The stable-identifier, graphical-object taxonomy, source-provenance, and catalog-version contracts must be typed and cross-tested before this catalog is implementation-ready. This specification does not claim that a complete verified list of every native MT5 drawing tool has already been established.
