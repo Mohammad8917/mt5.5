@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Windows Operating-System Support Policy
+
+## 1. Responsibility and boundary
+
+This policy owns the explicit Windows OS support baseline and the capability evidence required for supported environments. It does not implement individual adapters, define installer actions, or imply support for an unlisted Windows release.
+
+## 2. Authoritative support matrix
+
+The project MUST maintain a versioned support matrix identifying each supported Windows release/edition, architecture, servicing/support status, and required platform capabilities.
+
+A Windows release may be marked SUPPORTED only when:
+- it remains within the project's approved support lifecycle;
+- required APIs and security features are available;
+- the desktop/session model required by the product is supported;
+- all mandatory platform adapter and packaging checks have current evidence;
+- no unresolved critical compatibility or security blocker applies.
+
+This policy does not invent a minimum Windows build or declare a release supported without an approved matrix entry and evidence. An absent, expired, or ambiguous entry is UNVERIFIED/UNSUPPORTED, not implicitly supported.
+
+## 3. Capability-based compatibility
+
+Each adapter declares the Windows capabilities it requires and the minimum documented behavior it relies upon. The support matrix maps those requirements to verified OS releases.
+
+Optional capabilities MUST be reported explicitly as AVAILABLE, UNAVAILABLE, or UNKNOWN. A required capability that is unavailable or unknown blocks the dependent operation; no silent downgrade may weaken security, atomicity, identity, focus, or evidence guarantees.
+
+## 4. Lifecycle and support changes
+
+Upstream Windows servicing, end-of-support, security advisories, or API deprecations trigger a compatibility review. Adding or removing a supported release requires impact assessment, approved decision evidence, updated adapter/installer/CI matrices, and migration/support communication where applicable.
+
+A release that reaches the project's defined end-of-support boundary transitions to DEPRECATION_PLANNED and then UNSUPPORTED according to an approved schedule. No runtime support claim may outlive its evidence.
+
+## 5. Environment restrictions
+
+OS version support does not imply every session is suitable for UI interaction. Locked, disconnected, non-interactive, secure-desktop, or otherwise unverifiable sessions are governed separately by the desktop-session contract and may block capture/input even on a supported OS.
+
+## 6. Dependency direction
+
+Foundation platform strategy + official Windows lifecycle/capability evidence → Windows support baseline → adapter, installer, CI, and validation conformance.
+
+Individual adapters consume this policy and do not redefine the supported OS range.
+
+## 7. Required verification
+
+Verify matrix completeness, lifecycle freshness, capability mapping, unsupported/unknown OS rejection, adapter conformance, and that no support claim is made without current evidence.
