@@ -24,10 +24,10 @@ OUT_OF_SCOPE: General graphical-object taxonomy, shapes, drawing state reconcili
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy, and approved drawing capability vocabulary only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, external market data feeds, order execution, drawing lifecycle implementation, and UI rendering internals.
 DEPENDENCY_DIRECTION: Family metadata specializes the canonical drawing catalog; availability and suitability consume it without depending on family implementation details.
-UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility; approved drawing capability vocabulary.
+UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
 DOWNSTREAM_CONSUMERS: Tool descriptors, tool availability, suitability/selection, and 13-drawing proposal/lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
