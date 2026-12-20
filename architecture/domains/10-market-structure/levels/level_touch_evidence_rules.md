@@ -91,10 +91,10 @@ REVIEWER: PENDING
 ## Normative specification — level touch evidence
 
 ### Ownership boundary
-This file owns only the determination that a visible price observation geometrically interacted with an already qualified level. It does not discover levels, interpret rejection, classify retests, or decide breakout/sweep outcomes.
+This file owns only the determination that a visible price observation geometrically interacted with a candidate or qualified level. It does not discover levels, interpret rejection, classify retests, or decide breakout/sweep outcomes.
 
 ### Inputs and preconditions
-A touch assessment requires a qualified level identity and its canonical lower/upper bounds; a normalized OHLC observation or explicitly identified visible price observation; symbol precision and timeframe identity; source-evidence provenance and viewport bounds; evidence freshness; and the applicable rulebook version.
+A touch assessment requires a candidate or qualified level identity and its canonical lower/upper bounds; a normalized OHLC observation or explicitly identified visible price observation; symbol precision and timeframe identity; source-evidence provenance and viewport bounds; evidence freshness; and the applicable rulebook version.
 Missing level identity, invalid OHLC ordering, unknown precision, incompatible timeframe, stale evidence, or missing provenance MUST produce a typed invalid/indeterminate result rather than a positive touch.
 
 ### Geometric rule
@@ -112,10 +112,10 @@ Wick intersection and body intersection MUST be recorded as separate evidence at
 An open/in-progress candle may emit provisional touch evidence only, explicitly marked provisional. It MUST NOT be treated as a final/confirmed touch event. A closed candle may emit a finalized touch assessment if all other preconditions pass. If the source cannot establish candle finality, the result is ambiguous.
 
 ### Output semantics
-The semantic result must preserve level ID, observation ID, timeframe, candle finality, wick/body intersection flags, close relation (below, inside, above, unknown), tolerance/precision basis, timestamp, freshness, provenance, rulebook version, and verdict. Stable field names and wire types are owned by 03-contracts.
+The semantic result must preserve candidate/qualified level ID, observation ID, timeframe, candle finality, wick/body intersection flags, close relation (below, inside, above, unknown), tolerance/precision basis, timestamp, freshness, provenance, rulebook version, and verdict. Stable field names and wire types are owned by 03-contracts.
 
 ### Prohibited inference
-A touch does not imply rejection, support/resistance strength, a retest, a liquidity sweep, a breakout, or a BOS. Downstream classifiers MUST consume this evidence instead of independently reimplementing touch geometry.
+A touch does not imply level qualification/strength, rejection, a retest, a liquidity sweep, a breakout, or a BOS. Downstream classifiers MUST consume this evidence instead of independently reimplementing touch geometry.
 
 ### Acceptance scenarios
 - Wick intersects but body does not: touch is recorded with wick-only evidence.

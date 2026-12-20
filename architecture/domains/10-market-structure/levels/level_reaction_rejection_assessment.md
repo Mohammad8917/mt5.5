@@ -91,10 +91,10 @@ REVIEWER: PENDING
 ## Normative specification — level reaction and rejection
 
 ### Ownership boundary
-This file owns the semantic assessment of price response after a qualified level interaction. It consumes the canonical touch evidence and does not re-detect the touch, rediscover the level, classify a later retest, or decide a breakout/sweep verdict.
+This file owns the semantic assessment of price response after a candidate or qualified level interaction. It consumes the canonical touch evidence and does not re-detect the touch, rediscover the level, classify a later retest, or decide a breakout/sweep verdict.
 
 ### Required inputs
-A reaction assessment requires a qualified level identity, finalized or explicitly provisional touch evidence, subsequent normalized visible price observations, timeframe, source provenance, freshness state, and rulebook version. It MUST retain the touch-evidence identity it consumes.
+A reaction assessment requires a candidate or qualified level identity, finalized or explicitly provisional touch evidence, subsequent normalized visible price observations, timeframe, source provenance, freshness state, and rulebook version. It MUST retain the touch-evidence identity it consumes.
 
 ### Assessment dimensions
 The assessment MUST keep the following dimensions separate:
@@ -110,7 +110,7 @@ A rejection label MUST NOT be assigned from a touch alone. A touch followed by n
 Any minimum response distance, candle count, time window, close condition, or magnitude threshold MUST be declared in the versioned market-structure rulebook and be reproducible. This file MUST NOT introduce hidden constants or universal thresholds. Parameter absence or incompatible rulebook versions requires abstention.
 
 ### Output semantics
-The output must reference the exact touch ID and level ID and carry approach direction, response direction, response measurements, observation window, candle-finality status, freshness, provenance, rulebook version, and one explicit assessment state: pending, reaction_observed, rejection_supported, no_rejection_evidence, ambiguous, or unavailable. rejection_supported is an evidence classification, not a guarantee of future reversal.
+The output must reference the exact touch ID and candidate/qualified level ID and carry approach direction, response direction, response measurements, observation window, candle-finality status, freshness, provenance, rulebook version, and one explicit assessment state: pending, reaction_observed, rejection_supported, no_rejection_evidence, ambiguous, or unavailable. rejection_supported is an evidence classification, not a guarantee of future reversal.
 
 ### Acceptance scenarios
 - Touch without subsequent observations is pending, not rejection.
