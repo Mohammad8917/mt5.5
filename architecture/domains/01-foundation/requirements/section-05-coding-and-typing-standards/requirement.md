@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines normative coding, typing, and source-quality requirements for Python artifacts.
-SCOPE: Typing discipline, code readability, static analysis expectations, and source consistency requirements.
-OUT_OF_SCOPE: Python version support policy and CI gate execution mechanics.
+PRIMARY_RESPONSIBILITY: Defines normative source-code quality, typing, readability, and static-analysis requirements for Python artifacts.
+SCOPE: Typing discipline, explicit interfaces, maintainability, code clarity, static analysis, and source consistency obligations.
+OUT_OF_SCOPE: Python version support, CI execution mechanics, and domain architecture ownership.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Engineering invariants, Python version policy, dependency policy, and quality gate policy only.
+FORBIDDEN_DEPENDENCIES: Duplicating interpreter support policy, prescribing implementation algorithms, and treating lint/type checks as proof of functional correctness.
+DEPENDENCY_DIRECTION: This requirement states coding obligations; foundation standards define language/toolchain governance and validation measures compliance.
+UPSTREAM_DEPENDENCIES: Engineering invariants; Python version policy; minimal-dependency policy; quality gate policy.
+DOWNSTREAM_CONSUMERS: All Python source owners, code review, CI/static analysis, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns normative coding/typing requirements. Domain owners own source code; 18-validation/CI own verification execution.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

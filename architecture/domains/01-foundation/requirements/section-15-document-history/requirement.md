@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the required document-history record for changes to controlled architecture documentation.
-SCOPE: Document revision history, change attribution, and historical traceability requirements.
-OUT_OF_SCOPE: Architecture decision approval policy and source-code version control implementation.
+PRIMARY_RESPONSIBILITY: Defines the minimum historical change record that each controlled architecture document must maintain.
+SCOPE: Per-document revision entries, change attribution, affected scope, rationale/reference, and traceability to approved change/ADR.
+OUT_OF_SCOPE: Project-wide master specification revision history, Git commit history, and ADR approval workflow.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Change-control policy, ADR policy, and document governance standards only.
+FORBIDDEN_DEPENDENCIES: Using this section as the sole Git audit trail, duplicating master project revision chronology, and recording unapproved changes as accepted decisions.
+DEPENDENCY_DIRECTION: Each document owner records its own meaningful revisions; repository commits and ADRs remain separate authoritative audit records.
+UPSTREAM_DEPENDENCIES: Change-control policy; ADR policy; document governance conventions.
+DOWNSTREAM_CONSUMERS: All 432 controlled Markdown documents and documentation review/validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns per-document history requirements. Each file/domain owner maintains its own history; repository Git history remains separate.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Maintains the authoritative list of unresolved decisions that must be resolved before version 1.
-SCOPE: Open decision statements, accountable decision owners, resolution criteria, and blocking status.
-OUT_OF_SCOPE: Resolved decisions, ADR lifecycle policy, and implementation details.
+PRIMARY_RESPONSIBILITY: Maintains the authoritative register of unresolved decisions whose resolution is required before the version-1 baseline can be declared complete.
+SCOPE: Open decision identity, accountable decision owner, resolution evidence/criteria, blocking status, and closure/supersession traceability.
+OUT_OF_SCOPE: ADR lifecycle policy, resolved decision content, and implementation details for each decision.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: ADR policy, change-control policy, and approved requirement/decision identifiers only.
+FORBIDDEN_DEPENDENCIES: Marking unresolved decisions closed without approved evidence, duplicating the ADR register, and treating assumptions as decisions.
+DEPENDENCY_DIRECTION: Decision owners resolve entries through approved ADR/change control; this register records unresolved state and closure evidence only.
+UPSTREAM_DEPENDENCIES: ADR policy; change-control policy; authoritative requirement and decision identifiers.
+DOWNSTREAM_CONSUMERS: Architecture governance, roadmap sequencing, release readiness, and domain decision owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns the pre-v1 open-decision register and its status semantics. Individual decision owners own resolution and ADR content.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

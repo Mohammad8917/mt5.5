@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines required testing coverage and evidence expectations for project changes.
-SCOPE: Test categories, verification completeness, reproducibility, and evidence obligations.
-OUT_OF_SCOPE: Quality gate policy ownership and validation workflow implementation.
+PRIMARY_RESPONSIBILITY: Defines the required test categories, coverage obligations, and evidence expectations for changes to project behavior and contracts.
+SCOPE: Unit/contract/integration/system test obligations, negative-path coverage, reproducibility, evidence traceability, and change-impact coverage.
+OUT_OF_SCOPE: Quality gate threshold ownership, validation workflow implementation, and test framework configuration.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Quality gate policy, verification evidence policy, contract requirements, and 18-validation result contracts only.
+FORBIDDEN_DEPENDENCIES: Treating test count as coverage proof, disabling tests to pass, duplicating validator implementation, and accepting untraceable results.
+DEPENDENCY_DIRECTION: Domain owners design tests for their behavior; validation governs independent evidence; quality policy sets mandatory acceptance thresholds.
+UPSTREAM_DEPENDENCIES: Quality gate policy; verification evidence policy; canonical contract/result/evidence references.
+DOWNSTREAM_CONSUMERS: All domain test suites, CI validation, 18-validation evidence review, and release readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns normative testing/evidence obligations. Domains own test cases; 18-validation owns independent evaluation; CI runs tests.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

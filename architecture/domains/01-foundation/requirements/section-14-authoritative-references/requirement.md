@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines which external and internal references are authoritative for project requirements and technical claims.
-SCOPE: Reference authority, precedence, source quality, and citation traceability.
-OUT_OF_SCOPE: General documentation history and decisions not governed by source authority.
+PRIMARY_RESPONSIBILITY: Defines requirements for identifying, ranking, and tracing authoritative sources used to support project requirements and technical claims.
+SCOPE: Source authority classes, precedence where sources conflict, freshness/validity, citation traceability, and source-to-claim linkage.
+OUT_OF_SCOPE: General document revision history, individual ADR approval, and domain-specific evidence interpretation.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Foundation evidence policy, ADR governance, and approved source/evidence reference contracts only.
+FORBIDDEN_DEPENDENCIES: Treating unsourced statements as authoritative, citing stale/secondary sources as primary proof, and silently overriding higher-authority sources.
+DEPENDENCY_DIRECTION: Authors link claims to the highest applicable authoritative source; domain owners interpret source facts within their scope.
+UPSTREAM_DEPENDENCIES: Verification evidence policy; ADR policy; 03-contracts evidence/provenance references.
+DOWNSTREAM_CONSUMERS: All requirements/ADRs/technical claims, validation evidence review, and documentation owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns authoritative-reference requirements and precedence semantics. Claim owners remain responsible for their source evidence and interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
