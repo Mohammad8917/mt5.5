@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Local timezone display, monotonic deadline calculation, and time-a
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, record storage models, platform clock/filesystem contracts, and transaction/error contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, chart UI, terminal input implementation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: Persistence transaction/time policies constrain repository adapters; domain services depend on repositories and timestamp contracts.
-UPSTREAM_DEPENDENCIES: Approved persistence record models, repository ports, and platform time contracts.
-DOWNSTREAM_CONSUMERS: Persistence repositories, recovery, audit, and validation consumers.
+ALLOWED_DEPENDENCIES: Canonical timestamp/time-source contracts, persistence record models, repository contracts, and platform clock contracts only.
+FORBIDDEN_DEPENDENCIES: Local-time presentation, market-session interpretation, OCR time-axis extraction, and wall-clock acquisition implementation.
+DEPENDENCY_DIRECTION: 15-persistence owns canonical durable timestamp representation. Platform owns clock acquisition; source domains supply event-time meaning; presentation converts UTC to user-selected local time without changing stored values.
+UPSTREAM_DEPENDENCIES: Canonical timestamp/time-source contracts, persistence record models, repository contracts, and platform clock contracts.
+DOWNSTREAM_CONSUMERS: All persisted record models/repositories, audit/evidence consumers, recovery, reporting, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns timestamp storage and transaction semantics; business records remain source-domain owned.
+DATA_OWNERSHIP: 15-persistence owns timestamp serialization, normalization, precision, and storage consistency rules. Source domains own event-time semantics; platform owns clock-source acquisition.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

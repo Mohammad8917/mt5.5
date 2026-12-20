@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Database transaction implementation, domain business workflow, and
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, record storage models, platform clock/filesystem contracts, and transaction/error contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, chart UI, terminal input implementation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: Persistence transaction/time policies constrain repository adapters; domain services depend on repositories and timestamp contracts.
-UPSTREAM_DEPENDENCIES: Approved persistence record models, repository ports, and platform time contracts.
-DOWNSTREAM_CONSUMERS: Persistence repositories, recovery, audit, and validation consumers.
+ALLOWED_DEPENDENCIES: Persistence repository contracts, storage models, evidence/record immutability policies, and platform atomic transaction/filesystem guarantees only.
+FORBIDDEN_DEPENDENCIES: Domain business transaction meaning, application workflow orchestration, concrete database transaction APIs, and file-level rotation policy.
+DEPENDENCY_DIRECTION: 15-persistence owns persistence atomicity and transaction-boundary requirements. Application/domain services choose business operation boundaries; adapters implement the guarantees without exposing backend internals.
+UPSTREAM_DEPENDENCIES: Persistence repository contracts, storage models, immutability policies, and platform atomic transaction/filesystem guarantees.
+DOWNSTREAM_CONSUMERS: All persistence repositories/adapters, application orchestration, crash recovery, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns timestamp storage and transaction semantics; business records remain source-domain owned.
+DATA_OWNERSHIP: 15-persistence owns transaction and atomicity guarantees. Domain/application owners define business operation semantics and boundaries; platform adapters own primitive transaction implementation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

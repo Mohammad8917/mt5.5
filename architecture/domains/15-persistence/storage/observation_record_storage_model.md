@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Observation extraction semantics, market interpretation, and repos
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain record/evidence contracts, repository ports, integrity/migration policies, and retention lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, chart UI, terminal input implementation, and concrete database engine internals.
-DEPENDENCY_DIRECTION: Storage models define persistence representation consumed by repository adapters; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved domain record/evidence contracts and persistence integrity/migration policies.
-DOWNSTREAM_CONSUMERS: Domain-specific repositories, recovery, migration, and validation.
+ALLOWED_DEPENDENCIES: 06-observation observation/batch contracts, evidence/provenance references, observation repository contract, and persistence integrity/migration policies only.
+FORBIDDEN_DEPENDENCIES: OCR/capture algorithms, market-data normalization rules, market-structure interpretation, and concrete database engine internals.
+DEPENDENCY_DIRECTION: 06-observation owns logical observation fields and provenance semantics; 15-persistence owns physical storage schema, indexes, and serialization. Repository adapters must preserve the source contract.
+UPSTREAM_DEPENDENCIES: 06-observation observation/batch contracts, evidence/provenance references, observation repository contract, and persistence integrity/migration policies.
+DOWNSTREAM_CONSUMERS: Observation repository adapters, 09-market-data and 10-market-structure consumers through observation contracts, backup/recovery, migrations, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persisted representation; record meaning and business ownership remain with source domains.
+DATA_OWNERSHIP: 15-persistence owns physical observation storage representation and indexes. 06-observation owns logical observation schema, provenance, and meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
