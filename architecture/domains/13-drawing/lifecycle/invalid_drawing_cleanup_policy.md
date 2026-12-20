@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns cleanup-eligibility decisions and the evidence/reason record produced by this policy; managed identity, ownership classification, validity state, revision lineage, chart state, safety authorization, and platform deletion mechanics remain owned by their respective source contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
