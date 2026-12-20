@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: verification
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Chart State Verification Contract
+
+
+## 1. Responsibility
+
+This contract evaluates whether an aggregate chart state is sufficiently complete, fresh, and internally consistent for a declared downstream use. It owns the verification verdict, not chart state repair or submodel construction.
+
+## 2. Required inputs
+
+The verifier requires chart identity, aggregate chart-state revision, constituent submodel references, generation references, observation/evidence references, and the declared consumer purpose/freshness requirements.
+
+## 3. Verdict vocabulary
+
+Return exactly one:
+- `VERIFIED`: all required submodels are resolved, identity/generation-consistent, and evidence is sufficiently fresh for the declared purpose.
+- `UNVERIFIED`: required information/evidence is missing, stale, incomplete, or cannot be evaluated.
+- `INCONSISTENT`: authoritative submodels conflict on chart identity, generation, or state.
+
+A verdict is scoped to the exact chart-state revision, evidence set, and consumer purpose. It cannot be reused for a different revision or purpose without reevaluation.
+
+## 4. Verification rules
+
+- Verify chart identity and terminal-generation binding.
+- Verify every required submodel reference resolves and belongs to the same chart/generation.
+- Verify geometry/viewport generations are compatible.
+- Verify required observation evidence and freshness.
+- Preserve partial/unknown submodel states; do not infer missing values.
+- Do not repair or mutate chart state.
+- A state may be VERIFIED for a narrow purpose only if the purpose-specific requirements explicitly permit all omitted submodels.
+
+## 5. Output and failure behavior
+
+Output an immutable verification record containing chart identity, state revision, purpose, verdict, checked predicates, evidence references, policy version, and timestamp.
+
+Missing references or stale evidence produce UNVERIFIED. Conflicting authoritative state produces INCONSISTENT. Verifier failure produces an explicit failure and never VERIFIED.
+
+## 6. Dependency direction
+
+`chart state + submodel generations + observation evidence + consumer purpose → verification verdict → chart snapshot publication / downstream preconditions`
+
+The verifier does not depend on market-data interpretation, drawing logic, or tool suitability.
+
+## 7. Required verification
+
+Tests must cover complete consistent state, partial state, missing evidence, stale evidence, generation mismatch, identity conflict, purpose-specific requirements, and no mutation during verification.
