@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Reading/decoding source data, environment variable parsing, schema
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 02-configuration file/environment loading and canonical schema contracts plus approved 01-foundation override/compatibility policy only.
+ALLOWED_DEPENDENCIES: 02-configuration file/environment loading and canonical schema contracts, 01-foundation override/compatibility policy, and 14-safety non-overridable constraints only.
 FORBIDDEN_DEPENDENCIES: Reading source files, parsing environment strings, inventing implicit precedence, and resolving secret material.
 DEPENDENCY_DIRECTION: Precedence consumes parsed source values and selects the authoritative value; source loaders own parsing and schema validation follows merge.
-UPSTREAM_DEPENDENCIES: 02-configuration file/environment loading and canonical schema; 01-foundation override/compatibility rules.
+UPSTREAM_DEPENDENCIES: 02-configuration file/environment loading and canonical schema; 01-foundation override/compatibility rules; 14-safety non-overridable constraints.
 DOWNSTREAM_CONSUMERS: Configuration schema validation, configuration lifecycle, and immutable runtime snapshot publication.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Source-specific loading, precedence resolution, and atomic publica
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Configuration file/environment loading, source precedence, configuration schema/error/unknown-key policies, and 03-contracts stable identity/version references only.
+ALLOWED_DEPENDENCIES: Configuration file/environment loading, source precedence, schema/error/unknown-key/secret-reference policies, and 03-contracts stable identity/version references only.
 FORBIDDEN_DEPENDENCIES: Implementing source parsers, selecting runtime/platform profiles, and directly mutating active snapshots outside the reload policy.
 DEPENDENCY_DIRECTION: Lifecycle coordinates logical configuration status; reload policy publishes snapshots and source loaders provide raw inputs.
-UPSTREAM_DEPENDENCIES: Configuration file/environment loading; source precedence; schema/error/unknown-key validation; 03 stable identity/version references.
+UPSTREAM_DEPENDENCIES: Configuration file/environment loading; source precedence; schema/error/unknown-key/secret-reference validation; 03 stable identity/version references.
 DOWNSTREAM_CONSUMERS: Runtime configuration snapshot publication; 16-application bootstrap/reload coordination; configuration readiness consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

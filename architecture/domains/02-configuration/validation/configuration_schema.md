@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Source loading, source precedence, unknown-key disposition, secret
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved product/domain configuration requirements, 03-contracts stable identifier/version references, and 01-foundation schema evolution policy only.
+ALLOWED_DEPENDENCIES: Approved product/domain configuration requirements, 03-contracts stable identifier/version references, 01-foundation schema evolution policy, and 14-safety privacy-classification constraints only.
 FORBIDDEN_DEPENDENCIES: Embedding runtime platform detection, parsing source formats, silently accepting undeclared fields, and defining domain business invariants.
 DEPENDENCY_DIRECTION: Schema defines valid configuration shape; source loaders decode values, precedence merges them, and validation/error policy enforces constraints.
-UPSTREAM_DEPENDENCIES: Product/domain configuration requirements; 03 stable identifier/version references; 01 schema compatibility/change policy.
+UPSTREAM_DEPENDENCIES: Product/domain configuration requirements; 03 stable identifier/version references; 01 schema compatibility/change policy; 14-safety privacy-classification constraints.
 DOWNSTREAM_CONSUMERS: Configuration loading/validation, profile selection, runtime snapshot construction, and all configuration consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

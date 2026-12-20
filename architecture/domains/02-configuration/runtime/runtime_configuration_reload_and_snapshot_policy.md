@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Initial source acquisition, source precedence, schema definition, 
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 02-configuration lifecycle/loading/precedence/schema/error/unknown-key contracts and 04-platform concurrency/thread-safety guarantees only.
+ALLOWED_DEPENDENCIES: 02-configuration lifecycle/loading/precedence/schema/error/unknown-key/secret-reference contracts, 14-safety revocation/non-overridable constraints, and 04-platform concurrency/thread-safety guarantees only.
 FORBIDDEN_DEPENDENCIES: Publishing partially validated values, mutating an active snapshot in place, reloading domain-owned business state, and bypassing error policy.
 DEPENDENCY_DIRECTION: 02-configuration validates a candidate and publishes an immutable snapshot; consumers receive a consistent generation and do not read mutable construction state.
-UPSTREAM_DEPENDENCIES: 02-configuration lifecycle; file/environment loaders; precedence; schema/error/unknown-key validation; 04-platform concurrency/thread-safety guarantees.
+UPSTREAM_DEPENDENCIES: 02-configuration lifecycle; file/environment loaders; precedence; schema/error/unknown-key/secret-reference validation; 14-safety revocation/non-overridable constraints; 04-platform concurrency/thread-safety guarantees.
 DOWNSTREAM_CONSUMERS: 16-application bootstrap/reload coordination and all configuration consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

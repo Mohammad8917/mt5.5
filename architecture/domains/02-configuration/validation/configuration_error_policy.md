@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Canonical project-wide error taxonomy, configuration schema struct
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Configuration schema, loading/precedence contracts, 03-contracts domain error taxonomy, and 14-safety redaction policy only.
+ALLOWED_DEPENDENCIES: Configuration schema/loading/precedence/secret-reference contracts, 03-contracts domain error taxonomy, and 14-safety redaction policy only.
 FORBIDDEN_DEPENDENCIES: Leaking secret values, silently ignoring malformed required values, inventing generic error codes, and implementing recovery orchestration.
 DEPENDENCY_DIRECTION: Configuration stages produce source errors; this policy classifies them and blocks activation/publication when required configuration is invalid.
-UPSTREAM_DEPENDENCIES: Configuration schema; file/environment loading; source precedence; 03-contracts domain error taxonomy; 14-safety redaction.
+UPSTREAM_DEPENDENCIES: Configuration schema; file/environment loading; source precedence; secret-reference policy; 03-contracts domain error taxonomy; 14-safety redaction.
 DOWNSTREAM_CONSUMERS: Configuration lifecycle, runtime snapshot publication, application startup/reload, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Source precedence, environment-variable parsing, schema validation
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 04-platform filesystem/path/encoding contracts only.
+ALLOWED_DEPENDENCIES: 04-platform filesystem/path/encoding contracts and 14-safety diagnostic redaction/privacy constraints only.
 FORBIDDEN_DEPENDENCIES: Arbitrary filesystem crawling, reading outside approved roots, secret resolution, schema validation, and application workflow orchestration.
 DEPENDENCY_DIRECTION: Platform adapter reads approved files and returns raw documents; configuration domain applies precedence and validates them separately.
-UPSTREAM_DEPENDENCIES: 04-platform filesystem/path/encoding and locale/encoding policy.
+UPSTREAM_DEPENDENCIES: 04-platform filesystem/path/encoding and locale/encoding policy; 14-safety diagnostic redaction/privacy.
 DOWNSTREAM_CONSUMERS: Configuration source precedence, configuration schema validation, configuration lifecycle, and runtime snapshot.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

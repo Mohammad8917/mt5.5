@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Platform capability detection, loading profile files, source prece
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 02-configuration canonical schema/profile registry and platform-profile resolution result; the explicit operator/user profile request is an input defined by this contract.
+ALLOWED_DEPENDENCIES: 02-configuration canonical schema/profile registry, 02 platform-profile resolution, and 14-safety non-overridable configuration constraints; the explicit operator/user profile request is an input defined by this contract.
 FORBIDDEN_DEPENDENCIES: Selecting unsupported platform profiles, silently switching modes, reading configuration files, and implementing application workflows.
 DEPENDENCY_DIRECTION: Application supplies requested mode and platform resolution; this policy selects one declared runtime profile and delegates acquisition/application.
-UPSTREAM_DEPENDENCIES: 02 canonical schema/profile registry; 02 platform-profile resolution; explicit operator/user profile-request value.
+UPSTREAM_DEPENDENCIES: 02 canonical schema/profile registry; 02 platform-profile resolution; 14-safety non-overridable constraints; explicit operator/user profile-request value.
 DOWNSTREAM_CONSUMERS: Configuration file loading, configuration lifecycle, and runtime snapshot publication.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
