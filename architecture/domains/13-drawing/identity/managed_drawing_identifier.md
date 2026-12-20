@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing geometry, chart-native object IDs, ownership evidence clas
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts canonical stable identifier; 07-terminal terminal-generation reference and 08-chart chart-context/snapshot/native-object correlation references only for target-bound resolution. Revision Lineage is a downstream consumer, not an MDI dependency.
+ALLOWED_DEPENDENCIES: 03-contracts canonical stable identifier; 07-terminal terminal-generation reference and 08-chart chart-context/snapshot/native-object correlation references only for target-bound resolution.
 FORBIDDEN_DEPENDENCIES: Revision-lineage schemas, revision validation/state-transition APIs, market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: MDI identity depends on the canonical identifier contract in 03-contracts; optional live-target correlation consumes opaque 07-terminal/08-chart references. Revision Lineage and Ownership Evidence Model consume MDI; no revision-lineage or ownership-evidence dependency points back to MDI.
-UPSTREAM_DEPENDENCIES: 03-contracts stable identifier contract; 07-terminal terminal-generation identity and 08-chart chart-context/snapshot contracts only for observed-target binding. Revision Lineage and Ownership Evidence Model are downstream consumers.
+DEPENDENCY_DIRECTION: MDI identity depends on the canonical identifier contract in 03-contracts; optional live-target correlation consumes opaque 07-terminal/08-chart references. Revision Lineage and Ownership Evidence Model consume MDI; neither is an MDI dependency.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier contract; 07-terminal terminal-generation identity and 08-chart chart-context/snapshot contracts only for observed-target binding.
 DOWNSTREAM_CONSUMERS: Drawing creation, update, removal, safe-removal gating, reconciliation, postcondition evidence, unknown-ownership immutability, Revision Lineage, Ownership Evidence Model, and invalid-drawing cleanup consumers.
 PUBLIC_INTERFACES: ManagedDrawingIdentityLookup and ManagedDrawingIdentityResolution logical interfaces; canonical StableIdentifier wire type BLOCKED on 03-contracts; optional target-reference wire types BLOCKED on 07-terminal/08-chart. No revision-lineage wire type is part of the MDI interface.
 INTERNAL_INTERFACES: TBD
@@ -42,7 +42,7 @@ FAILURE_BEHAVIOR: Missing required request fields or source-validated malformed 
 VALIDATION_RULES: Canonical syntax/namespace/allocation/collision guarantees are delegated to 03-contracts; optional terminal/chart target references are validated by 07/08; drawing-domain uniqueness and identity-continuity rules are defined in this body. Revision-reference validity, ordering, lineage, and state transitions are owned and validated by the downstream Revision Lineage contract and are not evaluated here.
 DATA_OWNERSHIP: 13-drawing MDI owns managed-drawing identity meaning, drawing-domain uniqueness, and identity continuity across update versus distinct replacement; 03-contracts owns canonical identifier representation, namespace, allocation and collision guarantees; Revision Lineage owns the revision graph, revision ordering and transition state; chart identity and market facts remain owned by their source domains.
 
-INVARIANTS: One immutable MDI per logical drawing; updates preserve MDI; distinct replacements allocate a new MDI and explicit lineage; historical IDs are never reused; native IDs are never MDIs; non-RESOLVED identity never authorizes mutation.
+INVARIANTS: One immutable MDI per logical drawing; updates preserve MDI; distinct replacements allocate a new MDI and are recorded by downstream Revision Lineage; historical IDs are never reused; native IDs are never MDIs; non-RESOLVED identity never authorizes mutation.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
 CONCURRENCY_SAFETY: Define if applicable.
@@ -61,8 +61,8 @@ INTEGRATION_TESTS: MDI core integration BLOCKED on 03-contracts canonical identi
 CONTRACT_TESTS: MDI-C01 BLOCKED on 03-contracts canonical schema; MDI-C02 verifies downstream Revision Lineage consumption and is BLOCKED on the Revision Lineage consumer schema.
 REGRESSION_TESTS: No native object identifier substitution, identifier reuse, or duplicate-resolution regression.
 NEGATIVE_TESTS: Missing, invalid, duplicate, unknown, native-ID substitution and unsafe reuse cases defined in body.
-EDGE_CASE_TESTS: Stale/mismatched terminal or chart binding, omitted required revision, unavailable canonical validator/allocator, and unresolved upstream references defined in body.
-ACCEPTANCE_CRITERIA: Section 13; MDI core acceptance is BLOCKED on 03-contracts and required 07/08 target-binding schemas; downstream Revision Lineage integration remains a separately tracked consumer acceptance condition.
+EDGE_CASE_TESTS: Stale/mismatched terminal or chart binding, revision-lineage schema unavailable without affecting identity-only lookup, unavailable canonical validator/allocator, and unresolved upstream references defined in body.
+ACCEPTANCE_CRITERIA: Section 13; MDI core acceptance is BLOCKED on 03-contracts; target-bound MDI resolution is separately BLOCKED on required 07/08 schemas; downstream Revision Lineage integration remains a separately tracked consumer acceptance condition.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -218,7 +218,7 @@ These are specification-level acceptance cases. They are **not reported as execu
 | MDI-N05 | Negative | Identity inferred from matching label/geometry/type | Reject inference |
 | MDI-N06 | Negative | Historical MDI is proposed for reuse | Reject as reuse conflict |
 | MDI-E01 | Edge | Native object correlation disappears after chart change | MDI remains; target binding UNKNOWN/stale |
-| MDI-E02 | Edge | Required revision reference omitted for update/removal | INVALID; block revision-bound operation |
+| MDI-E02 | Edge | Identity-only MDI lookup occurs while Revision Lineage schema is unavailable | MDI resolution remains independent of revision schema; revision transition remains blocked downstream |
 | MDI-E03 | Edge | Canonical allocator/validator unavailable | BLOCKED/UNKNOWN; no local substitute |
 | MDI-E04 | Edge | Required terminal-generation or chart-context reference is unavailable for target binding | UNKNOWN target binding; no rebind or mutation |
 | MDI-C01 | Contract | Producer and consumer exchange the canonical 03-contracts stable-ID type | Must pass only after 03 schema exists |
@@ -227,15 +227,15 @@ These are specification-level acceptance cases. They are **not reported as execu
 ## 11. Consumer contract
 
 - Creation proposal: uses MDI as the identity to allocate/reference and uses identity resolution for collision/existing-target checks. Behavioral dependency.
-- Update proposal: requires exact MDI plus expected revision. Behavioral dependency.
-- Removal proposal: requires exact MDI plus expected revision and exact target correlation. Behavioral dependency.
-- Safe removal gate: consumes resolved MDI and revision-bound identity evidence; it does not allocate or redefine identity. Behavioral dependency.
+- Update proposal: requires exact MDI plus expected revision supplied/validated by Revision Lineage; MDI supplies only the stable identity and does not validate revision state. Downstream behavioral dependency.
+- Removal proposal: requires exact MDI, expected revision supplied/validated by Revision Lineage, and exact target correlation. MDI supplies only the stable identity and does not validate revision state. Downstream behavioral dependency.
+- Safe removal gate: consumes resolved MDI plus separately validated revision-bound evidence from the owning contracts; it does not allocate or redefine identity. Downstream behavioral dependency.
 - Reconciliation: compares observed object correlation against MDI/revision binding. Behavioral dependency.
 - Postcondition evidence: binds the expected MDI and revision to post-action evidence. Behavioral dependency.
 - Unknown ownership immutability: uses MDI resolution as one input; unresolved identity is non-permissive. Behavioral dependency.
 - Revision Lineage: consumes MDI as an opaque identity reference; it owns revision references, revision ordering, lineage graph, and transition validation. MDI has no dependency on its schema or outputs. Downstream reference dependency.
 - Ownership Evidence Model: consumes the canonical MDI reference and MDI resolution semantics to bind its ownership assessment to one logical managed drawing; it does not provide ownership evidence or classification back to MDI. Downstream behavioral dependency.
-- Invalid drawing cleanup: requires resolved MDI and revision before eligibility can be considered. Behavioral dependency.
+- Invalid drawing cleanup: requires resolved MDI and any required revision independently validated by Revision Lineage before eligibility can be considered. Downstream behavioral dependency.
 
 No consumer may interpret a reference-only MDI as proof of ownership or authorization.
 
