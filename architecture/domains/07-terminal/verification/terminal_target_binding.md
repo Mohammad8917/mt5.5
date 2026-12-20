@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Candidate discovery/ranking, identity verification procedure, OS w
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Verified terminal identity verdict, terminal generation identity, process/window identity contracts, and 04-platform target reference contracts only.
+ALLOWED_DEPENDENCIES: Verified terminal identity verdict, terminal generation identity, and 04-platform opaque process/window target-reference contracts only.
 FORBIDDEN_DEPENDENCIES: Binding an unverified or ambiguous target, reusing bindings across generations, executing focus/input, and direct OS process/window APIs.
 DEPENDENCY_DIRECTION: Binding accepts only a successful identity verification and associates its generation with platform target references; 05-interaction separately controls focus and input.
-UPSTREAM_DEPENDENCIES: Terminal identity verification; terminal generation; process/window identity; 04-platform target reference contracts.
+UPSTREAM_DEPENDENCIES: Terminal identity verification; terminal generation; 04-platform opaque process/window target-reference contracts.
 DOWNSTREAM_CONSUMERS: 05-interaction target selection/focus workflows, 06-observation capture target, and 16-application terminal orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
