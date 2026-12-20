@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the primary criteria for detecting candidate support and resistance levels from visible price reactions and swings.
-SCOPE: Candidate generation from visible price evidence, price clustering/tolerance, level boundaries, and candidate classification.
-OUT_OF_SCOPE: Level strength scoring, role reversal, retest classification, and trade entry/exit decisions.
+PRIMARY_RESPONSIBILITY: Defines the primary criteria for detecting candidate support and resistance levels from visible price reactions and confirmed swings.
+SCOPE: Candidate generation, price clustering/tolerance, candidate boundaries, evidence aggregation inputs, and candidate-versus-qualified status.
+OUT_OF_SCOPE: Level strength scoring, reaction/rejection assessment, role reversal, retest classification, and trade entry/exit decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, price precision, swing, level-touch, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish qualified levels/classifications to structure and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data candle/price observations and precision, confirmed swing outputs, level-touch evidence, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, direct terminal drawing, hidden liquidity/order-book claims, order execution, and position sizing.
+DEPENDENCY_DIRECTION: Consumes confirmed swing and visible price-touch evidence to generate candidate levels; strength, reaction, retest, and role transitions are separate consumers/rules.
+UPSTREAM_DEPENDENCIES: 09-market-data visible candle/price and precision contracts; swing candidate/confirmation; level-touch evidence; rulebook version.
+DOWNSTREAM_CONSUMERS: Level strength assessment, reaction/rejection, retest and role-reversal rules, liquidity references, and 11-intelligence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns support/resistance classification; raw market observations and time/session source facts remain separately owned.
+DATA_OWNERSHIP: 10-market-structure owns support/resistance candidate detection and level identity. 09-market-data owns observed prices; separate structure rules own touch, reaction, strength, and lifecycle assessments.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

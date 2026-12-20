@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines calculation and qualification rules for classical pivot-point reference levels from visible OHLC evidence.
-SCOPE: Pivot input selection, formula/version, period boundary, derived level set, and insufficient-input handling.
-OUT_OF_SCOPE: Support/resistance detection from price action, psychological levels, and session high/low references.
+PRIMARY_RESPONSIBILITY: Defines calculation and qualification rules for classical pivot-point reference levels from an explicitly selected visible OHLC period.
+SCOPE: OHLC period selection, pivot formula/version, period-boundary alignment, derived level set, precision handling, and insufficient-input outcomes.
+OUT_OF_SCOPE: Price-action support/resistance detection, psychological levels, session high/low extraction, and trading strategy.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, level models, precision resolution, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish level assessments to market-structure consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized OHLC observations, symbol price precision, timeframe/period boundary contracts, and market-structure rulebook version only.
+FORBIDDEN_DEPENDENCIES: External price feeds, hidden market data, order execution, position sizing, and chart presentation implementation.
+DEPENDENCY_DIRECTION: Consumes validated OHLC and period metadata and produces deterministic derived reference levels; it does not claim that a calculated level has market reaction strength.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision contracts; platform/session boundary metadata where explicitly supplied; rulebook version.
+DOWNSTREAM_CONSUMERS: Support/resistance aggregation, level reaction assessment, 11-intelligence confluence, and chart drawing proposals through application.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns level classification semantics; raw price/candle observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns pivot-point formulas and derived reference-level semantics. 09-market-data owns OHLC facts; platform/configuration owns applicable period/timezone metadata.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how visible session high and low references are identified and qualified from observed market data.
-SCOPE: Session boundary source, visible high/low extraction, session identity, and incomplete-session handling.
-OUT_OF_SCOPE: Timezone/session calendar ownership, external market data, and general support/resistance detection.
+PRIMARY_RESPONSIBILITY: Defines identification and qualification of visible session-high and session-low reference prices from an explicitly bounded session interval.
+SCOPE: Session identity input, authoritative session boundary reference, visible high/low extraction, incomplete-session state, and reference provenance.
+OUT_OF_SCOPE: Timezone/session-calendar ownership, broker trading-hours discovery, external price acquisition, and generic support/resistance detection.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, price precision, swing, level-touch, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish qualified levels/classifications to structure and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite level/swing evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data visible OHLC/time observations, 04-platform or approved configuration session-boundary contracts, symbol identity, and price precision only.
+FORBIDDEN_DEPENDENCIES: Guessing session boundaries from local machine time, external market data feeds, changing system timezone, order execution, and UI rendering.
+DEPENDENCY_DIRECTION: Consumes approved session boundaries and visible observations to derive session reference levels; it does not own the calendar or timezone source.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/time and symbol contracts; 04-platform/configuration authoritative session/timezone boundary inputs; price precision.
+DOWNSTREAM_CONSUMERS: Support/resistance aggregation, liquidity reference identification, level reaction assessment, and intelligence analysis.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns support/resistance classification; raw market observations and time/session source facts remain separately owned.
+DATA_OWNERSHIP: 10-market-structure owns extraction and qualification of session high/low references. Platform/configuration owns session-boundary source; 09-market-data owns observed prices/timestamps.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

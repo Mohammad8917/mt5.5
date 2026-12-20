@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the evidence criteria for determining whether a visible candle or price movement touched a candidate market level.
-SCOPE: Touch tolerance, candle/price evidence, observation uncertainty, and valid/ambiguous touch outcomes.
-OUT_OF_SCOPE: Reaction/rejection interpretation, retest classification, and level strength scoring.
+PRIMARY_RESPONSIBILITY: Defines the evidence criteria for determining whether a visible candle or price movement touched a qualified market level.
+SCOPE: Touch tolerance derived from price precision, wick/body intersection, timeframe alignment, observation uncertainty, and valid/ambiguous touch outcomes.
+OUT_OF_SCOPE: Level discovery, reaction/rejection interpretation, retest classification, and level strength scoring.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, level models, precision resolution, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish level assessments to market-structure consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, canonical price precision contract, qualified level identity, and structure evidence freshness only.
+FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book data, order execution, trade recommendations, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes qualified level geometry and normalized price observations and emits touch evidence; it does not decide the meaning or strength of the reaction.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations and precision; support/resistance level detection; structure evidence freshness.
+DOWNSTREAM_CONSUMERS: Level reaction/rejection assessment, retest classification, level strength assessment, and breakout classification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns level classification semantics; raw price/candle observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns touch-evidence rules and verdicts. 09-market-data owns normalized source prices and precision facts; level identity remains owned by level detection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
