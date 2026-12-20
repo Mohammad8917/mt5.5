@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the boundary between qualitative evidence confidence and any statistically calibrated probability claim.
-SCOPE: Permitted confidence language, calibration prerequisites, prohibition on unsupported probability claims, and uncertainty disclosure.
-OUT_OF_SCOPE: Confidence component scoring, statistical calibration implementation, and user-facing report layout.
+PRIMARY_RESPONSIBILITY: Defines the evidentiary and statistical prerequisites that must be met before confidence may be expressed as a calibrated probability.
+SCOPE: Distinction between qualitative confidence and probability, calibration dataset/validation prerequisites, permitted claims, and restrictions on uncalibrated numeric certainty.
+OUT_OF_SCOPE: Confidence component representation, calibration algorithm implementation, evidence grouping, and report layout.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure evidence, alternative interpretation, and analysis context contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified interpretations to analysis/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis synthesis, confidence assessment, and reporting consumers.
+ALLOWED_DEPENDENCIES: Confidence component model, approved calibration/validation evidence, evidence independence model, and analysis acceptance requirements only.
+FORBIDDEN_DEPENDENCIES: Inventing probability values, presenting heuristic scores as calibrated probabilities, selecting calibration datasets without governance, and order/trade recommendation logic.
+DEPENDENCY_DIRECTION: This policy constrains how confidence outputs may be described; the confidence model supplies components and independent validation supplies calibration evidence.
+UPSTREAM_DEPENDENCIES: Confidence component model; evidence independence and provenance; approved validation evidence and Level Four acceptance requirements.
+DOWNSTREAM_CONSUMERS: Confidence assessment, analysis synthesis, Level Four report semantics, and claim validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns descriptive interpretation/confidence semantics; source observations and structural facts remain owned by their domains.
+DATA_OWNERSHIP: 11-intelligence owns the confidence-claim boundary and permitted expression semantics. Calibration datasets and independent statistical validation evidence are governed by validation/data owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

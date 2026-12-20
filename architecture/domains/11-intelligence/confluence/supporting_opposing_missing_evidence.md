@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the representation of supporting, opposing, and missing evidence for a candidate market interpretation.
-SCOPE: Evidence polarity, absence/missingness classification, contradiction references, and completeness disclosure.
-OUT_OF_SCOPE: Evidence independence grouping, alternative hypothesis generation, and final report layout.
+PRIMARY_RESPONSIBILITY: Defines the classification and representation of evidence as supporting, opposing, or missing relative to a specific interpretation.
+SCOPE: Evidence polarity labels, contradiction references, absence/missingness categories, evidence-to-hypothesis linkage, and completeness disclosure.
+OUT_OF_SCOPE: Evidence correlation grouping, independence evaluation, alternative hypothesis generation, and final report rendering.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure, confidence, evidence, timeframe, and reporting contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and presentation implementation internals.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified requirements/report models to application consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis workflows, reporting/presentation, and validation consumers.
+ALLOWED_DEPENDENCIES: Alternative interpretation model, descriptive market state, evidence/provenance contracts, market-structure classifications, and analysis-cycle context only.
+FORBIDDEN_DEPENDENCIES: Inventing absent evidence, converting missing evidence into opposing evidence without a rule, changing source facts, and assigning trade actions.
+DEPENDENCY_DIRECTION: The model classifies evidence relative to a stated interpretation; source domains retain the original facts and confluence/confidence consumers evaluate dependence and impact.
+UPSTREAM_DEPENDENCIES: Alternative interpretation model; 06-observation/09-market-data evidence; 10-market-structure classifications; evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: Correlation grouping, confidence component model, timeframe synthesis, abstention policy, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/report semantics; source observations and rendered report artifacts remain separately owned.
+DATA_OWNERSHIP: 11-intelligence owns evidence polarity and missingness representation relative to interpretations. Source domains own original observations and provenance; independence/grouping models own their respective assessments.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

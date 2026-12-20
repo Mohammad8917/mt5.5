@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the component model for representing confidence contributions from evidence quality, confluence, freshness, and uncertainty.
-SCOPE: Confidence components, contribution provenance, missing/contradictory inputs, and aggregate limitations.
-OUT_OF_SCOPE: Calibration boundary policy, evidence extraction, and final report formatting.
+PRIMARY_RESPONSIBILITY: Defines the semantic components and provenance required to represent confidence in an intelligence interpretation.
+SCOPE: Evidence quality, confluence, freshness, independence, contradiction, missingness, uncertainty, and component-level contribution references.
+OUT_OF_SCOPE: Statistical calibration policy, source-quality computation, evidence grouping algorithms, and final report formatting.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure evidence, alternative interpretation, and analysis context contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified interpretations to analysis/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis synthesis, confidence assessment, and reporting consumers.
+ALLOWED_DEPENDENCIES: Supporting/opposing/missing evidence model, evidence independence model, correlation grouping outputs, observation quality/freshness verdicts, and analysis context only.
+FORBIDDEN_DEPENDENCIES: Treating components as independently additive without dependence checks, inventing source quality, claiming calibrated probability without approval, and trade execution logic.
+DEPENDENCY_DIRECTION: The component model consumes evidence-quality and dependence facts and emits a transparent confidence composition; it cannot override source quality or calibration policy.
+UPSTREAM_DEPENDENCIES: 06-observation/09-market-data quality and freshness contracts; evidence polarity and independence models; correlation grouping; analysis-cycle context.
+DOWNSTREAM_CONSUMERS: Calibration boundary policy consumers, multi-timeframe synthesis, abstention/no-conclusion policy, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns descriptive interpretation/confidence semantics; source observations and structural facts remain owned by their domains.
+DATA_OWNERSHIP: 11-intelligence owns confidence component semantics and composition references. Source domains own observation-quality facts; evidence models own evidence linkage; validation owns calibration evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

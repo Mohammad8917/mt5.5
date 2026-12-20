@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how evidence independence is assessed so correlated observations are not incorrectly counted as separate confirmation.
-SCOPE: Independence criteria, shared-source/dependency detection, evidence weighting constraints, and unknown-dependence handling.
-OUT_OF_SCOPE: Correlation grouping implementation, confidence calibration, and evidence acquisition.
+PRIMARY_RESPONSIBILITY: Defines the criteria for deciding whether evidence items or groups provide independent corroboration rather than duplicated confirmation.
+SCOPE: Independence criteria, shared-cause/dependency evaluation, unknown-dependence treatment, and evidence-independence verdict semantics.
+OUT_OF_SCOPE: Correlation group construction, raw provenance acquisition, confidence calibration, and market structure detection.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure, confidence, evidence, timeframe, and reporting contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and presentation implementation internals.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified requirements/report models to application consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis workflows, reporting/presentation, and validation consumers.
+ALLOWED_DEPENDENCIES: Correlation grouping results, evidence/provenance contracts, source lineage, and analysis-cycle context only.
+FORBIDDEN_DEPENDENCIES: Assuming independence from different indicator names alone, counting unknown dependence as independent, altering provenance, and generating market observations.
+DEPENDENCY_DIRECTION: The model evaluates already identified evidence groups and emits an independence verdict consumed by confidence/confluence; grouping itself remains separately owned.
+UPSTREAM_DEPENDENCIES: Correlation grouping rules; 03-contracts evidence/provenance; source-owned observation lineage; analysis-cycle context.
+DOWNSTREAM_CONSUMERS: Confidence component model, supporting/opposing evidence synthesis, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/report semantics; source observations and rendered report artifacts remain separately owned.
+DATA_OWNERSHIP: 11-intelligence owns evidence-independence criteria and verdict semantics. Original source identities and provenance remain source-domain owned; grouping rules own clusters.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

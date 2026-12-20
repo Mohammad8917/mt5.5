@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how related evidence items are grouped when they may derive from the same underlying market event or source.
-SCOPE: Correlation grouping keys, dependence indicators, duplicate-source handling, and grouping output.
-OUT_OF_SCOPE: Evidence independence scoring, confidence aggregation, and market structure detection.
+PRIMARY_RESPONSIBILITY: Defines the deterministic rules for clustering evidence items that share a source, event, derivation, or dependency relationship.
+SCOPE: Correlation keys, grouping precedence, shared-origin detection, duplicate/derived evidence clustering, and deterministic group identity.
+OUT_OF_SCOPE: Determining statistical independence, confidence aggregation, evidence acquisition, and market-structure detection.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure evidence, alternative interpretation, and analysis context contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified interpretations to analysis/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis synthesis, confidence assessment, and reporting consumers.
+ALLOWED_DEPENDENCIES: Evidence/provenance references, source identity contracts, observation lineage, and analysis-cycle context only.
+FORBIDDEN_DEPENDENCIES: Treating a group as independent evidence, assigning confidence weights, modifying source provenance, and using external market feeds.
+DEPENDENCY_DIRECTION: Grouping rules create evidence clusters; the evidence independence model evaluates whether clusters are sufficiently independent for corroboration.
+UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance identity; 06-observation and 09-market-data source lineage; analysis-cycle context.
+DOWNSTREAM_CONSUMERS: Evidence independence model, confidence component model, and confluence synthesis.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns descriptive interpretation/confidence semantics; source observations and structural facts remain owned by their domains.
+DATA_OWNERSHIP: 11-intelligence owns deterministic evidence correlation grouping semantics and group identities. Source domains own original provenance and lineage facts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
