@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Gann analytical methodology, time/price interpretation, market for
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, canonical tool descriptor, shared graphical-object taxonomy, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation algorithms, and drawing lifecycle implementation.
 DEPENDENCY_DIRECTION: Family metadata describes native Gann tool capabilities only; any market interpretation belongs to an approved analysis domain.
 UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
