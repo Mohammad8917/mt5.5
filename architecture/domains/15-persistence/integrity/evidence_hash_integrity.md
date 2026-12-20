@@ -96,12 +96,14 @@ This contract defines content and metadata integrity hashing for persisted evide
 
 ## 2. Hash profile
 
-The initial mandatory digest algorithm is SHA-256. Every digest record MUST retain an explicit algorithm identifier and profile version so that future algorithm migration is possible without rewriting historical evidence.
+Every digest record MUST retain an explicit algorithm identifier, canonicalization-profile identifier, and profile version. Algorithm selection is a blocking architecture decision that requires an approved cryptographic policy/ADR before implementation.
 
-For each artifact, compute:
-- artifact_hash: SHA-256 over the exact immutable artifact bytes;
-- metadata_hash: SHA-256 over the canonical metadata bytes;
-- manifest_hash: SHA-256 over a canonical manifest binding artifact identity, byte length, media type, artifact hash, metadata hash, provenance reference, capture-time reference, and schema/profile versions.
+SHA-256 may be evaluated as a baseline candidate, but this document does not approve it as the project default. Until an algorithm/profile is approved, integrity status is UNAVAILABLE and evidence MUST NOT be marked COMMITTED under a fabricated or implicit digest profile.
+
+For each artifact, the approved profile must define:
+- artifact_hash over the exact immutable artifact bytes;
+- metadata_hash over canonical metadata bytes;
+- manifest_hash over a canonical manifest binding artifact identity, byte length, media type, artifact hash, metadata hash, provenance reference, capture-time reference, and schema/profile versions.
 
 Canonical metadata serialization MUST be deterministic: UTF-8, stable field ordering, fixed number/string encoding, no NaN/infinity, and a declared canonicalization-profile version. Hash input bytes are never normalized or re-encoded after capture.
 
@@ -127,5 +129,5 @@ This policy does not depend on the storage model that persists its outputs.
 
 ## 7. Required verification
 
-Test exact-byte hashing, metadata canonicalization, manifest binding, tamper mismatch, missing bytes, algorithm-version mismatch, and no authenticity claim from a bare digest.
+Test exact-byte hashing, metadata canonicalization, manifest binding, tamper mismatch, missing bytes, unapproved-algorithm fail-closed behavior, algorithm-version mismatch, and no authenticity claim from a bare digest.
 
