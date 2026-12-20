@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Generic cross-domain resource lifecycle contract, cleanup registry
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts generic resource lifecycle contract, platform adapter interfaces, and approved shutdown/cancellation contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts generic resource lifecycle and shutdown/cancellation contracts only.
 FORBIDDEN_DEPENDENCIES: Owning domain business resources, persistence record retention, application lifecycle orchestration, and adapter-specific API implementation.
 DEPENDENCY_DIRECTION: Platform adapters implement OS-resource lifecycle within this policy; application/domain components own their higher-level resource semantics and register cleanup through approved interfaces.
-UPSTREAM_DEPENDENCIES: 03-contracts resource lifecycle contract; platform process/window/capture/input adapter interfaces; shutdown/cancellation policy.
+UPSTREAM_DEPENDENCIES: 03-contracts resource lifecycle and shutdown/cancellation contracts; documented OS resource semantics.
 DOWNSTREAM_CONSUMERS: All Windows adapters, resource cleanup registry, process supervision, and application shutdown orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
