@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Database transaction implementation, domain business workflow, and
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 04-platform atomic filesystem/transaction guarantees, 15-persistence record immutability, and evidence hash-integrity policies only.
+ALLOWED_DEPENDENCIES: 04-platform atomic filesystem/transaction guarantees and 15-persistence evidence hash-integrity policy only.
 FORBIDDEN_DEPENDENCIES: Domain business transaction meaning, application workflow orchestration, concrete database transaction APIs, and file-level rotation policy.
 DEPENDENCY_DIRECTION: 15-persistence owns persistence atomicity and transaction-boundary requirements. Application/domain services choose business operation boundaries; adapters implement the guarantees without exposing backend internals.
-UPSTREAM_DEPENDENCIES: 04-platform atomic filesystem/transaction guarantees; 15-persistence record immutability and evidence hash-integrity policies.
+UPSTREAM_DEPENDENCIES: 04-platform atomic filesystem/transaction guarantees; 15-persistence evidence hash-integrity policy.
 DOWNSTREAM_CONSUMERS: All 15-persistence storage/repository/backup/migration adapters; 16-application orchestration; crash recovery; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -131,7 +131,7 @@ Crash, disk-full, fsync/rename failure, database commit failure, or integrity mi
 
 ## 7. Dependency direction
 
-04 atomic primitives + 15 immutability/hash guarantees → transaction-boundary policy → all repository/storage/migration consumers
+04 atomic primitives + 15 evidence hash-integrity → transaction-boundary policy → record immutability/storage/repository/migration consumers
 
 This policy does not depend on repository contracts or storage schemas.
 
