@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how the system determines whether a captured frame is recent enough for a particular observation decision.
-SCOPE: Capture timestamp trust, maximum age classes, stale-frame rejection, and freshness evidence.
-OUT_OF_SCOPE: Duplicate detection, image integrity, capture acquisition mechanics, and OCR interpretation.
+PRIMARY_RESPONSIBILITY: Defines whether a captured frame is recent enough to be admitted for a requested observation operation.
+SCOPE: Capture timestamp trust, age thresholds by observation purpose, stale-frame classification, and freshness verdict provenance.
+OUT_OF_SCOPE: Duplicate detection, frame corruption validation, image quality, and market-data candle freshness.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, visual observation, evidence-reference, and platform screen-capture contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart analysis, drawing logic, presentation code, and direct ownership of platform capture adapters.
-DEPENDENCY_DIRECTION: Observation services consume platform capture interfaces and publish observation/evidence contracts; platform adapters do not depend on observation policy.
-UPSTREAM_DEPENDENCIES: Approved capture request and platform screen-capture contracts.
-DOWNSTREAM_CONSUMERS: Observation processing, evidence provenance, and application orchestration.
+ALLOWED_DEPENDENCIES: Captured frame metadata, 04-platform capture timestamps/clock contract, capture request purpose, and evidence provenance only.
+FORBIDDEN_DEPENDENCIES: Substituting machine time for source capture time, modifying timestamps, treating unknown time as fresh, and market-data interpretation.
+DEPENDENCY_DIRECTION: Evaluates frame capture age independently of content integrity and duplication; downstream observation policies require a fresh verdict where applicable.
+UPSTREAM_DEPENDENCIES: 04-platform capture timestamp/clock; capture request purpose; frame provenance metadata.
+DOWNSTREAM_CONSUMERS: Frame admission, observation loop, OCR/image processing, and 09-market-data capture provenance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns capture eligibility/quality policy; raw platform capture and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 06-observation owns visual-frame freshness thresholds and verdict semantics. 04-platform owns capture/clock facts; 09-market-data owns market-observation freshness.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

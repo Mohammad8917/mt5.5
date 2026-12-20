@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines validation rules that establish whether a requested capture target is valid and observable before capture begins.
-SCOPE: Target existence, target identity match, visibility/accessibility prerequisites, and invalid-target outcomes.
-OUT_OF_SCOPE: Capture request schema, frame freshness, and screen-capture adapter implementation.
+PRIMARY_RESPONSIBILITY: Defines the pre-capture validation that a requested terminal/window/region target is verified, current, and observable.
+SCOPE: Target binding freshness, window/region existence, generation match, visibility/accessibility, and invalid/ambiguous target rejection.
+OUT_OF_SCOPE: Capture request schema, raw capture, image quality assessment, and target discovery/identity resolution.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, visual observation, evidence-reference, and platform screen-capture contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart analysis, drawing logic, presentation code, and direct ownership of platform capture adapters.
-DEPENDENCY_DIRECTION: Observation services consume platform capture interfaces and publish observation/evidence contracts; platform adapters do not depend on observation policy.
-UPSTREAM_DEPENDENCIES: Approved capture request and platform screen-capture contracts.
-DOWNSTREAM_CONSUMERS: Observation processing, evidence provenance, and application orchestration.
+ALLOWED_DEPENDENCIES: 06-observation capture request, 07-terminal verified target binding/readiness, 08-chart region/viewport contracts, and 04-platform target inspection interfaces only.
+FORBIDDEN_DEPENDENCIES: Selecting an unverified terminal, direct OS target discovery, bypassing readiness, market interpretation, and trading actions.
+DEPENDENCY_DIRECTION: Validates a supplied target reference before capture; terminal identity and platform target facts remain owned by their domains.
+UPSTREAM_DEPENDENCIES: Capture request contract; 07-terminal target binding and readiness; 08-chart viewport/region; 04-platform target inspection.
+DOWNSTREAM_CONSUMERS: Platform screen capture, observation loop, and capture provenance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns capture eligibility/quality policy; raw platform capture and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 06-observation owns capture-target admission verdicts. 07-terminal owns terminal target identity/binding; 04-platform owns raw target inspection/capture primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

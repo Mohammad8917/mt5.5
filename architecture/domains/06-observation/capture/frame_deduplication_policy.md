@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines when two captured frames are considered duplicates and may be suppressed from repeated observation processing.
-SCOPE: Frame equivalence criteria, deduplication scope/window, content identity signals, and safe suppression conditions.
-OUT_OF_SCOPE: Frame age/freshness, integrity validation, capture target validation, and image-quality scoring.
+PRIMARY_RESPONSIBILITY: Defines when two captured frames are equivalent duplicates and may be suppressed from repeated observation processing.
+SCOPE: Frame equivalence signals, comparison scope/window, deduplication identity, and conditions where suppression is unsafe.
+OUT_OF_SCOPE: Frame age/freshness, corruption/integrity validation, image quality, and capture acquisition.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved capture, visual observation, evidence-reference, and platform screen-capture contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart analysis, drawing logic, presentation code, and direct ownership of platform capture adapters.
-DEPENDENCY_DIRECTION: Observation services consume platform capture interfaces and publish observation/evidence contracts; platform adapters do not depend on observation policy.
-UPSTREAM_DEPENDENCIES: Approved capture request and platform screen-capture contracts.
-DOWNSTREAM_CONSUMERS: Observation processing, evidence provenance, and application orchestration.
+ALLOWED_DEPENDENCIES: Captured frame references, frame integrity verdicts, capture timestamps, and evidence identity contracts only.
+FORBIDDEN_DEPENDENCIES: Discarding a frame solely because it is old/new without equivalence evidence, altering source frames, market interpretation, and platform capture implementation.
+DEPENDENCY_DIRECTION: Deduplication compares already captured frames and emits a duplicate/suppress verdict; freshness and integrity policies independently decide admissibility.
+UPSTREAM_DEPENDENCIES: 04-platform captured frame output; frame integrity validation; capture timestamp/evidence identity.
+DOWNSTREAM_CONSUMERS: Observation loop admission, processing queues, and provenance/diagnostic records.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns capture eligibility/quality policy; raw platform capture and downstream interpretation remain separately owned.
+DATA_OWNERSHIP: 06-observation owns frame equivalence and duplicate-suppression policy. 04-platform owns captured bytes; freshness and integrity policies own their respective verdicts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

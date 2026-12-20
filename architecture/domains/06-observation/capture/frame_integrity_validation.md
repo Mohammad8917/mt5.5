@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines validation of captured frame integrity before a frame is admitted to observation processing.
-SCOPE: Frame completeness, pixel/data integrity, metadata consistency, corruption detection, and integrity failure outcomes.
-OUT_OF_SCOPE: Frame freshness, duplicate suppression, image quality scoring, and evidence storage implementation.
+PRIMARY_RESPONSIBILITY: Defines validation that a captured frame's bytes and required metadata are complete and uncorrupted before observation processing.
+SCOPE: Frame payload completeness, dimensions/format consistency, metadata-to-payload agreement, corruption indicators, and integrity pass/fail/unknown verdict.
+OUT_OF_SCOPE: Cryptographic evidence hashing/storage, freshness, duplicate detection, and visual readability scoring.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved observation-region, capture-frame, image-quality, and platform resource contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and presentation code.
-DEPENDENCY_DIRECTION: Observation policy consumes capture/platform contracts and publishes validated observation metadata; it does not own platform acquisition.
-UPSTREAM_DEPENDENCIES: Approved capture frame and platform resource contracts.
-DOWNSTREAM_CONSUMERS: OCR/visual observation processing and evidence provenance consumers.
+ALLOWED_DEPENDENCIES: 04-platform captured frame payload/metadata contract, image resource limits, capture request/region metadata, and evidence integrity reference contract only.
+FORBIDDEN_DEPENDENCIES: Repairing or silently substituting corrupted frames, interpreting market content, direct filesystem storage, and platform capture implementation.
+DEPENDENCY_DIRECTION: Validates the captured artifact before image quality/OCR; persistence performs durable cryptographic integrity and storage separately.
+UPSTREAM_DEPENDENCIES: 04-platform frame payload/metadata; capture request and region; image resource limits; 15-persistence evidence integrity contract.
+DOWNSTREAM_CONSUMERS: Image quality assessment, OCR, provenance recording, and observation consistency checks.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns image suitability and region semantics; raw frame storage remains with evidence/persistence owners.
+DATA_OWNERSHIP: 06-observation owns pre-processing frame integrity admission rules. 04-platform owns raw capture; 15-persistence owns durable cryptographic integrity and storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
