@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Initial invalidation triggers, drawing expiry classification, and 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing managed identity/validity state model, 06-observation visual evidence, 08-chart chart state, 09-market-data freshness, and 10-market-structure source-reference status only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/ownership evidence/validity state model, 06-observation visual evidence, 08-chart chart state, 09-market-data freshness, and 10-market-structure source-reference status only.
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Determines whether a stale/unknown drawing revision can be revalidated using fresh source evidence; it does not perform chart mutation.
-UPSTREAM_DEPENDENCIES: 13-drawing managed identity/validity state model; 06-observation visual evidence; 08-chart chart state; 09-market-data freshness; 10-market-structure source-reference status.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership evidence, and validity state model; 06-observation visual evidence; 08-chart chart state; 09-market-data freshness; 10-market-structure source-reference status.
 DOWNSTREAM_CONSUMERS: 13-drawing lifecycle/reconciliation; 05-interaction only when a separate update proposal is required; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
