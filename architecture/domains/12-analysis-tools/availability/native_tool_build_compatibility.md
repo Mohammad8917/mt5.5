@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Actual target-build inventory capture, per-session availability ch
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native tool/indicator catalog identity, declarative capability/platform requirement metadata, 07-terminal build identity/version, catalog version policy, and compatibility evidence only.
+ALLOWED_DEPENDENCIES: Native tool/indicator catalog identity, native tool capability metadata, indicator metadata, declarative platform requirement vocabulary, 07-terminal build identity/version, catalog version policy, and compatibility evidence only.
 FORBIDDEN_DEPENDENCIES: Assuming compatibility without evidence, external market data feeds, order execution, and tool runtime lifecycle implementation.
 DEPENDENCY_DIRECTION: Evaluates declared tool/build compatibility independently of current-session availability; availability checks consume the compatibility verdict as one input.
-UPSTREAM_DEPENDENCIES: Native tool/indicator catalog identity; capability/platform requirement metadata; 07-terminal target build identity; catalog version compatibility; verified compatibility evidence.
+UPSTREAM_DEPENDENCIES: Native tool/indicator catalog identity; native tool capability metadata; indicator metadata; 07-terminal target build identity; catalog version compatibility; verified compatibility evidence.
 DOWNSTREAM_CONSUMERS: Tool/indicator availability and unsupported/unverified disposition.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
