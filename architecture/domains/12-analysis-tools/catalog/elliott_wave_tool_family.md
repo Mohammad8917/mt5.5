@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Elliott Wave interpretation methodology, wave-count validation, ma
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, canonical tool descriptor, shared graphical-object taxonomy, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market-analysis algorithms, and drawing lifecycle implementation.
 DEPENDENCY_DIRECTION: Catalog describes native annotation capabilities only; any market interpretation belongs to an explicitly approved analysis domain and must not be inferred from tool availability.
 UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
