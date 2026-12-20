@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: metadata
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Tool availability verdict, suitability scoring, and drawing action
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native tool/indicator catalogs, parameter schema/validation, target-build availability, and provenance contracts only.
+ALLOWED_DEPENDENCIES: Canonical tool descriptor/catalog identity, approved capability vocabulary, parameter schema references, declarative platform requirement vocabulary, and provenance contracts only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
-DEPENDENCY_DIRECTION: Tool/indicator metadata is consumed by availability, suitability, selection, and lifecycle services through stable identifiers.
-UPSTREAM_DEPENDENCIES: Approved native catalog schema/version policy and target-build evidence.
-DOWNSTREAM_CONSUMERS: Tool availability, parameter validation, suitability, selection, and lifecycle consumers.
+DEPENDENCY_DIRECTION: Capability declarations are consumed by build-compatibility, availability, suitability, and lifecycle workflows; they do not consume verdicts or runtime outcomes.
+UPSTREAM_DEPENDENCIES: Canonical tool descriptor/catalog identity; approved capability vocabulary; parameter schema; declarative platform requirement vocabulary; provenance.
+DOWNSTREAM_CONSUMERS: Build compatibility, availability, suitability, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,73 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Tool Capability Metadata Contract
+
+## 1. Responsibility
+
+This contract defines the declarative capability profile for one native MT5 chart tool. It owns what operations and capability categories the tool claims to support, together with the evidence and schema references for those declarations.
+
+It does not determine whether the capability exists in a particular terminal build, whether the current environment can access it, whether it is suitable for a task, or whether an action has executed successfully.
+
+## 2. Capability profile scope
+
+Each profile MUST be bound to:
+- one stable native tool identity;
+- one profile schema/version;
+- one approved capability vocabulary version;
+- provenance references for each enforceable capability declaration.
+
+A profile may declare:
+- supported operation categories;
+- supported chart-object/tool families;
+- supported object attributes or configurable features;
+- input/output capability references;
+- parameter schema references;
+- declarative platform prerequisites or feature requirements.
+
+The profile MUST NOT publish a build-specific compatibility verdict or a current-session availability verdict.
+
+## 3. Declarative claims versus evaluated facts
+
+| Data | Meaning | Owner |
+|---|---|---|
+| Declared capability | What the tool specification says it can do | This capability profile |
+| Platform/build prerequisite | Declared requirement for compatibility evaluation | This profile, using approved vocabulary |
+| Compatibility verdict | Whether the declared requirement matches a specific terminal build | native_tool_build_compatibility |
+| Presence/loadability | Whether the capability is observed in the target environment | availability contracts |
+| Task suitability | Whether the capability fits a specific analysis context | suitability decision rules |
+| Actual action result | Whether an authorized interaction achieved its postcondition | interaction/evidence owners |
+
+Consumers MUST preserve this distinction. A declared capability is not proof of local support.
+
+## 4. Capability declaration invariants
+
+- Every capability claim resolves to the approved capability vocabulary.
+- Every claim has provenance or an authoritative source reference.
+- Unsupported or unknown capability terms are rejected, not silently mapped to a similar term.
+- A profile is immutable for a given version.
+- Parameter definitions are referenced by exact schema identity/version; they are not duplicated here.
+- Build prerequisites are declarative and do not contain a compatibility result.
+- Runtime state, current availability, suitability score, and selection rank are forbidden fields.
+- Capability claims cannot be inferred solely from display labels or family membership.
+
+## 5. Inputs and outputs
+
+Inputs are canonical tool identity, approved capability vocabulary, applicable parameter schema references, declarative platform requirements, and provenance.
+
+Outputs are an immutable, versioned capability profile and deterministic lookup by tool identity/profile version.
+
+## 6. Failure behavior
+
+Unknown capability vocabulary, missing provenance, unresolved tool identity, duplicate capability declarations with conflicting meaning, or unresolved parameter schema references invalidate the profile. A consumer must not interpret a missing capability as supported.
+
+## 7. Dependency direction
+
+`tool descriptor/catalog identity → capability profile → build compatibility / availability / suitability`
+
+The capability profile must not depend on availability, compatibility verdicts, suitability, selection, parameter validation results, or lifecycle state. These are consumers of declarations, not sources of declarations.
+
+## 8. Required verification
+
+Tests must prove exact capability vocabulary resolution, provenance completeness, parameter schema reference integrity, no runtime verdict fields, no build-specific availability inference, profile version immutability, and deterministic lookup.
