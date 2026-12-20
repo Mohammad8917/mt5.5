@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: messages
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,57 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Command Envelope Contract
+
+
+## 1. Responsibility
+
+This contract defines the canonical request envelope for a command that asks a target component to perform an operation that may change state. It owns message identity, target, intent reference, correlation/idempotency metadata, and typed payload boundary.
+
+It does not grant authorization, execute the command, define the business payload, or report the final operation result.
+
+## 2. Required fields
+
+Every command envelope MUST contain:
+- `command_id`: stable command identity;
+- `command_type`: registered command-intent identifier;
+- `target_ref`: stable reference to the intended target;
+- `payload_ref`: typed, domain-owned payload reference;
+- `correlation_ref`: request/trace correlation reference;
+- `idempotency_ref`: identity used to detect duplicate delivery where the command is retryable;
+- `issued_at`: UTC timestamp;
+- `deadline_at`: optional UTC deadline governed by the caller/operation policy;
+- `actor_ref`: caller/workflow identity;
+- `authorization_ref`: required for protected state-changing actions, referencing the authoritative 14-safety authorization decision;
+- `schema_version`.
+
+No transport-specific headers or vendor message fields belong in this envelope.
+
+## 3. Validation and execution boundary
+
+- Command type and target must resolve to an approved domain contract.
+- Payload schema/version must match the command type.
+- Protected commands require a current authorization reference bound to the exact command, actor, target, and scope.
+- A command receipt or queue acceptance is not execution success.
+- The target handler owns command execution and postcondition verification.
+- Duplicate command_id/idempotency_ref delivery must not cause duplicate state changes.
+- A retry with changed payload or target requires a new command identity.
+
+## 4. Failure behavior
+
+Malformed identity/type/target/payload, expired deadline, missing required authorization, or idempotency conflict rejects the command before execution. If command outcome becomes uncertain after execution begins, the target must return an INDETERMINATE operation result and require reconciliation before retry.
+
+## 5. Inputs and outputs
+
+Input is a caller-created command envelope. The handler output is a terminal operation-result envelope referencing a domain-owned result or failure report.
+
+## 6. Dependency direction
+
+`caller intent + typed payload + authorization reference → command envelope → target handler → operation result`
+
+This envelope does not depend on operation-result semantics or handler implementation.
+
+## 7. Required verification
+
+Tests must prove target/payload binding, authorization binding for protected commands, duplicate delivery idempotency, deadline handling, rejection before unauthorized interaction, and command receipt not treated as success.
