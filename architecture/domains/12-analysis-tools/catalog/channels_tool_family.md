@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Trend/channel market-structure validation rules, drawing state rec
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, canonical tool descriptor, shared graphical-object taxonomy, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: Market interpretation, external market feeds, order execution, channel detection algorithms, and chart UI rendering internals.
 DEPENDENCY_DIRECTION: Family metadata describes available channel tools; 10-market-structure owns channel classification and 13-drawing owns managed drawing lifecycle.
 UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
