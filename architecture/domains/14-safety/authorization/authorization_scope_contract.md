@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Human confirmation presentation, action execution, and authorizati
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, authorization/action contracts, domain error taxonomy, and evidence/provenance contracts only.
-FORBIDDEN_DEPENDENCIES: Direct terminal input implementation, market-analysis logic, trading/order execution implementation, and UI presentation internals.
-DEPENDENCY_DIRECTION: Safety policy and gates are consumed by interaction/application workflows; safety rules do not depend on workflow implementation.
-UPSTREAM_DEPENDENCIES: Foundational engineering invariants and approved authorization/action contracts.
-DOWNSTREAM_CONSUMERS: Interaction workflows, application orchestration, and validation.
+ALLOWED_DEPENDENCIES: Canonical protected-action contracts, identity/resource references, and foundational safety invariants only.
+FORBIDDEN_DEPENDENCIES: Human-confirmation presentation, terminal dispatch, authorization audit persistence, and market-analysis logic.
+DEPENDENCY_DIRECTION: 14-safety owns authorization scope semantics. Interaction/application request authorization; terminal adapters enforce a valid grant but cannot broaden its scope.
+UPSTREAM_DEPENDENCIES: Canonical protected-action contracts and foundational safety invariants.
+DOWNSTREAM_CONSUMERS: 05-interaction authorization/confirmation workflows, 07-terminal guarded adapters, 16-application orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns authorization scope/audit and execution guard policy; action execution remains platform/interaction owned.
+DATA_OWNERSHIP: 14-safety owns authorization grant scope and constraints. Action/resource identity remains owned by the defining domain; audit persistence remains with the designated persistence owner.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

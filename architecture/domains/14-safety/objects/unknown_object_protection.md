@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Object discovery mechanics, duplicate detection, and cleanup sched
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, object ownership/evidence contracts, privacy classification, and diagnostic event contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, direct chart object mutation, and unrelated application data ownership.
-DEPENDENCY_DIRECTION: Safety policies constrain all consuming domains; diagnostic redaction is applied by observability/export consumers without moving data ownership.
-UPSTREAM_DEPENDENCIES: Foundational safety and privacy policies and applicable evidence/diagnostic contracts.
-DOWNSTREAM_CONSUMERS: Application, observability, diagnostic export, drawing cleanup, and validation consumers as applicable.
+ALLOWED_DEPENDENCIES: Canonical object-ownership evidence contract and chart-object identity/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Object discovery, duplicate classification, chart mutation/removal implementation, and market-analysis logic.
+DEPENDENCY_DIRECTION: 14-safety owns the immutable-treatment rule for unresolved ownership. 13-drawing and terminal consumers must preserve unknown objects until ownership is positively established through the canonical evidence contract.
+UPSTREAM_DEPENDENCIES: Canonical object-ownership evidence and chart-object identity/provenance contracts.
+DOWNSTREAM_CONSUMERS: 13-drawing reconciliation/cleanup, 07-terminal chart-object adapters, 16-application orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns protective policy; underlying objects and diagnostic records remain owned by their source domains.
+DATA_OWNERSHIP: 14-safety owns the unknown-ownership protection invariant. Object records and lifecycle remain owned by their source domains; unknown ownership never transfers to the system.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

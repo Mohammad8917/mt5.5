@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Current non-automated operation policy, trading strategy, and orde
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational safety invariants, object ownership/evidence contracts, privacy classification, and diagnostic event contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, order execution, direct chart object mutation, and unrelated application data ownership.
-DEPENDENCY_DIRECTION: Safety policies constrain all consuming domains; diagnostic redaction is applied by observability/export consumers without moving data ownership.
-UPSTREAM_DEPENDENCIES: Foundational safety and privacy policies and applicable evidence/diagnostic contracts.
-DOWNSTREAM_CONSUMERS: Application, observability, diagnostic export, drawing cleanup, and validation consumers as applicable.
+ALLOWED_DEPENDENCIES: Foundational product-scope decisions, safety invariants, validation governance, and evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Trading strategy design, market-signal generation, order submission, broker execution, and activation implementation.
+DEPENDENCY_DIRECTION: 14-safety owns the governance gate and approval prerequisites only. A future implementation cannot be activated by this document; separate approved architecture and explicit user authorization would be required.
+UPSTREAM_DEPENDENCIES: Foundational product-scope decisions, safety invariants, validation governance, and evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: 16-application release governance and 18-validation; no runtime trading component is an authorized consumer.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 14-safety owns protective policy; underlying objects and diagnostic records remain owned by their source domains.
+DATA_OWNERSHIP: 14-safety owns phase-gate policy and approval criteria. It owns no trading strategy, order, broker, or market-data records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
