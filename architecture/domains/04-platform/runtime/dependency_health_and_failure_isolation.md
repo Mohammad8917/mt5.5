@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Dependency Health and Failure-Isolation Contract
+
+## 1. Responsibility and boundary
+
+This contract defines health observation and containment requirements for infrastructure dependencies used by platform runtime components. It does not aggregate product/application readiness, implement domain-specific probes, or choose business degraded-mode behavior.
+
+## 2. Dependency identity and health evidence
+
+Each monitored dependency is identified by its public interface/service identity and generation, owner, required capability, probe method, probe deadline, and freshness policy.
+
+Health evidence distinguishes:
+- AVAILABLE: required capability is verified and current;
+- DEGRADED: dependency responds but a declared capability/quality constraint is not met;
+- UNAVAILABLE: failure is verified;
+- UNKNOWN: probe, identity, or freshness cannot establish the state;
+- NOT_REQUIRED: the consuming capability does not require this dependency for the current declared scope.
+
+NOT_REQUIRED requires an explicit capability/scope decision; it MUST NOT be inferred from probe failure.
+
+## 3. Probe and isolation rules
+
+Probes MUST be bounded, side-effect-free, and limited to the public dependency contract. A probe MUST NOT mutate domain state, submit terminal input, place orders, or create persistent business records.
+
+Failure isolation prevents one dependency's timeout/exception from blocking unrelated platform services. Isolation may use bounded concurrency, cancellation, and explicit circuit state; the policy does not prescribe a specific library or backend.
+
+## 4. Degraded dependency behavior
+
+A dependency failure is reported to 16-application with the exact dependency identity, capability impact, evidence freshness, and reason. Application owns aggregate readiness and degraded-mode decisions.
+
+A platform component MUST stop or degrade only the capabilities that require the unavailable dependency, provided doing so preserves safety and isolation. If dependency impact is unknown, dependent operations remain BLOCKED/UNKNOWN.
+
+## 5. Failure behavior
+
+Probe timeout, invalid identity, stale health evidence, exception, or contradictory signals produce UNKNOWN or UNAVAILABLE as supported by evidence. No dependency is marked AVAILABLE merely because no exception was raised.
+
+## 6. Dependency direction
+
+Public dependency identity + watchdog/liveness + timeout/cancellation + worker lifecycle → platform dependency health/isolation facts → 16-application health/readiness and process supervision consumers.
+
+The platform health contract does not depend on application readiness aggregation.
+
+## 7. Required verification
+
+Test healthy/degraded/unavailable/unknown states, stale probes, probe side-effect prevention, timeout isolation, dependency generation change, unrelated-service continuity, and no false application-readiness claim.
