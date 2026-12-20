@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines deterministic assembly of an authorized set of diagnostic references into one bounded support bundle manifest.
+SCOPE: Input reference validation, inclusion/exclusion rules, ordering, manifest construction, completeness reporting, size limits, and immutable bundle composition metadata.
+OUT_OF_SCOPE: Diagnostic source collection, incident correlation, redaction policy, export authorization decisions, physical archive encoding, and transport.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Diagnostic/evidence reference contracts, collection/correlation results, 14-safety authorization/redaction verdicts, and 15-persistence artifact read ports only.
+FORBIDDEN_DEPENDENCIES: Selecting unauthorized sources, modifying source artifacts, applying ad hoc redaction policy, direct filesystem/archive implementation, and transmitting bundles.
+DEPENDENCY_DIRECTION: Assembly accepts only already authorized and policy-filtered references; it composes a manifest while storage/archive and transport remain delegated to their owners.
+UPSTREAM_DEPENDENCIES: Diagnostic collection/correlation and support workflow outputs; 03-contracts evidence/diagnostic references; 14-safety authorization/redaction verdicts; 15-persistence read ports.
+DOWNSTREAM_CONSUMERS: Authorized export/transport adapter and support workflow completion.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns bundle membership decisions within approved authorization and size constraints plus the logical manifest. Source artifacts remain producer/persistence owned; privacy policy remains safety owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

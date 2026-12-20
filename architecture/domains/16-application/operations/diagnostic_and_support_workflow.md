@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the end-to-end application workflow for handling an authorized support or diagnostic request.
+SCOPE: Request intake, scope validation handoff, diagnostic collection request, user consent/approval handoff where required, support case status, and completion/closure outcomes.
+OUT_OF_SCOPE: Diagnostic source schema, correlation and collection mechanics, bundle contents/serialization, redaction implementation, transport, and support-agent business processes.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Support request and diagnostic reference contracts, diagnostic collection workflow, 14-safety authorization/privacy policies, and presentation interaction contracts only.
+FORBIDDEN_DEPENDENCIES: Directly exporting data without authorization, reading private domain state, defining source diagnostics, performing bundle serialization, and bypassing user-confirmation rules.
+DEPENDENCY_DIRECTION: Application coordinates the support case; safety decides disclosure eligibility, collection services provide references, and platform/persistence handle approved transport/storage.
+UPSTREAM_DEPENDENCIES: 03-contracts support/diagnostic request contracts; 14-safety export authorization and redaction; diagnostic collection/correlation contract; presentation interaction contracts.
+DOWNSTREAM_CONSUMERS: Diagnostic bundle assembly and authorized support/export adapter; support status presentation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns support-request lifecycle and workflow status. 14-safety owns authorization/privacy decisions; producers own diagnostics; persistence/platform own storage and transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

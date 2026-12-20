@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level aggregation and publication model for a coherent operational status snapshot.
+SCOPE: Mapping approved health, readiness, lifecycle, degraded-mode, and capability states into one timestamped status view with source freshness and uncertainty preserved.
+OUT_OF_SCOPE: Health probe execution, metric collection/aggregation, capability state ownership, UI rendering, alert delivery, and diagnostic log emission.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application health/readiness and degraded-mode contracts, capability lifecycle state, platform status/freshness contracts, and canonical status snapshot contract only.
+FORBIDDEN_DEPENDENCIES: Inventing health facts, changing source state, deriving performance metrics, direct UI toolkit use, and exposing sensitive diagnostic payloads.
+DEPENDENCY_DIRECTION: Status reporting reads authoritative state from owners and publishes a derived snapshot; it never becomes the source of truth for component or safety state.
+UPSTREAM_DEPENDENCIES: Application health/readiness, degraded-mode coordination, capability lifecycle states, platform freshness/clock contracts, and status snapshot contract.
+DOWNSTREAM_CONSUMERS: 17-presentation status views, authorized support workflow, and operator-facing application status endpoints.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns the aggregate operational status snapshot and its composition semantics. Underlying health, metrics, capability and safety states remain owned by their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

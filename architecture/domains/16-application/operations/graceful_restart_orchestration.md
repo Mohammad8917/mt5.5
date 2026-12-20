@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application-level orchestration sequence for a controlled restart while preserving shutdown and startup safety guarantees.
+SCOPE: Restart request validation, restart state coordination, invocation of deterministic shutdown, restart eligibility, startup handoff, and restart outcome reporting.
+OUT_OF_SCOPE: Shutdown internals, checkpoint persistence, state restoration algorithms, process supervisor implementation, and OS-level process launch.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Deterministic shutdown workflow, runtime lifecycle state machine, checkpoint/recovery repository contracts, platform process lifecycle interfaces, and 14-safety fail-closed rules only.
+FORBIDDEN_DEPENDENCIES: Direct process termination/launch, bypassing shutdown completion, restoring unverified checkpoints, automatic trading/order actions, and mutating component-private state.
+DEPENDENCY_DIRECTION: Application coordinates restart stages through lifecycle interfaces; shutdown, platform supervision, and persistence implement their own bounded operations.
+UPSTREAM_DEPENDENCIES: Application runtime lifecycle; deterministic shutdown policy; 04-platform process lifecycle; 15-persistence checkpoint/recovery contracts; 14-safety invariants.
+DOWNSTREAM_CONSUMERS: Application bootstrap/composition root, operator restart controls, and recovery workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns restart sequencing and aggregate restart outcome. Platform owns process primitives; 15-persistence owns checkpoint records; components own restoration of their state.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

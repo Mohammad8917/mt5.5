@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the deterministic application shutdown sequence and its completion guarantees.
+SCOPE: Shutdown initiation, admission stop, ordered component quiescence, in-flight operation handling, bounded drain, resource-release ordering, and terminal shutdown outcome.
+OUT_OF_SCOPE: Restart initiation, state restoration, checkpoint serialization, process supervision, and component-specific resource disposal mechanics.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application runtime lifecycle state machine, component lifecycle contracts, resource lifecycle contracts, and platform shutdown interfaces only.
+FORBIDDEN_DEPENDENCIES: Starting a new process, restoring persisted state, terminating external processes directly, and overriding safety or resource-ownership rules.
+DEPENDENCY_DIRECTION: Application defines the global shutdown order and completion conditions; each component owns its local cleanup and platform owns process-level primitives.
+UPSTREAM_DEPENDENCIES: 04-platform process/resource lifecycle contracts; 03-contracts resource lifecycle; application runtime lifecycle and orchestration boundaries.
+DOWNSTREAM_CONSUMERS: Graceful restart orchestration and application entrypoint shutdown handling.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns deterministic shutdown ordering and aggregate completion verdict. Component owners retain cleanup behavior; platform owns OS/process primitives; persistence owns checkpoint data.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
