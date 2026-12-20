@@ -27,7 +27,7 @@ MAINTAINER: TBD
 ALLOWED_DEPENDENCIES: 01-foundation ADR/change-control policy, canonical rulebook identity/version contracts, and validation evidence contracts only.
 FORBIDDEN_DEPENDENCIES: Changing rule definitions without version increment/approval, rewriting historical classification provenance, and controlling unrelated application/package versions.
 DEPENDENCY_DIRECTION: All market-structure rules declare and emit the applicable rulebook version; this policy governs their shared version identity without owning rule content.
-UPSTREAM_DEPENDENCIES: 01-foundation architecture/change governance; 03-contracts version identity/compatibility contracts; 18-validation rulebook conformance evidence.
+UPSTREAM_DEPENDENCIES: 01-foundation architecture/change governance; 03-contracts version identity/compatibility and generic validation-evidence reference contracts.
 DOWNSTREAM_CONSUMERS: All 10-market-structure rule files, 11-intelligence analysis-cycle reproducibility, persistence, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
