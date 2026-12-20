@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines conditions that invalidate previously accepted market-structure classifications and their dependent references.
-SCOPE: Invalidation triggers, invalidated state, dependency propagation, and historical traceability.
-OUT_OF_SCOPE: Initial structure detection, evidence capture, and generic market-data freshness.
+PRIMARY_RESPONSIBILITY: Defines conditions that invalidate previously accepted market-structure classifications and their dependent structural references.
+SCOPE: Invalidation triggers by structure type, dependent-reference impact, invalidated status, event emission, and preservation of historical classification lineage.
+OUT_OF_SCOPE: Initial candidate detection, source observation freshness measurement, analysis-result invalidation, and persistence deletion.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation, structure evidence, event, and rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume market-data observations and publish structural facts/events to intelligence and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and structure evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Accepted structure outputs, structure evidence freshness verdicts, subsequent normalized observations, rulebook version, and structure event semantics only.
+FORBIDDEN_DEPENDENCIES: Rewriting source observations, deleting historical classifications, invalidating intelligence analyses directly, and external market/order execution data.
+DEPENDENCY_DIRECTION: Consumes later evidence and freshness verdicts to invalidate structural facts; intelligence separately invalidates analyses that depended on those facts.
+UPSTREAM_DEPENDENCIES: 10-market-structure detection outputs and event semantics; structure evidence freshness policy; 09-market-data subsequent observations; rulebook version.
+DOWNSTREAM_CONSUMERS: Structure event consumers, trend/level/zone dependent rules, 11-intelligence stale-analysis policy, and persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural event and invalidation semantics; raw observations/evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 10-market-structure owns invalidation criteria and structural validity state. Source observations remain 09-market-data owned; analysis validity remains 11-intelligence owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

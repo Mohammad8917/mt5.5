@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines classification of a subsequent retest of an established market level after its initial interaction or break.
-SCOPE: Retest eligibility, temporal/price proximity, approach direction, outcome classification, and evidence requirements.
-OUT_OF_SCOPE: Level touch detection, role reversal classification, and initial level discovery.
+PRIMARY_RESPONSIBILITY: Defines classification of a subsequent retest of an established market level after its initial interaction or confirmed break.
+SCOPE: Retest eligibility, temporal and price proximity, approach direction, touch/reaction outcome, and confirmed/failed/ambiguous retest classification.
+OUT_OF_SCOPE: Initial level touch detection, first reaction assessment, role reversal policy, and trade-entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, level models, precision resolution, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish level assessments to market-structure consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: Qualified level identity/history, 09-market-data candle/price observations, level-touch and reaction assessment outputs, and structure evidence freshness only.
+FORBIDDEN_DEPENDENCIES: Re-detecting the original level, using unverified intrabar data as confirmed retest, external market feeds, and order execution.
+DEPENDENCY_DIRECTION: Consumes established level history and new touch/reaction evidence to classify a later retest; it does not own level discovery or the separate role-reversal transition.
+UPSTREAM_DEPENDENCIES: Support/resistance level detection; level-touch evidence; level reaction/rejection assessment; 09-market-data candle/price observations.
+DOWNSTREAM_CONSUMERS: Support/resistance role reversal, level strength assessment, breakout/false-breakout classification, and 11-intelligence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns level classification semantics; raw price/candle observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns retest classification. Level identity/discovery, raw observations, and role-reversal policy remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

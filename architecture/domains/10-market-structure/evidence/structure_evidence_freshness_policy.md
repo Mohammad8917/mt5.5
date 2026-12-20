@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines freshness and validity requirements for evidence used to assert market-structure facts.
-SCOPE: Evidence age, timeframe alignment, invalidation triggers, source continuity, and stale-evidence rejection.
-OUT_OF_SCOPE: Raw market observation freshness, evidence storage, and structural signal detection.
+PRIMARY_RESPONSIBILITY: Defines freshness and temporal validity requirements for evidence supporting a market-structure classification.
+SCOPE: Evidence age relative to timeframe, source continuity, observation-generation alignment, closed/in-progress candle constraints, freshness states, and stale evidence rejection.
+OUT_OF_SCOPE: Raw observation freshness measurement, evidence storage/retention, structural invalidation logic, and analysis reassessment scheduling.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation, structure evidence, event, and rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume market-data observations and publish structural facts/events to intelligence and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and structure evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data observation timestamps/freshness verdicts, 06-observation evidence provenance, timeframe contracts, and 10-market-structure rulebook/version references only.
+FORBIDDEN_DEPENDENCIES: Acquiring market data, recalculating source freshness, modifying evidence records, treating unknown freshness as fresh, and scheduling application workflows.
+DEPENDENCY_DIRECTION: Consumes source-owned observation freshness/provenance and constrains whether structure rules may use evidence; invalidation rules decide structural state changes separately.
+UPSTREAM_DEPENDENCIES: 06-observation evidence provenance; 09-market-data freshness/timestamp contracts; timeframe identity; market-structure rulebook.
+DOWNSTREAM_CONSUMERS: All structure detection/validation rules, structure invalidation, conflict handling, and 11-intelligence consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural event and invalidation semantics; raw observations/evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 10-market-structure owns the freshness acceptance policy for structural evidence. 06-observation and 09-market-data own capture/source timestamps and raw freshness facts; persistence owns durable storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

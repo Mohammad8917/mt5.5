@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines assessment criteria for how price visibly reacts to a previously identified reference level.
-SCOPE: Reaction type, rejection evidence, response magnitude/structure, and assessment confidence.
-OUT_OF_SCOPE: Initial support/resistance detection, level strength aggregation, and trading entry decisions.
+SCOPE: Reaction event classification, rejection evidence, response magnitude/structure, approach context, and assessment uncertainty after a level interaction.
+OUT_OF_SCOPE: Initial support/resistance detection, touch detection, retest classification, aggregate level strength, and trading entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, level models, precision resolution, and structure evidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Level rules consume normalized visible market observations and publish level assessments to market-structure consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and level evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data candle/price observations, qualified support/resistance levels, level-touch evidence, and structure evidence freshness only.
+FORBIDDEN_DEPENDENCIES: External market feeds, order execution, position sizing, hidden order-flow inference, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes a qualified level and independently established touch evidence to assess the reaction; touch and level detection remain separate responsibilities.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance detection; level-touch evidence; structure evidence freshness.
+DOWNSTREAM_CONSUMERS: Level strength assessment, breakout/false-breakout classification, role reversal, 11-intelligence evidence synthesis.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns level classification semantics; raw price/candle observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns level reaction/rejection assessment semantics. 09-market-data owns price observations; level detection and touch evidence are separate structure-owned capabilities.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

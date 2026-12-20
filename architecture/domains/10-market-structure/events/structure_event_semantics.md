@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the semantic meaning and lifecycle interpretation of market-structure events emitted by structure rules.
-SCOPE: Event meaning, event ordering, structural context, supersession, and invalidation semantics.
-OUT_OF_SCOPE: Generic event envelope schema, event transport, and individual structural event detection rules.
+PRIMARY_RESPONSIBILITY: Defines the domain meaning and lifecycle semantics of market-structure events emitted by structural classification rules.
+SCOPE: Event types and meaning, structural subject/reference, event ordering, confirmation/supersession/invalidation semantics, and links to rulebook version.
+OUT_OF_SCOPE: Generic event envelope/schema, event transport/subscription, event detection algorithms, and intelligence-level analysis lifecycle.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible market observation, structure evidence, event, and rulebook contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume market-data observations and publish structural facts/events to intelligence and analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations and structure evidence contracts.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 10-market-structure rule outputs and rulebook version; 03-contracts generic event envelope and structure event reference contracts only.
+FORBIDDEN_DEPENDENCIES: Implementing event bus transport, changing generic event envelope, redefining detection criteria, and owning application subscription lifecycle.
+DEPENDENCY_DIRECTION: Structure rules emit domain events using the generic envelope; this file defines only market-structure-specific event semantics and lifecycle meaning.
+UPSTREAM_DEPENDENCIES: 10-market-structure classified outputs and rulebook identity; 03-contracts event envelope/versioning contracts.
+DOWNSTREAM_CONSUMERS: 07-terminal/08-chart consumers where relevant, 11-intelligence, 16-application event orchestration, and persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns structural event and invalidation semantics; raw observations/evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 10-market-structure owns domain event vocabulary and structural event semantics. 03-contracts owns generic envelope/versioning; 16-application owns subscription lifecycle; platform owns transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
