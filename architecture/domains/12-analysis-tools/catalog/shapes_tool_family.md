@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Geometric Shape Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native geometric shape drawing tools. It does not own shared graphical-object taxonomy, semantic drawing styles, shape placement, reconciliation, or rendering.
+
+## 2. Membership and identity
+
+A member must resolve to one canonical native drawing-tool identity and have evidence that its primary function creates or manipulates a geometric shape. Shape classification is based on native geometry semantics, not on how an object is styled in presentation.
+
+## 3. Required member metadata
+
+Record canonical identity, exact graphical-object type reference, geometry/anchor model, fill and border capability references, supported dimensions/coordinates, configurable properties, supported operations, provenance, and metadata version. A property is declared only when its support is evidenced for that specific tool/type.
+
+## 4. Invariants and failure behavior
+
+This family does not define the meaning or market significance of a shape. It does not claim that every shape supports fill, border, or identical anchors. Unknown properties remain unknown; unresolved object-type references block publication.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + capability vocabulary → shape family metadata → availability / suitability / 13-drawing / presentation consumers`
+
+The family does not depend on managed shape instances or rendering internals.
+
+## 6. Verification
+
+Verify object-type mapping, geometry/anchor semantics, fill/border support, provenance, no rendering ownership, and unique family assignment.
