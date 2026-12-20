@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 18-validation
 SUBDOMAIN: acceptance
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the independent evaluation process for determining whether a declared product capability satisfies its approved acceptance criteria.
+SCOPE: Mapping capability claims to approved criteria, evaluating submitted verification evidence, recording pass/fail/blocked outcomes, and documenting unmet acceptance conditions.
+OUT_OF_SCOPE: Capability implementation, authoring domain acceptance criteria, release authorization, and changing product scope or safety policy.
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved capability declarations, domain-owned acceptance criteria, canonical evidence references, and validation result contracts only.
+FORBIDDEN_DEPENDENCIES: Inventing acceptance criteria, accepting unsupported claims, modifying implementation, waiving safety prohibitions, and treating missing evidence as a pass.
+DEPENDENCY_DIRECTION: Capability owners provide criteria and evidence; validation evaluates conformance independently and reports a verdict without taking ownership of the capability.
+UPSTREAM_DEPENDENCIES: 16-application capability inventory; domain-owned capability requirements and acceptance criteria; 03-contracts evidence/provenance references.
+DOWNSTREAM_CONSUMERS: Quality gate enforcement, release readiness aggregation, and architecture governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 18-validation owns capability acceptance evaluation records and verdicts. Capability semantics and acceptance criteria remain owned by the relevant capability domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

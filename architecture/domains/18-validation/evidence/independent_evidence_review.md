@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 18-validation
 SUBDOMAIN: evidence
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines independent review of submitted engineering evidence for authenticity, provenance, completeness, and relevance to a claimed verification result.
+SCOPE: Reviewer independence, source and artifact identity checks, provenance chain review, evidence completeness, reproducibility assessment, and documented acceptance/rejection rationale.
+OUT_OF_SCOPE: Generating test evidence, operating evidence repositories, defining domain acceptance criteria, and granting release approval.
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Canonical evidence/provenance and integrity contracts, approved verification claims/criteria, and reviewer independence policy only.
+FORBIDDEN_DEPENDENCIES: Self-certifying evidence produced by the same unchecked process, altering source artifacts, accepting unverifiable screenshots/logs, and conflating evidence review with test execution.
+DEPENDENCY_DIRECTION: Evidence producers submit immutable references; persistence provides integrity-verified artifacts; independent validation reviews provenance and fitness for the stated claim.
+UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance contracts; 15-persistence evidence integrity/repository contracts; approved test/acceptance criteria; reviewer independence policy.
+DOWNSTREAM_CONSUMERS: Capability acceptance evaluation, quality gate enforcement, architecture governance, and release evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 18-validation owns independent evidence review findings and review verdicts. Producers own original evidence content; 15-persistence owns durable storage/integrity mechanics; criteria remain with domain owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

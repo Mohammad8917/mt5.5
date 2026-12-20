@@ -11,24 +11,24 @@ FILE_TYPE: Markdown
 DOMAIN: 18-validation
 SUBDOMAIN: architecture
 SPECIFICATION_VERSION: 1.0.0
-STATUS: HEADER_APPLIED
-CONTENT_SPECIFICATION_STATUS: PENDING
+STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the validation process for detecting and reporting violations of approved architecture rules and dependency boundaries.
+SCOPE: Rule catalogue consumption, source/tree dependency inspection, forbidden dependency detection, ownership-boundary checks, circular-dependency detection, and reproducible violation reports.
+OUT_OF_SCOPE: Authoring architecture constitution, assigning domain ownership, refactoring source code, and enforcing runtime safety decisions.
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved architecture constitution and ADRs, domain/file ownership declarations, dependency graph evidence, and validation reporting contracts only.
+FORBIDDEN_DEPENDENCIES: Changing architecture rules during evaluation, suppressing violations without approved disposition, importing application runtime behavior, and modifying source files automatically.
+DEPENDENCY_DIRECTION: Validation reads normative architecture decisions and repository structure; rule owners approve changes while validation independently reports conformance.
+UPSTREAM_DEPENDENCIES: 01-foundation architecture constitution and ADRs; all domain ownership/dependency declarations; repository tree and static dependency evidence.
+DOWNSTREAM_CONSUMERS: Architecture review, quality gate enforcement, and domain owners receiving violation reports.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 18-validation owns architecture conformance evaluation results and violation evidence. Architecture policy and domain ownership remain owned by foundation/governance and domain owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
