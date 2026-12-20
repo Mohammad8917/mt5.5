@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the evidence-based verification procedure for deciding whether observed terminal attributes match the expected stable terminal identity.
-SCOPE: Identity evidence sources, match/mismatch/indeterminate verdicts, conflict handling, and verification provenance.
-OUT_OF_SCOPE: Terminal identity schema, terminal candidate discovery, and process/window adapter implementation.
+PRIMARY_RESPONSIBILITY: Defines the verification procedure and verdict for determining whether observed terminal attributes match the expected stable terminal identity.
+SCOPE: Evidence source selection, expected-versus-observed comparison, match/mismatch/indeterminate verdicts, conflict handling, and verification provenance.
+OUT_OF_SCOPE: Canonical identity schema, candidate discovery/ranking, target binding lifecycle, and platform process/window adapter implementation.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, process/window identity, terminal snapshot, and target-selection contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
-DEPENDENCY_DIRECTION: Terminal verification consumes terminal/platform evidence and publishes a verified binding to interaction/application consumers.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and platform process/window contracts.
-DOWNSTREAM_CONSUMERS: Interaction target selection, window focus, and application orchestration.
+ALLOWED_DEPENDENCIES: Stable terminal identity, broker/server/build metadata, process/window identity observations, terminal snapshot, and 06-observation evidence references only.
+FORBIDDEN_DEPENDENCIES: Silently accepting ambiguous identity, modifying identity facts to force a match, direct OS APIs, market-analysis, and trading operations.
+DEPENDENCY_DIRECTION: Verification evaluates evidence against the expected identity and emits a verdict; target binding consumes only a verified verdict and remains a separate lifecycle step.
+UPSTREAM_DEPENDENCIES: Stable terminal/broker/server identity; process/window identity; terminal build metadata; terminal snapshot; evidence provenance.
+DOWNSTREAM_CONSUMERS: Terminal target binding, terminal readiness, application bootstrap, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal identity verification and binding semantics; raw process/window observations remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns identity verification criteria and verdicts. 04-platform/06-observation own raw evidence; canonical identity models own expected identity semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

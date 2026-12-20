@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the terminal-domain runtime state model for the currently observed terminal instance.
-SCOPE: Current terminal operational state, connection/visibility/availability facts, observation time, and state consistency rules.
-OUT_OF_SCOPE: Terminal readiness criteria, terminal lifecycle transitions, and generic application runtime state.
+PRIMARY_RESPONSIBILITY: Defines the observed runtime facts describing the current operational condition of one identified MT5 terminal generation.
+SCOPE: Observed process/window association, terminal responsiveness/visibility, connection reference, lifecycle phase, observation timestamp, and unknown/stale attributes.
+OUT_OF_SCOPE: Readiness decision criteria, stable identity schema, terminal lifecycle transition policy, and OS process supervision.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, process/window identity, terminal snapshot, and target-selection contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
-DEPENDENCY_DIRECTION: Terminal verification consumes terminal/platform evidence and publishes a verified binding to interaction/application consumers.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and platform process/window contracts.
-DOWNSTREAM_CONSUMERS: Interaction target selection, window focus, and application orchestration.
+ALLOWED_DEPENDENCIES: Terminal identity/generation, process/window association, broker connection, lifecycle, build metadata, and 04-platform runtime observations only.
+FORBIDDEN_DEPENDENCIES: Application-level workflow state, chart/market interpretation, order execution, and direct process/window API implementation.
+DEPENDENCY_DIRECTION: Aggregates current terminal-owned runtime facts from platform observations; readiness evaluates whether those facts satisfy a requested operation's prerequisites.
+UPSTREAM_DEPENDENCIES: Terminal identity/generation; process/window association; connection and lifecycle state; 04-platform process/window observations.
+DOWNSTREAM_CONSUMERS: Terminal readiness evaluation, terminal snapshot, 16-application status/recovery, and 06-observation/05-interaction preconditions.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal identity verification and binding semantics; raw process/window observations remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns normalized terminal runtime-state facts and semantics. 04-platform owns raw process/window observations; readiness owns the derived readiness verdict.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

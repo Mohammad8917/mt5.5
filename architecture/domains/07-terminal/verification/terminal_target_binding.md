@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how a verified terminal identity is bound to the concrete process/window target used by subsequent interactions.
-SCOPE: Verified identity-to-target association, binding freshness, revalidation triggers, and stale-target rejection.
-OUT_OF_SCOPE: Target candidate ranking, window focus execution, process lifecycle control, and identity field definitions.
+PRIMARY_RESPONSIBILITY: Defines the verified binding between an expected terminal generation and the concrete process/window target authorized for subsequent terminal-scoped operations.
+SCOPE: Identity-to-target association, generation binding, binding freshness, revalidation triggers, stale-target rejection, and binding revocation semantics.
+OUT_OF_SCOPE: Candidate discovery/ranking, identity verification procedure, OS window focus, and process/window handle implementation.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, process/window identity, terminal snapshot, and target-selection contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window adapters.
-DEPENDENCY_DIRECTION: Terminal verification consumes terminal/platform evidence and publishes a verified binding to interaction/application consumers.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and platform process/window contracts.
-DOWNSTREAM_CONSUMERS: Interaction target selection, window focus, and application orchestration.
+ALLOWED_DEPENDENCIES: Verified terminal identity verdict, terminal generation identity, process/window identity contracts, and 04-platform target reference contracts only.
+FORBIDDEN_DEPENDENCIES: Binding an unverified or ambiguous target, reusing bindings across generations, executing focus/input, and direct OS process/window APIs.
+DEPENDENCY_DIRECTION: Binding accepts only a successful identity verification and associates its generation with platform target references; 05-interaction separately controls focus and input.
+UPSTREAM_DEPENDENCIES: Terminal identity verification; terminal generation; process/window identity; 04-platform target reference contracts.
+DOWNSTREAM_CONSUMERS: 05-interaction target selection/focus workflows, 06-observation capture target, and 16-application terminal orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal identity verification and binding semantics; raw process/window observations remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns verified terminal-target binding and revocation semantics. 04-platform owns raw process/window handles; 05-interaction owns focus/input execution.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

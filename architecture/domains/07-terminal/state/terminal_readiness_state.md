@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the terminal-specific readiness state model indicating whether the terminal can safely support requested observation/interaction work.
-SCOPE: Readiness states, required evidence, blocking/degraded conditions, and readiness freshness.
-OUT_OF_SCOPE: Generic runtime readiness contract, startup/shutdown orchestration, and application-level workflow selection.
+PRIMARY_RESPONSIBILITY: Defines the terminal-specific readiness verdict indicating whether a verified MT5 target can safely support a requested class of read-only observation or permitted interaction.
+SCOPE: Readiness state vocabulary, required terminal/connection/identity evidence, blocking/degraded conditions, request-scope constraints, and verdict freshness.
+OUT_OF_SCOPE: Raw runtime state facts, application-wide readiness aggregation, startup/shutdown sequencing, and safety authorization policy.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, terminal snapshot, platform process/window, and runtime readiness/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window internals.
-DEPENDENCY_DIRECTION: Terminal metadata/state is consumed through terminal public contracts; platform primitives supply observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
+ALLOWED_DEPENDENCIES: Terminal identity verification/binding, terminal runtime and connection state, terminal lifecycle, platform window/process health, and 14-safety invariants only.
+FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, treating unknown facts as ready, and overriding safety denials.
+DEPENDENCY_DIRECTION: Readiness is a derived terminal-domain verdict over authoritative terminal/platform facts; application aggregates it and safety constraints remain non-overridable.
+UPSTREAM_DEPENDENCIES: Terminal identity verification and target binding; terminal runtime/connection/lifecycle; 04-platform process/window health; 14-safety constraints.
+DOWNSTREAM_CONSUMERS: 16-application health/readiness and use-case admission, 06-observation capture preconditions, 05-interaction permitted workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal metadata/readiness semantics; generic runtime and OS process/window state remain separately owned.
+DATA_OWNERSHIP: 07-terminal owns terminal-specific readiness criteria and verdict. 16-application owns aggregate application readiness; 14-safety owns protected-action authorization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
