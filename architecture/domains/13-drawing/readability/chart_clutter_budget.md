@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines chart readability constraints and a bounded clutter budget for the number/density of managed drawings.
-SCOPE: Clutter measurement dimensions, visual density limits, prioritization inputs, and overload outcomes.
+SCOPE: Clutter measurement dimensions, visual density limits, and overload outcomes.
 OUT_OF_SCOPE: Drawing semantic importance scoring, timeframe visibility policy, and drawing deletion authorization.
 OWNER: 13-drawing
 MAINTAINER: TBD
@@ -100,7 +100,7 @@ Inputs are current 08-chart viewport geometry, active timeframe, visible drawing
 
 ## 3. Measurement
 
-A clutter profile may define limits for visible object count, overlapping labels, occupied chart area, line/marker density, and priority distribution. Every threshold and measurement method must be explicit and versioned. No universal object-count or pixel-density limit is invented.
+A clutter profile may define limits for visible object count, overlapping labels, occupied chart area, and line/marker density. Every threshold and measurement method must be explicit and versioned. No universal object-count or pixel-density limit is invented. Semantic importance and prioritization are not inputs to this measurement contract.
 
 The evaluator must distinguish visible objects from stored but currently hidden drawings. It must not treat a cropped viewport as complete chart-wide coverage.
 
@@ -118,7 +118,7 @@ Missing viewport geometry, unknown visibility, stale evidence, or missing profil
 
 ## 7. Dependency direction
 
-08 viewport + 13 drawing visibility/style/grouping + approved priority refs → clutter assessment → visibility/presentation/monitoring consumers
+08 viewport + 13 drawing visibility/style/grouping + versioned clutter profile → clutter assessment → visibility/presentation/monitoring consumers
 
 ## 8. Required verification
 
