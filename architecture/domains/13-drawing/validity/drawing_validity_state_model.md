@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity and visibility semantics; chart state and source evidence remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns the canonical validity-state vocabulary, legal transition rules, and immutable validity-record semantics defined by this model; chart state and source evidence remain owned by their respective source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
