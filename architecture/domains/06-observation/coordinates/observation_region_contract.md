@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the coordinate and region contract for identifying the portion of a visual frame from which an observation is derived.
-SCOPE: Region coordinate space, bounds, origin, scale reference, clipping rules, and mapping provenance.
-OUT_OF_SCOPE: Chart coordinate transformation ownership, window geometry acquisition, and image interpretation.
+PRIMARY_RESPONSIBILITY: Defines the frame-local coordinate and bounds contract identifying the image region from which one visual observation is derived.
+SCOPE: Region coordinate space, origin, bounds, pixel units, clipping rules, parent-frame reference, and transform provenance.
+OUT_OF_SCOPE: Chart time/price coordinate mapping, plot-area detection, window geometry acquisition, and image interpretation.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved observation-region, capture-frame, image-quality, and platform resource contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and presentation code.
-DEPENDENCY_DIRECTION: Observation policy consumes capture/platform contracts and publishes validated observation metadata; it does not own platform acquisition.
-UPSTREAM_DEPENDENCIES: Approved capture frame and platform resource contracts.
-DOWNSTREAM_CONSUMERS: OCR/visual observation processing and evidence provenance consumers.
+ALLOWED_DEPENDENCIES: Captured frame identity/dimensions, chart viewport/region references from 08-chart, and 04-platform frame coordinate conventions only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, chart state ownership, platform capture implementation, and presentation layout code.
+DEPENDENCY_DIRECTION: Observation region is expressed relative to a captured frame; 08-chart supplies chart region context and 04-platform defines frame pixel conventions.
+UPSTREAM_DEPENDENCIES: 04-platform frame coordinate/dimension contract; 08-chart viewport/plot-area references; captured frame identity.
+DOWNSTREAM_CONSUMERS: Image quality assessment, OCR region processing, visible market-data extraction, and observation provenance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns image suitability and region semantics; raw frame storage remains with evidence/persistence owners.
+DATA_OWNERSHIP: 06-observation owns frame-local observation region contract. 08-chart owns chart geometry/viewport; 04-platform owns raw frame dimensions and capture coordinate conventions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

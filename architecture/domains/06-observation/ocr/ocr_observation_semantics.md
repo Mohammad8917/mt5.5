@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the semantics and confidence interpretation of text observations produced by OCR.
-SCOPE: Extracted text representation, confidence meaning, token/region association, ambiguity markers, and OCR-specific uncertainty.
-OUT_OF_SCOPE: OCR engine selection, language configuration, market data interpretation, and chart semantics.
+PRIMARY_RESPONSIBILITY: Defines the typed meaning and uncertainty semantics of text observations returned by OCR for a specified image region.
+SCOPE: Recognized text/token output, region association, engine confidence meaning, ambiguous/unreadable states, and source evidence linkage.
+OUT_OF_SCOPE: OCR language selection, engine implementation, numeric/date semantic parsing, and market-data interpretation.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visual observation, evidence-reference, provenance-reference, OCR, and platform locale contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, OCR engine implementation, and evidence storage backend.
-DEPENDENCY_DIRECTION: Observation services consume capture/evidence contracts and publish typed observations; analysis domains consume observations without owning extraction.
-UPSTREAM_DEPENDENCIES: Approved capture/evidence/provenance and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction and other authorized observation consumers.
+ALLOWED_DEPENDENCIES: OCR language/locale policy, image quality verdict, observation region contract, OCR adapter output contract, and evidence provenance only.
+FORBIDDEN_DEPENDENCIES: Treating OCR text as verified market truth, silently correcting ambiguous tokens, market interpretation, and engine/vendor API dependencies.
+DEPENDENCY_DIRECTION: OCR adapter produces raw recognition results; this file defines their observation semantics; 09-market-data separately parses numeric/time meaning and preserves uncertainty.
+UPSTREAM_DEPENDENCIES: OCR language/locale policy; image quality assessment; observation region; 04-platform/engine adapter output; capture provenance.
+DOWNSTREAM_CONSUMERS: 09-market-data visible price/time/candle extraction, chart metadata recognition, and observation consistency checks.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns extraction/provenance semantics; raw evidence and downstream interpreted market facts remain owned by their respective domains.
+DATA_OWNERSHIP: 06-observation owns OCR observation representation and confidence/ambiguity semantics. Engine adapter owns recognition execution; 09-market-data owns domain-specific numeric/time interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

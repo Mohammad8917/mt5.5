@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines quality assessment criteria for determining whether an image is suitable for reliable downstream observation.
-SCOPE: Image clarity, contrast, occlusion, resolution adequacy, artifact detection, and quality verdict semantics.
-OUT_OF_SCOPE: Frame integrity validation, capture freshness, OCR language policy, and market interpretation.
+PRIMARY_RESPONSIBILITY: Defines the visual-quality verdict for deciding whether a captured image region is sufficiently legible for downstream extraction.
+SCOPE: Sharpness/blur, contrast, occlusion, resolution adequacy, compression artifacts, and quality/indeterminate verdict semantics.
+OUT_OF_SCOPE: Byte-level frame integrity, hard resource limits, OCR text confidence, and market-data uncertainty interpretation.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved observation-region, capture-frame, image-quality, and platform resource contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and presentation code.
-DEPENDENCY_DIRECTION: Observation policy consumes capture/platform contracts and publishes validated observation metadata; it does not own platform acquisition.
-UPSTREAM_DEPENDENCIES: Approved capture frame and platform resource contracts.
-DOWNSTREAM_CONSUMERS: OCR/visual observation processing and evidence provenance consumers.
+ALLOWED_DEPENDENCIES: Validated captured frame, frame-local observation region, image resource limits, and 04-platform pixel format metadata only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and OCR engine internals.
+DEPENDENCY_DIRECTION: Quality assessment runs after frame integrity and before OCR/extraction; OCR-specific confidence and downstream market uncertainty remain separate.
+UPSTREAM_DEPENDENCIES: Frame integrity validation; observation region contract; image resource limits; 04-platform pixel format metadata.
+DOWNSTREAM_CONSUMERS: OCR processing, visible candle/axis extraction, observation consistency checks, and 09-market-data uncertainty.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns image suitability and region semantics; raw frame storage remains with evidence/persistence owners.
+DATA_OWNERSHIP: 06-observation owns image legibility criteria and quality verdicts. 04-platform owns raw capture format; OCR owns text-recognition confidence; 09-market-data owns extracted market uncertainty.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

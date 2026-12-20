@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines resource limits and safety constraints for image/frame processing workloads.
-SCOPE: Maximum dimensions/size, memory budget, processing bounds, and rejection behavior for oversized inputs.
-OUT_OF_SCOPE: General platform resource budgets, capture adapter resource lifecycle, and domain-specific image quality criteria.
+PRIMARY_RESPONSIBILITY: Defines hard resource bounds for image/frame processing admitted by the observation domain.
+SCOPE: Maximum dimensions, decoded pixel count, byte size, memory/work budget, bounded processing duration, and deterministic rejection outcomes.
+OUT_OF_SCOPE: Platform-wide resource quotas, frame capture adapter resource lifecycle, image legibility scoring, and OCR algorithm selection.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved observation-region, capture-frame, image-quality, and platform resource contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, platform capture implementation, and presentation code.
-DEPENDENCY_DIRECTION: Observation policy consumes capture/platform contracts and publishes validated observation metadata; it does not own platform acquisition.
-UPSTREAM_DEPENDENCIES: Approved capture frame and platform resource contracts.
-DOWNSTREAM_CONSUMERS: OCR/visual observation processing and evidence provenance consumers.
+ALLOWED_DEPENDENCIES: 04-platform resource budget contracts, captured frame dimensions/format metadata, and image-processing lifecycle contracts only.
+FORBIDDEN_DEPENDENCIES: Unbounded allocations/processing, direct platform resource manager implementation, market interpretation, and changing capture source.
+DEPENDENCY_DIRECTION: Observation validates image workload against these limits before decode/OCR; platform owns shared process resource primitives.
+UPSTREAM_DEPENDENCIES: 04-platform resource budget and frame metadata contracts; capture integrity validation.
+DOWNSTREAM_CONSUMERS: Frame decoding, image quality assessment, OCR processing, and observation loop backpressure.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns image suitability and region semantics; raw frame storage remains with evidence/persistence owners.
+DATA_OWNERSHIP: 06-observation owns image-specific admission limits. 04-platform owns process-wide resource management and enforcement primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

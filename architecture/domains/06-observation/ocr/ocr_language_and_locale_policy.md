@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines language, script, locale, and character-set selection rules for OCR processing.
-SCOPE: OCR language configuration, locale compatibility, script coverage, and language-selection fallback constraints.
-OUT_OF_SCOPE: General platform text encoding policy, OCR engine implementation, and extracted-text interpretation.
+PRIMARY_RESPONSIBILITY: Defines selection and compatibility rules for OCR language, script, locale, and character-set configuration used to recognize visible terminal/chart text.
+SCOPE: Supported OCR language packs, script selection, locale-sensitive glyph/number handling, fallback restrictions, and unsupported-language outcomes.
+OUT_OF_SCOPE: Platform-wide locale/encoding policy, OCR engine implementation, and semantic interpretation of extracted text.
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visual observation, evidence-reference, provenance-reference, OCR, and platform locale contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, chart/drawing state ownership, OCR engine implementation, and evidence storage backend.
-DEPENDENCY_DIRECTION: Observation services consume capture/evidence contracts and publish typed observations; analysis domains consume observations without owning extraction.
-UPSTREAM_DEPENDENCIES: Approved capture/evidence/provenance and OCR contracts.
-DOWNSTREAM_CONSUMERS: Market-data extraction and other authorized observation consumers.
+ALLOWED_DEPENDENCIES: 04-platform locale/encoding capabilities, approved OCR engine language-pack metadata, and observation-region contracts only.
+FORBIDDEN_DEPENDENCIES: Changing system locale, guessing numeric meaning from locale alone, market interpretation, and direct ownership of OCR engine internals.
+DEPENDENCY_DIRECTION: Policy supplies permitted OCR language/locale configuration; engine adapter executes recognition and OCR semantics interpret the resulting text evidence.
+UPSTREAM_DEPENDENCIES: 04-platform locale/encoding contract; OCR engine language-pack capability metadata; observation region contract.
+DOWNSTREAM_CONSUMERS: OCR engine adapter, OCR observation semantics, and visible market-data extraction.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns extraction/provenance semantics; raw evidence and downstream interpreted market facts remain owned by their respective domains.
+DATA_OWNERSHIP: 06-observation owns OCR language/locale selection policy. 04-platform owns environment locale/encoding facts; OCR adapter owns engine execution.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
