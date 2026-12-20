@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the public contract shape and guarantees for chart geometry data exchanged with other domains.
-SCOPE: Chart plot bounds, axis regions, coordinate reference, geometry generation, and validity semantics at the domain boundary.
-OUT_OF_SCOPE: Chart geometry detection algorithm, internal geometry model, and platform display metadata acquisition.
+PRIMARY_RESPONSIBILITY: Defines the public contract and guarantees for chart geometry data exchanged with other domains.
+SCOPE: Plot bounds, axis-region boundaries, coordinate reference, geometry generation identity, and validity/uncertainty semantics at the domain boundary.
+OUT_OF_SCOPE: Geometry detection algorithm, internal geometry model, pixel acquisition, and terminal window geometry.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, display, and coordinate contracts; platform display metadata through its public adapter contract only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform adapter internals.
-DEPENDENCY_DIRECTION: Chart models and policies consume platform-neutral chart contracts; other domains consume published chart contracts without accessing private chart state.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable chart/viewport/platform contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing, and analysis consumers through public contracts.
+ALLOWED_DEPENDENCIES: Canonical chart geometry model, chart identity/viewport references, coordinate generation contracts, and evidence provenance only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing-object ownership, platform window internals, and chart input workflows.
+DEPENDENCY_DIRECTION: 08-chart publishes geometry through this contract; consumers may depend on the contract but not on internal detection or storage models.
+UPSTREAM_DEPENDENCIES: Internal chart geometry model and plot-area detection; chart identity/viewport and evidence contracts.
+DOWNSTREAM_CONSUMERS: 03-contracts chart snapshot composition, 06-observation/09-market-data extraction, 13-drawing anchors, and chart consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart geometry/state/snapshot composition; platform display facts and market observations remain separately owned.
+DATA_OWNERSHIP: 08-chart owns the public chart-geometry contract and semantic guarantees. Platform owns physical window metrics; 06-observation owns source frames.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

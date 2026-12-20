@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines conditions under which previously computed chart coordinate mappings must be considered invalid and recalculated.
-SCOPE: Invalidation triggers, stale-coordinate detection, dependency generations, and consumer notification semantics.
-OUT_OF_SCOPE: Coordinate transformation formula, geometry detection, and viewport state ownership.
+PRIMARY_RESPONSIBILITY: Defines the conditions under which a previously computed chart coordinate mapping becomes invalid for further use.
+SCOPE: Mapping dependency changes, axis/scale/viewport mismatch, stale mapping rejection, invalidation state, and requirement to recompute before coordinate-dependent operations.
+OUT_OF_SCOPE: Coordinate transformation formulas, geometry-generation token management, and consumer-specific recovery workflow.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, viewport, axis, coordinate, and generation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform display adapter internals, and chart UI interaction sequences.
-DEPENDENCY_DIRECTION: Coordinate services consume chart geometry/axis/viewport models and publish mappings to chart, drawing, and observation consumers through public interfaces.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, axis, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart rendering/observation, drawing anchor, and viewport consumers.
+ALLOWED_DEPENDENCIES: Chart geometry/axis/viewport state, coordinate transform and mapping contracts, and generation identity references only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing-object lifecycle decisions, platform input implementation, and silently reusing stale mappings.
+DEPENDENCY_DIRECTION: Consumers must validate mapping currency before use; geometry-generation policy supplies generation changes while this policy defines mapping-validity conditions.
+UPSTREAM_DEPENDENCIES: Coordinate transform and time-price mapping; chart geometry/axis/viewport; geometry generation identity.
+DOWNSTREAM_CONSUMERS: 13-drawing anchors, 09-market-data axis mapping, chart verification, and coordinate-dependent observation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart coordinate semantics; market time/price facts and platform pixel acquisition remain separately owned.
+DATA_OWNERSHIP: 08-chart owns coordinate-mapping validity/invalidation semantics. Geometry generation owns generation tokens; drawing/observation domains own their dependent records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

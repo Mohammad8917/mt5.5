@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines time-axis label density and behavior requirements for chart readability across zoom and viewport changes.
-SCOPE: Time tick density, label collision constraints, time-axis formatting behavior, and density response to zoom.
-OUT_OF_SCOPE: Time-axis coordinate mapping, market session interpretation, and viewport navigation input sequence.
+PRIMARY_RESPONSIBILITY: Defines time-axis tick density and label behavior required for readable chart presentation across viewport and zoom changes.
+SCOPE: Tick/label density, collision avoidance, interval adaptation, label visibility, and time-axis behavior as zoom changes.
+OUT_OF_SCOPE: Time-axis OCR/extraction, time-price coordinate mapping, market session interpretation, and navigation input sequencing.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, display, and coordinate contracts; platform display metadata through its public adapter contract only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform adapter internals.
-DEPENDENCY_DIRECTION: Chart models and policies consume platform-neutral chart contracts; other domains consume published chart contracts without accessing private chart state.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable chart/viewport/platform contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing, and analysis consumers through public contracts.
+ALLOWED_DEPENDENCIES: Chart geometry, zoom state, visible time range, chart display settings, and platform text/display capability contracts only.
+FORBIDDEN_DEPENDENCIES: Market-time inference, modifying system locale, market interpretation, external market data, and direct UI input dispatch.
+DEPENDENCY_DIRECTION: Defines display behavior based on chart-owned zoom/viewport state; market-data extraction observes the rendered labels independently.
+UPSTREAM_DEPENDENCIES: Chart geometry and time-axis state; zoom state; visible time range; platform display capabilities.
+DOWNSTREAM_CONSUMERS: Chart rendering/settings, 09-market-data time-axis observation, and chart readability verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart geometry/state/snapshot composition; platform display facts and market observations remain separately owned.
+DATA_OWNERSHIP: 08-chart owns time-axis display density and behavior. 09-market-data owns extracted time labels and timestamp resolution; 04-platform owns locale primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
