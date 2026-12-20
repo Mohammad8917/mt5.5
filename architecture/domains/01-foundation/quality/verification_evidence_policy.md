@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Evidence storage/hash implementation, test execution orchestration
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Quality gate policy, authoritative-reference policy, evidence/provenance contracts, and ADR governance only.
+ALLOWED_DEPENDENCIES: Engineering invariants, authoritative-reference policy, 03-contracts evidence/provenance contracts, and ADR governance only.
 FORBIDDEN_DEPENDENCIES: Accepting unverifiable screenshots/logs, stale or unattributed artifacts, altering source evidence, and claiming more than evidence supports.
 DEPENDENCY_DIRECTION: Evidence producers preserve provenance; persistence protects stored artifacts; independent validation reviews evidence fitness against a stated claim.
-UPSTREAM_DEPENDENCIES: Quality gate policy; authoritative-reference policy; 03-contracts evidence/provenance; ADR policy.
+UPSTREAM_DEPENDENCIES: Engineering invariants; authoritative-reference policy; 03-contracts evidence/provenance; ADR policy.
 DOWNSTREAM_CONSUMERS: 18-validation independent evidence review, all domain acceptance evaluations, architecture decisions, and quality gates.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
