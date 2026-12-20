@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Compatibility of a specific tool with an MT5 build, target-build i
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Catalog identity/schema contracts and approved change-control/ADR governance only.
+ALLOWED_DEPENDENCIES: Stable identifier representation and approved change-control/ADR governance only.
 FORBIDDEN_DEPENDENCIES: Changing catalog entries without version control, rewriting historical catalog identity, conflating schema version with terminal build version, and external market data.
 DEPENDENCY_DIRECTION: Catalog producers version catalog structure and entries; availability/suitability consumers resolve a compatible catalog version before using metadata.
-UPSTREAM_DEPENDENCIES: Native drawing/indicator catalog schema and identity contracts; approved change-control/ADR governance.
+UPSTREAM_DEPENDENCIES: Stable identifier representation; approved change-control/ADR governance.
 DOWNSTREAM_CONSUMERS: Native drawing/indicator catalogs, family metadata, tool descriptors, availability/compatibility, and historical validation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
