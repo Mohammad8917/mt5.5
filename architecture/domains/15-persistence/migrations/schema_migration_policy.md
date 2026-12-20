@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Entity-specific storage schema ownership, runtime configuration mi
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts schema/version identity and operation-result/failure-report contracts; 15-persistence transaction-boundary policy; and 04-platform atomic-filesystem guarantees only.
+ALLOWED_DEPENDENCIES: 03-contracts stable-identifier representation and operation-result/failure-report contracts; 15-persistence transaction-boundary policy; and 04-platform atomic-filesystem guarantees only.
 FORBIDDEN_DEPENDENCIES: Domain business rules, configuration migration, application release orchestration, and direct mutation of domain-owned schemas without owner approval.
 DEPENDENCY_DIRECTION: 15-persistence owns migration mechanics and compatibility policy. Each source domain owns its record schema; schema changes require that owner's approval and a persistence migration plan.
-UPSTREAM_DEPENDENCIES: 03-contracts schema/version identity and operation-result/failure-report contracts; 15-persistence transaction-boundary policy; 04-platform atomic-filesystem guarantees.
+UPSTREAM_DEPENDENCIES: 03-contracts stable-identifier representation and operation-result/failure-report contracts; 15-persistence transaction-boundary policy; 04-platform atomic-filesystem guarantees.
 DOWNSTREAM_CONSUMERS: All 15-persistence storage models/repositories/adapters; 16-application upgrade orchestration; backup/recovery; 18-validation.
 PUBLIC_INTERFACES: Normative schema-versioning, owner-approval, migration protocol, compatibility, and failure requirements in sections 2–7; no callable API is defined.
 INTERNAL_INTERFACES: Migration execution/checkpoint mechanisms are implementation-defined and MUST NOT cross the persistence boundary.
@@ -120,7 +120,7 @@ A failed or interrupted migration MUST NOT expose a mixed schema as ready. The e
 
 ## 6. Dependency direction
 
-03 schema/version identity + 04 atomic filesystem + 15 transaction boundary → migration policy → storage/repository/application upgrade consumers
+03 stable-identifier representation + migration-owned schema-version rules + 04 atomic filesystem + 15 transaction boundary → migration policy → storage/repository/application upgrade consumers
 
 The migration policy does not depend on repository contracts or domain storage models.
 
