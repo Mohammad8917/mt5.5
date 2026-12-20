@@ -87,3 +87,58 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Resource Cleanup Registry Contract
+
+## 1. Responsibility and boundary
+
+This contract defines registration and deterministic invocation of cleanup obligations for resources acquired through platform services. It does not acquire OS resources, define application shutdown order, or own domain/business cleanup semantics.
+
+## 2. Registration record
+
+Each registration MUST bind:
+- unique cleanup registration ID and generation;
+- owning component and resource identity/generation;
+- cleanup callback/operation reference through an approved interface;
+- dependency/predecessor relationships where ordering is required;
+- registration time and lifecycle state;
+- bounded cleanup deadline policy reference;
+- final invocation and outcome evidence.
+
+A resource owner is responsible for registering cleanup immediately after ownership is established. Borrowers MUST NOT register owner cleanup unless ownership transfer is explicit.
+
+## 3. Registry lifecycle
+
+Registration states are REGISTERED, DISARMED, CLEANUP_PENDING, CLEANING, CLEANED, CLEANUP_FAILED, and UNKNOWN.
+
+Disarming is permitted only when the owner proves the resource has been transferred or released through its lifecycle contract. A registration MUST NOT be silently removed because its callback is inconvenient or failed.
+
+## 4. Cleanup ordering and invocation
+
+Cleanup order follows reverse dependency/acquisition order. The registry validates ordering constraints before invocation; unresolved cycles or missing owners block deterministic cleanup and are reported.
+
+Cleanup callbacks execute outside registry locks. Each callback is invoked at most once per registration generation unless its contract explicitly declares safe idempotent retry. Retry must be recorded as a separate attempt and must not hide the prior failure.
+
+The registry invokes cleanup only when requested by the owning lifecycle/shutdown orchestrator. It does not independently initiate global shutdown.
+
+## 5. Outcomes
+
+Each cleanup attempt returns CLEANED, ALREADY_RELEASED, FAILED, TIMED_OUT, CANCELLED, or UNKNOWN with registration/resource identity and evidence. Only CLEANED or verified ALREADY_RELEASED closes the obligation.
+
+A failed, timed-out, or unknown cleanup remains outstanding and is escalated to the owner/orchestrator. The registry MUST NOT claim complete shutdown while mandatory cleanup obligations remain unresolved.
+
+## 6. Concurrency and safety
+
+Registration, disarm, and cleanup transitions are synchronized. Concurrent cleanup requests for the same generation are coalesced or return an explicit in-progress result; they MUST NOT invoke the same non-idempotent cleanup concurrently.
+
+Callback exceptions are isolated and recorded. Secrets and sensitive resource contents are excluded from diagnostics.
+
+## 7. Dependency direction
+
+Platform resource lifecycle + timeout/cancellation primitives + application shutdown interface → cleanup registry mechanics → resource owners and platform adapters.
+
+The registry does not depend on worker/task lifecycle or resource-budget policy.
+
+## 8. Required verification
+
+Test registration ownership, duplicate registration, reverse dependency ordering, cycle detection, callback exception, timeout/cancellation, concurrent cleanup request, disarm authorization, retry accounting, and incomplete-shutdown reporting.
