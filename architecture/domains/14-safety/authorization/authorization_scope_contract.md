@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: authorization
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,68 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Authorization Scope Contract
+
+
+## 1. Responsibility
+
+This contract defines the scope and binding semantics of an authorization grant for one protected action. It owns what an authorization decision permits, for whom, against which target, and for how long.
+
+It does not collect human confirmation, execute the action, implement the policy evaluator, or persist the audit record.
+
+## 2. Authorization decision
+
+A decision has exactly one outcome:
+- `GRANTED`: all required policy predicates passed and a bounded grant was issued.
+- `DENIED`: at least one policy predicate failed or the action is prohibited.
+- `INDETERMINATE`: required identity, target, policy, evidence, or freshness could not be established.
+
+Only GRANTED may produce an authorization grant. DENIED and INDETERMINATE are non-permissive.
+
+## 3. Grant fields
+
+A grant MUST bind:
+- grant identity and policy version;
+- exact actor identity;
+- exact action type and immutable action-intent reference;
+- exact target/resource identity and target generation/revision;
+- permitted operation set and parameter/scope constraints;
+- declared purpose/use case;
+- issue time and expiry time;
+- one-use/idempotency reference where applicable;
+- required human-confirmation reference;
+- revocation/status reference.
+
+The grant MUST NOT be a blanket permission for a class of unrelated actions. Scope is the narrowest operation/target/parameter set required.
+
+## 4. Binding and lifecycle invariants
+
+- A grant is non-transferable between actors.
+- A grant cannot be reused for another action, target, target generation, parameter set, or purpose.
+- Any change to the authorized intent or target invalidates the grant.
+- Expired, revoked, missing, or stale grants are invalid.
+- Human confirmation, where required, is a separate prerequisite and must bind to the same action.
+- A grant does not authorize actions prohibited by 14-safety policy.
+- Order execution remains prohibited under the product's current scope; no authorization grant may override that invariant.
+- Grant validity does not prove that the target is currently ready or that execution succeeded.
+
+## 5. Inputs and outputs
+
+Inputs are the exact protected-action identity/intent, actor and target references, target generation, policy predicates, required evidence, and human-confirmation requirement/result.
+
+Output is a bounded grant or explicit DENIED/INDETERMINATE decision with reason codes and policy version.
+
+## 6. Failure behavior
+
+Unknown actor/target/action, missing required evidence, policy lookup failure, stale target generation, or ambiguous scope returns INDETERMINATE or DENIED. No failure path may issue a grant. A grant must not be repaired in place after action/target changes.
+
+## 7. Dependency direction
+
+`canonical protected action + target/actor facts + human confirmation + safety policy → authorization decision/grant → authorized-action exchange`
+
+This contract does not depend on interaction execution or operation results.
+
+## 8. Required verification
+
+Test exact actor/action/target binding, target-generation mismatch, parameter-scope mismatch, expiry, revocation, denied/prohibited actions, missing evidence, indeterminate policy, and non-transferability.
