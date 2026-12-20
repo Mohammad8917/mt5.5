@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the default-deny behavior required when authorization, safety, identity, or required validation cannot be established.
-SCOPE: Fail-closed decision rule, ambiguity handling, and safe-denial expectations for protected operations.
-OUT_OF_SCOPE: General error reporting, observability requirements, and human-confirmation workflow details.
+PRIMARY_RESPONSIBILITY: Defines the cross-project default-deny rule when required identity, authorization, safety, freshness, or validation cannot be established.
+SCOPE: Fail-closed decision rule, ambiguity/unknown handling, protected-operation denial, and safe-stop expectations.
+OUT_OF_SCOPE: Detailed authorization grant schema, human-confirmation workflow, error reporting, and domain-specific recovery algorithms.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Engineering invariants and approved safety/authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Fail-open fallback, implicit permission grants, or overriding safety-owned authorization decisions.
-DEPENDENCY_DIRECTION: Foundation policy is consumed by all domains; no implementation domain may reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: Approved foundation policies and public contracts only.
-DOWNSTREAM_CONSUMERS: All architecture domains, validation, and repository maintainers.
+ALLOWED_DEPENDENCIES: Engineering invariants, 14-safety authorization/prohibited-action contracts, and approved platform readiness contracts only.
+FORBIDDEN_DEPENDENCIES: Treating unknown as allow, silently bypassing failed checks, and converting absence of evidence into permission.
+DEPENDENCY_DIRECTION: Consumers deny protected operations unless every required authoritative predicate is positively satisfied; 14-safety owns detailed policy and each domain enforces it.
+UPSTREAM_DEPENDENCIES: Engineering invariants; 14-safety safety/authorization contracts; 07-terminal readiness contracts.
+DOWNSTREAM_CONSUMERS: All protected workflows, 05-interaction, 07-terminal, 14-safety, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the cross-project policy stated here; domain-specific data and enforcement remain with their designated owners.
+DATA_OWNERSHIP: 01-foundation owns the global fail-closed principle. 14-safety owns detailed authorization policy; interaction/terminal own enforcement.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

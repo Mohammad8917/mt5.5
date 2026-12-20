@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how the project distinguishes verified facts, explicit decisions, assumptions, and unresolved design questions.
-SCOPE: Evidence labels, confidence boundaries, decision readiness, and rules against presenting assumptions as established facts.
-OUT_OF_SCOPE: Domain-specific analysis algorithms, quantitative confidence calculations, and approval workflow implementation.
+PRIMARY_RESPONSIBILITY: Defines how project claims distinguish verified facts, approved decisions, assumptions, hypotheses, and unresolved questions.
+SCOPE: Certainty labels, evidence thresholds for claims, decision readiness, and prohibition on presenting assumptions as established facts.
+OUT_OF_SCOPE: Domain analysis algorithms, quantitative confidence calculations, and approval workflow implementation.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved evidence policy and architecture decision records only.
-FORBIDDEN_DEPENDENCIES: Treating assumptions as facts, silently resolving open decisions, or overriding domain-owned evidence.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Verification evidence policy, authoritative-reference policy, and ADR records only.
+FORBIDDEN_DEPENDENCIES: Unsupported certainty claims, treating assumptions as decisions, and replacing domain-specific confidence models.
+DEPENDENCY_DIRECTION: Every architectural/product claim is labelled according to its evidence and decision state; domain-specific confidence remains with its domain.
+UPSTREAM_DEPENDENCIES: Verification evidence policy; authoritative-reference policy; architecture decision records.
+DOWNSTREAM_CONSUMERS: All requirements, ADRs, domain design specifications, acceptance reports, and presentation claims.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns cross-project certainty classification. 11-intelligence owns analytical confidence; 18-validation owns evidence review.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

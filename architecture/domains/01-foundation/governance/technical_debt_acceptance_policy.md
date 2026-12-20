@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the criteria and approval controls for accepting, tracking, limiting, and retiring technical debt.
-SCOPE: Debt classification, risk acceptance, accountable ownership, expiry/review conditions, and retirement evidence.
-OUT_OF_SCOPE: General quality-gate definitions, vulnerability response policy, and implementation of debt-remediation work.
+PRIMARY_RESPONSIBILITY: Defines criteria and approval controls for accepting, tracking, limiting, reviewing, and retiring technical debt.
+SCOPE: Debt classification, risk and impact acceptance, accountable owner, expiry/review date, mitigation, and retirement evidence.
+OUT_OF_SCOPE: General quality-gate definitions, vulnerability response policy, and implementation of remediation work.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Change-control policy, quality policy, and approved risk governance only.
-FORBIDDEN_DEPENDENCIES: Unowned debt, indefinite acceptance without review, and weakening safety or security invariants through debt waivers.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Change-control policy, quality-gate policy, and approved risk authority only.
+FORBIDDEN_DEPENDENCIES: Ownerless/undated debt, indefinite exceptions, debt acceptance that weakens safety invariants, and treating deferred work as completed.
+DEPENDENCY_DIRECTION: Debt is accepted only through an explicit accountable decision with bounded lifetime; owners implement and validate retirement.
+UPSTREAM_DEPENDENCIES: Change-control policy; quality-gate policy; fail-closed and engineering invariants.
+DOWNSTREAM_CONSUMERS: All domains, quality gate reviews, architecture governance, and roadmap planning.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns technical-debt acceptance policy. Domain owners own debt items/remediation; designated authority approves risk acceptance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

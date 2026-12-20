@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the controlled process for proposing, reviewing, approving, and recording architecture-affecting changes.
-SCOPE: Change classification, impact assessment, review gates, approval evidence, and traceability requirements.
-OUT_OF_SCOPE: Detailed release execution, branch administration, and domain-specific implementation procedures.
+PRIMARY_RESPONSIBILITY: Defines the controlled lifecycle for proposing, assessing, reviewing, approving, implementing, and recording architecture-affecting changes.
+SCOPE: Change classification, impact assessment, required reviews, approval evidence, implementation authorization, and traceability.
+OUT_OF_SCOPE: ADR template/content rules, release execution, branch administration, and domain-specific implementation procedures.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: ADR policy, file-responsibility standard, and approved repository governance rules only.
-FORBIDDEN_DEPENDENCIES: Unreviewed architecture boundary changes, bypassing required approvals, and implementation code owning change governance.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: ADR policy, ownership declarations, risk/quality policies, and repository governance authority only.
+FORBIDDEN_DEPENDENCIES: Unreviewed ownership changes, bypassed approvals, undocumented breaking changes, and treating merged code as approval evidence.
+DEPENDENCY_DIRECTION: Change proposals are assessed against policy and ownership before implementation; ADR records capture decisions and domain owners implement approved changes.
+UPSTREAM_DEPENDENCIES: ADR policy; ownership policy; quality/risk policy; repository governance rules.
+DOWNSTREAM_CONSUMERS: All domain change proposals, architecture decisions, PR governance, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns cross-project change-control policy. Domain owners implement approved changes; repository administrators enforce branch controls.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

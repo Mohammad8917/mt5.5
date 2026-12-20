@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the non-negotiable cross-project engineering invariants that every domain and lifecycle must preserve.
-SCOPE: Project-wide invariants, their applicability, and the rule that domain-specific contracts may strengthen but not weaken them.
-OUT_OF_SCOPE: Specific failure-mode policies, domain algorithms, and enforcement mechanisms.
+PRIMARY_RESPONSIBILITY: Defines the authoritative set of non-negotiable cross-project engineering invariants that every domain and lifecycle must preserve.
+SCOPE: Project-wide invariants, applicability, precedence over local design choices, and requirement that domain contracts may strengthen but never weaken them.
+OUT_OF_SCOPE: Specific fail-closed rules, no-silent-failure details, domain algorithms, and enforcement mechanisms.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved architecture decisions and domain ownership policies only.
-FORBIDDEN_DEPENDENCIES: Domain-specific implementation details, weakening an invariant, or claiming runtime enforcement without evidence.
-DEPENDENCY_DIRECTION: Foundation policy is consumed by all domains; no implementation domain may reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: Approved foundation policies and public contracts only.
-DOWNSTREAM_CONSUMERS: All architecture domains, validation, and repository maintainers.
+ALLOWED_DEPENDENCIES: Approved architecture constitution and ratified ADRs only.
+FORBIDDEN_DEPENDENCIES: Contradictory local rules, implicit exceptions, and weakening an invariant through domain-specific interpretation.
+DEPENDENCY_DIRECTION: All domain rules and implementations conform to this invariant set; specialized policies refine but cannot override it.
+UPSTREAM_DEPENDENCIES: Architecture constitution; ratified ADRs; governance decisions.
+DOWNSTREAM_CONSUMERS: All 18 domains, quality/security policies, architecture validation, and change-control review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the cross-project policy stated here; domain-specific data and enforcement remain with their designated owners.
+DATA_OWNERSHIP: 01-foundation owns authoritative cross-project engineering invariants. Domain owners implement them; 18-validation verifies conformance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
