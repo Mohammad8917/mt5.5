@@ -12,7 +12,7 @@ DOMAIN: 10-market-structure
 SUBDOMAIN: levels
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -33,13 +33,13 @@ PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
+INPUTS: Normative inputs defined below; canonical typed schema remains 03-contracts-owned and pending.
+OUTPUTS: Normative semantic output defined below; canonical typed schema remains 03-contracts-owned and pending.
+PRECONDITIONS: See normative specification below; executable enforcement pending implementation.
+POSTCONDITIONS: See normative specification below; executable enforcement pending implementation.
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
 DATA_OWNERSHIP: 10-market-structure owns touch-evidence rules and verdicts. 09-market-data owns normalized source prices and precision facts; level identity remains owned by level detection.
 
 INVARIANTS: TBD
@@ -55,14 +55,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
+TEST_REQUIREMENTS: Acceptance scenarios below are specification-level; executable test IDs and implementation tests remain pending.
 UNIT_TESTS: TBD
 INTEGRATION_TESTS: TBD
 CONTRACT_TESTS: TBD
 REGRESSION_TESTS: TBD
 NEGATIVE_TESTS: TBD
 EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+ACCEPTANCE_CRITERIA: See normative acceptance scenarios below; independent acceptance review pending.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative specification — level touch evidence
+
+### Ownership boundary
+This file owns only the determination that a visible price observation geometrically interacted with an already qualified level. It does not discover levels, interpret rejection, classify retests, or decide breakout/sweep outcomes.
+
+### Inputs and preconditions
+A touch assessment requires a qualified level identity and its canonical lower/upper bounds; a normalized OHLC observation or explicitly identified visible price observation; symbol precision and timeframe identity; source-evidence provenance and viewport bounds; evidence freshness; and the applicable rulebook version.
+Missing level identity, invalid OHLC ordering, unknown precision, incompatible timeframe, stale evidence, or missing provenance MUST produce a typed invalid/indeterminate result rather than a positive touch.
+
+### Geometric rule
+For a candle observation with low L and high H, and a level interval [A, B], a geometric intersection exists when the candle range expanded only by the approved precision-derived tolerance intersects the level interval. The tolerance MUST come from the canonical precision contract and versioned rulebook parameters; no universal numeric tolerance is defined here.
+
+The result MUST distinguish:
+- intersected: observed range intersects the qualified level interval;
+- not_intersected: valid observation does not intersect it;
+- ambiguous: geometry or source precision cannot be resolved;
+- unavailable: evidence is stale, incomplete, or outside the admissible viewport.
+
+Wick intersection and body intersection MUST be recorded as separate evidence attributes. A wick-only intersection MUST NOT be silently described as a body close or acceptance. A close relative to the level is a separate observed attribute, not part of the geometric touch verdict.
+
+### Candle finality
+An open/in-progress candle may emit provisional touch evidence only, explicitly marked provisional. It MUST NOT be treated as a final/confirmed touch event. A closed candle may emit a finalized touch assessment if all other preconditions pass. If the source cannot establish candle finality, the result is ambiguous.
+
+### Output semantics
+The semantic result must preserve level ID, observation ID, timeframe, candle finality, wick/body intersection flags, close relation (below, inside, above, unknown), tolerance/precision basis, timestamp, freshness, provenance, rulebook version, and verdict. Stable field names and wire types are owned by 03-contracts.
+
+### Prohibited inference
+A touch does not imply rejection, support/resistance strength, a retest, a liquidity sweep, a breakout, or a BOS. Downstream classifiers MUST consume this evidence instead of independently reimplementing touch geometry.
+
+### Acceptance scenarios
+- Wick intersects but body does not: touch is recorded with wick-only evidence.
+- Body intersects: both geometry flags are represented accurately.
+- Candle range does not intersect: not_intersected.
+- Open candle: provisional only.
+- Missing precision/provenance or stale/out-of-viewport observation: no positive finalized touch.
+- Repeated consumers of the same observation and level receive the same touch verdict.
