@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Evidence reference schema ownership, raw capture implementation, a
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance, 14-safety privacy/authorization constraints, and 15-persistence evidence storage/hash-integrity/transaction/retention contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts generic repository-port and evidence-reference/provenance contracts; 14-safety privacy/authorization constraints; and 15-persistence evidence storage/hash-integrity/transaction/retention contracts only.
 FORBIDDEN_DEPENDENCIES: Capture/OCR implementation, privacy classification ownership, diagnostic export authorization, and concrete storage backend implementation.
 DEPENDENCY_DIRECTION: 06-observation and other evidence producers define artifact/provenance meaning; 15-persistence defines repository operations and storage guarantees. 14-safety constraints apply to access and retention.
-UPSTREAM_DEPENDENCIES: 03 evidence-reference/provenance; 14-safety privacy/authorization constraints; 15-persistence evidence storage model, hash integrity, transaction boundary, and retention policy.
+UPSTREAM_DEPENDENCIES: 03 generic repository-port and evidence-reference/provenance contracts; 14-safety privacy/authorization constraints; 15-persistence evidence storage model, hash integrity, transaction boundary, and retention policy.
 DOWNSTREAM_CONSUMERS: 06-observation and other evidence producers; 13-drawing/14-safety/16-application consumers; 15-persistence evidence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -123,7 +123,7 @@ The repository does not decide retention duration or deletion eligibility. It ex
 
 ## 6. Dependency direction
 
-03 evidence references + 15 evidence storage/hash/transaction/retention contracts → evidence repository port → producers/consumers and backend adapters
+03 generic repository-port rules + 03 evidence references + 15 evidence storage/hash/transaction/retention contracts → 15 evidence-specific repository port → producers/consumers and backend adapters
 
 ## 7. Required verification
 
