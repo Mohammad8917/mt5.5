@@ -26,7 +26,7 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: 14-safety privacy constraints, 15-persistence canonical retention/deletion lifecycle, diagnostic artifact metadata, and evidence integrity only.
 FORBIDDEN_DEPENDENCIES: Privacy classification ownership, diagnostic redaction, diagnostic content generation, and unapproved deletion of source-domain records.
-DEPENDENCY_DIRECTION: 15-persistence owns retention scheduling and purge execution. 14-safety defines privacy/retention constraints and legal-hold policy; source domains retain record ownership and supply deletion eligibility constraints.
+DEPENDENCY_DIRECTION: 15-persistence owns the canonical retention/deletion lifecycle and durable legal-hold state/enforcement. 14-safety supplies privacy/security constraints only. An external authorized issuer supplies a verifiable hold directive; issuer authority and trust policy are not defined here and remain a production blocker. Source domains supply record classification and deletion constraints only.
 UPSTREAM_DEPENDENCIES: 14-safety privacy constraints; 15-persistence data retention/deletion policy; diagnostic artifact metadata; evidence integrity.
 DOWNSTREAM_CONSUMERS: Diagnostic purge/storage adapters; 15-persistence deletion audit; backup/recovery; 18-validation.
 PUBLIC_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns retention execution, purge verification, and lifecycle audit records. 14-safety owns privacy constraints; source domains own record meaning and legal-hold requests/authority.
+DATA_OWNERSHIP: 15-persistence owns retention execution, durable legal-hold state, purge verification, and lifecycle audit records. 14-safety owns privacy/security constraints only. The external authorized issuer owns the legal directive and its authority; source domains own record meaning, classification, and deletion constraints, not legal authority.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
