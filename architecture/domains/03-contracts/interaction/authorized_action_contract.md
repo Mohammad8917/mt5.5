@@ -27,7 +27,7 @@ MAINTAINER: TBD
 ALLOWED_DEPENDENCIES: Stable identifier, action identity, authorization grant/decision, terminal target binding, and expiry/clock contracts only.
 FORBIDDEN_DEPENDENCIES: Granting permission, broadening authorized scope, changing action after approval, embedding execution implementation, and order-execution capability.
 DEPENDENCY_DIRECTION: 14-safety issues the authoritative grant; 05-interaction validates and consumes this contract; platform executes only the permitted normalized input.
-UPSTREAM_DEPENDENCIES: 14-safety authorization decision/grant; stable identifier; 07-terminal target/generation binding; 04-platform monotonic time.
+UPSTREAM_DEPENDENCIES: 14-safety action classification and authorization decision/grant; stable identifier; 07-terminal target/generation binding; 04-platform monotonic time.
 DOWNSTREAM_CONSUMERS: 05-interaction action authorization/expiry workflows, 04-platform input adapter, and audit result contracts.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
