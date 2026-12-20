@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Specifies race and ordering test cases for event subscription and lifecycle transitions.
-SCOPE: Defines concurrent event lifecycle scenarios, race windows, ordering assertions, and expected terminal states.
-OUT_OF_SCOPE: Event envelope schema ownership and production event-dispatch implementation.
+PRIMARY_RESPONSIBILITY: Defines deterministic concurrency/race test scenarios for event subscription registration, activation, delivery, cancellation, and disposal.
+SCOPE: Concurrent subscribe/unsubscribe, delivery during disposal, duplicate registration, ordering races, and expected terminal lifecycle states.
+OUT_OF_SCOPE: Event envelope schema, production dispatcher implementation, and application subscription lifecycle logic.
 OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
-FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 03-contracts event/subscription lifecycle contracts, 04-platform dispatcher/queue interfaces, deterministic concurrency fixtures, and clock controls only.
+FORBIDDEN_DEPENDENCIES: Tests that rely on nondeterministic sleeps without synchronization, mutate production accounts, or bypass bounded queue/cleanup behavior.
+DEPENDENCY_DIRECTION: Tests control interleavings and assert contractually legal outcomes; dispatcher/application implementations remain owned by their domains.
+UPSTREAM_DEPENDENCIES: 03-contracts subscription lifecycle; 04-platform event dispatcher/queue; 16-application subscription lifecycle; test fixtures.
+DOWNSTREAM_CONSUMERS: CI concurrency suites, 18-validation contract conformance, and event platform/application owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Test specification owns event lifecycle race scenarios and assertions. 04-platform/16-application own implementations; 03-contracts owns normative contract.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

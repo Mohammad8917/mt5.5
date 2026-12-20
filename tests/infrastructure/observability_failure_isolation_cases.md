@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Specifies tests proving observability failures do not destabilize primary runtime behavior.
-SCOPE: Defines observability-failure scenarios and assertions that primary operations remain isolated and available.
-OUT_OF_SCOPE: Observability API design and production logging or metrics implementation.
+PRIMARY_RESPONSIBILITY: Defines test scenarios proving that logging, metrics, tracing, or telemetry failures do not corrupt or block primary product operations beyond declared policy.
+SCOPE: Unavailable/slow telemetry sinks, serialization failures, queue saturation, exporter faults, bounded degradation, and safe failure reporting.
+OUT_OF_SCOPE: Observability schemas, production logging/metrics implementation, redaction policy, and general runtime failure policy.
 OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
-FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 03-contracts observability contracts, 04-platform telemetry/logging adapters, 14-safety redaction policy, and deterministic failure fixtures only.
+FORBIDDEN_DEPENDENCIES: Tests that leak sensitive values, depend on external telemetry services, or treat silent data loss as success.
+DEPENDENCY_DIRECTION: Tests inject observability faults and assert bounded isolation plus explicit diagnostics; source event/metric semantics remain producer-owned.
+UPSTREAM_DEPENDENCIES: 03-contracts log/metric/trace/telemetry contracts; 04-platform observability adapters; 14-safety redaction; test fixtures.
+DOWNSTREAM_CONSUMERS: CI resilience suites, 18-validation evidence review, and platform/application observability owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Test specification owns observability failure-isolation scenarios. 04-platform owns adapters; 14-safety owns redaction; producers own telemetry facts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Specifies verification cases for idempotent recovery after process or runtime crashes.
-SCOPE: Defines the test scenarios, setup conditions, fault points, and expected idempotent recovery outcomes.
-OUT_OF_SCOPE: Recovery implementation, persistence schema ownership, and generic fault-injection mechanisms.
+PRIMARY_RESPONSIBILITY: Defines the deterministic test-case catalogue for verifying idempotent recovery after runtime/process crash interruption.
+SCOPE: Crash points, repeated recovery attempts, partially completed operations, duplicate replay, and expected exactly-once/idempotent outcomes.
+OUT_OF_SCOPE: Recovery implementation, persistence schema, production process supervision, and generic fault-injection engine.
 OWNER: test-specification
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain contracts, test fixtures, deterministic test doubles, and test infrastructure only.
-FORBIDDEN_DEPENDENCIES: Production implementation imports, ownership of production data or behavior, and unrelated domain internals.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved recovery/checkpoint/operation-result contracts, deterministic test fixtures, and platform fault-injection test interfaces only.
+FORBIDDEN_DEPENDENCIES: Tests that place orders, mutate real broker accounts, depend on live market data, or accept recovery without verified state/evidence.
+DEPENDENCY_DIRECTION: Test cases inject controlled crash states and assert repeatable recovery outcomes; implementation and evidence evaluation remain separate.
+UPSTREAM_DEPENDENCIES: 15-persistence checkpoint/recovery contracts; 16-application recovery workflow; 04-platform process supervision; test fixtures.
+DOWNSTREAM_CONSUMERS: CI infrastructure tests, 18-validation evidence review, and owners of recovery implementations.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Test specification owns crash-recovery idempotency scenarios and expected assertions. Runtime/persistence/application domains own implementation; 18-validation owns verdict review.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
