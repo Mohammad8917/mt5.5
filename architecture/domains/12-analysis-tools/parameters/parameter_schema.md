@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Parameter dependency evaluation, validation outcomes, and actual u
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved tool/indicator identity and metadata contracts, and the shared parameter value-type vocabulary only.
+ALLOWED_DEPENDENCIES: Approved tool/indicator catalog identity contracts and the shared parameter value-type vocabulary only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime tool/indicator implementation.
 DEPENDENCY_DIRECTION: Parameter and catalog requirements are consumed by tool selection/lifecycle and platform/validation owners through public contracts.
-UPSTREAM_DEPENDENCIES: Approved tool/indicator identity and metadata; shared parameter value-type vocabulary.
+UPSTREAM_DEPENDENCIES: Approved tool/indicator catalog identity; shared parameter value-type vocabulary.
 DOWNSTREAM_CONSUMERS: Parameter dependency constraints, parameter validation, suitability evaluation, and indicator attachment configuration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
