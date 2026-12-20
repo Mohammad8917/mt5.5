@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: identity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,58 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Stable Terminal Identity Contract
+
+
+## 1. Responsibility
+
+This contract defines the stable logical identity of one MT5 terminal installation/instance across process restarts. It owns terminal identity meaning and uniqueness, not broker identity, process incarnation, window identity, or build version.
+
+## 2. Canonical identity
+
+A terminal identity MUST contain:
+- stable terminal identity reference;
+- installation-scope reference;
+- approved executable/installation identity evidence references;
+- product-family classification where established;
+- identity schema version.
+
+The identifier is opaque and follows 03-contracts stable identifier semantics. The exact executable path or window title MUST NOT be the sole durable identity.
+
+## 3. Separation of identities
+
+- Terminal identity identifies the logical installation/terminal instance.
+- Terminal generation identifies one runtime incarnation.
+- Process identity identifies an OS process incarnation.
+- Window identity identifies a UI window.
+- Broker/server identity identifies the connected trading service/account context.
+- Build metadata identifies product version/build facts.
+
+These identities MUST NOT be substituted for one another. A broker/server change does not by itself create a new terminal installation identity. A process restart does not by itself create a new terminal identity.
+
+## 4. Uniqueness and stability
+
+A terminal identity is unique within the approved installation identity scope and remains stable across process restarts. If installation location or executable identity changes, continuity must be established through authoritative evidence; otherwise a new identity or UNKNOWN resolution is required.
+
+The identity must not contain credentials, account numbers, passwords, or other secrets.
+
+## 5. Inputs and outputs
+
+Inputs are approved installation/executable identity observations from 04-platform and terminal discovery candidate references.
+
+Output is a stable terminal identity reference and explicit resolution outcome: RESOLVED, NOT_FOUND, AMBIGUOUS, or UNKNOWN.
+
+## 6. Failure behavior
+
+Missing or conflicting installation evidence, path-only identity, ambiguous candidates, or untrusted executable identity prevents RESOLVED. Consumers must not use a window title, broker name, or account label as a substitute.
+
+## 7. Dependency direction
+
+`04-platform installation/executable identity evidence + terminal discovery → stable terminal identity → generation / build / target-binding consumers`
+
+Terminal identity does not depend on process generation, broker identity, chart state, or application workflows.
+
+## 8. Required verification
+
+Test stability across process restarts, distinction from broker/server/process/window/build identity, ambiguous installation candidates, installation relocation, and rejection of secret-bearing identifiers.
