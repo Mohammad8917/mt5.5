@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: policy
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,56 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Human Confirmation Invariant
+
+
+## 1. Responsibility
+
+This invariant defines the conditions under which an action class requires explicit affirmative human confirmation. It owns the normative confirmation requirement and exact-action binding, not UI presentation or input dispatch.
+
+## 2. Confirmation record semantics
+
+A confirmation record MUST identify:
+- confirmation identity;
+- exact action-intent reference and action type;
+- exact target/resource and target generation;
+- actor identity;
+- human-readable action summary and material parameters shown to the person;
+- prompt/presentation version;
+- presentation timestamp;
+- explicit decision (`AFFIRMATIVE`, `DECLINED`, `CANCELLED`, or `NOT_PROVIDED`);
+- decision timestamp;
+- validity/expiry reference where applicable.
+
+The interaction domain owns presentation and collection; 14-safety owns the validity rules.
+
+## 3. Normative invariant
+
+- Confirmation is affirmative only when the person explicitly approves the exact action after seeing its target and material parameters.
+- Silence, timeout, dismissal, navigation away, preselected controls, prior approval, inferred intent, or a generic “continue” signal is not confirmation.
+- Confirmation is bound to one exact action intent, actor, target, and generation.
+- Any change to action, target, material parameter, or scope invalidates the confirmation and requires a new presentation/decision.
+- Confirmation does not replace authorization and cannot override a prohibited-action rule.
+- Every action class designated confirmation-gated requires a new confirmation for each action; confirmation is not reusable across operations.
+- If the system cannot prove which action was presented and approved, confirmation is invalid.
+
+## 4. Inputs and outputs
+
+Inputs are the immutable action intent, target, actor, confirmation-required classification, and user decision from the interaction workflow.
+
+Output is a validated confirmation reference with explicit decision and exact-action binding. Only AFFIRMATIVE may satisfy the confirmation predicate.
+
+## 5. Failure behavior
+
+Missing, declined, cancelled, timed-out, stale, mismatched, or unverifiable confirmation is non-affirmative and blocks the protected action. UI/presentation failure must not default to approval.
+
+## 6. Dependency direction
+
+`action classification + exact action intent → interaction presentation/decision → confirmation reference → authorization/guard consumers`
+
+This invariant does not depend on UI framework or terminal input implementation.
+
+## 7. Required verification
+
+Test affirmative exact-action confirmation, decline, cancel, timeout, no response, preselected UI state, changed target/parameters, reused confirmation, and confirmation without authorization.
