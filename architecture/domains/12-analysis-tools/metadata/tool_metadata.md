@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: Approved native tool/indicator catalog identity and family
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
 DEPENDENCY_DIRECTION: Descriptive identity metadata is upstream of capability declarations, availability, suitability, and lifecycle consumers; it does not consume runtime verdicts.
 UPSTREAM_DEPENDENCIES: Approved native catalog identity/family references; stable-identifier representation; metadata-version policy.
-DOWNSTREAM_CONSUMERS: Capability metadata, availability, parameter-schema association, suitability, and lifecycle consumers.
+DOWNSTREAM_CONSUMERS: Family-specific metadata, capability metadata, availability, suitability, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -108,7 +108,7 @@ Each descriptor MUST include:
 - lifecycle/deprecation reference;
 - provenance references for identity and descriptive claims.
 
-A descriptor MAY include links to capability profiles, parameter schemas, and family-specific metadata, but MUST NOT duplicate their authoritative fields.
+A descriptor MAY include the canonical family identifier from the catalog, but MUST NOT depend on downstream capability profiles, parameter schemas, or family-specific metadata. Consumers resolve those records independently by the stable tool identity and explicit version references.
 
 ## 3. Explicit field ownership
 
@@ -129,7 +129,7 @@ If a field could be interpreted as either a descriptive label or a capability gu
 
 - One stable identity maps to at most one active canonical descriptor per catalog version.
 - Display-name changes do not change stable identity.
-- Capability claims must be referenced from the capability profile, not copied into this descriptor.
+- Capability claims are downstream records keyed by this descriptor's stable identity; this descriptor must not point back to them.
 - A descriptor's existence does not imply installation, build compatibility, availability, suitability, or active attachment.
 - Family-specific semantics are referenced, not duplicated.
 - Version changes are explicit and immutable.
@@ -147,7 +147,7 @@ Duplicate active descriptors for one identity, unresolved family references, mis
 
 ## 7. Dependency direction
 
-`catalog identity → descriptive descriptor → capability/parameter references → availability and suitability consumers`
+`catalog identity → descriptive descriptor → capability profile / family metadata / parameter schema → availability and suitability consumers`
 
 This descriptor must not depend on availability, suitability, selection, parameter validation, or runtime lifecycle. Such dependencies would make canonical metadata depend on mutable runtime outcomes.
 
