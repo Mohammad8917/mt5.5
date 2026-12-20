@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns duplicate-detection findings, comparison outcomes, and the evidence/reason records defined by this contract; managed identity, anchors, styles, ownership evidence, and chart geometry remain owned by their respective source contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
