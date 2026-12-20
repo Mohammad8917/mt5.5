@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity/expiry semantics; market structure evidence and chart state remain source-domain owned.
+DATA_OWNERSHIP: 13-drawing owns palette release identities and color-token definitions; timeframe-to-token assignments are owned by the timeframe color mapping policy; semantic drawing meaning is owned by semantic style policy.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
