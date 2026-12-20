@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Gann Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native Gann drawing tools, including angle, grid, box, and related Gann tools. It does not define Gann analytical methodology, time/price interpretation, forecasting, or trade recommendations.
+
+## 2. Membership and identity
+
+Membership requires authoritative evidence of the tool's Gann-specific drawing function. Every entry must resolve to one canonical drawing-tool identity and an exact platform object-type reference where applicable.
+
+## 3. Required member metadata
+
+Record canonical identity, graphical-object type, anchor model/count, supported angle/grid/box configuration properties where evidenced, scaling/coordinate behavior references, supported operations, provenance, and metadata version. Do not assume that all Gann tools share the same scale or configuration model.
+
+## 4. Invariants and failure behavior
+
+The family describes configurable drawing capability only. It does not establish analytical validity or imply a market forecast. Missing scale/anchor semantics remain unknown; conflicting evidence blocks publication.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + capability vocabulary → Gann family metadata → availability / suitability / 13-drawing consumers`
+
+No dependency on market interpretation or drawing lifecycle implementation is permitted.
+
+## 6. Verification
+
+Verify source-backed identity, per-tool geometry/configuration evidence, taxonomy mapping, no analytical conclusions, and unique family ownership.
