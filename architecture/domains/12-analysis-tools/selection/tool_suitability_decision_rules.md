@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Tool availability verification, catalog taxonomy, and final minimu
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Eligible disposition result, approved catalog identity, capability metadata, parameter schema/constraints/validation, and authoritative versioned analysis-context contracts only.
+ALLOWED_DEPENDENCIES: Eligible disposition result, approved catalog identity, capability metadata, parameter schema/constraints/validation, authoritative versioned analysis-context contract, and normalized suitability assessment model only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and unverified tool capabilities.
 DEPENDENCY_DIRECTION: Suitability and selection consume verified tool metadata and analysis context and publish selection decisions to application/analysis consumers.
-UPSTREAM_DEPENDENCIES: Unsupported/unverified disposition; approved catalog identity; capability metadata; parameter schema, constraints and validation; authoritative analysis-context contract.
+UPSTREAM_DEPENDENCIES: Unsupported/unverified disposition; approved catalog identity; capability metadata; parameter schema, constraints and validation; authoritative analysis-context contract; normalized suitability assessment model.
 DOWNSTREAM_CONSUMERS: Normalized suitability assessment model and minimum-sufficient selection.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
