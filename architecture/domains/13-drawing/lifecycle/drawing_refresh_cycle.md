@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: 13-drawing owns the refresh-cycle decision and its ordered workflow outcome (NO_CHANGE, proposal reference, BLOCKED, or UNKNOWN); monitoring findings, validity/ownership state, chart and market evidence, and proposal records remain owned by their respective source contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
