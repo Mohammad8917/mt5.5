@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Parameter schema ownership, dependency graph definition, and param
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: The exact parameter schema/version, parameter dependency-constraint result, and shared typed parameter-value/error contracts only.
+ALLOWED_DEPENDENCIES: The exact parameter schema/version, parameter dependency-constraint result, indicator input-source provenance, and shared typed parameter-value/error contracts only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime tool/indicator implementation.
 DEPENDENCY_DIRECTION: Parameter and catalog requirements are consumed by tool selection/lifecycle and platform/validation owners through public contracts.
-UPSTREAM_DEPENDENCIES: Exact parameter schema; parameter dependency-constraint evaluation; shared typed parameter-value and error contracts.
+UPSTREAM_DEPENDENCIES: Exact parameter schema; parameter dependency-constraint evaluation; indicator input-source provenance; shared typed parameter-value and error contracts.
 DOWNSTREAM_CONSUMERS: Suitability evaluation and indicator/tool configuration lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
