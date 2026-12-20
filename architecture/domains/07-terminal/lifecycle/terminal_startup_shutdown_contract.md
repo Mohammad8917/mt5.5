@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the terminal-specific startup and shutdown lifecycle contract and its externally observable completion conditions.
-SCOPE: Startup/shutdown request semantics, lifecycle phase ordering, readiness handoff, graceful-stop conditions, and terminal shutdown outcome.
-OUT_OF_SCOPE: Generic process signal translation, platform process supervision, and terminal recovery eligibility policy.
+PRIMARY_RESPONSIBILITY: Defines the terminal-domain contract for requesting startup or graceful shutdown and observing terminal-specific completion/failure outcomes.
+SCOPE: Terminal startup/shutdown request semantics, terminal lifecycle phase expectations, readiness handoff, graceful-stop conditions, and outcome references.
+OUT_OF_SCOPE: OS process launch/termination implementation, application-wide shutdown order, restart orchestration, and terminal recovery eligibility.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, terminal snapshot, platform process/window, and runtime readiness/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window internals.
-DEPENDENCY_DIRECTION: Terminal metadata/state is consumed through terminal public contracts; platform primitives supply observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
+ALLOWED_DEPENDENCIES: Terminal lifecycle and readiness states, terminal identity/generation, 04-platform process lifecycle interfaces, and application lifecycle request contracts only.
+FORBIDDEN_DEPENDENCIES: Direct OS process APIs, market-analysis, chart/drawing, order execution, and redefining application-wide lifecycle sequence.
+DEPENDENCY_DIRECTION: Terminal exposes the terminal-specific lifecycle contract; application invokes it as one step in its broader workflow and platform performs process primitives.
+UPSTREAM_DEPENDENCIES: Terminal identity/generation and lifecycle; terminal readiness; 04-platform process lifecycle; 16-application lifecycle request contract.
+DOWNSTREAM_CONSUMERS: 16-application startup/shutdown/restart orchestration, terminal runtime/readiness reporting, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal metadata/readiness semantics; generic runtime and OS process/window state remain separately owned.
+DATA_OWNERSHIP: 07-terminal owns terminal-specific startup/shutdown contract semantics. 16-application owns cross-component orchestration; 04-platform owns OS process mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

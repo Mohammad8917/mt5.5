@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines resolution and normalization of terminal version/build text when locale or formatting differences are present.
-SCOPE: Version string parsing, locale-sensitive representation normalization, ambiguity handling, and canonical version output.
-OUT_OF_SCOPE: Build metadata ownership, platform-wide locale/encoding policy, and update management.
+PRIMARY_RESPONSIBILITY: Defines parsing and canonical normalization of terminal version/build text when displayed or retrieved representations vary by locale or formatting.
+SCOPE: Version token extraction, locale-sensitive digit/separator normalization, ambiguity detection, and canonical version output with source traceability.
+OUT_OF_SCOPE: Platform-wide locale/encoding policy, build metadata record schema, update management, and user-facing localization.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, terminal snapshot, platform process/window, and runtime readiness/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window internals.
-DEPENDENCY_DIRECTION: Terminal metadata/state is consumed through terminal public contracts; platform primitives supply observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
+ALLOWED_DEPENDENCIES: Terminal-observed version/build text, 04-platform locale/encoding primitives, terminal build metadata contract, and evidence provenance only.
+FORBIDDEN_DEPENDENCIES: Changing system locale, guessing ambiguous build numbers, external version lookup as substitute for local evidence, and market-analysis.
+DEPENDENCY_DIRECTION: Consumes raw terminal version representations and platform locale primitives to normalize a version value; build metadata owns the resulting record.
+UPSTREAM_DEPENDENCIES: 04-platform locale/encoding primitives; terminal-observed version/build text; terminal build metadata contract; visual/source evidence.
+DOWNSTREAM_CONSUMERS: Terminal build metadata normalization, 12-analysis-tools compatibility evaluation, and terminal verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal metadata/readiness semantics; generic runtime and OS process/window state remain separately owned.
+DATA_OWNERSHIP: 07-terminal owns terminal-version text interpretation and normalized version semantics. 04-platform owns locale/encoding primitives; build metadata file owns the normalized record schema.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

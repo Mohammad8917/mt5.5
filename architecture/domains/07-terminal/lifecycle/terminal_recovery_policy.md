@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines terminal-specific recovery decision rules when a terminal becomes unavailable, inconsistent, or disconnected.
-SCOPE: Recovery eligibility, safe retry conditions, recovery escalation, and constraints preventing unsafe continuation.
-OUT_OF_SCOPE: Generic process restart mechanics, platform signal handling, and broker connection establishment implementation.
+PRIMARY_RESPONSIBILITY: Defines terminal-specific eligibility and safety rules for recovering a terminal target after disconnection, process replacement, or inconsistent terminal state.
+SCOPE: Recoverable versus non-recoverable conditions, evidence required before retry, stale-generation rejection, and escalation/stop conditions.
+OUT_OF_SCOPE: Application-wide recovery workflow sequencing, OS process restart implementation, and persistence checkpoint restoration.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity/snapshot, process/window platform contracts, and runtime lifecycle/recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window implementations.
-DEPENDENCY_DIRECTION: Terminal lifecycle services consume platform/runtime primitives and publish terminal lifecycle state through public contracts.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform process/window/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
+ALLOWED_DEPENDENCIES: Terminal lifecycle/generation, terminal snapshot/identity verification, broker connection state, platform process lifecycle events, and 14-safety fail-closed constraints only.
+FORBIDDEN_DEPENDENCIES: Blind restart loops, treating a new process as the same generation, order execution, direct process termination, and market-analysis logic.
+DEPENDENCY_DIRECTION: Policy decides whether terminal recovery may be attempted; 16-application sequences recovery and 04-platform supplies process primitives.
+UPSTREAM_DEPENDENCIES: Terminal identity/generation and lifecycle; connection/runtime/readiness state; 04-platform process lifecycle; 14-safety fail-closed policy.
+DOWNSTREAM_CONSUMERS: 16-application recovery/restart workflows, terminal startup/shutdown contract, and operator status.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal lifecycle and recovery decisions; OS process/window mechanisms remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns terminal-specific recovery eligibility and stop rules. 16-application owns recovery workflow sequencing; 04-platform owns process restart primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

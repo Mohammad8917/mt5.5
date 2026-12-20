@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the data model for build-specific metadata observed from an MT5 terminal installation or running instance.
-SCOPE: Build number, product/build channel metadata, source evidence, observation timestamp, and normalization.
-OUT_OF_SCOPE: Version locale resolution, update installation, and terminal identity ownership.
+PRIMARY_RESPONSIBILITY: Defines the normalized metadata record describing the version/build of a specific MT5 terminal installation or running instance.
+SCOPE: Product version, build number/channel where observed, source attribute, observation timestamp, normalization, and unresolved-field state.
+OUT_OF_SCOPE: Version-string parsing policy, target-build tool inventory, update installation, and stable terminal identity.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, terminal snapshot, platform process/window, and runtime readiness/lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of platform process/window internals.
-DEPENDENCY_DIRECTION: Terminal metadata/state is consumed through terminal public contracts; platform primitives supply observations without owning terminal semantics.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart and observation consumers.
+ALLOWED_DEPENDENCIES: Terminal identity/snapshot, 04-platform executable metadata observation, and terminal version normalization contract only.
+FORBIDDEN_DEPENDENCIES: External build registries as proof of local state, installing updates, market-analysis, and tool capability disposition.
+DEPENDENCY_DIRECTION: Stores normalized terminal build facts; 12-analysis-tools evaluates tool compatibility using these facts but does not own them.
+UPSTREAM_DEPENDENCIES: Terminal identity and snapshot; 04-platform executable/file metadata observations; terminal version/locale resolution.
+DOWNSTREAM_CONSUMERS: 12-analysis-tools target-build inventory and compatibility, terminal verification, application diagnostics, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal metadata/readiness semantics; generic runtime and OS process/window state remain separately owned.
+DATA_OWNERSHIP: 07-terminal owns normalized terminal build metadata. 04-platform owns raw executable/file observations; 12-analysis-tools owns tool-to-build compatibility.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
