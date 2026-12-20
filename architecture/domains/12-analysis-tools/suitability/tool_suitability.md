@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: Approved catalog identity, eligible disposition result, ca
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and unverified tool capabilities.
 DEPENDENCY_DIRECTION: Suitability and selection consume verified tool metadata and analysis context and publish selection decisions to application/analysis consumers.
 UPSTREAM_DEPENDENCIES: Approved native tool catalog; unsupported/unverified disposition; capability metadata; parameter schema, constraints and validation; authoritative analysis-context contract.
-DOWNSTREAM_CONSUMERS: Application orchestration, chart/drawing, and analysis workflows.
+DOWNSTREAM_CONSUMERS: Per-tool suitability decision rules and minimum-sufficient tool selection.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
