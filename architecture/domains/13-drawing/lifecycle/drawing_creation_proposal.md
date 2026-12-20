@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Native chart object creation workflow, drawing state reconciliatio
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 08-chart chart identity/viewport, 09-market-data observations, 10-market-structure qualified references, and 13-drawing identity/anchor/style/validity contracts only.
+ALLOWED_DEPENDENCIES: 08-chart chart identity/viewport, 09-market-data observations, 10-market-structure qualified references, and 13-drawing managed identity/ownership-evidence/anchor/style/validity contracts only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Consumes approved chart/structure references and emits an immutable creation proposal; 05-interaction consumes the proposal for authorized execution.
-UPSTREAM_DEPENDENCIES: 08-chart chart snapshot/viewport; 09-market-data observations; 10-market-structure qualified references; 13-drawing managed identity, anchors, style, and validity.
+UPSTREAM_DEPENDENCIES: 08-chart chart snapshot/viewport; 09-market-data observations; 10-market-structure qualified references; 13-drawing managed identity, ownership evidence for exact-target/collision checks, anchors, style, and validity.
 DOWNSTREAM_CONSUMERS: 05-interaction creation workflow; 13-drawing reconciliation/postcondition verification; 15-persistence; 17-presentation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
