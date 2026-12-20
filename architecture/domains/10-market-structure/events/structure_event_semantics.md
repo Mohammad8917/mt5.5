@@ -12,7 +12,7 @@ DOMAIN: 10-market-structure
 SUBDOMAIN: events
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -33,13 +33,13 @@ PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
+INPUTS: Normative inputs defined below; canonical typed schema remains 03-contracts-owned and pending.
+OUTPUTS: Normative semantic output defined below; canonical typed schema remains 03-contracts-owned and pending.
+PRECONDITIONS: See normative specification below; executable enforcement pending implementation.
+POSTCONDITIONS: See normative specification below; executable enforcement pending implementation.
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
 DATA_OWNERSHIP: 10-market-structure owns domain event vocabulary and structural event semantics. 03-contracts owns generic envelope/versioning; 16-application owns subscription lifecycle; platform owns transport.
 
 INVARIANTS: TBD
@@ -55,14 +55,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
+TEST_REQUIREMENTS: Acceptance scenarios below are specification-level; executable test IDs and implementation tests remain pending.
 UNIT_TESTS: TBD
 INTEGRATION_TESTS: TBD
 CONTRACT_TESTS: TBD
 REGRESSION_TESTS: TBD
 NEGATIVE_TESTS: TBD
 EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+ACCEPTANCE_CRITERIA: See normative acceptance scenarios below; independent acceptance review pending.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -87,3 +87,34 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative specification — market-structure event semantics
+
+### Ownership boundary
+This file defines the meaning, identity relationships, and lifecycle of market-structure domain events. It does not define detection predicates, generic event-envelope fields, event transport, persistence, or application subscriptions. 03-contracts owns the canonical envelope and typed schema; individual structure rule files own their classification predicates.
+
+### Event subject and correlation
+Every event must identify its domain classification type and retain references to the source classification, subject/reference, timeframe, evidence lineage, and rulebook version. Events describing the same visible interaction episode should share a correlation key when the source evidence establishes that relationship. A correlation key is not a replacement for a unique event ID and must not merge distinct classifier outputs.
+
+A sweep candidate, generic breakout outcome, BOS, touch, reaction, and retest are separate event meanings. They may be related through shared subject/episode references but MUST NOT be collapsed into one generic signal event.
+
+### Lifecycle semantics
+Lifecycle states are semantically distinct:
+- candidate: a rule's provisional predicate is present but its required confirmation window is incomplete;
+- confirmed: the owning rule's full confirmation criteria have passed;
+- rejected: the owning rule's predicate has been evaluated and failed;
+- indeterminate: admissible evidence cannot support either confirmation or rejection;
+- superseded: a later version/result replaces the current active interpretation without deleting history;
+- invalidated: the owning invalidation policy has established that a previously valid structural object is no longer valid.
+
+Not every event type supports every lifecycle state. The owning rule must declare allowed transitions. A consumer MUST NOT promote a candidate to confirmed or invent an invalidation transition.
+
+### Ordering and reproducibility
+Event ordering is based on source observation time and explicit causal references, not arrival order alone. Late-arriving evidence may cause a new superseding event but MUST NOT mutate an immutable historical event. Every classification must preserve the rulebook version and evidence IDs needed to reproduce its decision.
+
+### Acceptance scenarios
+- Candidate sweep and confirmed breakout remain separate event types even when correlated.
+- A candidate cannot become confirmed without the owning rule's required evidence.
+- Supersession preserves the prior event and its provenance.
+- Out-of-order delivery does not redefine causal ordering.
+- Consumers cannot infer hidden liquidity, trade intent, or a trading instruction from an event label.
