@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Observation extraction semantics, market interpretation, and repos
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation observation/batch contracts, 03-contracts evidence/provenance references, and 15-persistence immutability/transaction/schema-migration/UTC timestamp policies only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identity/evidence/provenance references and 15-persistence immutability/transaction/schema-migration/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: OCR/capture algorithms, market-data normalization rules, market-structure interpretation, and concrete database engine internals.
-DEPENDENCY_DIRECTION: 06-observation owns logical observation fields and provenance semantics; 15-persistence owns physical storage schema, indexes, and serialization. Repository adapters must preserve the source contract.
-UPSTREAM_DEPENDENCIES: 06-observation observation/batch contracts; 03-contracts evidence/provenance references; 15-persistence record immutability, transaction boundary, schema migration, and UTC timestamp policies.
+DEPENDENCY_DIRECTION: 15-persistence owns a generic opaque observation envelope and physical storage representation; 06-observation owns the payload schema and semantics. Persistence records the source schema reference without importing its field model.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identity/evidence/provenance references; 15-persistence record immutability, transaction boundary, schema migration, and UTC timestamp policies.
 DOWNSTREAM_CONSUMERS: 15-persistence observation repository/adapters; 09-market-data and 10-market-structure consumers; backup/recovery; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns physical observation storage representation and indexes. 06-observation owns logical observation schema, provenance, and meaning.
+DATA_OWNERSHIP: 15-persistence owns generic envelope, physical storage representation, and indexes. 06-observation owns logical observation payload schema, provenance, and meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,48 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
-
-# Observation Record Storage Model
+# Observation Record Storage Envelope
 
 ## 1. Responsibility
 
-This model defines the durable physical representation of normalized observation records and batches. 06-observation owns the logical schema, field meaning, provenance, and observation lifecycle.
+This model defines the persistence-owned envelope and physical representation for observation records. It does not define observation semantics or duplicate the 06-observation payload schema.
 
-## 2. Storage representation
+## 2. Generic envelope
 
-Each persisted batch preserves:
-- canonical batch identity and schema version;
-- symbol/timeframe/chart/terminal context references;
-- observation record identities and ordering;
-- exact event/observed timestamps and time-source status;
-- normalized observation payload in the owning 06 schema version;
-- source evidence/provenance references;
-- precision/completeness/freshness status references;
-- integrity and commit-state metadata.
+Each stored observation record binds:
+- stable record and batch identity;
+- opaque payload reference or exact canonical payload bytes;
+- source payload schema ID/version owned by 06-observation;
+- capture/source/provenance references from 03-contracts;
+- UTC event/ingest timestamps and clock provenance;
+- integrity/commit status, transaction identity, and retention-class reference.
 
-The persistence layer MUST NOT reinterpret market values, infer missing OHLCV fields, or normalize a value differently from the 06/09 source contracts.
+The payload is opaque to 15-persistence. Persistence MUST NOT inspect or reinterpret observation fields.
 
-## 3. Evidence linkage
+## 3. Serialization and integrity
 
-Observation records reference evidence artifacts by stable evidence reference. Raw screenshots are stored once in the evidence store; observation rows MUST NOT duplicate image bytes or replace provenance with a file path.
+The envelope preserves exact payload bytes and schema identity. Canonicalization rules for the observation payload are owned by 06-observation; 15-persistence records the declared canonicalization/schema version and applies the approved integrity/immutability policies.
 
-## 4. Immutability and atomicity
+No record is COMMITTED while required integrity status is unavailable or unverified.
 
-Committed observation batches and records are immutable. Corrections create new versions/records with explicit supersession references. Batch commit is atomic: readers see the entire committed batch or none of it.
+## 4. Transaction and lifecycle
 
-## 5. Indexing and query boundaries
+A batch is committed atomically. Partial batch writes are not visible as committed records. Corrections create a new record/revision with lineage; committed payload bytes are immutable.
 
-Indexes may support exact symbol, timeframe, observation time, batch ID, and source evidence reference queries. Indexes MUST NOT change source ordering or discard precision. Query results expose schema version and provenance references.
+## 5. Query/index boundary
 
-## 6. Failure behavior
+Indexes may use stable envelope fields such as record identity, source reference, schema version, and UTC timestamps. They MUST NOT duplicate or reinterpret domain-specific observation semantics.
 
-Schema mismatch, missing source evidence reference, invalid timestamp status, or incomplete batch commit prevents the batch from being exposed as committed.
+## 6. Dependency direction
 
-## 7. Dependency direction
+06 observation payload schema → opaque schema reference/payload → 15 generic storage envelope and repository adapter
 
-06 observation schema + 03 evidence refs + 15 integrity/transaction/time/migration policies → observation storage model → observation repository contract/adapters
+15-persistence does not import 06-observation schema definitions.
 
-## 8. Required verification
+## 7. Required verification
 
-Test complete batch atomicity, source schema preservation, evidence references, exact precision/time, duplicate IDs, migration, and no screenshot-byte duplication.
+Test opaque payload round-trip, schema-version preservation, exact-byte integrity, atomic batch commit, partial-write invisibility, immutability, and query indexes limited to envelope fields.
 

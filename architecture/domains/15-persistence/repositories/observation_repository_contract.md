@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Observation schema ownership, visual extraction implementation, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation observation/batch contracts, 03-contracts evidence/provenance and generic repository port, 14-safety privacy/authorization constraints, and 15-persistence observation storage/transaction/schema/retention contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identity/evidence/provenance references, 14-safety privacy/authorization constraints, and 15-persistence generic observation envelope/storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: OCR/capture implementation, observation interpretation, market-structure analysis, chart presentation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: 06-observation owns observation schema and semantics; 15-persistence owns the storage-facing repository contract and adapters. Consumers query through the port without depending on storage internals.
-UPSTREAM_DEPENDENCIES: 06 observation/batch schema; 03 evidence/provenance and generic repository port; 14-safety privacy/authorization constraints; 15-persistence observation storage model, transaction boundary, schema migration, and retention policy.
+DEPENDENCY_DIRECTION: 06-observation owns payload schema/semantics and may consume this public generic repository port; 15-persistence accepts an opaque schema-versioned envelope and does not import 06 implementation or schema definitions.
+UPSTREAM_DEPENDENCIES: 03 stable identity/evidence/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic observation storage envelope, transaction boundary, schema migration, and retention policy.
 DOWNSTREAM_CONSUMERS: 06-observation producers; 09-market-data/10-market-structure/11-intelligence consumers; 16-application; 15-persistence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,40 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
-
-# Observation Repository Contract
+# Observation Repository Port Contract
 
 ## 1. Responsibility
 
-This contract defines persistence operations for immutable normalized observation records and batches. It does not own observation semantics, extraction, or market interpretation.
+This contract defines generic durable operations for schema-versioned observation envelopes. It does not own observation payload semantics or query/business rules.
 
-## 2. Operations
+## 2. Ownership boundary
 
-The repository port MUST provide:
-- append one complete observation batch;
-- retrieve a batch or record by stable identity;
-- query records by canonical symbol/timeframe/time/source references;
-- retrieve batch completeness/schema/integrity status;
-- retrieve source evidence/provenance references;
-- submit retention-authorized deletion and retrieve its audit result.
+06-observation owns the logical payload schema, provenance meaning, and observation lifecycle. 15-persistence owns this public generic repository port, the opaque envelope, and storage/transaction guarantees. The port carries the 06 schema ID/version as opaque metadata; it does not import 06 fields.
 
-## 3. Write semantics
+## 3. Operations
 
-Batch append is atomic and idempotent by batch/operation identity. A committed batch is immutable. A duplicate identity with different payload is a conflict. The repository MUST preserve source field values, precision, ordering, and schema version.
+The port supports:
+- append a candidate observation envelope;
+- commit an observation batch atomically;
+- retrieve by stable record/batch identity;
+- query by approved envelope metadata and source/time references;
+- enumerate revisions/lineage;
+- request retention-governed deletion through the canonical 15 policy.
 
-## 4. Read semantics
+All operations return typed 03 result/error references and explicit commit/failure state.
 
-Queries return only committed records and preserve exact timestamp/precision/source references. Partial batches, integrity failures, and schema incompatibilities are explicit outcomes, never silently filtered into apparently complete results.
+## 4. Invariants
 
-## 5. Ownership and retention
+Committed payload bytes and identity are immutable. Duplicate idempotency keys return the original committed result or a stable conflict; they do not create duplicate records. Batch commit is all-or-nothing. Queries never expose uncommitted records as accepted.
 
-06-observation owns logical observation schema and provenance. 15-persistence owns repository operations. Retention/deletion is executed only through the 15-persistence retention lifecycle and applicable 14-safety constraints.
+## 5. Privacy and authorization
 
-## 6. Dependency direction
+14-safety privacy/authorization constraints apply to reads, exports, and deletion. The repository does not grant access based on possession of an ID. Authorization is checked by the approved application/safety boundary.
 
-06 observation schema + 03 evidence/repository references + 15 observation storage/transaction/schema/retention → observation repository port → 09/10/11/16 consumers
+## 6. Failure behavior
 
-## 7. Required verification
+Missing schema reference, integrity failure, transaction uncertainty, incompatible schema version, unauthorized access, or storage failure returns a typed non-success result. No partial success is fabricated.
 
-Test atomic batch append, duplicate conflict, query precision/order, committed-only reads, source evidence linkage, schema migration, and retention authorization.
+## 7. Dependency direction
+
+06 observation producer/consumer → 15 public generic observation repository port → 15 storage adapter
+
+15-persistence does not depend on 06-observation implementation or schema internals.
+
+## 8. Required verification
+
+Test append, atomic batch, duplicate idempotency, immutable committed bytes, query filtering, schema-version preservation, retention deletion authorization, and transaction failure.
 

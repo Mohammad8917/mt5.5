@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Analysis proposal schema ownership, generic repository port semant
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 03-contracts generic repository/stable identity contracts, 14-safety privacy/authorization constraints, and 15-persistence analysis storage/transaction/schema/retention contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identity/provenance references, 14-safety privacy/authorization constraints, and 15-persistence generic analysis envelope/storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: Analysis proposal/interpretation rules, market data acquisition, chart presentation, and concrete database engine implementation.
-DEPENDENCY_DIRECTION: 11-intelligence defines analysis record meaning and lifecycle semantics; 15-persistence defines the storage-facing repository contract and adapters. Application services depend on the port, not backend internals.
-UPSTREAM_DEPENDENCIES: 11 analysis record schema; 03 generic repository/stable identity; 14-safety privacy/authorization constraints; 15-persistence analysis storage model, transaction boundary, schema migration, and retention policy.
+DEPENDENCY_DIRECTION: 11-intelligence owns analysis payload schema/semantics and may consume this public generic repository port; 15-persistence accepts an opaque schema-versioned envelope and does not import 11 implementation or schema definitions.
+UPSTREAM_DEPENDENCIES: 03 stable identity/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic analysis storage envelope, transaction boundary, schema migration, and retention policy.
 DOWNSTREAM_CONSUMERS: 11-intelligence analysis services; 16-application orchestration; 15-persistence analysis repository adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,40 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
-
-# Analysis Repository Contract
+# Analysis Repository Port Contract
 
 ## 1. Responsibility
 
-This contract defines storage-facing operations for immutable analysis records and their revision/supersession history. It does not own analysis semantics, scoring, or workflow orchestration.
+This contract defines generic durable operations for schema-versioned analysis envelopes. It does not own analysis semantics, acceptance criteria, or analytical calculations.
 
-## 2. Operations
+## 2. Ownership boundary
 
-The repository port MUST provide:
-- append a new analysis record/revision;
-- retrieve by stable analysis ID and revision;
-- query by request/correlation, symbol/timeframe, source references, and rulebook/model versions;
-- retrieve revision/supersession lineage;
-- retrieve the latest accepted revision under an explicit query policy;
-- submit retention-authorized deletion and retrieve its audit result.
+11-intelligence owns the logical analysis payload schema, model/rulebook meaning, and analysis lifecycle. 15-persistence owns this public generic repository port, opaque envelope, and storage/transaction guarantees. The port carries the 11 schema ID/version as opaque metadata; it does not import 11 fields.
 
-## 3. Write semantics
+## 3. Operations
 
-Append is idempotent by operation/record identity. A revision update must include the expected prior revision; concurrent changes return a conflict. The repository MUST NOT overwrite an accepted analysis record or choose business meaning for the latest record.
+The port supports:
+- save an analysis candidate envelope;
+- commit an accepted analysis revision;
+- retrieve by stable record/analysis-cycle identity;
+- query by approved source/version/time envelope metadata;
+- enumerate revisions and lineage;
+- request retention-governed deletion through the canonical 15 policy.
 
-## 4. Read semantics
+All operations return typed 03 result/error references and explicit commit/failure state.
 
-Queries preserve source schema version, exact timestamps, source evidence references, and rulebook/model/tool versions. Incompatible records return explicit compatibility status rather than being silently reinterpreted.
+## 4. Invariants
 
-## 5. Ownership and retention
+Committed records are immutable. Corrections/re-analysis create new revisions with explicit lineage. A candidate is not exposed as accepted until transaction and integrity postconditions pass. Duplicate idempotency keys return the original result or a stable conflict.
 
-11-intelligence owns logical analysis record schema and semantics. 15-persistence owns repository and storage guarantees. Retention/deletion is executed only through the 15-persistence retention lifecycle and applicable 14-safety constraints.
+## 5. Privacy and authorization
 
-## 6. Dependency direction
+14-safety privacy/authorization constraints apply to reads, exports, and deletion. The repository does not grant access based on possession of an ID.
 
-11 analysis schema + 03 generic repository/identity + 15 analysis storage/transaction/schema/retention → analysis repository port → 11/16 consumers and persistence adapters
+## 6. Failure behavior
 
-## 7. Required verification
+Missing schema/source reference, integrity failure, transaction uncertainty, incompatible schema version, unauthorized access, or storage failure returns a typed non-success result. No partial success is fabricated.
 
-Test append-only revisions, expected-version conflict, lineage retrieval, exact query semantics, schema compatibility, and retention authorization.
+## 7. Dependency direction
+
+11 analysis producer/consumer → 15 public generic analysis repository port → 15 storage adapter
+
+15-persistence does not depend on 11-intelligence implementation or schema internals.
+
+## 8. Required verification
+
+Test candidate save, accepted commit, immutable revisions, lineage, duplicate idempotency, query filtering, schema-version preservation, retention deletion authorization, and transaction failure.
 

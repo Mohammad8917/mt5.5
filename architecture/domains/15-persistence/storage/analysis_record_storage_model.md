@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Analysis semantics, repository operation contract, and analysis wo
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 03-contracts stable identifier/version references, and 15-persistence immutability/transaction/schema-migration/UTC timestamp policies only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier/version references and 15-persistence immutability/transaction/schema-migration/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: Analysis scoring/interpretation, report presentation, workflow orchestration, and concrete database engine internals.
-DEPENDENCY_DIRECTION: 11-intelligence owns logical analysis record fields and meaning; 15-persistence owns their physical persisted representation and indexes. Repository adapters implement this model without redefining analysis semantics.
-UPSTREAM_DEPENDENCIES: 11-intelligence analysis record contract; 03-contracts stable identity/version references; 15-persistence immutability, transaction, schema-migration, and UTC timestamp policies.
+DEPENDENCY_DIRECTION: 15-persistence owns a generic opaque analysis envelope and physical storage representation; 11-intelligence owns the payload schema and semantics. Persistence records the source schema reference without importing its field model.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identity/version references; 15-persistence immutability, transaction, schema-migration, and UTC timestamp policies.
 DOWNSTREAM_CONSUMERS: 15-persistence analysis repository contract/adapters, backup/recovery, migrations, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns physical storage schema, indexes, and serialization constraints. 11-intelligence owns logical analysis record schema and semantic meaning.
+DATA_OWNERSHIP: 15-persistence owns generic envelope, physical storage representation, and indexes. 11-intelligence owns logical analysis payload schema and semantic meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,44 +87,46 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
-
-# Analysis Record Storage Model
+# Analysis Record Storage Envelope
 
 ## 1. Responsibility
 
-This model defines the physical persistence representation of analysis records. 11-intelligence owns the logical analysis record schema and semantic meaning.
+This model defines the persistence-owned envelope and physical representation for analysis records. It does not define analysis semantics or duplicate the 11-intelligence payload schema.
 
-## 2. Persisted representation
+## 2. Generic envelope
 
-The storage model preserves:
-- stable analysis record ID and immutable revision/version;
-- analysis-cycle/request/correlation references;
-- symbol/timeframe/chart/terminal context references;
-- source observation/evidence references;
-- market-structure/rulebook/model/tool-catalog version references;
-- analysis outcome and confidence/status fields exactly as defined by 11-intelligence;
-- created/observed/completed timestamps with source provenance;
-- schema version, integrity status, and supersession lineage.
+Each stored analysis record binds:
+- stable analysis-record and analysis-cycle identity;
+- opaque payload reference or exact canonical payload bytes;
+- source payload schema ID/version owned by 11-intelligence;
+- analysis/rulebook/model version references;
+- source observation/chart/market-structure/evidence references;
+- UTC creation/acceptance timestamps and clock provenance;
+- integrity/commit status, transaction identity, and retention-class reference.
 
-Domain payloads are stored according to the owning 11-intelligence schema version. 15-persistence MUST NOT reinterpret analysis meaning or calculate confidence.
+The payload is opaque to 15-persistence. Persistence MUST NOT inspect, calculate, or reinterpret analysis fields.
 
-## 3. Immutability and lineage
+## 3. Serialization and integrity
 
-Accepted analysis records are append-only. A revised analysis creates a new revision linked to the prior record; a new analysis cycle creates a new identity when the owning 11 contract requires it. No in-place semantic rewrite is permitted.
+The envelope preserves exact payload bytes and schema identity. Canonicalization rules for analysis payloads are owned by 11-intelligence; 15-persistence records the declared schema/canonicalization version and applies approved integrity/immutability policies.
 
-## 4. Query/index requirements
+No record is COMMITTED while required integrity status is unavailable or unverified.
 
-The physical model may index stable ID, revision, request/correlation, symbol/timeframe, creation time, source references, and rulebook/model versions. Indexes must preserve exact query semantics and must not imply that the latest record is automatically authoritative.
+## 4. Revision and transaction lifecycle
 
-## 5. Failure behavior
+A committed analysis record is immutable. Re-analysis or correction creates a new revision with explicit lineage and source references. A candidate is not exposed as accepted until its transaction and integrity postconditions are verified.
 
-Missing required source references, incompatible schema version, duplicate identity, or integrity failure prevents COMMITTED status. Unknown analysis outcome remains explicit and is not converted into success.
+## 5. Query/index boundary
+
+Indexes may use stable envelope fields such as record identity, analysis-cycle identity, schema version, source references, and UTC timestamps. They MUST NOT duplicate or reinterpret domain-specific analysis semantics.
 
 ## 6. Dependency direction
 
-11 analysis record schema + 03 identity/version + 15 immutability/transaction/time/migration → analysis storage model → analysis repository contract/adapters
+11 analysis payload schema → opaque schema reference/payload → 15 generic storage envelope and repository adapter
+
+15-persistence does not import 11-intelligence schema definitions.
 
 ## 7. Required verification
 
-Test schema preservation, immutable revisions, supersession, exact source references, version compatibility, and integrity failure.
+Test opaque payload round-trip, schema-version preservation, exact-byte integrity, immutable revisions, lineage, atomic commit, and indexes limited to envelope fields.
 
