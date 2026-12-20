@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines platform runtime concurrency and thread-safety constraints for shared execution resources.
-SCOPE: Thread ownership, synchronization expectations, safe shared-state access, and concurrency invariants.
-OUT_OF_SCOPE: Domain-specific state models, task scheduling algorithms, and event delivery policy.
+PRIMARY_RESPONSIBILITY: Defines platform-wide synchronization and thread-safety obligations for shared runtime state and platform primitives.
+SCOPE: Thread ownership, synchronization boundaries, shared-state access, reentrancy expectations, and concurrency invariants for adapters/services.
+OUT_OF_SCOPE: Worker/task lifecycle, queue capacity/backpressure, event delivery policy, and domain-specific concurrency models.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved event, lifecycle, error, and resource contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, domain-specific event payload ownership, and responsibilities assigned to sibling runtime policies.
-DEPENDENCY_DIRECTION: Platform runtime services depend on public contracts; domain consumers depend on published runtime interfaces rather than internal registries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved event/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and event-producing/consuming domains.
+ALLOWED_DEPENDENCIES: Foundation concurrency rules, Python runtime guarantees, worker/task lifecycle, and resource ownership contracts only.
+FORBIDDEN_DEPENDENCIES: Domain-private state mutation, presentation synchronization logic, event payload ownership, and concrete scheduler/queue implementation details.
+DEPENDENCY_DIRECTION: Platform concurrency rules constrain all runtime primitives and adapters; domain owners apply their own state-specific concurrency rules on top.
+UPSTREAM_DEPENDENCIES: Foundation concurrency policy; Python runtime compatibility; worker/task lifecycle; platform resource lifecycle.
+DOWNSTREAM_CONSUMERS: All platform runtime primitives, Windows adapters, application runtime, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns runtime dispatch/health mechanics; event content and domain state remain owned by source domains.
+DATA_OWNERSHIP: 04-platform owns cross-platform runtime concurrency/thread-safety requirements. Domain owners retain concurrency semantics for their private data and business state.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

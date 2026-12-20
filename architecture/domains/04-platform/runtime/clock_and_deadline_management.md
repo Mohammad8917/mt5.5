@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines monotonic clock usage and deadline calculation rules for runtime timing and timeout correctness.
-SCOPE: Clock source semantics, monotonicity, deadline representation, elapsed-time calculation, and wall-clock separation.
-OUT_OF_SCOPE: Timeout policy decisions, scheduler implementation, and user-facing time formatting.
+PRIMARY_RESPONSIBILITY: Defines platform monotonic clock access and deadline arithmetic guarantees for elapsed-time and timeout correctness.
+SCOPE: Monotonic source requirements, clock resolution, deadline representation, elapsed-time calculations, and separation from wall-clock timestamps.
+OUT_OF_SCOPE: Operation-specific timeout values, cancellation policy, timestamp serialization, and user-facing time formatting.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and explicitly referenced platform/runtime contracts only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; ownership of unrelated runtime concerns.
-DEPENDENCY_DIRECTION: Platform runtime primitives are consumed through approved contracts; domain services do not depend on private platform implementation details.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and platform adapters requiring the specific primitive.
+ALLOWED_DEPENDENCIES: Operating-system clock capabilities, Python runtime monotonic clock guarantees, and platform-neutral clock/deadline contracts only.
+FORBIDDEN_DEPENDENCIES: Using wall clock for elapsed deadlines, market-time interpretation, local timezone formatting, and direct application scheduling policy.
+DEPENDENCY_DIRECTION: Platform exposes monotonic clock/deadline primitives; timeout and application workflows consume them without owning clock source implementation.
+UPSTREAM_DEPENDENCIES: Windows/Python clock capabilities; platform runtime compatibility; canonical clock/deadline contracts.
+DOWNSTREAM_CONSUMERS: Timeout/cancellation, watchdog/liveness, worker lifecycle, interaction pacing, and observation freshness timing.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level runtime semantics; domain payloads and business state remain owned by their domains.
+DATA_OWNERSHIP: 04-platform owns monotonic clock access and deadline arithmetic guarantees. 09-market-data/06-observation own source-event freshness semantics; 15-persistence owns stored timestamps.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

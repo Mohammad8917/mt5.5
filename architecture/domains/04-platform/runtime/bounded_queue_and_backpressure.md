@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines bounded queue capacity and backpressure behavior for platform runtime work handoff.
-SCOPE: Queue capacity limits, overload behavior, producer blocking/rejection policy, and bounded memory expectations.
-OUT_OF_SCOPE: Event subscription lifecycle, event payload schemas, and domain-specific scheduling priorities.
+PRIMARY_RESPONSIBILITY: Defines the generic bounded queue capacity and producer/consumer backpressure contract for platform runtime handoffs.
+SCOPE: Capacity limits, admission/block/reject behavior, bounded memory guarantees, queue shutdown semantics, and overload signaling.
+OUT_OF_SCOPE: Observation-specific frame drop decisions, event-specific retry policy, and worker scheduling strategy.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and explicitly referenced platform/runtime contracts only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; ownership of unrelated runtime concerns.
-DEPENDENCY_DIRECTION: Platform runtime primitives are consumed through approved contracts; domain services do not depend on private platform implementation details.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and platform adapters requiring the specific primitive.
+ALLOWED_DEPENDENCIES: Concurrency/thread-safety policy, worker/task lifecycle, timeout/cancellation, and resource budget contracts only.
+FORBIDDEN_DEPENDENCIES: Unbounded queues, silent data loss policy, domain-specific payload semantics, and queue consumer business logic.
+DEPENDENCY_DIRECTION: Platform exposes bounded queue primitives; 06-observation and event delivery define their own domain-specific drop/retry decisions.
+UPSTREAM_DEPENDENCIES: Concurrency/thread-safety policy; worker/task lifecycle; resource budget; timeout/cancellation.
+DOWNSTREAM_CONSUMERS: Event dispatch/delivery, observation stream backpressure, worker pools, and platform task handoffs.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level runtime semantics; domain payloads and business state remain owned by their domains.
+DATA_OWNERSHIP: 04-platform owns generic bounded queue mechanics and backpressure guarantees. 06-observation owns frame-drop policy; event delivery policy owns event-specific failure semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines platform-safe atomic filesystem operation requirements for file replacement and durable configuration/state writes.
-SCOPE: Temporary-file staging, atomic replacement guarantees, durability boundaries, and recovery from interrupted writes.
-OUT_OF_SCOPE: Persistence schema ownership, repository transaction semantics, and application-specific data retention.
+PRIMARY_RESPONSIBILITY: Defines platform-level atomic file replacement and durability guarantees for filesystem writes.
+SCOPE: Staged write sequence, atomic rename/replace semantics, flush/durability boundaries, partial-write recovery, and filesystem capability limitations.
+OUT_OF_SCOPE: Persistence transaction boundaries, record schema, retention/deletion policy, and application configuration semantics.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and explicitly referenced platform/runtime contracts only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; ownership of unrelated runtime concerns.
-DEPENDENCY_DIRECTION: Platform runtime primitives are consumed through approved contracts; domain services do not depend on private platform implementation details.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and platform adapters requiring the specific primitive.
+ALLOWED_DEPENDENCIES: Windows filesystem adapter capabilities, platform resource lifecycle, and approved persistence atomic-write requirements only.
+FORBIDDEN_DEPENDENCIES: Domain-specific record schema, direct repository ownership, cross-domain transaction orchestration, and market-analysis logic.
+DEPENDENCY_DIRECTION: Platform provides atomic filesystem primitives and guarantees; persistence composes them into repository transactions and evidence storage.
+UPSTREAM_DEPENDENCIES: Windows filesystem capabilities; platform resource lifecycle; persistence atomic write requirements.
+DOWNSTREAM_CONSUMERS: 15-persistence repositories, evidence storage/integrity, diagnostic artifact rotation, and configuration persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level runtime semantics; domain payloads and business state remain owned by their domains.
+DATA_OWNERSHIP: 04-platform owns OS-level atomic filesystem capability and guarantees. 15-persistence owns record transactions and storage models.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

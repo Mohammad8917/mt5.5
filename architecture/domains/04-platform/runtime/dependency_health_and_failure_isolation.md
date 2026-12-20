@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines runtime health monitoring and failure-isolation requirements for infrastructure dependencies.
-SCOPE: Dependency health states, fault containment boundaries, degraded-mode isolation, and dependency recovery visibility.
-OUT_OF_SCOPE: Dependency selection, circuit-breaker implementation, and application-specific readiness policy.
+PRIMARY_RESPONSIBILITY: Defines platform runtime health observation and isolation requirements for infrastructure dependencies used by the process.
+SCOPE: Dependency liveness/health fact model, isolation boundaries, unhealthy dependency reporting, and containment requirements for platform services.
+OUT_OF_SCOPE: Application readiness aggregation, domain-specific health probes, process restart policy, and event delivery retry mechanics.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and approved event, lifecycle, error, and resource contracts only.
-FORBIDDEN_DEPENDENCIES: Feature-domain private state, presentation code, domain-specific event payload ownership, and responsibilities assigned to sibling runtime policies.
-DEPENDENCY_DIRECTION: Platform runtime services depend on public contracts; domain consumers depend on published runtime interfaces rather than internal registries.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved event/runtime contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and event-producing/consuming domains.
+ALLOWED_DEPENDENCIES: Platform health/watchdog contracts, dependency interface identities, failure/cancellation contracts, and application health reporting interface only.
+FORBIDDEN_DEPENDENCIES: Declaring product capability readiness, overriding safety gates, implementing domain probes, and direct application workflow orchestration.
+DEPENDENCY_DIRECTION: Platform reports infrastructure dependency health and isolates platform failures; 16-application aggregates component health and determines application readiness.
+UPSTREAM_DEPENDENCIES: Platform watchdog/liveness; dependency public interfaces; timeout/cancellation and worker lifecycle contracts.
+DOWNSTREAM_CONSUMERS: 16-application health/readiness and degraded-mode coordination, platform process supervision, and diagnostics.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns runtime dispatch/health mechanics; event content and domain state remain owned by source domains.
+DATA_OWNERSHIP: 04-platform owns platform dependency health facts and isolation mechanics. 16-application owns aggregate health/readiness; domain owners own component-specific health semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
