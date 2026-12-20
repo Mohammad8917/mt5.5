@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the responsibilities and security boundary of the Windows installer and installation process.
-SCOPE: Installer-owned actions, privilege boundary, installation/upgrade/uninstall scope, and handoff to the installed application.
-OUT_OF_SCOPE: Installed application runtime behavior, application directory layout ownership, and package signing implementation.
+PRIMARY_RESPONSIBILITY: Defines the security, privilege, and responsibility boundary of the Windows installation, upgrade, and uninstall process.
+SCOPE: Installer-owned filesystem/service/shortcut actions, privilege elevation limits, upgrade/uninstall cleanup scope, and application handoff.
+OUT_OF_SCOPE: Installed directory layout, application runtime lifecycle, package build/signing pipeline, and application data schema.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved platform contracts, and authoritative Python compatibility requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, feature-domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative platform requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Foundation policies and authoritative Python compatibility decisions.
-DOWNSTREAM_CONSUMERS: Platform maintainers, packaging owners, CI maintainers, and Python source owners.
+ALLOWED_DEPENDENCIES: Windows application layout, Windows OS support policy, section 09 packaging/release requirements, and approved platform security contracts only.
+FORBIDDEN_DEPENDENCIES: Installer execution of application business workflows, deletion of user data outside approved policy, embedding secrets, and silently elevating privileges.
+DEPENDENCY_DIRECTION: Installer implements only approved installation operations and hands off to the installed application; runtime and persistence own their respective data/lifecycle.
+UPSTREAM_DEPENDENCIES: Windows application layout; Windows OS support policy; CI/package/release requirements; 14-safety security constraints.
+DOWNSTREAM_CONSUMERS: Packaging implementation, upgrade/uninstall validation, and installed application bootstrap.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level compatibility requirements; source coding policy remains with foundation.
+DATA_OWNERSHIP: 04-platform owns installer boundary and privilege constraints. Packaging pipeline owns artifact creation/signing; application owns runtime; persistence owns user data lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

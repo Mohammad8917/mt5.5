@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the authoritative Python version support policy and the rules for changing that support range.
-SCOPE: Python version support status, support lifecycle, compatibility exceptions, and policy change requirements.
-OUT_OF_SCOPE: Runtime compatibility test execution, dependency package selection, and source coding standards.
+PRIMARY_RESPONSIBILITY: Defines the authoritative policy for the minimum and supported Python interpreter versions and governs changes to that support range.
+SCOPE: Minimum supported version, supported release window, end-of-support rules, compatibility exceptions, and mandatory approval/verification before policy changes.
+OUT_OF_SCOPE: Detailed interpreter feature matrix, per-release test implementation, dependency pinning, and source coding standards.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved platform contracts, and authoritative Python compatibility requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, feature-domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative platform requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Foundation policies and authoritative Python compatibility decisions.
-DOWNSTREAM_CONSUMERS: Platform maintainers, packaging owners, CI maintainers, and Python source owners.
+ALLOWED_DEPENDENCIES: Foundation language/toolchain ADRs, official Python release lifecycle evidence, and platform compatibility verification requirements only.
+FORBIDDEN_DEPENDENCIES: Conflicting minimum-version declarations in other files, claiming unsupported releases, and silently changing the support window.
+DEPENDENCY_DIRECTION: This is the single normative owner of the Python support range; all compatibility matrices, packaging metadata, and CI jobs must conform to it.
+UPSTREAM_DEPENDENCIES: Foundation language/toolchain ADRs; official Python release lifecycle and security support information.
+DOWNSTREAM_CONSUMERS: Python runtime compatibility matrix; section 04 compatibility acceptance; packaging/CI; all Python source and dependency owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level compatibility requirements; source coding policy remains with foundation.
+DATA_OWNERSHIP: 04-platform owns authoritative Python interpreter support policy. 01-foundation owns language/toolchain governance; compatibility/test files implement and verify the policy.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

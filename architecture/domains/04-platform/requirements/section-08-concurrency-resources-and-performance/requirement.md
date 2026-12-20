@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines platform-level requirements for concurrency safety, resource bounds, and runtime performance.
-SCOPE: Concurrency constraints, resource budget expectations, deadline behavior, and performance evidence requirements.
-OUT_OF_SCOPE: Domain-specific algorithms, runtime resource implementation, and validation gate execution.
+PRIMARY_RESPONSIBILITY: Defines measurable platform-level acceptance requirements for concurrency safety, bounded resource consumption, and runtime performance.
+SCOPE: Concurrency safety expectations, resource ceilings, deadline/latency budgets, leak detection evidence, and load/failure test obligations.
+OUT_OF_SCOPE: Runtime primitive implementation, feature-domain performance targets, benchmark harness implementation, and quality gate aggregation.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved platform contracts, and authoritative Python compatibility requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, feature-domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative platform requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Foundation policies and authoritative Python compatibility decisions.
-DOWNSTREAM_CONSUMERS: Platform maintainers, packaging owners, CI maintainers, and Python source owners.
+ALLOWED_DEPENDENCIES: Platform concurrency/resource policies, application performance requirements where referenced, foundation quality policy, and validation evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Unbounded resource assumptions, weakening budgets without approval, defining domain algorithm semantics, and declaring quality gates passed.
+DEPENDENCY_DIRECTION: This requirement defines platform acceptance thresholds; platform runtime files implement controls and validation independently measures compliance.
+UPSTREAM_DEPENDENCIES: Foundation quality policy; platform concurrency/resource/clock/queue contracts; approved application performance requirements.
+DOWNSTREAM_CONSUMERS: Platform runtime implementations, CI performance/resource tests, 18-validation quality gates, and application owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level compatibility requirements; source coding policy remains with foundation.
+DATA_OWNERSHIP: 04-platform owns platform-level concurrency/resource/performance acceptance requirements. Runtime files own mechanisms; 18-validation owns evidence evaluation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

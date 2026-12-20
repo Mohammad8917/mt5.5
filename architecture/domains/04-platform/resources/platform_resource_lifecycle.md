@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines platform-level resource acquisition, ownership, release, and cleanup rules for operating-system resources.
-SCOPE: OS resource lifecycle obligations, handle ownership, deterministic release, and platform-specific cleanup guarantees.
-OUT_OF_SCOPE: Generic resource lifecycle contract shape, application component lifecycle, and domain-level resource semantics.
+PRIMARY_RESPONSIBILITY: Defines platform-level ownership and lifecycle semantics for operating-system resources acquired by platform adapters.
+SCOPE: Resource acquisition ownership, handle validity, deterministic release, transfer rules, and OS-resource cleanup guarantees.
+OUT_OF_SCOPE: Generic cross-domain resource lifecycle contract, cleanup registry implementation, resource budget thresholds, and domain-owned data lifecycle.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies and explicitly referenced platform/runtime contracts only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; ownership of unrelated runtime concerns.
-DEPENDENCY_DIRECTION: Platform runtime primitives are consumed through approved contracts; domain services do not depend on private platform implementation details.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Application runtime and platform adapters requiring the specific primitive.
+ALLOWED_DEPENDENCIES: 03-contracts generic resource lifecycle contract, platform adapter interfaces, and approved shutdown/cancellation contracts only.
+FORBIDDEN_DEPENDENCIES: Owning domain business resources, persistence record retention, application lifecycle orchestration, and adapter-specific API implementation.
+DEPENDENCY_DIRECTION: Platform adapters implement OS-resource lifecycle within this policy; application/domain components own their higher-level resource semantics and register cleanup through approved interfaces.
+UPSTREAM_DEPENDENCIES: 03-contracts resource lifecycle contract; platform process/window/capture/input adapter interfaces; shutdown/cancellation policy.
+DOWNSTREAM_CONSUMERS: All Windows adapters, resource cleanup registry, process supervision, and application shutdown orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level runtime semantics; domain payloads and business state remain owned by their domains.
+DATA_OWNERSHIP: 04-platform owns OS-resource lifecycle guarantees and adapter obligations. 03-contracts owns generic lifecycle contract; domain owners own business/resource semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

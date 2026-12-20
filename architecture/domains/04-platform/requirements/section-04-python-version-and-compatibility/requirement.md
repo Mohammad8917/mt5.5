@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines normative Python version and interpreter compatibility requirements for the platform baseline.
-SCOPE: Supported Python versions, minimum interpreter capabilities, and required cross-version verification.
-OUT_OF_SCOPE: Python coding conventions, dependency package policy, and interpreter installation mechanism.
+PRIMARY_RESPONSIBILITY: Defines acceptance requirements for verifying MT5.5 compatibility across the project-supported Python interpreter releases and platform environments.
+SCOPE: Required interpreter test matrix, compatibility evidence, dependency/runtime verification, and failure criteria for unsupported combinations.
+OUT_OF_SCOPE: Authoritative version support decision, compatibility fact catalogue, source coding standards, and package installation implementation.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved platform contracts, and authoritative Python compatibility requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, feature-domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative platform requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Foundation policies and authoritative Python compatibility decisions.
-DOWNSTREAM_CONSUMERS: Platform maintainers, packaging owners, CI maintainers, and Python source owners.
+ALLOWED_DEPENDENCIES: Section 19 Python version policy, Python runtime compatibility matrix, foundation language/toolchain decisions, and validation gate contracts only.
+FORBIDDEN_DEPENDENCIES: Changing the supported range, claiming compatibility without executed evidence, and duplicating general Python style/typing rules.
+DEPENDENCY_DIRECTION: This requirement states what must be verified; section 19 owns the support policy and 18-validation owns independent evaluation of evidence.
+UPSTREAM_DEPENDENCIES: Section 19 Python version policy; Python runtime compatibility facts; foundation toolchain decisions.
+DOWNSTREAM_CONSUMERS: CI interpreter matrix, packaging, Python source owners, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level compatibility requirements; source coding policy remains with foundation.
+DATA_OWNERSHIP: 04-platform owns platform/Python compatibility acceptance requirements. Section 19 owns supported-version policy; 18-validation owns conformance verdicts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
