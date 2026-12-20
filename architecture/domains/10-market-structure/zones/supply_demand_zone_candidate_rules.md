@@ -20,15 +20,15 @@ SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines criteria for identifying candidate supply and demand zones from visible price bases and subsequent directional reactions.
 SCOPE: Base region selection, departure/reaction evidence, zone boundaries, freshness/mitigation, and candidate classification.
-OUT_OF_SCOPE: Order-block-specific rules, fair-value-gap rules, and trade entry/position sizing.
+OUT_OF_SCOPE: Order-block-specific rules, fair-value-gap rules, hidden liquidity claims, and trade entry/position sizing.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, structure invalidation, and versioned rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish zone candidates to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/structure evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, confirmed swing/level and reaction evidence, structure invalidation, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book claims, order execution, position sizing, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes visible base/departure price evidence to identify candidate zones; order-block and FVG rules remain separate specialized classifications.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision; confirmed swing/level and reaction outputs; structure invalidation; rulebook version.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, 11-intelligence evidence synthesis and Level Four reporting, 13-drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible zone candidate semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns supply/demand zone candidate semantics. Raw price observations and confirmed structural anchors remain owned by their source contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

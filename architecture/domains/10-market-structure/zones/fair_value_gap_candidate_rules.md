@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines criteria for identifying candidate fair-value-gap zones from consecutive visible candle ranges.
-SCOPE: Gap geometry, qualifying candle sequence, directional classification, mitigation/invalidation evidence, and candidate confidence.
-OUT_OF_SCOPE: Order-block identification, hidden order-flow inference, and trade entry/exit decisions.
+SCOPE: Gap geometry, qualifying candle sequence, directional classification, zone boundaries, mitigation/invalidation evidence, and candidate/ambiguous state.
+OUT_OF_SCOPE: Order-block identification, hidden order-flow inference, supply/demand zone generalization, and trade entry/exit decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, structure invalidation, and versioned rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish zone candidates to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/structure evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, confirmed swing/structure context, structure invalidation, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book or institutional-flow claims, order execution, position sizing, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes visible candle sequences and structural context to emit FVG candidates; later interpretation and drawing lifecycle are separate responsibilities.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision; confirmed swing and structural break outputs; structure invalidation; rulebook version.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, 11-intelligence confluence/confidence and Level Four reporting, 13-drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible zone candidate semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns FVG candidate definition, boundaries, and classification. 09-market-data owns candle observations; 13-drawing owns any chart representation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines criteria for identifying candidate order-block zones from visible structural price action preceding a qualified displacement.
-SCOPE: Candidate origin candle/region, displacement linkage, directional classification, zone bounds, and invalidation evidence.
-OUT_OF_SCOPE: Institutional order-flow claims, supply/demand zone generalization, and trade execution.
+SCOPE: Candidate origin candle/region, preceding structure context, displacement linkage, directional classification, zone bounds, and invalidation evidence.
+OUT_OF_SCOPE: Claims about institutional orders or hidden order flow, FVG identification, supply/demand zone generalization, and trade execution.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price observations, swing/level evidence, structure invalidation, and versioned rulebook only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, hidden order-book data, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Market-structure rules consume visible observations and publish zone candidates to intelligence/analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observation models and prerequisite swing/structure evidence.
-DOWNSTREAM_CONSUMERS: Market structure aggregation, intelligence, and analysis domains.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, confirmed swing and BOS/CHoCH outputs, structure invalidation, and rulebook version only.
+FORBIDDEN_DEPENDENCIES: External market feeds, broker order-flow/depth data, claims of actual institutional positioning, order execution, and chart UI implementation.
+DEPENDENCY_DIRECTION: Consumes visible price and confirmed structural events to identify a candidate zone; it does not assert that real institutional orders exist at that price.
+UPSTREAM_DEPENDENCIES: 09-market-data OHLC/timeframe/precision; confirmed swing/BOS/CHoCH outputs; structure invalidation; rulebook version.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, 11-intelligence alternative/confluence/confidence and Level Four reporting, 13-drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns visible zone candidate semantics; raw observations remain market-data owned.
+DATA_OWNERSHIP: 10-market-structure owns visible order-block candidate rules and classifications only. It does not own or claim access to actual orders, liquidity providers, or hidden order flow.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
