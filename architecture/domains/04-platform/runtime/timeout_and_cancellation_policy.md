@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Monotonic clock implementation, operation-specific timeout values,
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Clock/deadline management, worker/task lifecycle, resource cleanup registry, and platform error contracts only.
+ALLOWED_DEPENDENCIES: Clock/deadline management and platform error contracts only.
 FORBIDDEN_DEPENDENCIES: Ignoring cancellation, treating timeout as successful completion, forcibly terminating unrelated workers, and embedding domain-specific business policy.
 DEPENDENCY_DIRECTION: Runtime primitives expose cooperative cancellation/deadline behavior; application and domain workflows choose operation-specific limits and interpret outcomes.
-UPSTREAM_DEPENDENCIES: Clock/deadline management; worker/task lifecycle; resource cleanup registry; platform error contracts.
+UPSTREAM_DEPENDENCIES: Clock/deadline management; platform error contracts.
 DOWNSTREAM_CONSUMERS: Observation loops, interaction pacing, event delivery, application workflows, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
