@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Update-versus-replace decision policy, native object manipulation,
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, anchors, style, and 08-chart chart-state references only.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, anchors, and style; 08-chart chart-state references; and 10-market-structure qualified source-analysis/structure references where applicable.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and unverified ownership assumptions.
 DEPENDENCY_DIRECTION: Consumes the current managed drawing revision and approved desired state to emit an immutable update proposal; 05-interaction consumes it for authorized execution.
-UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, anchors/style; 08-chart current chart state.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership evidence, validity, revision lineage, anchors/style; 08-chart current chart state; 10-market-structure qualified source-analysis/structure references where applicable.
 DOWNSTREAM_CONSUMERS: 05-interaction update workflow; 13-drawing reconciliation/postcondition verification; 15-persistence; 17-presentation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
