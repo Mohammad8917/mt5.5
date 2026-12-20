@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Pitchfork analytical interpretation, anchor calculation, market-st
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, canonical tool descriptor, shared graphical-object taxonomy, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation, and drawing lifecycle implementation.
 DEPENDENCY_DIRECTION: Family metadata describes native pitchfork tool capabilities; 10-market-structure owns market structure rules and 13-drawing owns managed drawing records.
 UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
