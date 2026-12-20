@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 07-terminal
 SUBDOMAIN: verification
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Terminal Target Binding Contract
+
+
+## 1. Responsibility
+
+This contract defines the verified binding between an expected terminal generation and concrete process/window target references for later terminal-scoped interactions. It owns binding, freshness, and revocation semantics; it does not focus windows or dispatch input.
+
+## 2. Binding record
+
+A binding MUST contain:
+- binding identity;
+- verified terminal identity reference and MATCH verdict;
+- exact terminal generation reference;
+- opaque process and window target references from 04-platform;
+- target observation/evidence references;
+- binding timestamp and freshness policy reference;
+- binding status and schema version.
+
+The binding must be scoped to one terminal generation and one target incarnation.
+
+## 3. Binding outcomes
+
+Return exactly one:
+- `BOUND`: identity is MATCH, generation is current, and target references are positively correlated.
+- `UNBOUND`: authoritative evidence establishes that the target does not belong to the expected terminal generation.
+- `UNKNOWN`: correlation, freshness, or identity cannot be established.
+- `REVOKED`: a previously valid binding is invalidated by a generation/target change.
+
+Only BOUND may be consumed by 05-interaction target selection.
+
+## 4. Revalidation and revocation
+
+Revalidate when process/window identity changes, generation advances, target evidence becomes stale, terminal identity verification changes, or a binding is explicitly revoked. Never reuse a binding across terminal generations.
+
+This contract does not own window focus or input. 05-interaction must verify focus separately immediately before dispatch.
+
+## 5. Failure behavior
+
+Missing identity MATCH, missing generation, ambiguous process/window correlation, stale target evidence, or target-generation mismatch prevents BOUND. A failed verification cannot be converted into a binding by title matching or handle reuse.
+
+## 6. Dependency direction
+
+`terminal identity MATCH + current generation + 04-platform process/window refs → target binding → 05-interaction / 06-observation consumers`
+
+The binding does not execute focus/input or change terminal identity/generation.
+
+## 7. Required verification
+
+Test identity mismatch, generation mismatch, process restart, window recreation, stale evidence, handle reuse, explicit revocation, and no focus/input dispatch from UNBOUND/UNKNOWN/REVOKED.
