@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Tick-versus-real volume semantics, volume profile/VWAP capability 
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native indicator catalog identity/schema, approved indicator capability vocabulary, and tick/real-volume semantic contract only.
+ALLOWED_DEPENDENCIES: Approved native indicator catalog identity/schema, catalog version policy, and tick/real-volume semantic contract only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and indicator attachment implementation.
 DEPENDENCY_DIRECTION: Indicator family metadata is consumed by availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved native indicator catalog identity/schema; catalog version compatibility; approved indicator capability vocabulary; tick/real-volume semantic contract.
+UPSTREAM_DEPENDENCIES: Approved native indicator catalog identity/schema; catalog version compatibility; tick/real-volume semantic contract.
 DOWNSTREAM_CONSUMERS: Indicator availability, suitability, selection, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
