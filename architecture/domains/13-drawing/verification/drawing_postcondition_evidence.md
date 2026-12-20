@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity and visibility semantics; chart state and source evidence remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns drawing-operation postcondition verdicts and the evidence-binding requirements defined by this contract; 06-observation owns captured visual evidence and provenance, 08-chart owns chart-state facts, and proposal/identity/anchor/style contracts own their respective expected values.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
