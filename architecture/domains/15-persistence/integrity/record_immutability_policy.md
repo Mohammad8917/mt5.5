@@ -29,23 +29,23 @@ FORBIDDEN_DEPENDENCIES: Domain-specific record field definitions, domain decisio
 DEPENDENCY_DIRECTION: 15-persistence owns persisted-record immutability and append/correction mechanics. Source domains own record meaning and schema; corrections must preserve the original audit trail.
 UPSTREAM_DEPENDENCIES: 03-contracts stable identifier/version contracts; 14-safety privacy constraints; 15-persistence evidence hash integrity and transaction-boundary policy.
 DOWNSTREAM_CONSUMERS: 15-persistence storage models/repositories/migration/retention/backup; 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+PUBLIC_INTERFACES: Normative immutability, append/correction, supersession, and deletion-separation rules in sections 2–6; no callable API is defined.
+INTERNAL_INTERFACES: Not applicable; this file specifies persistence policy and does not define implementation modules.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: A committed record's stable identity and version; record class/owning-domain schema reference; correction reason and actor/source reference; provenance reference; prior-record reference for supersession; expected version for conditional writes; integrity/manifest references where applicable; and separately authorized retention-deletion request/reference.
+OUTPUTS: Either an unchanged prior committed record plus a newly appended immutable superseding version, or an explicit non-success outcome. A deletion request is handled only through the separate retention/deletion lifecycle and produces auditable, verifiable deletion evidence; this policy does not itself delete records.
+PRECONDITIONS: The target record identity/version is resolvable; the owning domain's record meaning/schema remains authoritative; a correction supplies prior-record linkage, reason, actor/source, and provenance; conditional writes supply the expected version; applicable integrity and transaction guarantees are available.
+POSTCONDITIONS: The prior committed record's content and identity remain unchanged. A correction is represented by a new version linked to its predecessor. No immutable record is overwritten using last-write-wins. Any deletion is separately authorized, retention-governed, audited, and verified.
+ERROR_CONTRACT: Missing/malformed identity or version maps to the 03-contracts INVALID_INPUT category; expected-version conflict maps to CONFLICT; detected hash mismatch maps to INTEGRITY_FAILURE. Failure occurrence details conform to the 03 failure-report contract and operation outcomes to the 03 operation-result contract. No new public error codes are introduced here.
+FAILURE_BEHAVIOR: Missing identity/version, revision conflict, integrity mismatch, or incomplete commit prevents exposure as COMMITTED. Preserve the prior committed version. Integrity mismatch quarantines the affected record; never rewrite the expected digest to force acceptance. Unknown commit state remains non-success pending reconciliation.
+VALIDATION_RULES: Validate stable identity and version; verify expected-version condition; require predecessor/reason/actor-or-source/provenance for corrections; verify applicable evidence hash/manifest references; enforce transaction commit state; reject in-place mutation and last-write-wins; ensure deletion is routed through retention policy and applicable safety constraints.
 DATA_OWNERSHIP: 15-persistence owns persisted-record immutability mechanics. Source domains own record content and semantic corrections; no persistence policy may silently rewrite source meaning.
 
-INVARIANTS: TBD
+INVARIANTS: Committed immutable record identity/content never change; correction creates a linked new version; supersession never erases history; concurrent writes use expected-version/compare-and-swap semantics; deletion is separate from mutation and must be audited/verified; integrity mismatch quarantines and never authorizes digest replacement; prior committed state survives failed correction.
 TYPE_SAFETY: REQUIRED
-IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
+IMMUTABILITY: Mandatory for the historical record classes listed in section 2 after commit; a mutable projection is permitted only when explicitly defined by the owning domain and kept separate from historical records.
+CONCURRENCY_SAFETY: Mandatory expected-version/compare-and-swap for concurrent writes; stale-version writes fail explicitly and cannot overwrite a newer committed version.
 THREAD_SAFETY: Define if applicable.
 RESOURCE_MANAGEMENT: Define if applicable.
 SECURITY_REQUIREMENTS: TBD
@@ -55,14 +55,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
+TEST_REQUIREMENTS: Verify append-only corrections, supersession lineage, concurrent-write conflicts, deletion separation, hash-mismatch quarantine, incomplete-commit handling, and preservation of prior committed records.
+UNIT_TESTS: Reject in-place mutation; append correction with predecessor linkage; validate correction metadata; reject stale expected version; preserve prior version after failed write.
+INTEGRATION_TESTS: Verify transaction failure preserves prior committed version; integrity mismatch quarantines; retention deletion is separate and leaves auditable deletion evidence.
+CONTRACT_TESTS: Verify stable identity/version references, expected-version conflict semantics, correction/supersession linkage, and non-success mapping through 03 result/failure contracts.
 REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+NEGATIVE_TESTS: Last-write-wins overwrite; correction without predecessor/reason/provenance; missing version; stale expected version; hash mismatch followed by digest rewrite; deletion bypassing retention authorization.
+EDGE_CASE_TESTS: Concurrent corrections against one version; crash during supersession; uncertain commit; retention deletion after supersession; integrity mismatch on a historical predecessor.
+ACCEPTANCE_CRITERIA: No committed historical record is mutated in place; every correction creates a verifiable predecessor link; stale concurrent writes cannot overwrite; integrity mismatch quarantines; deletion cannot bypass retention/safety controls; failed operations preserve prior committed state.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
