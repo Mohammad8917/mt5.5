@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Residual Native Indicator Classification Contract
+
+
+## 1. Responsibility
+
+This contract defines the residual classification for native indicators that do not belong to any separately governed named family. It owns residual assignment and duplicate-prevention semantics only.
+
+## 2. Assignment rule
+
+An indicator may enter the residual family only after:
+- its canonical identity resolves in the native indicator catalog;
+- the named-family classification set has been evaluated for the same catalog version;
+- no named family has a supported claim to own the indicator;
+- the residual assignment rationale and provenance are recorded.
+
+Absence of classification evidence is not proof that an indicator belongs to the residual family.
+
+## 3. Member metadata
+
+Each residual member records canonical indicator identity, evaluated named-family outcomes/references, residual rationale, known input/output semantics, capability/parameter references where available, provenance, and catalog version.
+
+The residual family must not duplicate family-specific capability definitions or claim semantic detail that has not been verified.
+
+## 4. Invariants and failure behavior
+
+Every indicator identity has at most one primary family per catalog version. If any named family classification is unresolved or conflicting, the candidate remains unclassified rather than being placed in the residual family. New named-family definitions require re-evaluation of affected residual entries.
+
+## 5. Dependency direction
+
+`native indicator catalog + named-family classification results → residual family assignment → catalog completeness validation`
+
+Named families do not depend on this residual classification. This one-way dependency prevents circular family ownership.
+
+## 6. Verification
+
+Verify that every residual entry has completed named-family checks, a recorded rationale, unique identity, no duplicate primary assignment, and reproducible classification for the same catalog version.
