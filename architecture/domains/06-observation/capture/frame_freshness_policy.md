@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 06-observation
 SUBDOMAIN: capture
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,55 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Captured Frame Freshness Policy
+
+
+## 1. Responsibility
+
+This policy determines whether a captured visual frame is recent enough for a specific observation purpose. It owns frame-age admissibility semantics, not market-data freshness or image integrity.
+
+## 2. Required inputs
+
+The evaluator requires:
+- frame identity and source capture timestamp;
+- timestamp source/clock trust classification;
+- capture request purpose and declared freshness profile;
+- evaluation time from the approved clock source;
+- freshness-policy version.
+
+Machine receipt time MUST NOT silently replace a missing or untrusted source capture timestamp.
+
+## 3. Freshness outcomes
+
+Return exactly one:
+- `FRESH`: source capture time is trusted and the frame age is within the approved threshold for the declared purpose.
+- `STALE`: source capture time is trusted and the frame age exceeds that threshold.
+- `UNKNOWN`: timestamp is missing/untrusted, clock relation is unresolved, purpose/profile is unknown, or freshness cannot be calculated safely.
+
+Threshold values are purpose-specific policy data and must be approved/versioned. This contract does not invent universal numeric age thresholds.
+
+## 4. Invariants and failure behavior
+
+- UNKNOWN is never treated as FRESH.
+- A future timestamp beyond the approved clock-skew tolerance is UNKNOWN or an explicit timestamp-integrity failure; it is not fresh by default.
+- Freshness evaluation does not validate frame bytes, visual quality, or duplicate status.
+- A stale frame cannot be used for a workflow requiring fresh observation.
+- Missing policy profile or clock source produces UNKNOWN.
+- Re-evaluation after new evidence creates a new verdict; historical verdicts are immutable.
+
+## 5. Inputs and outputs
+
+Inputs are frame metadata, source timestamp/clock trust, capture purpose, and approved freshness profile.
+
+Output is an immutable freshness verdict with calculated age where valid, policy version, evaluation time, and reason code.
+
+## 6. Dependency direction
+
+`capture metadata + clock facts + purpose-specific policy → frame freshness verdict → observation admission`
+
+This policy does not depend on OCR, market-data interpretation, or tool availability.
+
+## 7. Required verification
+
+Test trusted in-threshold, trusted stale, missing timestamp, untrusted clock, future timestamp, unknown purpose, and policy-version mismatch.
