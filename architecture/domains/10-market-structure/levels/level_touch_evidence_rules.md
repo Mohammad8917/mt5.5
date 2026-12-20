@@ -18,7 +18,7 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the evidence criteria for determining whether a visible candle or price movement touched a qualified market level.
+PRIMARY_RESPONSIBILITY: Defines the evidence criteria for determining whether a visible candle or price movement geometrically touched a stable candidate-level interval.
 SCOPE: Touch tolerance derived from price precision, wick/body intersection, timeframe alignment, observation uncertainty, and valid/ambiguous touch outcomes.
 OUT_OF_SCOPE: Level discovery, reaction/rejection interpretation, retest classification, and level strength scoring.
 OWNER: 10-market-structure
@@ -26,7 +26,7 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations and precision, stable candidate-level identity from support/resistance candidate generation, structure evidence freshness, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book data, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Consumes candidate or qualified level geometry and normalized price observations and emits geometric touch evidence; it does not qualify the level or interpret reaction/strength.
+DEPENDENCY_DIRECTION: Consumes stable candidate-level geometry and normalized price observations and emits geometric touch evidence; it does not qualify the level or interpret reaction/strength.
 UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations and precision; candidate level generation; structure evidence freshness.
 DOWNSTREAM_CONSUMERS: Level reaction/rejection assessment, retest classification, level strength assessment, and breakout classification.
 PUBLIC_INTERFACES: TBD
@@ -101,7 +101,7 @@ Missing level identity, invalid OHLC ordering, unknown precision, incompatible t
 For a candle observation with low L and high H, and a level interval [A, B], a geometric intersection exists when the candle range expanded only by the approved precision-derived tolerance intersects the level interval. The tolerance MUST come from the canonical precision contract and versioned rulebook parameters; no universal numeric tolerance is defined here.
 
 The result MUST distinguish:
-- intersected: observed range intersects the qualified level interval;
+- intersected: observed range intersects the candidate-level interval;
 - not_intersected: valid observation does not intersect it;
 - ambiguous: geometry or source precision cannot be resolved;
 - unavailable: evidence is stale, incomplete, or outside the admissible viewport.

@@ -18,7 +18,7 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the assessment of relative support/resistance level strength from accumulated, qualified visible interaction evidence.
+PRIMARY_RESPONSIBILITY: Defines the assessment of relative support/resistance level strength from accumulated visible interaction evidence for a candidate level.
 SCOPE: Strength factors, touch/reaction quality inputs, evidence independence constraints, strength classes, and insufficient-evidence/uncertain outcomes.
 OUT_OF_SCOPE: Candidate level discovery, individual touch/reaction detection, role reversal, and trade sizing/entry decisions.
 OWNER: 10-market-structure

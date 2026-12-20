@@ -26,7 +26,7 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: 09-market-data candle/price observations, stable candidate-level identity, level-touch evidence, structure evidence freshness, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, position sizing, hidden order-flow inference, and chart UI implementation.
-DEPENDENCY_DIRECTION: Consumes a candidate/qualified level and independently established touch evidence to assess the reaction; touch and level detection remain separate responsibilities.
+DEPENDENCY_DIRECTION: Consumes a stable candidate-level identity and independently established touch evidence to assess the reaction; touch and level detection remain separate responsibilities.
 UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; candidate level generation; level-touch evidence; structure evidence freshness.
 DOWNSTREAM_CONSUMERS: Level strength assessment, breakout/false-breakout classification, role reversal, 11-intelligence evidence synthesis.
 PUBLIC_INTERFACES: TBD
