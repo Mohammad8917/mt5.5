@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only the immutable revision-lineage graph, predecessor/successor relationships, revision ordering constraints, and replacement-link semantics. Managed drawing identity generation is owned by managed_drawing_identifier.md; audit-event records by drawing_change_audit_record.md; chart geometry and market/source facts remain owned by their source domains; record storage is owned by 15-persistence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
