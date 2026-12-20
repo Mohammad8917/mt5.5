@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the application use case that coordinates a requested chart analysis and returns the resulting analysis proposal to its caller.
+SCOPE: Request validation, acquisition of approved chart/observation context through public ports, invocation of analysis capabilities, correlation of outcomes, and delivery of a typed proposal/result.
+OUT_OF_SCOPE: Chart capture and geometry, market-structure algorithms, indicator suitability, trading recommendations, drawing mutation, and report presentation.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Chart snapshot and visual observation contracts, 10-market-structure and 11-intelligence public analysis ports, analysis proposal contracts, safety constraints, and application correlation contracts only.
+FORBIDDEN_DEPENDENCIES: Direct chart pixel/OCR access, implementing BOS/CHoCH/OB/FVG algorithms, inventing market facts, issuing buy/sell recommendations, placing orders, and directly drawing on the terminal.
+DEPENDENCY_DIRECTION: Application coordinates the analysis request; observation, chart, market-structure, and intelligence domains own their respective facts and algorithms; drawing proposals remain separately gated.
+UPSTREAM_DEPENDENCIES: Chart snapshot/observation contracts; 10-market-structure analysis ports; 11-intelligence analysis proposal/report contracts; 14-safety product constraints.
+DOWNSTREAM_CONSUMERS: Level-four analysis workflow, presentation/report consumers, and explicitly approved drawing-proposal use cases.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns request orchestration, correlation, and result handoff only. Chart/observation facts, analysis rules/results, and any drawing ownership remain with their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

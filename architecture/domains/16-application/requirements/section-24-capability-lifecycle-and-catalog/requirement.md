@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines product requirements for registering, discovering, exposing, and governing the lifecycle of declared product capabilities.
+SCOPE: Capability identity and ownership references, discoverability, lifecycle metadata requirements, capability availability communication, deprecation/retirement notice, and traceability to verification evidence.
+OUT_OF_SCOPE: Domain capability implementation, technical catalog storage schema, runtime lifecycle state machine implementation, and presentation rendering.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Domain-owned capability declarations, capability lifecycle state contract, product capability inventory requirements, and evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Inventing capabilities, changing domain-owned readiness facts, activating capabilities by catalog declaration alone, and duplicating domain-specific capability metadata.
+DEPENDENCY_DIRECTION: Domain owners declare capability facts; application governs product-level discovery/lifecycle metadata; presentation consumes the approved catalogue.
+UPSTREAM_DEPENDENCIES: Domain capability declarations; 16-application capability lifecycle states and product capability inventory; 03-contracts capability identity and evidence references.
+DOWNSTREAM_CONSUMERS: Capability discovery, product documentation, presentation catalogues, and release readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns product-level capability catalogue governance and lifecycle metadata requirements. Domain owners retain capability identity details, implementation, and readiness truth.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

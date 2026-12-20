@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines operational support requirements for diagnosing, reporting, and safely handling MT5.5 runtime incidents.
+SCOPE: Operational health/status visibility, diagnostic request handling, incident correlation, bounded support evidence, recovery/restart governance, privacy-safe support handoff, and auditable operational outcomes.
+OUT_OF_SCOPE: Component-specific probes, diagnostic schemas, redaction policy, durable artifact storage, platform service implementation, and support-team procedures.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application operations workflows, platform health/runtime contracts, 14-safety privacy and export authorization, 15-persistence diagnostic artifact contracts, and 18-validation evidence only.
+FORBIDDEN_DEPENDENCIES: Unbounded data collection, unauthorized diagnostic export, bypassing human confirmation, direct terminal order execution, and automatic destructive recovery.
+DEPENDENCY_DIRECTION: Application coordinates support operations; platform and domain owners supply facts; safety governs disclosure; persistence stores approved evidence.
+UPSTREAM_DEPENDENCIES: 04-platform runtime/health contracts; 14-safety security/privacy requirements; 15-persistence evidence/diagnostic contracts; application diagnostic/support workflows.
+DOWNSTREAM_CONSUMERS: Operational status reporting, diagnostic collection and support workflows, restart/recovery orchestration, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns product-level operational support requirements and workflow coordination. Component behavior, safety/privacy policy, and durable storage remain owned by their domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

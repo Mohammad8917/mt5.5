@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the product-level sequencing and dependency constraints for implementing MT5.5 capabilities in a safe, verifiable order.
+SCOPE: Milestone ordering, prerequisite relationships, dependency closure, risk-based sequencing, exit criteria, and rules for deferring blocked capabilities.
+OUT_OF_SCOPE: Per-domain technical implementation plans, sprint/task scheduling, release approval, and permission to bypass unmet architecture or safety gates.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved domain dependency declarations, architecture decisions, risk register, validation gate contracts, product capability inventory, and 14-safety phase-gate constraints only.
+FORBIDDEN_DEPENDENCIES: Arbitrary priority changes without impact analysis, parallelizing unmet prerequisites, treating roadmap completion as verification, and authorizing prohibited capabilities.
+DEPENDENCY_DIRECTION: Roadmap sequencing consumes approved architecture dependencies and gate evidence; it does not redefine domain ownership or grant implementation/release approval.
+UPSTREAM_DEPENDENCIES: Approved architecture dependency graph; risk and ADR records; 18-validation gates; 14-safety product boundaries; product capability inventory.
+DOWNSTREAM_CONSUMERS: Portfolio planning, domain implementation planning, release readiness workflow, and progress reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns product roadmap order and cross-domain milestone dependency policy. Domain owners own technical plans and estimates; validation owns gate verdicts; safety owns prohibition/phase gates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

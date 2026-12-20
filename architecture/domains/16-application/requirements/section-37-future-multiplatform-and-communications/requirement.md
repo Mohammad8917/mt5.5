@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines forward-compatibility requirements for future non-Windows clients and optional communication channels without authorizing their current implementation.
+SCOPE: Platform-neutral application contracts, client capability negotiation, channel isolation, authentication/authorization boundary compatibility, recovery/notification extension points, and explicit phase-gate traceability.
+OUT_OF_SCOPE: Current Android/Telegram/email implementation, account credential handling, authentication provider selection, remote command execution, and release commitment.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved platform-neutral public contracts, capability catalog requirements, 14-safety security/privacy constraints, and product roadmap/phase-gate decisions only.
+FORBIDDEN_DEPENDENCIES: Adding platform-specific dependencies to core domain contracts, introducing remote control or order execution, storing credentials in plaintext, and treating future extensibility requirements as implementation approval.
+DEPENDENCY_DIRECTION: Current application architecture may preserve extension seams through stable contracts; future client/channel adapters remain separate outer-layer consumers and require a distinct approved phase.
+UPSTREAM_DEPENDENCIES: 01-foundation platform support policy; 03-contracts public interface/authentication/message contracts; 14-safety security/privacy and future-phase gates; product roadmap decisions.
+DOWNSTREAM_CONSUMERS: Future separately approved client/channel adapter projects and validation planning; no current runtime consumer is authorized by this requirement alone.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns future application-level extensibility requirements and phase boundaries. Platform adapters, identity providers, communication transports, and safety authorization remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
