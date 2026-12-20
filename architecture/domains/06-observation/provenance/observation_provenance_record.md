@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 06-observation
 SUBDOMAIN: provenance
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,54 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Observation Provenance Record Contract
+
+
+## 1. Responsibility
+
+This contract defines the observation-specific provenance record linking one normalized observation to its original captured frame/evidence, source region, and extraction method. It owns attribution for an observation, not the generic provenance reference or the observation's semantic meaning.
+
+## 2. Required fields
+
+Each observation provenance record MUST contain:
+- observation identity;
+- source evidence/frame reference;
+- source region reference;
+- capture timestamp and its clock/source status;
+- extraction method identity and version;
+- producer identity/version;
+- normalized observation reference;
+- generic 03-contracts provenance reference;
+- provenance schema version.
+
+If any source reference is unavailable, the record must explicitly state the missing/unknown condition; it must not fabricate a frame, region, timestamp, or method.
+
+## 3. Invariants
+
+- One record links one normalized observation to its source capture context.
+- Original frame/evidence is immutable and remains owned by the capture/evidence source.
+- The provenance record does not claim cryptographic integrity unless the persistence-owned integrity result is referenced.
+- Capture time and record creation time are distinct.
+- A derived observation cannot be represented as directly captured if an extraction/transformation occurred.
+- Provenance references must resolve to the exact source observation and method version.
+
+## 4. Inputs and outputs
+
+Inputs are captured frame/evidence references, observation-region references, extraction method identity/version, producer identity, and normalized observation identity.
+
+Output is an immutable observation-provenance record and generic provenance reference.
+
+## 5. Failure behavior
+
+Missing required source identity, region, or method reference makes provenance incomplete. Conflicting timestamps or mismatched evidence/observation identities invalidate the record. A consumer requiring complete provenance must reject incomplete records rather than treating them as source-backed.
+
+## 6. Dependency direction
+
+`capture/frame + region + extraction method → observation provenance → normalized observation consumers`
+
+Processing lineage records later transformations; it does not replace original observation provenance.
+
+## 7. Required verification
+
+Test exact source-to-observation binding, source-region binding, timestamp distinction, extraction method/version capture, immutable source references, and explicit unknown/incomplete provenance.
