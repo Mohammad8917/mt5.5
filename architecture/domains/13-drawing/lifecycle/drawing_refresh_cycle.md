@@ -84,7 +84,7 @@ LIFECYCLE_STATUS: SPECIFICATION_PENDING
 REQUIREMENT_IDS: TBD
 CONTRACT_IDS: TBD
 ADR_IDS: TBD
-TEST_IDS: REFRESH-MONITORING-GATE-001..003; REFRESH-RECON-STATUS-001..007; REFRESH-STOP-EXIT-001; REFRESH-BINDING-002; REFRESH-REVISION-003; REFRESH-OWNERSHIP-004; REFRESH-FRESHNESS-005; REFRESH-NO-UNSAFE-PROPOSAL-003; REFRESH-NO-MUTATION-006; REFRESH-PRIOR-ACTION-007; REFRESH-BOUNDARY-008; REFRESH-IDEMPOTENCY-009
+TEST_IDS: REFRESH-MONITORING-GATE-001..003; REFRESH-RECON-STATUS-001..007; REFRESH-STOP-EXIT-001; REFRESH-BINDING-002; REFRESH-REVISION-003; REFRESH-OWNERSHIP-004; REFRESH-FRESHNESS-005; REFRESH-NO-UNSAFE-PROPOSAL-003; REFRESH-NO-MUTATION-006; REFRESH-PRIOR-ACTION-007; REFRESH-BOUNDARY-008; REFRESH-IDEMPOTENCY-009; REFRESH-FINDING-DISPOSITION-010..011; REFRESH-RECOVERY-DEPENDENCY-012; REFRESH-DUPLICATE-DEPENDENCY-013
 RISK_IDS: TBD
 RELATED_FILES: monitoring/drawing_monitoring_policy.md; reconciliation/drawing_state_reconciliation.md; verification/drawing_postcondition_evidence.md; lifecycle/drawing_replacement_vs_update_policy.md
 REFERENCES: TBD
@@ -120,8 +120,23 @@ Monitoring owns its profile, checks, findings, and aggregate outcome. Refresh co
 | Monitoring aggregate outcome | Refresh-cycle behavior |
 |---|---|
 | COMPLETE | The Monitoring evaluation is complete for its declared applicable checks. Refresh may continue to the remaining identity, ownership, evidence, and Reconciliation gates. COMPLETE is not permission to change a drawing. |
-| FINDINGS_PRESENT | Findings MUST be considered. If any finding relevant to the subject, ownership, validity, visibility, freshness, or chart context is unresolved, stop with BLOCKED / MONITORING_FINDINGS_UNRESOLVED. Continue only after the relevant finding is resolved or explicitly dispositioned by its owning policy and a fresh admissible result is supplied. Findings MUST NOT be ignored or silently downgraded by Refresh. |
+| FINDINGS_PRESENT | Findings MUST be considered individually. Refresh may continue only when the complete finding set for this exact evaluation is available and every finding is either resolved, explicitly accepted as non-blocking, or explicitly proven out of scope for this exact drawing by its source owner under Section 3.1. Any missing, unresolved, stale, untrusted, or unsupported disposition stops with BLOCKED / MONITORING_FINDINGS_UNRESOLVED. A still-FINDINGS_PRESENT aggregate is not by itself a block if, and only if, every finding has a current admissible source-owner disposition meeting Section 3.1; it is never sufficient evidence by itself to continue. |
 | INDETERMINATE | Stop with UNKNOWN / MONITORING_INDETERMINATE. Do not enter a change-proposal path. Exit only after the cause is resolved and a new, admissible Monitoring result for the current evaluation binding is supplied. |
+
+### 3.1 Finding disposition acceptance boundary
+
+This section defines only the evidence Refresh requires before it may treat a Monitoring finding as no longer blocking this cycle. It does not define Finding identity, Finding schema, severity, lifecycle, or disposition policy; those remain owned by the Monitoring/source policy that produced the finding.
+
+For every finding in a FINDINGS_PRESENT result, Refresh MUST receive an explicit, immutable disposition record from the finding's source-owning policy. The record MUST be bound to the exact finding reference and evaluation subject, and MUST identify at least: the Finding ID/reference; source policy/contract and version; the exact Drawing ID and revision to which the disposition applies; Chart Identity, Terminal Generation, and reference Snapshot where chart-context-dependent; disposition authority and the source-policy basis for that authority; disposition value; reason; supporting evidence references; and freshness/integrity status. These are acceptance requirements, not a new typed schema.
+
+Only the following source-owner dispositions may remove that finding from the blocking set for this cycle:
+- `RESOLVED`: the source owner records that the finding condition is cleared, with current evidence demonstrating the resolution.
+- `ACCEPTED_NON_BLOCKING`: the source owner explicitly accepts the residual finding as non-blocking for the stated drawing/use scope, records the rationale and residual constraints, and specifies any expiry/review condition. This does not mean the underlying condition was repaired.
+- `NOT_APPLICABLE_TO_THIS_DRAWING`: the source owner explicitly records that the finding's defined subject scope excludes this exact Drawing ID/revision and supplies the scope/evidence basis. Absence of the Drawing ID from a partial result, visual dissimilarity, or Refresh inference is not proof of non-applicability.
+
+The disposition MUST be issued by the policy owner or an authority explicitly delegated by that source policy. Refresh MUST NOT create, approve, alter, infer, or extend a disposition. A disposition is inadmissible if its authority/basis is not identifiable, its subject/context binding differs, its evidence is stale or integrity-invalid, its scope is broader than the recorded authority, or its expiry/review condition has elapsed. `OPEN`, `UNRESOLVED`, `REJECTED`, `REVOKED`, `UNKNOWN`, absent, conflicting, or otherwise unrecognized dispositions remain blocking.
+
+Before continuing while the aggregate remains FINDINGS_PRESENT, Refresh MUST verify that the Monitoring result enumerates the complete finding set for this exact evaluation binding and that every enumerated finding has one current admissible disposition from the list above. Any unenumerated, omitted, duplicate-conflicting, or newly raised finding blocks continuation. The disposition references MUST be represented in the fresh Monitoring result or otherwise be unambiguously bound to it under the source contract. If the source contract cannot provide this evidence, stop with BLOCKED / MONITORING_FINDINGS_UNRESOLVED. A fresh aggregate alone cannot prove that a finding was resolved, accepted, or unrelated.
 
 A missing Monitoring result, unknown aggregate value, or invalid binding is treated as INDETERMINATE for this cycle. A result for another Drawing ID/revision, Chart Identity, Terminal Generation, or reference Snapshot is rejected.
 
@@ -146,9 +161,9 @@ Reconciliation owns the seven outcome meanings and their production. Refresh MUS
 | Reconciliation outcome | Required Refresh behavior | Proposal rule |
 |---|---|---|
 | MATCHED | Continue to freshness/validity and desired-state evaluation. MATCHED establishes only the source-defined reconciliation result for this binding. | No proposal solely because MATCHED was returned. A proposal may be considered only if a separate accepted desired-state comparison establishes a genuine change and all remaining gates pass. |
-| MISSING | Stop the normal UPDATE/REPLACE path. Return RECOVERY_REVIEW_REQUIRED / RECONCILIATION_MISSING and hand off to the separately owned recovery/revalidation workflow to establish whether absence is genuine and what recovery, if any, is valid. | No automatic UPDATE, REPLACE, or REMOVAL proposal. No inference that a missing observed object authorizes recreation. Exit only after fresh evidence and a new admissible Reconciliation result establish a safe state, followed by all other gates. |
+| MISSING | Stop the normal UPDATE/REPLACE path. The current `13-drawing` contract inventory contains no identified Recovery workflow/contract or accountable Recovery owner. Return BLOCKED / RECOVERY_DEPENDENCY_NOT_DEFINED; do not claim a Recovery handoff exists. A future handoff is permitted only after an authoritative Recovery contract and owner are explicitly identified and its interface is independently verified. | No automatic UPDATE, REPLACE, REMOVAL, or recreation proposal. No inference that absence authorizes recreation. The cycle remains blocked until the Recovery dependency is defined by its owner, the dependency is made available, and fresh evidence plus a new admissible Reconciliation result establish a safe state. |
 | DRIFTED | Treat the source-reported discrepancy as requiring evaluation. Continue only if exact identity, system ownership, expected revision, chart binding, and evidence are all verified. Delegate the choice between UPDATE and REPLACE to the owning update-versus-replacement policy. | No direct Refresh decision to repair. A proposal may be considered only after the owning policy returns a valid decision and every independent gate passes. |
-| DUPLICATE | Stop the change-decision path and return BLOCKED / RECONCILIATION_DUPLICATE. Refer the duplicate condition to its separately owned resolution policy or manual review. Preserve all objects until ownership and identity are unambiguous. | No UPDATE, REPLACE, or REMOVAL proposal while duplication remains unresolved. Exit only after the duplicate condition is resolved by its owner and a fresh Reconciliation result is admissible. |
+| DUPLICATE | Stop the change-decision path. `duplicates/drawing_duplicate_detection.md` (FILE_ID `MT55-MD-0304`) owns duplicate detection findings/evidence only; it explicitly does not merge identities or authorize cleanup, and it does not define duplicate resolution. No separate Duplicate Resolution contract/owner is identified in the current `13-drawing` inventory. Return BLOCKED / DUPLICATE_RESOLUTION_DEPENDENCY_NOT_DEFINED; do not treat the detector as the resolver. | No UPDATE, REPLACE, REMOVAL, merge, or other change proposal while duplication remains unresolved. Preserve all candidate objects. Exit only after a separately owned resolution contract and accountable owner are defined, the duplicate condition is resolved under that contract, and a fresh admissible Reconciliation result is supplied. |
 | AMBIGUOUS | Stop and return UNKNOWN / RECONCILIATION_AMBIGUOUS. Require revalidation or manual review under the owning policy. | No change proposal. Exit only when identity/state ambiguity is resolved and a new admissible Reconciliation result is supplied. |
 | STALE | Stop and return REVALIDATION_REQUIRED / RECONCILIATION_STALE. Refresh or reacquire evidence only through the owning evidence/revalidation workflow. | No change proposal until fresh evidence is obtained and a new Reconciliation result for the current binding is admissible. |
 | UNKNOWN | Stop and return UNKNOWN / RECONCILIATION_UNKNOWN. Preserve the current drawing and require the owning source to resolve the unknown condition; manual review is required when the source cannot resolve it. | No change proposal. Exit only when the unknown condition is resolved and a new admissible Reconciliation result is supplied. |
@@ -165,8 +180,8 @@ Every stop is explicit and non-mutating. The cycle outcome records the status, r
 | Relevant Monitoring findings unresolved | BLOCKED | MONITORING_FINDINGS_UNRESOLVED | The owning policy resolves/dispositions the relevant findings and a fresh Monitoring result is supplied. |
 | Ownership unknown, conflicted, user-owned, or non-unique | BLOCKED | OWNERSHIP_NOT_VERIFIED | The ownership authority establishes unique, verified system ownership; cycle restarts with fresh binding. |
 | Expected revision differs from current accepted revision | BLOCKED | REVISION_CONFLICT | Revision lineage is resolved by its owner; restart against the newly accepted revision. |
-| Reconciliation MISSING | RECOVERY_REVIEW_REQUIRED | RECONCILIATION_MISSING | Recovery/revalidation owner establishes the actual state and a fresh Reconciliation result is supplied. |
-| Reconciliation DUPLICATE | BLOCKED | RECONCILIATION_DUPLICATE | Duplicate-resolution owner establishes unique identity/state and supplies fresh Reconciliation evidence. |
+| Reconciliation MISSING with no defined Recovery contract/owner | BLOCKED | RECOVERY_DEPENDENCY_NOT_DEFINED | An authoritative Recovery contract, accountable owner, and usable handoff are defined; then the owner resolves the actual state and supplies fresh evidence and a new admissible Reconciliation result. |
+| Reconciliation DUPLICATE with no defined resolution contract/owner | BLOCKED | DUPLICATE_RESOLUTION_DEPENDENCY_NOT_DEFINED | A separately owned Duplicate Resolution contract and accountable owner are defined; then that owner resolves the condition and supplies fresh Reconciliation evidence. |
 | Reconciliation AMBIGUOUS | UNKNOWN | RECONCILIATION_AMBIGUOUS | Ambiguity is resolved by revalidation/manual review and fresh Reconciliation evidence. |
 | Reconciliation STALE or other required evidence stale | REVALIDATION_REQUIRED | EVIDENCE_STALE | Owning evidence workflow supplies fresh, integrity-valid evidence and new source results. |
 | Reconciliation UNKNOWN or inadmissible source result | UNKNOWN | RECONCILIATION_UNKNOWN | Owning source resolves the unknown/admissibility issue and supplies a new valid result. |
@@ -186,6 +201,7 @@ The following conditions prohibit proposal creation:
 - Monitoring result is missing, invalid, or INDETERMINATE;
 - relevant Monitoring findings remain unresolved;
 - Reconciliation is MISSING, DUPLICATE, AMBIGUOUS, STALE, or UNKNOWN;
+- the required Recovery or Duplicate Resolution contract/owner is not defined or its handoff cannot be verified;
 - Drawing identity or ownership is unknown, conflicted, user-owned, or non-unique;
 - expected revision or chart context does not match;
 - required evidence is stale, incomplete, or integrity-invalid;
@@ -200,9 +216,9 @@ The refresh cycle emits exactly one cycle outcome:
 - NO_CHANGE — current accepted drawing already satisfies the qualified desired semantic state;
 - UPDATE_PROPOSAL_REFERENCE — a separately owned update proposal was successfully created after all gates passed;
 - REPLACEMENT_PROPOSAL_REFERENCE — a separately owned replacement proposal was successfully created after all gates passed;
-- RECOVERY_REVIEW_REQUIRED — normal change path stopped because Reconciliation reported MISSING;
+- RECOVERY_REVIEW_REQUIRED — normal change path stopped because Reconciliation reported MISSING and an identified, available Recovery contract/owner accepts the handoff. If that dependency is undefined or unavailable, emit BLOCKED with `RECOVERY_DEPENDENCY_NOT_DEFINED` instead;
 - REVALIDATION_REQUIRED — current evidence or chart context must be revalidated;
-- BLOCKED — an explicit blocking condition prevents continuation;
+- BLOCKED — an explicit blocking condition prevents continuation, including an undefined Recovery or Duplicate Resolution dependency;
 - UNKNOWN — available evidence cannot establish a safe decision.
 
 Every outcome includes a reason code, exact Drawing ID/revision/chart/snapshot binding, consumed Monitoring/Reconciliation references where applicable, and a next-owner/exit condition. Proposal outcomes contain references only; proposal payloads remain owned by their proposal contracts. No output is a command to mutate the chart.
@@ -240,5 +256,9 @@ The following are mandatory test definitions, not claims that tests have been im
 - `REFRESH-PRIOR-ACTION-007`: Partial/uncertain prior action requires fresh postcondition evidence and Reconciliation before retry.
 - `REFRESH-BOUNDARY-008`: Refresh consumes source-owned Monitoring, Reconciliation, validity, ownership, and update-versus-replacement decisions without reproducing their schemas or algorithms.
 - `REFRESH-IDEMPOTENCY-009`: Repeated triggers for an unchanged Drawing ID/revision/context do not create duplicate proposals.
+- `REFRESH-FINDING-DISPOSITION-010`: FINDINGS_PRESENT may continue only when the complete finding set is enumerated and every finding has a current, admissible source-owner disposition (`RESOLVED`, `ACCEPTED_NON_BLOCKING`, or `NOT_APPLICABLE_TO_THIS_DRAWING`) bound to the exact evaluation subject/context.
+- `REFRESH-FINDING-DISPOSITION-011`: Missing, unresolved, conflicting, expired, stale, unauthorized, or unbound Finding dispositions block Refresh; Refresh cannot create or infer dispositions.
+- `REFRESH-RECOVERY-DEPENDENCY-012`: MISSING with no identified Recovery contract/owner returns BLOCKED / RECOVERY_DEPENDENCY_NOT_DEFINED and emits no recovery or change proposal.
+- `REFRESH-DUPLICATE-DEPENDENCY-013`: DUPLICATE with only the detection contract present returns BLOCKED / DUPLICATE_RESOLUTION_DEPENDENCY_NOT_DEFINED; detection evidence is never treated as resolution authority.
 
 These tests cover the Refresh consumer/orchestration contract only. Monitoring outcome production remains owned by `drawing_monitoring_policy.md`; Reconciliation schema, algorithm, and outcome production remain owned by `drawing_state_reconciliation.md`; Postcondition Evidence remains owned by `verification/drawing_postcondition_evidence.md`; update-versus-replacement criteria remain owned by `drawing_replacement_vs_update_policy.md`.
