@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Observation schema ownership, visual extraction implementation, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation observation/batch contracts, 03-contracts evidence/provenance and generic repository port, 15-persistence observation storage/transaction/schema/retention contracts only.
+ALLOWED_DEPENDENCIES: 06-observation observation/batch contracts, 03-contracts evidence/provenance and generic repository port, 14-safety privacy/authorization constraints, and 15-persistence observation storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: OCR/capture implementation, observation interpretation, market-structure analysis, chart presentation, and concrete storage backend internals.
 DEPENDENCY_DIRECTION: 06-observation owns observation schema and semantics; 15-persistence owns the storage-facing repository contract and adapters. Consumers query through the port without depending on storage internals.
-UPSTREAM_DEPENDENCIES: 06 observation/batch schema; 03 evidence/provenance and generic repository port; 15-persistence observation storage model, transaction boundary, schema migration, and retention policy.
+UPSTREAM_DEPENDENCIES: 06 observation/batch schema; 03 evidence/provenance and generic repository port; 14-safety privacy/authorization constraints; 15-persistence observation storage model, transaction boundary, schema migration, and retention policy.
 DOWNSTREAM_CONSUMERS: 06-observation producers; 09-market-data/10-market-structure/11-intelligence consumers; 16-application; 15-persistence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

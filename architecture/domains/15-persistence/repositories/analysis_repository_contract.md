@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Analysis proposal schema ownership, generic repository port semant
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 03-contracts generic repository/stable identity contracts, 15-persistence analysis storage/transaction/schema/retention contracts only.
+ALLOWED_DEPENDENCIES: 11-intelligence analysis record contract, 03-contracts generic repository/stable identity contracts, 14-safety privacy/authorization constraints, and 15-persistence analysis storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: Analysis proposal/interpretation rules, market data acquisition, chart presentation, and concrete database engine implementation.
 DEPENDENCY_DIRECTION: 11-intelligence defines analysis record meaning and lifecycle semantics; 15-persistence defines the storage-facing repository contract and adapters. Application services depend on the port, not backend internals.
-UPSTREAM_DEPENDENCIES: 11 analysis record schema; 03 generic repository/stable identity; 15-persistence analysis storage model, transaction boundary, schema migration, and retention policy.
+UPSTREAM_DEPENDENCIES: 11 analysis record schema; 03 generic repository/stable identity; 14-safety privacy/authorization constraints; 15-persistence analysis storage model, transaction boundary, schema migration, and retention policy.
 DOWNSTREAM_CONSUMERS: 11-intelligence analysis services; 16-application orchestration; 15-persistence analysis repository adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

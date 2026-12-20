@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Crash detection, runtime restart policy, and general evidence rete
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Runtime crash/checkpoint event contracts, evidence/provenance contracts, evidence integrity policy, and platform atomic filesystem contracts only.
+ALLOWED_DEPENDENCIES: 04-platform runtime crash context/atomic filesystem, 03-contracts evidence/provenance, 14-safety privacy constraints, and 15-persistence evidence integrity/transaction policies only.
 FORBIDDEN_DEPENDENCIES: Crash detection, process supervision/restart decisions, incident interpretation, and application recovery orchestration.
 DEPENDENCY_DIRECTION: 15-persistence owns durable crash-artifact write/integrity mechanics. Runtime/platform domains detect and describe failures; recovery/application domains decide how to resume using verified artifacts.
-UPSTREAM_DEPENDENCIES: Runtime crash/checkpoint event contracts, evidence/provenance contracts, evidence integrity policy, and platform atomic filesystem contracts.
+UPSTREAM_DEPENDENCIES: 04-platform runtime crash context/atomic filesystem; 03-contracts evidence/provenance; 14-safety privacy constraints; 15-persistence evidence integrity/transaction.
 DOWNSTREAM_CONSUMERS: Runtime recovery, diagnostics, evidence repositories, support export subject to 14-safety policy, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

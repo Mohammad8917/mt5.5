@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Privacy constraints on permissible retention, diagnostic-specific 
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 14-safety privacy constraints, source-domain record/evidence classification, 03-contracts stable record/provenance references, and 15-persistence immutability/integrity policies only.
+ALLOWED_DEPENDENCIES: 14-safety privacy and authorization/confirmation constraints, source-domain record/evidence classification, 03-contracts stable record/provenance references, and 15-persistence immutability/integrity policies only.
 FORBIDDEN_DEPENDENCIES: Privacy classification ownership, diagnostic-only rotation mechanics, record-content interpretation, and unapproved source-domain deletion.
 DEPENDENCY_DIRECTION: 15-persistence is the sole owner of retention/deletion lifecycle rules and execution. 14-safety constrains what may be retained and protected; source domains define record classes and deletion blockers; this file resolves lifecycle ownership, not privacy policy ownership.
-UPSTREAM_DEPENDENCIES: 14-safety privacy constraints; source-domain record/evidence classification; 03-contracts stable record/provenance references; 15-persistence record immutability and integrity.
+UPSTREAM_DEPENDENCIES: 14-safety privacy and authorization/confirmation constraints; source-domain record/evidence classification; 03-contracts stable record/provenance references; 15-persistence record immutability and integrity.
 DOWNSTREAM_CONSUMERS: All persistence repositories, diagnostic purge, evidence lifecycle, backup/recovery, source-domain owners, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

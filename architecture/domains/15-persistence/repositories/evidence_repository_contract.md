@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Evidence reference schema ownership, raw capture implementation, a
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance, 15-persistence evidence storage model/hash-integrity/transaction/retention contracts, and 03-contracts generic repository port only.
+ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance and generic repository port, 14-safety privacy/authorization constraints, and 15-persistence evidence storage/hash-integrity/transaction/retention contracts only.
 FORBIDDEN_DEPENDENCIES: Capture/OCR implementation, privacy classification ownership, diagnostic export authorization, and concrete storage backend implementation.
 DEPENDENCY_DIRECTION: 06-observation and other evidence producers define artifact/provenance meaning; 15-persistence defines repository operations and storage guarantees. 14-safety constraints apply to access and retention.
-UPSTREAM_DEPENDENCIES: 03 evidence-reference/provenance and generic repository port; 15-persistence evidence storage model, hash integrity, transaction boundary, and retention policy.
+UPSTREAM_DEPENDENCIES: 03 evidence-reference/provenance and generic repository port; 14-safety privacy/authorization constraints; 15-persistence evidence storage model, hash integrity, transaction boundary, and retention policy.
 DOWNSTREAM_CONSUMERS: 06-observation and other evidence producers; 13-drawing/14-safety/16-application consumers; 15-persistence evidence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Diagnostic content redaction, retention duration policy, and diagn
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Diagnostic record contracts, platform atomic filesystem contracts, persistence retention policy, and evidence integrity requirements only.
+ALLOWED_DEPENDENCIES: Diagnostic record contracts, 04-platform atomic filesystem operations, and 15-persistence transaction/retention/evidence-integrity policies only.
 FORBIDDEN_DEPENDENCIES: Diagnostic content generation, privacy/redaction policy ownership, export authorization, and application incident interpretation.
 DEPENDENCY_DIRECTION: 15-persistence owns atomic write, rotation, and partial-file recovery mechanics. 14-safety defines privacy/redaction constraints; diagnostic producers own content and application/export consumers own authorization.
-UPSTREAM_DEPENDENCIES: Diagnostic record contracts, platform atomic filesystem contracts, persistence retention policy, and evidence integrity requirements.
+UPSTREAM_DEPENDENCIES: Diagnostic record contracts; 04-platform atomic filesystem operations; 15-persistence transaction boundary, retention, and evidence integrity.
 DOWNSTREAM_CONSUMERS: Diagnostic repositories, observability consumers, runtime recovery, authorized export adapters, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

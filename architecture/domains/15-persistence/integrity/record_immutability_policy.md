@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Domain data ownership, record schema definitions, and backup/resto
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts stable identifier/version contracts, 15-persistence evidence hash integrity, and transaction-boundary policy only.
+ALLOWED_DEPENDENCIES: 03-contracts stable identifier/version contracts, 14-safety privacy constraints, 15-persistence evidence hash integrity, and transaction-boundary policy only.
 FORBIDDEN_DEPENDENCIES: Domain-specific record field definitions, domain decision semantics, backup transport, and UI presentation.
 DEPENDENCY_DIRECTION: 15-persistence owns persisted-record immutability and append/correction mechanics. Source domains own record meaning and schema; corrections must preserve the original audit trail.
-UPSTREAM_DEPENDENCIES: 03-contracts stable identifier/version contracts; 15-persistence evidence hash integrity and transaction-boundary policy.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier/version contracts; 14-safety privacy constraints; 15-persistence evidence hash integrity and transaction-boundary policy.
 DOWNSTREAM_CONSUMERS: 15-persistence storage models/repositories/migration/retention/backup; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

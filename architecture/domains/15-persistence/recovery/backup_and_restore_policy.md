@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Schema migration execution, data retention/purge policy, and datab
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Persistence repository contracts, schema migration policy, evidence integrity/immutability policies, and platform atomic filesystem contracts only.
+ALLOWED_DEPENDENCIES: Persistence repository contracts, 14-safety privacy constraints, 15-persistence retention/schema-migration/evidence-integrity/immutability policies, and 04-platform atomic filesystem contracts only.
 FORBIDDEN_DEPENDENCIES: Domain-specific data interpretation, privacy policy ownership, runtime restart policy, and database engine internals.
 DEPENDENCY_DIRECTION: 15-persistence owns backup/restore guarantees and execution policy. Source domains define data consistency requirements; application/runtime orchestration controls service quiescence and restart sequencing.
-UPSTREAM_DEPENDENCIES: Persistence repository contracts, schema migration policy, evidence integrity/immutability policies, and platform atomic filesystem contracts.
+UPSTREAM_DEPENDENCIES: Persistence repository contracts; 14-safety privacy constraints; 15-persistence retention/schema-migration/evidence-integrity/immutability policies; 04-platform atomic filesystem contracts.
 DOWNSTREAM_CONSUMERS: Persistence adapters/repositories, application lifecycle orchestration, platform runtime services, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

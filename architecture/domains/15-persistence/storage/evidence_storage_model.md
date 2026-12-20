@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Evidence capture, provenance semantics, retention policy, and repo
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts, 15-persistence evidence hash-integrity/record-immutability/transaction/schema-migration policies, and 15-persistence UTC timestamp policy only.
+ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts, 14-safety evidence privacy constraints, and 15-persistence evidence hash-integrity/record-immutability/transaction/schema-migration/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: Evidence capture, provenance decision-making, privacy classification, retention scheduling, and concrete storage engine implementation.
 DEPENDENCY_DIRECTION: 15-persistence owns physical artifact/metadata association and storage representation. Evidence-producing domains own artifact bytes and provenance facts; 14-safety constrains privacy and 15-persistence retention policy governs lifecycle.
-UPSTREAM_DEPENDENCIES: 03-contracts evidence-reference/provenance; 15-persistence hash integrity, record immutability, transaction boundary, schema migration, and UTC timestamp policies.
+UPSTREAM_DEPENDENCIES: 03-contracts evidence-reference/provenance; 14-safety evidence privacy constraints; 15-persistence hash integrity, record immutability, transaction boundary, schema migration, and UTC timestamp policies.
 DOWNSTREAM_CONSUMERS: 15-persistence evidence repository contract/adapters, 06-observation and other evidence producers, 14-safety privacy consumers, backup/recovery, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
