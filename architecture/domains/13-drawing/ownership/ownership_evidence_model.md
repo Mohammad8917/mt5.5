@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: 03-contracts canonical stable-identifier/evidence-referenc
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Consumes owner-issued evidence and context references to produce an immutable drawing-domain classification; 13-drawing lifecycle consumers and 14-safety authorization/protection controls consume the result. This contract does not execute or authorize actions.
 UPSTREAM_DEPENDENCIES: 03-contracts stable identifier and evidence-reference schemas; 04-platform monotonic clock/deadline primitives; 06-observation evidence and provenance; 07-terminal terminal-generation identity; 08-chart chart snapshot/geometry/object correlation; 13-drawing managed identity and revision lineage.
-DOWNSTREAM_CONSUMERS: 13-drawing creation/update/removal/reconciliation/postcondition/cleanup and unknown-ownership consumers; 14-safety protection and authorization controls; independent validation consumers.
+DOWNSTREAM_CONSUMERS: 13-drawing creation/update/removal/reconciliation/postcondition/cleanup and unknown-ownership consumers; 14-safety protection and authorization controls; Interaction action-execution boundary; independent validation consumers.
 PUBLIC_INTERFACES: OwnershipAssessmentRequest and OwnershipAssessment logical interfaces defined in body; canonical reference/clock wire types BLOCKED on 03/04/06/07/08 and local revision-lineage schema.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
