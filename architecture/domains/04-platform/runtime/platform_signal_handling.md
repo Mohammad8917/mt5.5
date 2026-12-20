@@ -87,3 +87,51 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Process and Session Signal Handling Contract
+
+## 1. Responsibility and boundary
+
+This contract normalizes supported operating-system process/session notifications into platform runtime events and shutdown requests. It does not perform shutdown sequencing, restart processes, or execute resource cleanup inside native signal callbacks.
+
+## 2. Signal identity and normalization
+
+Each normalized signal records source, signal kind, process/session generation, observation time, correlation identity, and whether the source is authoritative or best-effort.
+
+The adapter distinguishes graceful termination request, interrupt, console/session close, logoff/shutdown notification, and unsupported/unavailable signal sources. Native platform details are mapped to stable platform-neutral event kinds without claiming identical semantics where Windows does not provide them.
+
+## 3. Native callback restrictions
+
+Native signal/console callbacks MUST perform only bounded, non-blocking notification work. They MUST NOT:
+- acquire arbitrary application locks;
+- perform filesystem/database writes;
+- invoke complex callbacks or domain workflows;
+- close arbitrary resources;
+- restart processes or interact with MT5;
+- wait for worker completion.
+
+The callback publishes a minimal immutable signal record to the approved runtime handoff. If handoff capacity is unavailable, the platform records a signal-delivery failure and invokes only the separately approved minimal fail-safe notification mechanism.
+
+## 4. Duplicate and coalesced signals
+
+Repeated equivalent signals for the same process/session generation may be coalesced only when the coalescing rule preserves the strongest required shutdown meaning and records the count/first/last observation. A later stronger signal MUST NOT be hidden by an earlier weaker signal.
+
+Signals from an old process/session generation MUST NOT be applied to a replacement generation.
+
+## 5. Propagation and ownership
+
+The platform emits normalized events and a shutdown-request reference to 16-application. The application owns shutdown ordering and policy. Resource owners perform bounded cleanup through the cleanup registry. Process supervision consumes signal facts for its own supervision state but does not receive restart authorization from the signal itself.
+
+## 6. Failure behavior
+
+Unsupported signal source, callback exception, unavailable event handoff, or ambiguous process/session identity produces an explicit degraded/UNKNOWN signal status. The platform MUST NOT report graceful shutdown as complete merely because a signal was received.
+
+## 7. Dependency direction
+
+Windows process/session signal capabilities + platform runtime event envelope + application shutdown request contract → normalized signal propagation → application shutdown and process-supervision consumers.
+
+The signal adapter does not depend on process restart policy or cleanup implementation.
+
+## 8. Required verification
+
+Test duplicate/coalesced signals, stronger signal precedence, old-generation signal rejection, callback non-blocking behavior, full event handoff, callback exception, session logoff/shutdown, and proof that receiving a signal does not claim cleanup or shutdown completion.
