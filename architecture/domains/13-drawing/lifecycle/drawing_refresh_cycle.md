@@ -12,40 +12,46 @@ DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: REFRESH_GATE_AND_RECONCILIATION_CONSUMPTION_RULES_SPECIFIED_PENDING_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the lifecycle sequence for refreshing/re-evaluating an existing managed drawing from current chart and market evidence.
-SCOPE: Refresh triggers, input snapshot binding, revalidation handoff, update/no-change/replacement decision, and cycle completion.
-OUT_OF_SCOPE: Monitoring policy, drawing update proposal schema, and low-level chart object mutation.
+PRIMARY_RESPONSIBILITY: Defines the lifecycle sequence and non-mutating decision gates for refreshing/re-evaluating an existing managed drawing from current chart and market evidence.
+SCOPE: Refresh triggers, Monitoring-result intake, input snapshot and revision binding, Reconciliation-result handling, revalidation handoff, update/no-change/replacement decision, stop/recovery outcomes, and cycle completion.
+OUT_OF_SCOPE: Monitoring policy and outcome production, Reconciliation schema/algorithm/outcome production, drawing update/replacement proposal schema, and low-level chart object mutation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing monitoring/validity/ownership/identity/anchors/style/reconciliation/revision policies, 08-chart chart state, 09-market-data observations, and 10-market-structure source results only.
-FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Orchestrates the non-mutating decision sequence for re-evaluating an existing managed drawing and emits a proposal or no-change result.
-UPSTREAM_DEPENDENCIES: 13-drawing monitoring, ownership, validity, identity, anchors/style, reconciliation, revision lineage; 08-chart state; 09 observations; 10 source results.
-DOWNSTREAM_CONSUMERS: 13-drawing update/replacement/removal proposals; 05-interaction only for authorized execution; 15-persistence; 18-validation.
+ALLOWED_DEPENDENCIES: 13-drawing monitoring/validity/ownership/identity/anchors/style/reconciliation/revision/update-versus-replacement policies, 08-chart chart state, 09-market-data observations, and 10-market-structure source results only.
+FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, persistence backend internals, and redefinition of source-owned Monitoring/Reconciliation outcomes.
+DEPENDENCY_DIRECTION: Consumes separately produced Monitoring and Reconciliation results and orchestrates the non-mutating refresh decision sequence; it emits a cycle outcome or delegates proposal creation to its separately owned contract.
+UPSTREAM_DEPENDENCIES: 13-drawing monitoring, ownership, validity, identity, anchors/style, reconciliation, revision lineage, and update-versus-replacement policy; 08-chart state; 09 observations; 10 source results.
+DOWNSTREAM_CONSUMERS: 13-drawing update/replacement/removal proposal contracts; 05-interaction only for separately authorized execution; 15-persistence; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns the refresh-cycle decision and its ordered workflow outcome (NO_CHANGE, proposal reference, BLOCKED, or UNKNOWN); monitoring findings, validity/ownership state, chart and market evidence, and proposal records remain owned by their respective source contracts.
+INPUTS: Conceptual inputs are specified in Sections 2–4: refresh trigger; exact managed Drawing ID and accepted revision; chart identity, terminal generation and reference snapshot; separately produced Monitoring result and its aggregate outcome; separately produced Reconciliation result and its source-defined outcome; ownership/validity evidence; accepted desired semantic state; source freshness and provenance. Field-level typed schema remains TBD and must be owned by the relevant contracts.
+OUTPUTS: Refresh-cycle outcome with status, reason code, exact drawing/revision/chart/snapshot binding, consumed source-result references, and any separately owned proposal reference. Statuses and stop/recovery outcomes are specified in Sections 5–7; field-level typed schema remains TBD.
+PRECONDITIONS: Exact managed drawing identity, expected revision, chart context and source-result bindings must be established before a change proposal can be considered; all source results must be admissible and current under their owning contracts.
+POSTCONDITIONS: The cycle emits one explicit outcome. It performs no chart mutation. No change proposal is emitted from a blocked, unresolved, stale, mismatched, duplicate, ambiguous, or unknown state. A proposed change remains subject to its own contract and independent authorization.
+ERROR_CONTRACT: TBD — typed error classes and stable error codes remain to be defined by the relevant contracts.
+FAILURE_BEHAVIOR: Missing/mismatched Monitoring or Reconciliation inputs, non-current evidence, unknown ownership, revision conflict, or unresolved source state stops the affected path as specified in Sections 5–7; no unsafe proposal is emitted.
+VALIDATION_RULES: Consume source-owned outcomes without redefining them; validate exact Drawing ID/revision/chart-generation/snapshot binding; apply the Monitoring and seven-outcome Reconciliation gates in Sections 3–5; reject stale or inadmissible evidence; preserve the no-mutation boundary.
+DATA_OWNERSHIP: 13-drawing owns the refresh-cycle decision, ordered workflow state, stop/recovery classification, reason record, and consumed-result references. Monitoring findings/outcomes, Reconciliation outcomes, validity/ownership state, chart and market evidence, revision lineage, update-versus-replacement criteria, and proposal records remain owned by their respective source contracts.
 
-INVARIANTS: TBD
+INVARIANTS:
+- Refresh evaluation is non-mutating.
+- Source-owned Monitoring and Reconciliation outcomes are consumed, never redefined or produced here.
+- All decisions are bound to one exact managed Drawing ID, expected revision, chart identity, terminal generation, and reference snapshot.
+- A stop condition cannot be bypassed by visual similarity, inferred success, or a later step in the same cycle.
+- No change proposal is emitted while ownership, revision, source freshness, chart context, or prior action state is unresolved.
+- Monitoring COMPLETE and Reconciliation MATCHED are evaluation outcomes, never execution authorization.
 TYPE_SAFETY: REQUIRED
-IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
+IMMUTABILITY: Cycle inputs and consumed source-result references are immutable for the evaluation; output records are immutable.
+CONCURRENCY_SAFETY: One refresh cycle per managed drawing/revision is active at a time; competing revision changes invalidate the cycle.
 THREAD_SAFETY: Define if applicable.
 RESOURCE_MANAGEMENT: Define if applicable.
 SECURITY_REQUIREMENTS: TBD
@@ -55,14 +61,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: The behavioral cases in Section 9 are mandatory before implementation; test implementation and execution evidence remain pending.
+UNIT_TESTS: Monitoring aggregate gate; seven Reconciliation outcome decisions; binding/freshness/ownership/revision checks; stop-state and exit-condition classification.
+INTEGRATION_TESTS: Consume separately produced Monitoring and Reconciliation results without invoking or reproducing either producer; verify proposal delegation only after all gates pass.
+CONTRACT_TESTS: Source outcome compatibility, exact identity/revision/chart/snapshot binding, and no ownership/schema duplication.
+REGRESSION_TESTS: Existing no-change, update/replacement delegation, stale proposal conflict, partial prior action, chart-generation change, and no-mutation behavior.
+NEGATIVE_TESTS: All stop outcomes; absent/mismatched results; stale evidence; revision conflict; unknown ownership; duplicate/ambiguous state; any attempted proposal from a blocked state.
+EDGE_CASE_TESTS: Monitoring FINDINGS_PRESENT with unrelated versus drawing-relevant findings; simultaneous FAIL/UNKNOWN evidence; changed chart context during cycle; repeated trigger for same revision; revalidation that remains inconclusive.
+ACCEPTANCE_CRITERIA: All three Monitoring outcomes and all seven Reconciliation outcomes have explicit, safe cycle behavior; every stop has a status, reason, and exit condition; proposals are impossible from unresolved or unsafe states; source ownership and non-mutation boundaries are preserved.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -78,9 +84,9 @@ LIFECYCLE_STATUS: SPECIFICATION_PENDING
 REQUIREMENT_IDS: TBD
 CONTRACT_IDS: TBD
 ADR_IDS: TBD
-TEST_IDS: TBD
+TEST_IDS: REFRESH-MONITORING-GATE-001..003; REFRESH-RECON-STATUS-001..007; REFRESH-STOP-EXIT-001; REFRESH-BINDING-002; REFRESH-NO-UNSAFE-PROPOSAL-003
 RISK_IDS: TBD
-RELATED_FILES: TBD
+RELATED_FILES: monitoring/drawing_monitoring_policy.md; reconciliation/drawing_state_reconciliation.md; verification/drawing_postcondition_evidence.md; lifecycle/drawing_replacement_vs_update_policy.md
 REFERENCES: TBD
 ARCHITECTURE_APPROVAL: PENDING
 CODE_REVIEW_STATUS: PENDING
@@ -92,44 +98,147 @@ REVIEWER: PENDING
 
 ## 1. Responsibility
 
-This contract defines the ordered decision workflow for refreshing/re-evaluating an existing managed drawing from current chart and market evidence. It does not execute chart mutations.
+This contract defines the ordered, non-mutating decision workflow for refreshing or re-evaluating an existing managed drawing from current chart and market evidence. It consumes separately produced Monitoring and Reconciliation results. It does not implement their policies or algorithms, create proposal records owned by other contracts, dispatch terminal input, or mutate chart objects.
 
-## 2. Refresh triggers
+## 2. Refresh triggers and evaluation binding
 
-A refresh may start from a monitoring finding, new accepted market-structure result, source invalidation/revalidation event, chart identity/context change, or explicit operator request. A trigger does not imply that an update is required.
+A refresh cycle may be initiated by:
+- a Monitoring result that requires follow-up;
+- a new accepted market-structure result;
+- a source invalidation or revalidation event;
+- a chart identity/context change;
+- an explicit operator-requested review.
 
-## 3. Ordered cycle
+A trigger is only a request to evaluate; it is not evidence that a drawing is invalid or that a change is required.
 
-1. Capture and verify the current chart/terminal generation and viewport.
-2. Resolve the exact managed drawing identity and ownership evidence.
-3. Reconcile current visible object state with the last accepted revision.
-4. Evaluate validity, freshness, expiry, source-reference status, and visibility.
-5. If STALE/UNKNOWN, run the separate revalidation policy; do not mutate while unresolved.
-6. Compare the current drawing with the newly approved desired semantic state.
-7. Return NO_CHANGE when the accepted state remains correct.
-8. Otherwise apply update-versus-replacement policy and create an immutable proposal.
-9. Hand the proposal to 05-interaction only after the required ownership/safety/authorization gates.
-10. Require fresh postcondition evidence and reconciliation before accepting a new revision.
+At cycle start, bind the evaluation to the exact managed Drawing ID, expected accepted revision, Chart Identity, Terminal Generation, and reference Chart Snapshot. The separately produced Monitoring and Reconciliation results consumed by this cycle must refer to that same subject and context under their source contracts. A missing, stale, malformed, inadmissible, or mismatched binding stops the affected path; the cycle MUST NOT infer or repair a binding.
 
-## 4. Concurrency and idempotency
+## 3. Monitoring-result gate
 
-One refresh cycle per managed drawing/revision is active at a time. Every proposal binds the expected current revision. A competing update/replacement makes stale proposals fail compare-and-swap; last-write-wins is forbidden.
+Monitoring owns its profile, checks, findings, and aggregate outcome. Refresh consumes the aggregate outcome and relevant finding references; it does not rerun Monitoring or reinterpret its per-check semantics.
 
-## 5. Outputs
+| Monitoring aggregate outcome | Refresh-cycle behavior |
+|---|---|
+| COMPLETE | The Monitoring evaluation is complete for its declared applicable checks. Refresh may continue to the remaining identity, ownership, evidence, and Reconciliation gates. COMPLETE is not permission to change a drawing. |
+| FINDINGS_PRESENT | Findings MUST be considered. If any finding relevant to the subject, ownership, validity, visibility, freshness, or chart context is unresolved, stop with BLOCKED / MONITORING_FINDINGS_UNRESOLVED. Continue only after the relevant finding is resolved or explicitly dispositioned by its owning policy and a fresh admissible result is supplied. Findings MUST NOT be ignored or silently downgraded by Refresh. |
+| INDETERMINATE | Stop with UNKNOWN / MONITORING_INDETERMINATE. Do not enter a change-proposal path. Exit only after the cause is resolved and a new, admissible Monitoring result for the current evaluation binding is supplied. |
 
-Output is NO_CHANGE, UPDATE_PROPOSAL, REPLACEMENT_PROPOSAL, REMOVAL_PROPOSAL, BLOCKED, or UNKNOWN, with exact source/revision/evidence references and reason codes.
+A missing Monitoring result, unknown aggregate value, or invalid binding is treated as INDETERMINATE for this cycle. A result for another Drawing ID/revision, Chart Identity, Terminal Generation, or reference Snapshot is rejected.
 
-## 6. Failure behavior
+## 4. Ordered refresh cycle
 
-Unknown ownership, stale evidence, chart-generation mismatch, unresolved source state, or uncertain prior action blocks mutation and requires reconciliation/manual review.
+The cycle MUST follow this order; a later step cannot override a stop condition from an earlier step:
 
-## 7. Dependency direction
+1. **Accept trigger and bind context.** Record the trigger and bind exact Drawing ID, expected revision, Chart Identity, Terminal Generation, and reference Chart Snapshot.
+2. **Consume Monitoring result.** Apply Section 3. If the result is absent, invalid, or INDETERMINATE, stop. If FINDINGS_PRESENT, resolve relevant findings under their owning policies before continuing.
+3. **Verify identity and ownership.** Resolve the exact managed drawing and verify current system-managed ownership and accepted revision. USER_OWNED_VERIFIED, UNKNOWN, CONFLICTED, missing, or non-unique ownership evidence blocks a change path. Never infer ownership from title or visual similarity.
+4. **Consume Reconciliation result.** Require a separately produced result bound to the exact drawing, revision, chart identity, terminal generation, and reference snapshot. Apply Section 5 without redefining source outcomes. Missing or inadmissible result stops as UNKNOWN.
+5. **Resolve freshness and validity.** Evaluate source-reference status, evidence freshness/integrity, expiry, visibility, and chart-context continuity using their owning contracts. If revalidation is required, hand off to the separate revalidation policy. No proposal is permitted while revalidation is pending or inconclusive.
+6. **Establish desired semantic state.** Use only accepted, qualified source results and current evidence. If the desired state cannot be established unambiguously, stop as UNKNOWN.
+7. **Compare and decide.** If the accepted drawing already satisfies the desired semantic state, return NO_CHANGE. If a change is genuinely required, delegate the UPDATE-versus-REPLACE decision to its owning policy.
+8. **Delegate proposal creation.** Only after all gates pass may the relevant separately owned proposal contract create an immutable proposal bound to the exact expected revision and evidence. Refresh records the proposal reference; it does not own or redefine the proposal schema.
+9. **Handoff and verify.** Any execution is outside this contract and requires independent ownership, safety, and authorization gates. A new revision is not accepted until fresh Postcondition Evidence and subsequent Reconciliation satisfy their respective contracts.
 
-monitoring + chart/market evidence + managed state → refresh decision → immutable proposal → 05-interaction → postcondition/reconciliation
+## 5. Reconciliation outcome consumption
 
-The refresh cycle does not depend on interaction implementation.
+Reconciliation owns the seven outcome meanings and their production. Refresh MUST consume those outcomes as defined by the source contract and apply only the following cycle behavior:
 
-## 8. Required verification
+| Reconciliation outcome | Required Refresh behavior | Proposal rule |
+|---|---|---|
+| MATCHED | Continue to freshness/validity and desired-state evaluation. MATCHED establishes only the source-defined reconciliation result for this binding. | No proposal solely because MATCHED was returned. A proposal may be considered only if a separate accepted desired-state comparison establishes a genuine change and all remaining gates pass. |
+| MISSING | Stop the normal UPDATE/REPLACE path. Return RECOVERY_REVIEW_REQUIRED / RECONCILIATION_MISSING and hand off to the separately owned recovery/revalidation workflow to establish whether absence is genuine and what recovery, if any, is valid. | No automatic UPDATE, REPLACE, or REMOVAL proposal. No inference that a missing observed object authorizes recreation. Exit only after fresh evidence and a new admissible Reconciliation result establish a safe state, followed by all other gates. |
+| DRIFTED | Treat the source-reported discrepancy as requiring evaluation. Continue only if exact identity, system ownership, expected revision, chart binding, and evidence are all verified. Delegate the choice between UPDATE and REPLACE to the owning update-versus-replacement policy. | No direct Refresh decision to repair. A proposal may be considered only after the owning policy returns a valid decision and every independent gate passes. |
+| DUPLICATE | Stop the change-decision path and return BLOCKED / RECONCILIATION_DUPLICATE. Refer the duplicate condition to its separately owned resolution policy or manual review. Preserve all objects until ownership and identity are unambiguous. | No UPDATE, REPLACE, or REMOVAL proposal while duplication remains unresolved. Exit only after the duplicate condition is resolved by its owner and a fresh Reconciliation result is admissible. |
+| AMBIGUOUS | Stop and return UNKNOWN / RECONCILIATION_AMBIGUOUS. Require revalidation or manual review under the owning policy. | No change proposal. Exit only when identity/state ambiguity is resolved and a new admissible Reconciliation result is supplied. |
+| STALE | Stop and return REVALIDATION_REQUIRED / RECONCILIATION_STALE. Refresh or reacquire evidence only through the owning evidence/revalidation workflow. | No change proposal until fresh evidence is obtained and a new Reconciliation result for the current binding is admissible. |
+| UNKNOWN | Stop and return UNKNOWN / RECONCILIATION_UNKNOWN. Preserve the current drawing and require the owning source to resolve the unknown condition; manual review is required when the source cannot resolve it. | No change proposal. Exit only when the unknown condition is resolved and a new admissible Reconciliation result is supplied. |
 
-Test no-change, update, replacement, stale proposal conflict, unknown ownership, partial prior action, chart-generation change, and no mutation from refresh evaluation.
+A Reconciliation result whose Drawing ID, revision, Chart Identity, Terminal Generation, or reference Snapshot differs from this cycle is rejected and treated as UNKNOWN for the cycle. Refresh does not change the source result to another outcome, infer a match, or substitute a different snapshot.
 
+## 6. Revalidation and stop-state contract
+
+Every stop is explicit and non-mutating. The cycle outcome records the status, reason code, exact subject/revision/chart/snapshot binding, consumed source-result references, and the condition required to resume.
+
+| Stop condition | Cycle status | Reason code | Exit condition |
+|---|---|---|---|
+| Monitoring result absent, invalid, or indeterminate | UNKNOWN | MONITORING_INDETERMINATE | A fresh, admissible Monitoring result for the exact current binding is supplied. |
+| Relevant Monitoring findings unresolved | BLOCKED | MONITORING_FINDINGS_UNRESOLVED | The owning policy resolves/dispositions the relevant findings and a fresh Monitoring result is supplied. |
+| Ownership unknown, conflicted, user-owned, or non-unique | BLOCKED | OWNERSHIP_NOT_VERIFIED | The ownership authority establishes unique, verified system ownership; cycle restarts with fresh binding. |
+| Expected revision differs from current accepted revision | BLOCKED | REVISION_CONFLICT | Revision lineage is resolved by its owner; restart against the newly accepted revision. |
+| Reconciliation MISSING | RECOVERY_REVIEW_REQUIRED | RECONCILIATION_MISSING | Recovery/revalidation owner establishes the actual state and a fresh Reconciliation result is supplied. |
+| Reconciliation DUPLICATE | BLOCKED | RECONCILIATION_DUPLICATE | Duplicate-resolution owner establishes unique identity/state and supplies fresh Reconciliation evidence. |
+| Reconciliation AMBIGUOUS | UNKNOWN | RECONCILIATION_AMBIGUOUS | Ambiguity is resolved by revalidation/manual review and fresh Reconciliation evidence. |
+| Reconciliation STALE or other required evidence stale | REVALIDATION_REQUIRED | EVIDENCE_STALE | Owning evidence workflow supplies fresh, integrity-valid evidence and new source results. |
+| Reconciliation UNKNOWN or inadmissible source result | UNKNOWN | RECONCILIATION_UNKNOWN | Owning source resolves the unknown/admissibility issue and supplies a new valid result. |
+| Chart identity or terminal generation changes during cycle | REVALIDATION_REQUIRED | CHART_CONTEXT_CHANGED | Abandon the old cycle and restart with a newly captured chart context and newly bound source results. |
+| Prior action may have partially completed or its result is uncertain | BLOCKED | PRIOR_ACTION_UNRESOLVED | Reconcile actual state and obtain postcondition evidence under the owning contracts before restarting. |
+| Desired semantic state cannot be established | UNKNOWN | DESIRED_STATE_UNRESOLVED | Qualified source evidence establishes one unambiguous desired state. |
+
+A stopped cycle is not resumed by reusing stale inputs. Its exit condition requires a new evaluation or restart with current source evidence and the exact accepted revision/context. Revalidation is a handoff, not an algorithm implemented by this file. No stop status authorizes cleanup, recreation, update, replacement, or removal.
+
+## 7. Concurrency, idempotency, and proposal safety
+
+Only one active refresh cycle per managed Drawing ID and expected revision is permitted. Every cycle and downstream proposal binds the expected current revision and chart context. If the accepted revision, Chart Identity, Terminal Generation, or reference Snapshot changes before proposal creation/handoff, the cycle becomes BLOCKED or REVALIDATION_REQUIRED as applicable and must restart.
+
+A competing update/replacement invalidates a stale proposal through the owning proposal/revision contract's compare-and-swap mechanism; last-write-wins is forbidden. Repeated triggers for the same unchanged binding must not create duplicate proposals. An unresolved prior action requires reconciliation before any retry.
+
+The following conditions prohibit proposal creation:
+- Monitoring result is missing, invalid, or INDETERMINATE;
+- relevant Monitoring findings remain unresolved;
+- Reconciliation is MISSING, DUPLICATE, AMBIGUOUS, STALE, or UNKNOWN;
+- Drawing identity or ownership is unknown, conflicted, user-owned, or non-unique;
+- expected revision or chart context does not match;
+- required evidence is stale, incomplete, or integrity-invalid;
+- desired semantic state is unqualified or ambiguous;
+- prior action may have partially completed and has not been reconciled.
+
+Monitoring COMPLETE and Reconciliation MATCHED are not authorization. Proposal creation is not execution. Execution requires independently owned safety and authorization gates.
+
+## 8. Outputs and dependency direction
+
+The refresh cycle emits exactly one cycle outcome:
+- NO_CHANGE — current accepted drawing already satisfies the qualified desired semantic state;
+- UPDATE_PROPOSAL_REFERENCE — a separately owned update proposal was successfully created after all gates passed;
+- REPLACEMENT_PROPOSAL_REFERENCE — a separately owned replacement proposal was successfully created after all gates passed;
+- RECOVERY_REVIEW_REQUIRED — normal change path stopped because Reconciliation reported MISSING;
+- REVALIDATION_REQUIRED — current evidence or chart context must be revalidated;
+- BLOCKED — an explicit blocking condition prevents continuation;
+- UNKNOWN — available evidence cannot establish a safe decision.
+
+Every outcome includes a reason code, exact Drawing ID/revision/chart/snapshot binding, consumed Monitoring/Reconciliation references where applicable, and a next-owner/exit condition. Proposal outcomes contain references only; proposal payloads remain owned by their proposal contracts. No output is a command to mutate the chart.
+
+Dependency direction:
+
+Monitoring result + chart/market evidence + managed state + Reconciliation result
+→ Refresh gates and ordered decision
+→ NO_CHANGE / stop outcome / separately owned proposal reference
+→ independently authorized interaction and postcondition/reconciliation workflows
+
+Refresh consumes Monitoring and Reconciliation; it does not invoke their producers. It does not depend on interaction implementation.
+
+## 9. Required verification
+
+The following are mandatory test definitions, not claims that tests have been implemented or executed:
+
+- `REFRESH-MONITORING-GATE-001`: COMPLETE permits only continuation to remaining gates and never grants mutation authorization.
+- `REFRESH-MONITORING-GATE-002`: FINDINGS_PRESENT with relevant unresolved findings stops as BLOCKED; continuation requires source-owner disposition and a fresh Monitoring result.
+- `REFRESH-MONITORING-GATE-003`: INDETERMINATE or absent/invalid Monitoring result stops as UNKNOWN; no proposal is emitted.
+- `REFRESH-RECON-STATUS-001`: MATCHED permits evaluation to continue but creates no proposal without an independently established desired-state change.
+- `REFRESH-RECON-STATUS-002`: MISSING stops the normal update/replacement path as RECOVERY_REVIEW_REQUIRED; no automatic create/update/replace/remove proposal.
+- `REFRESH-RECON-STATUS-003`: DRIFTED requires verified ownership, exact revision/context, and delegation to the update-versus-replacement policy before any proposal.
+- `REFRESH-RECON-STATUS-004`: DUPLICATE stops as BLOCKED; no proposal until source-owned duplicate resolution and fresh Reconciliation.
+- `REFRESH-RECON-STATUS-005`: AMBIGUOUS stops as UNKNOWN and requires revalidation/manual review; no proposal.
+- `REFRESH-RECON-STATUS-006`: STALE stops as REVALIDATION_REQUIRED; stale evidence cannot reach proposal creation.
+- `REFRESH-RECON-STATUS-007`: UNKNOWN stops as UNKNOWN; no success inference or proposal.
+- `REFRESH-STOP-EXIT-001`: Every stop status records its reason and exact exit condition; stale inputs cannot resume a stopped cycle.
+- `REFRESH-BINDING-002`: Wrong Drawing ID, revision, Chart Identity, Terminal Generation, or reference Snapshot is rejected.
+- `REFRESH-REVISION-003`: Revision conflict invalidates the cycle and requires restart against the accepted revision.
+- `REFRESH-OWNERSHIP-004`: UNKNOWN, CONFLICTED, USER_OWNED_VERIFIED, or non-unique ownership blocks all change proposals.
+- `REFRESH-FRESHNESS-005`: Stale, incomplete, or integrity-invalid evidence requires revalidation and cannot produce a proposal.
+- `REFRESH-NO-UNSAFE-PROPOSAL-003`: No proposal is created for any blocked/unknown/stop condition, including MISSING, DUPLICATE, AMBIGUOUS, STALE, or unresolved Monitoring findings.
+- `REFRESH-NO-MUTATION-006`: Refresh evaluation, all stop paths, and proposal-reference emission perform no chart mutation or terminal input.
+- `REFRESH-PRIOR-ACTION-007`: Partial/uncertain prior action requires fresh postcondition evidence and Reconciliation before retry.
+- `REFRESH-BOUNDARY-008`: Refresh consumes source-owned Monitoring, Reconciliation, validity, ownership, and update-versus-replacement decisions without reproducing their schemas or algorithms.
+- `REFRESH-IDEMPOTENCY-009`: Repeated triggers for an unchanged Drawing ID/revision/context do not create duplicate proposals.
+
+These tests cover the Refresh consumer/orchestration contract only. Monitoring outcome production remains owned by `drawing_monitoring_policy.md`; Reconciliation schema, algorithm, and outcome production remain owned by `drawing_state_reconciliation.md`; Postcondition Evidence remains owned by `verification/drawing_postcondition_evidence.md`; update-versus-replacement criteria remain owned by `drawing_replacement_vs_update_policy.md`.
