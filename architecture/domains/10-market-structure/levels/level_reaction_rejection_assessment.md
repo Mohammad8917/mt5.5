@@ -12,7 +12,7 @@ DOMAIN: 10-market-structure
 SUBDOMAIN: levels
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -33,13 +33,13 @@ PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
+INPUTS: Normative inputs defined below; canonical typed schema remains 03-contracts-owned and pending.
+OUTPUTS: Normative semantic output defined below; canonical typed schema remains 03-contracts-owned and pending.
+PRECONDITIONS: See normative specification below; executable enforcement pending implementation.
+POSTCONDITIONS: See normative specification below; executable enforcement pending implementation.
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
 DATA_OWNERSHIP: 10-market-structure owns level reaction/rejection assessment semantics. 09-market-data owns price observations; level detection and touch evidence are separate structure-owned capabilities.
 
 INVARIANTS: TBD
@@ -55,14 +55,14 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
+TEST_REQUIREMENTS: Acceptance scenarios below are specification-level; executable test IDs and implementation tests remain pending.
 UNIT_TESTS: TBD
 INTEGRATION_TESTS: TBD
 CONTRACT_TESTS: TBD
 REGRESSION_TESTS: TBD
 NEGATIVE_TESTS: TBD
 EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+ACCEPTANCE_CRITERIA: See normative acceptance scenarios below; independent acceptance review pending.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
@@ -87,3 +87,35 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative specification — level reaction and rejection
+
+### Ownership boundary
+This file owns the semantic assessment of price response after a qualified level interaction. It consumes the canonical touch evidence and does not re-detect the touch, rediscover the level, classify a later retest, or decide a breakout/sweep verdict.
+
+### Required inputs
+A reaction assessment requires a qualified level identity, finalized or explicitly provisional touch evidence, subsequent normalized visible price observations, timeframe, source provenance, freshness state, and rulebook version. It MUST retain the touch-evidence identity it consumes.
+
+### Assessment dimensions
+The assessment MUST keep the following dimensions separate:
+1. Approach context: direction and observable path by which price reached the level.
+2. Response direction: movement away from the level after interaction, if any.
+3. Response magnitude/structure: measurable visible response under versioned rulebook parameters.
+4. Rejection evidence: evidence that price interacted with the level and then returned/closed away from it in the direction opposite the approach.
+5. Observation completeness: whether the required response window is complete and based on admissible closed observations.
+
+A rejection label MUST NOT be assigned from a touch alone. A touch followed by no completed response window is pending or indeterminate, not rejection. A response that fails the versioned rejection criteria remains reaction_observed or no_rejection_evidence; it MUST NOT be upgraded by narrative interpretation.
+
+### Parameter governance
+Any minimum response distance, candle count, time window, close condition, or magnitude threshold MUST be declared in the versioned market-structure rulebook and be reproducible. This file MUST NOT introduce hidden constants or universal thresholds. Parameter absence or incompatible rulebook versions requires abstention.
+
+### Output semantics
+The output must reference the exact touch ID and level ID and carry approach direction, response direction, response measurements, observation window, candle-finality status, freshness, provenance, rulebook version, and one explicit assessment state: pending, reaction_observed, rejection_supported, no_rejection_evidence, ambiguous, or unavailable. rejection_supported is an evidence classification, not a guarantee of future reversal.
+
+### Acceptance scenarios
+- Touch without subsequent observations is pending, not rejection.
+- A completed response meeting the active rulebook criteria is rejection_supported.
+- A response in the approach direction is not rejection.
+- Incomplete/open candles cannot finalize rejection.
+- Stale or contradictory response evidence yields ambiguous/unavailable.
+- The same touch evidence is not recalculated by the sweep or breakout classifier.
