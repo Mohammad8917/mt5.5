@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: 13-drawing identity/ownership/validity/visibility/reconcil
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Defines when managed drawings are observed/reviewed and which non-mutating checks are run; lifecycle proposals are downstream.
 UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership, validity, visibility, reconciliation, duplicate-detection; 06-observation evidence; 08-chart state; 09-market-data freshness; 04-platform monotonic clock.
-DOWNSTREAM_CONSUMERS: 13-drawing refresh/validity/reconciliation/cleanup policies; 15-persistence; 17-presentation; 18-validation.
+DOWNSTREAM_CONSUMERS: 13-drawing refresh/validity/cleanup policies; 15-persistence; 17-presentation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
