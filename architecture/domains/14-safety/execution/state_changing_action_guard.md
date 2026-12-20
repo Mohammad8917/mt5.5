@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: execution
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,60 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# State-Changing Action Guard Contract
+
+
+## 1. Responsibility
+
+This guard defines the mandatory safety predicates for any action that can change persistent or externally visible application/terminal state. It produces a guard decision; it does not execute the action.
+
+## 2. Required inputs
+
+The guard requires:
+- canonical action identity/type and immutable intent reference;
+- target/resource identity and current generation/revision;
+- prohibited-action classification result;
+- authorization decision/grant reference;
+- human-confirmation reference when required;
+- current readiness/freshness evidence;
+- state precondition and idempotency evidence;
+- guard-policy version.
+
+All references must bind to the same action, actor, target, and generation.
+
+## 3. Guard predicates
+
+The guard evaluates:
+1. action type is known and not prohibited;
+2. target identity is unambiguous and current;
+3. action intent and parameters are immutable and fully specified;
+4. authorization is GRANTED, current, unrevoked, and exactly scoped;
+5. required human confirmation is AFFIRMATIVE and exact-action bound;
+6. readiness/freshness evidence is valid for the target;
+7. state preconditions and revision are current;
+8. duplicate/idempotency constraints are satisfied;
+9. no required predicate is missing or unknown.
+
+## 4. Guard outcomes
+
+Return exactly one:
+- `GUARD_PASS`: every required predicate is positively satisfied.
+- `GUARD_DENY`: a predicate is false, action is prohibited, or required confirmation/authorization is denied.
+- `GUARD_INDETERMINATE`: a required predicate cannot be established.
+
+Only GUARD_PASS may be consumed by the fail-closed execution gate. GUARD_INDETERMINATE is never a soft pass.
+
+## 5. Failure behavior
+
+Unknown action, missing target, stale revision, missing/revoked authorization, missing/invalid confirmation, unavailable readiness evidence, or guard evaluation failure prevents GUARD_PASS. The guard must return an explicit denial/indeterminate reason and must not invoke input or terminal operations.
+
+## 6. Dependency direction
+
+`canonical action + prohibited-action policy + authorization scope + human confirmation + readiness evidence → state-changing action guard → fail-closed execution gate → 05-interaction / 07-terminal enforcement`
+
+The guard does not depend on execution results or UI presentation implementation.
+
+## 7. Required verification
+
+Test every predicate independently, unknown-state denial, stale authorization, mismatched action/target, prohibited operation, missing confirmation, duplicate command, guard exception, and proof that GUARD_PASS alone does not dispatch an action.
