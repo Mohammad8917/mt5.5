@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: 13-drawing owns only the immutable drawing-creation proposal record, its proposal-state vocabulary, and bindings to the exact intended drawing/chart context and source references. Managed identity, anchors, style, validity, ownership, and source evidence remain defined by their respective contracts; chart and market facts remain source-domain owned; execution authorization and chart mutation are owned by 14-safety and 05-interaction.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
