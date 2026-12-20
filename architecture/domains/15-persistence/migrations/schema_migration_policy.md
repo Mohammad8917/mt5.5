@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Entity-specific storage schema ownership, runtime configuration mi
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, evidence/provenance contracts, schema migration policy, and platform atomic filesystem contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence integrity policies constrain storage adapters and repositories; domain services depend on repository ports rather than backend internals.
-UPSTREAM_DEPENDENCIES: Approved evidence/repository contracts and platform atomic filesystem primitives.
-DOWNSTREAM_CONSUMERS: Persistence repositories, evidence services, recovery, and validation.
+ALLOWED_DEPENDENCIES: Persistence repository contracts, persistence-owned storage models, record identity/version contracts, and platform atomic transaction guarantees only.
+FORBIDDEN_DEPENDENCIES: Domain business rules, configuration migration, application release orchestration, and direct mutation of domain-owned schemas without owner approval.
+DEPENDENCY_DIRECTION: 15-persistence owns migration mechanics and compatibility policy. Each source domain owns its record schema; schema changes require that owner's approval and a persistence migration plan.
+UPSTREAM_DEPENDENCIES: Persistence repository contracts, record identity/version contracts, and platform atomic transaction guarantees.
+DOWNSTREAM_CONSUMERS: All persistence repositories/storage adapters, application upgrade orchestration, backup/recovery, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persistence integrity and migration semantics; domain record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns migration execution and migration metadata. Each domain owns its logical record schema and approves changes to its fields and semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

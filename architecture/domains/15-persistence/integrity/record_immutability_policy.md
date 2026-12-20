@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Domain data ownership, record schema definitions, and backup/resto
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, evidence/provenance contracts, schema migration policy, and platform atomic filesystem contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence integrity policies constrain storage adapters and repositories; domain services depend on repository ports rather than backend internals.
-UPSTREAM_DEPENDENCIES: Approved evidence/repository contracts and platform atomic filesystem primitives.
-DOWNSTREAM_CONSUMERS: Persistence repositories, evidence services, recovery, and validation.
+ALLOWED_DEPENDENCIES: Canonical record identity/version contracts, repository contracts, evidence integrity policy, and retention lifecycle policy only.
+FORBIDDEN_DEPENDENCIES: Domain-specific record field definitions, domain decision semantics, backup transport, and UI presentation.
+DEPENDENCY_DIRECTION: 15-persistence owns persisted-record immutability and append/correction mechanics. Source domains own record meaning and schema; corrections must preserve the original audit trail.
+UPSTREAM_DEPENDENCIES: Canonical record identity/version and repository contracts plus evidence integrity and retention policies.
+DOWNSTREAM_CONSUMERS: Analysis/evidence/observation repositories, persistence storage models, migration/recovery, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persistence integrity and migration semantics; domain record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns persisted-record immutability mechanics. Source domains own record content and semantic corrections; no persistence policy may silently rewrite source meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Diagnostic content redaction, retention duration policy, and diagn
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, platform atomic filesystem contracts, evidence integrity, retention, and recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence operational policies constrain storage adapters and recovery consumers; domain services use repository ports.
-UPSTREAM_DEPENDENCIES: Approved persistence, evidence integrity, atomic filesystem, and recovery contracts.
-DOWNSTREAM_CONSUMERS: Persistence repositories, runtime recovery, diagnostics, and validation.
+ALLOWED_DEPENDENCIES: Diagnostic record contracts, platform atomic filesystem contracts, persistence retention policy, and evidence integrity requirements only.
+FORBIDDEN_DEPENDENCIES: Diagnostic content generation, privacy/redaction policy ownership, export authorization, and application incident interpretation.
+DEPENDENCY_DIRECTION: 15-persistence owns atomic write, rotation, and partial-file recovery mechanics. 14-safety defines privacy/redaction constraints; diagnostic producers own content and application/export consumers own authorization.
+UPSTREAM_DEPENDENCIES: Diagnostic record contracts, platform atomic filesystem contracts, persistence retention policy, and evidence integrity requirements.
+DOWNSTREAM_CONSUMERS: Diagnostic repositories, observability consumers, runtime recovery, authorized export adapters, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns storage lifecycle mechanics; diagnostic/runtime/business record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns file-level write/rotation lifecycle. Producing domains own diagnostic content; 14-safety owns redaction/privacy rules; export authorization remains 14-safety owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

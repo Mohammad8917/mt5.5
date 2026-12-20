@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Crash detection, runtime restart policy, and general evidence rete
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, evidence/provenance contracts, schema migration policy, and platform atomic filesystem contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence integrity policies constrain storage adapters and repositories; domain services depend on repository ports rather than backend internals.
-UPSTREAM_DEPENDENCIES: Approved evidence/repository contracts and platform atomic filesystem primitives.
-DOWNSTREAM_CONSUMERS: Persistence repositories, evidence services, recovery, and validation.
+ALLOWED_DEPENDENCIES: Runtime crash/checkpoint event contracts, evidence/provenance contracts, evidence integrity policy, and platform atomic filesystem contracts only.
+FORBIDDEN_DEPENDENCIES: Crash detection, process supervision/restart decisions, incident interpretation, and application recovery orchestration.
+DEPENDENCY_DIRECTION: 15-persistence owns durable crash-artifact write/integrity mechanics. Runtime/platform domains detect and describe failures; recovery/application domains decide how to resume using verified artifacts.
+UPSTREAM_DEPENDENCIES: Runtime crash/checkpoint event contracts, evidence/provenance contracts, evidence integrity policy, and platform atomic filesystem contracts.
+DOWNSTREAM_CONSUMERS: Runtime recovery, diagnostics, evidence repositories, support export subject to 14-safety policy, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persistence integrity and migration semantics; domain record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns durable crash-artifact storage and integrity metadata. Runtime/platform domains own crash observations; application owns recovery decisions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

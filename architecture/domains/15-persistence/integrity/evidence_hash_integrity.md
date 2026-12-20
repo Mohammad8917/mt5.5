@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Evidence capture provenance, evidence reference contract shape, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved persistence repository ports, evidence/provenance contracts, schema migration policy, and platform atomic filesystem contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, terminal input implementation, UI presentation, and safety privacy policy ownership.
-DEPENDENCY_DIRECTION: Persistence integrity policies constrain storage adapters and repositories; domain services depend on repository ports rather than backend internals.
-UPSTREAM_DEPENDENCIES: Approved evidence/repository contracts and platform atomic filesystem primitives.
-DOWNSTREAM_CONSUMERS: Persistence repositories, evidence services, recovery, and validation.
+ALLOWED_DEPENDENCIES: Evidence/provenance contracts, evidence storage model, approved cryptographic algorithm registry, and platform atomic-write guarantees only.
+FORBIDDEN_DEPENDENCIES: Evidence capture/interpretation, source-domain evidence semantics, UI presentation, and privacy-policy ownership.
+DEPENDENCY_DIRECTION: 15-persistence owns the integrity mechanism and verification lifecycle. Evidence producers supply immutable source bytes and metadata through the approved contract; consumers verify without rewriting source evidence.
+UPSTREAM_DEPENDENCIES: Evidence/provenance contracts, evidence storage model, approved cryptographic algorithm registry, and platform atomic-write guarantees.
+DOWNSTREAM_CONSUMERS: Evidence repository, evidence storage, backup/recovery, diagnostic export verification, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns persistence integrity and migration semantics; domain record content remains owned by source domains.
+DATA_OWNERSHIP: 15-persistence owns content hashing, hash metadata, and verification mechanics. Evidence producers own source artifact content and provenance facts; 14-safety owns privacy constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
