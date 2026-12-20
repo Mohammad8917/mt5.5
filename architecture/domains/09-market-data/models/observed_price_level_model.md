@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, tradi
 DEPENDENCY_DIRECTION: Model stores an observed price fact; market-structure derives semantic levels separately and must preserve provenance back to this observation.
 UPSTREAM_DEPENDENCIES: Visible price-axis observation; price precision resolution; 08-chart axis/viewport geometry; evidence provenance.
 DOWNSTREAM_CONSUMERS: Market observation batch, market-data quality policies, and 10-market-structure level detection.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: ObservedPriceLevel.validate(raw_axis_observation_ref, precision_ref, chart_context_ref, provenance_ref) → ObservedPriceValidationResult; ObservedPriceLevel.create(validated_candidate) → ObservedPriceRecord.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable raw visible price-axis observation or explicit visible geometric source; resolved price-precision reference; chart/symbol/viewport-generation context; frame/region/provenance references; uncertainty reference.
+OUTPUTS: Immutable observed-price record with exact canonical decimal string when resolved, precision reference, raw evidence lineage, coordinate/axis context, field status, and schema version.
+PRECONDITIONS: Raw observation is ADMISSIBLE and belongs to the same chart snapshot/viewport; precision resolution is RESOLVED; provenance and uncertainty references are valid.
+POSTCONDITIONS: Normalized decimal is reproducible from raw visible evidence and precision result; no rounding or semantic market interpretation is introduced.
+ERROR_CONTRACT: RAW_LABEL_MISSING; PRECISION_UNRESOLVED; AXIS_LABEL_CONFLICT; VIEWPORT_GENERATION_MISMATCH; PROVENANCE_INVALID; DECIMAL_NORMALIZATION_FAILED.
+FAILURE_BEHAVIOR: Return UNKNOWN/INVALID with reason and preserve raw observation; never infer a numeric price from symbol name or external data.
+VALIDATION_RULES: Validate canonical decimal syntax, precision reference, chart/symbol/scale/viewport identity, raw source lineage, and field uncertainty status.
 DATA_OWNERSHIP: 09-market-data owns normalized observed-price-level schema and meaning. Axis extraction owns raw labels; precision resolution owns normalization rules; market-structure owns inferred levels.
 
-INVARIANTS: TBD
+INVARIANTS: Exact decimal representation; no inferred support/resistance meaning; no values merged across chart generations or scale contexts.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Creation is deterministic from immutable raw observation and precision/context references.
+THREAD_SAFETY: Records are immutable and safe for concurrent reads.
+RESOURCE_MANAGEMENT: Store references only; frame/image resources remain owned by 06-observation.
+SECURITY_REQUIREMENTS: Reject external/broker feed values and unverified source references.
+PRIVACY_REQUIREMENTS: No credentials, account identifiers, or unrelated desktop metadata in the record.
+LOGGING_POLICY: Do not log raw screenshot or full OCR payload; log record identity and validation reason.
+OBSERVABILITY: Expose resolved/unknown/invalid record counts and reason categories.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Exact-decimal property tests and cross-contract provenance/precision validation.
+UNIT_TESTS: Decimal normalization, precision binding, axis context, field status.
+INTEGRATION_TESTS: Visible axis extraction and precision resolution integration.
+CONTRACT_TESTS: Batch and market-structure consumers receive immutable observed-price references.
+REGRESSION_TESTS: No float conversion, rounding, external price injection, or semantic inference.
+NEGATIVE_TESTS: Unresolved precision, conflicting label, stale viewport, missing provenance, invalid decimal.
+EDGE_CASE_TESTS: Trailing zeros, large/small decimals, scale-mode changes, ambiguous OCR.
+ACCEPTANCE_CRITERIA: A verified numeric price is emitted only when exact visible evidence and resolved precision establish one reproducible decimal value.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Price representation and resolution-status semantics are schema-versioned.
+BACKWARD_COMPATIBILITY: Changes to decimal encoding or precision binding require schema compatibility review.
+BREAKING_CHANGE_POLICY: Breaking model semantics require ADR, lineage-preserving migration, and downstream contract tests.
+DEPRECATION_POLICY: Deprecated fields require replacement mapping and removal version.
+MIGRATION_REQUIREMENTS: Historical raw observations remain immutable; new normalization creates a new record/version linked to the same source evidence.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD
