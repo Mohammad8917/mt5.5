@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Drawing geometry, chart-native object IDs, and ownership evidence 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart coordinate, drawing identity/ownership, validity, style, reconciliation, and interaction contracts only.
+ALLOWED_DEPENDENCIES: Stable identifier contract and approved chart coordinate, drawing identity/ownership, validity, style, reconciliation, and interaction contracts only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Drawing lifecycle consumes chart/market structure references and publishes managed drawing proposals/state to interaction and presentation consumers.
-UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, validity, and interaction contracts.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier contract; approved chart, drawing identity, ownership, validity, and interaction contracts.
 DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, persistence, and presentation consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
