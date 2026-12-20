@@ -24,10 +24,10 @@ OUT_OF_SCOPE: General drawing-tool availability, catalog family taxonomy, suitab
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native indicator catalog where applicable, generic stable-identifier representation, 07-terminal build/environment identity, 09/06 observation and evidence references, target-build inventory, and build-compatibility verdicts.
+ALLOWED_DEPENDENCIES: Native indicator catalog, indicator metadata/family references, generic stable-identifier representation, 07-terminal build/environment identity, 06-observation evidence, target-build inventory, and native tool build-compatibility verdicts.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, assuming catalog membership proves availability, and direct indicator implementation internals.
 DEPENDENCY_DIRECTION: Availability evaluates one indicator against the target environment; suitability and selection consume the verdict but do not change it.
-UPSTREAM_DEPENDENCIES: Native indicator catalog and family metadata where applicable; generic stable-identifier representation; 07-terminal build/environment facts; target-build inventory and compatibility; 06-observation/evidence references.
+UPSTREAM_DEPENDENCIES: Native indicator catalog; indicator metadata and family metadata; generic stable-identifier representation; 07-terminal build/environment facts; target-build inventory; build compatibility; 06-observation/evidence references.
 DOWNSTREAM_CONSUMERS: Unsupported/unverified disposition, indicator suitability, minimum-sufficient selection, indicator attachment lifecycle, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
