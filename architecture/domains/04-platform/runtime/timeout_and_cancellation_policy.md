@@ -87,3 +87,57 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Timeout and Cooperative Cancellation Policy
+
+## 1. Responsibility and boundary
+
+This policy defines generic deadline propagation, timeout classification, and cooperative cancellation semantics for bounded platform operations. It does not define the monotonic clock source, operation-specific timeout values, UI cancellation controls, or business meaning of cancellation.
+
+## 2. Deadline representation
+
+Deadlines MUST be derived from the platform monotonic clock and remain within that clock domain. Wall-clock timestamps, local time, and market event time MUST NOT be used for elapsed-time timeout arithmetic.
+
+A child operation receives the caller's effective deadline or a stricter bounded deadline. It MUST NOT silently extend the caller's deadline. Deadline arithmetic and clock-domain identity follow the clock/deadline contract.
+
+## 3. Cancellation propagation
+
+Cancellation is cooperative and operation-scoped. A cancellation signal identifies the operation/generation and reason; it MUST NOT cancel unrelated work sharing a thread, process, queue, or resource.
+
+Long-running operations MUST define bounded cancellation checkpoints. Once cancellation is observed, no new irreversible step may begin unless the operation contract explicitly defines a safe completion/compensation phase.
+
+## 4. Outcomes
+
+An operation returns a distinct outcome:
+- COMPLETED: operation completed and its postcondition is verified;
+- TIMED_OUT: deadline elapsed and the operation is known not to have completed;
+- CANCELLED: cancellation was observed and the operation is known not to have completed;
+- COMPLETED_AFTER_DEADLINE: completion is verified but occurred after the deadline and is reported as a policy violation where applicable;
+- PARTIAL: some effects occurred and require explicit recovery/compensation;
+- UNKNOWN: completion/effect state cannot be established.
+
+TIMED_OUT or CANCELLED MUST NOT be inferred to mean that an external side effect did not occur. For persistence or external operations, unresolved commit/effect state remains UNKNOWN until independently reconciled.
+
+## 5. Cleanup obligations
+
+Cancellation MUST release resources whose ownership is established, using the resource lifecycle/cleanup contracts. Cleanup itself is bounded and reports incomplete release separately from the original operation outcome.
+
+Cancellation MUST NOT abandon a lock, native handle, staged file, or owned resource. A cleanup timeout leaves the resource state UNKNOWN/RELEASE_FAILED and triggers the owning recovery path.
+
+## 6. No unsafe force termination
+
+The platform MUST NOT forcibly terminate unrelated threads or processes to satisfy a timeout. Process termination, if ever permitted, is a separate process-supervision decision with exact process identity, authorization, and recovery semantics.
+
+## 7. Failure behavior
+
+Missing clock identity, invalid deadline, stale cancellation token, conflicting operation generation, or unavailable cancellation state produces an explicit non-success outcome. No default timeout, silent extension, or false success is permitted.
+
+## 8. Dependency direction
+
+Monotonic clock/deadline primitives + platform error contracts → generic timeout/cancellation semantics → worker/task, queue, event, adapter, and application consumers.
+
+Timeout/cancellation primitives do not depend on worker lifecycle or cleanup-registry implementations.
+
+## 9. Required verification
+
+Test deadline propagation, wall-clock jumps, deadline expiry, cancellation at every checkpoint, cancellation-token scope, completion after deadline, partial side effects, unknown external completion, bounded cleanup, and proof that unrelated workers are never force-terminated.
