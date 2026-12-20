@@ -13,7 +13,7 @@ SUBDOMAIN: principles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,42 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Design Certainty and Evidence Boundaries
+
+## 1. Responsibility
+
+This policy defines how design statements are classified by certainty and what evidence is required before they may guide implementation or acceptance. It does not calculate market-analysis confidence.
+
+## 2. Certainty labels
+
+Every material architectural/product claim is classified as one:
+- VERIFIED_FACT: supported by current authoritative evidence.
+- APPROVED_DECISION: explicitly approved through an ADR or owning policy.
+- SPECIFIED_REQUIREMENT: normative requirement with an accountable owner.
+- PROPOSAL: candidate design not yet approved.
+- ASSUMPTION: temporary premise with owner, rationale, expiry/review condition, and impact if false.
+- UNKNOWN: evidence is absent, ambiguous, stale, or contradictory.
+- BLOCKED: required decision/evidence is missing.
+- SUPERSEDED: replaced by a newer approved decision; historical trace remains.
+
+A proposal or assumption MUST NOT be presented as verified fact.
+
+## 3. Evidence boundary
+
+A verified claim identifies source, version/baseline, timestamp, provenance, and the exact claim supported. Evidence must be fresh enough for the claim and reviewed independently where required.
+
+A screenshot proves only what is visibly present in its captured scope; it does not prove hidden state, successful persistence, or an unobserved action. A hash proves byte consistency only relative to a trusted expected digest, not authenticity by itself.
+
+## 4. Unknown and confidence
+
+UNKNOWN is not false and is not permission. Domain-specific analytical confidence belongs to the domain that produces the analysis; it must not be confused with engineering evidence certainty or architectural approval.
+
+## 5. Decision closure
+
+An assumption becomes an approved decision only through the ADR/change-control process and supporting evidence. If evidence contradicts an assumption, the assumption is invalidated and affected dependent decisions are re-evaluated.
+
+## 6. Required verification
+
+Test claim/source traceability, stale evidence, contradictory sources, proposal/assumption labeling, unsupported screenshot claims, hash/authenticity distinction, and superseded-decision history.
+

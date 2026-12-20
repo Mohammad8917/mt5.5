@@ -13,7 +13,7 @@ SUBDOMAIN: principles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,56 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Cross-Project Engineering Invariants
+
+## 1. Responsibility
+
+This document defines non-negotiable engineering invariants for MT5.5. Specialized policies may strengthen these invariants but may not weaken or override them.
+
+## 2. Architecture and ownership
+
+- Every file has exactly one primary responsibility and one accountable owner.
+- Every capability, canonical data concept, and contract has one exclusive owner.
+- Cross-domain collaboration uses public, versioned contracts.
+- The file-level dependency graph is acyclic.
+- Inner domains never depend on application, presentation, or validation implementations.
+- No shared mutable state or private cross-domain imports.
+
+## 3. Type and contract safety
+
+- Inputs, outputs, preconditions, postconditions, errors, and compatibility behavior are explicit.
+- Unknown, missing, stale, ambiguous, or unverified values remain distinguishable.
+- No implicit coercion, fabricated default, silent fallback, or success inferred from dispatch.
+- Persisted records and accepted evidence are immutable; correction creates a new version with lineage.
+
+## 4. Fail-closed and failure visibility
+
+Protected operations are denied unless every required identity, authorization, freshness, target, and safety predicate is positively verified. UNKNOWN is never ALLOW. Every operation returns an explicit result; failures remain observable and traceable.
+
+## 5. MT5.5 operating boundary
+
+MT5 interaction is visual/UI-mediated through approved platform adapters. Direct MT5 Python API use, MQL5 bridge use, and external market-data injection are prohibited unless a new approved ADR explicitly changes this invariant.
+
+The system is an analysis/observation/drawing assistant, not an automated order executor:
+- automated order execution remains disabled;
+- human confirmation is required for permitted state-changing UI actions;
+- buy, sell, close, modify, new-order, and one-click order actions are prohibited;
+- no authorization grant may override the prohibited-order policy.
+
+## 6. Evidence and privacy
+
+Every engineering or operational claim must be supported by evidence appropriate to that claim. Evidence requires source identity, provenance, freshness, integrity, and independent review where required. Sensitive account/credential data is minimized and redacted.
+
+## 7. Runtime compatibility
+
+The supported Python range begins at 3.13 and extends through the latest stable supported release under 01/04 policy. Python 3.12 is unsupported. Runtime support claims require exact-version verification evidence.
+
+## 8. Change control
+
+Architecture, security, safety, contract, and compatibility changes require accountable ownership, impact analysis, and approved ADR/change control. No unresolved assumption may be presented as a verified fact.
+
+## 9. Required verification
+
+18-validation must verify ownership, dependency acyclicity, contract completeness, fail-closed behavior, MT5 order prohibition, privacy/evidence controls, and Python support policy.
+

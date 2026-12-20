@@ -13,7 +13,7 @@ SUBDOMAIN: architecture
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Domain Isolation and Ownership Rules
+
+## 1. Responsibility
+
+This policy defines boundaries that keep domain state, invariants, and capabilities independently owned. It does not define global layer ordering or individual interface schemas.
+
+## 2. Exclusive ownership
+
+Every capability, canonical data concept, state machine, policy, and public contract has one accountable owning domain. Other domains may consume its published contract but may not redefine its meaning, create competing identifiers, or mutate its private state.
+
+Every file has exactly one primary responsibility and one accountable owner. Shared concerns are split into narrowly scoped contracts/policies rather than broad catch-all modules.
+
+## 3. Public collaboration
+
+Cross-domain communication uses versioned public contracts with explicit inputs, outputs, preconditions, postconditions, stable errors, and compatibility policy. A consumer depends on the public contract, never on a private implementation class, database table, internal event, or mutable object.
+
+No domain may require another domain to expose private storage or internal lifecycle state.
+
+## 4. State and data boundaries
+
+Canonical state is owned by one domain. Consumers receive immutable references or read projections. Cross-domain mutation requires an explicit command contract, authorization boundary, and owner-controlled postcondition.
+
+Persistence does not transfer semantic ownership: source domains define record meaning; 15-persistence provides durable storage/transaction mechanics.
+
+## 5. Forbidden structures
+
+Forbidden:
+- duplicate ownership of a capability or canonical field;
+- shared mutable state across domains;
+- circular imports/dependencies;
+- broad domain files owning unrelated responsibilities;
+- cross-domain access to private repositories or implementation details;
+- application/presentation/validation dependencies from inner domains;
+- silent schema/semantic changes by a consuming domain.
+
+## 6. Change ownership
+
+A contract or invariant changes only through its owning domain and approved change-control/ADR process. Consumers may request a change but cannot locally redefine it.
+
+## 7. Required verification
+
+Test exclusive ownership, public/private boundary enforcement, immutable cross-domain references, no shared mutable state, no cycles, and owner-approved contract evolution.
+

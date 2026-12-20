@@ -13,7 +13,7 @@ SUBDOMAIN: principles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Detailed authorization grant schema, human-confirmation workflow, 
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Engineering invariants, 14-safety authorization/prohibited-action contracts, and approved platform readiness contracts only.
+ALLOWED_DEPENDENCIES: Engineering invariants and foundation architecture constitution only.
 FORBIDDEN_DEPENDENCIES: Treating unknown as allow, silently bypassing failed checks, and converting absence of evidence into permission.
 DEPENDENCY_DIRECTION: Consumers deny protected operations unless every required authoritative predicate is positively satisfied; 14-safety owns detailed policy and each domain enforces it.
-UPSTREAM_DEPENDENCIES: Engineering invariants; 14-safety safety/authorization contracts; 07-terminal readiness contracts.
+UPSTREAM_DEPENDENCIES: Engineering invariants; foundation architecture constitution.
 DOWNSTREAM_CONSUMERS: All protected workflows, 05-interaction, 07-terminal, 14-safety, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,43 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Global Fail-Closed Policy
+
+## 1. Responsibility
+
+This policy defines the cross-project default-deny rule when required identity, authorization, safety, freshness, target, or validation state cannot be established. It does not define detailed grant schemas or domain recovery algorithms.
+
+## 2. Decision rule
+
+A protected operation may proceed only when every required predicate is positively VERIFIED for the exact operation, actor, target, payload, and time window.
+
+- Any explicit failed predicate yields DENY.
+- Missing, stale, ambiguous, contradictory, or unverified evidence yields UNKNOWN/BLOCKED.
+- UNKNOWN, BLOCKED, timeout, or missing result MUST NOT be converted to ALLOW.
+- Absence of a detected problem is not proof of safety.
+
+## 3. No fallback permission
+
+No fallback target, stale authorization, cached success, implicit default, retry, or alternate input path may bypass a failed predicate. A retry is a new operation requiring fresh state and authorization.
+
+## 4. Safe stop
+
+On uncertainty, stop remaining state-changing input, preserve evidence, report a typed failure, and require re-observation/reconciliation before any new operation. Recovery must not erase the original failure.
+
+## 5. MT5.5 non-waivable restrictions
+
+Order-related actions (buy, sell, close, modify, new order, and one-click order execution) are prohibited regardless of authorization, confirmation, or runtime profile. No downstream policy may grant an exception.
+
+Permitted state-changing UI actions still require the 14-safety authorization and human-confirmation rules for the exact action/target/payload.
+
+## 6. Dependency direction
+
+01 global default-deny principle → 14-safety detailed authorization, 05 interaction enforcement, 07 terminal readiness, and all protected workflows
+
+The principle does not depend on the detailed policies or runtime readiness it constrains.
+
+## 7. Required verification
+
+Test missing identity, stale evidence, authorization mismatch, timeout, unknown target, retry denial, safe stop, and unconditional order-action prohibition.
+

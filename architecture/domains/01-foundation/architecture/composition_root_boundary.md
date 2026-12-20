@@ -13,7 +13,7 @@ SUBDOMAIN: architecture
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,44 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Composition Root Boundary
+
+## 1. Responsibility
+
+This policy defines where concrete application dependencies are assembled. It does not define domain use cases, dependency-injection framework choice, or platform lifecycle behavior.
+
+## 2. Single composition root
+
+16-application owns the composition root for runtime domain services and platform adapters. It resolves approved public ports, constructs implementations, and supplies explicit dependencies at startup.
+
+No domain module may import the composition root, locate services through a global service locator, or instantiate private implementations owned by another domain.
+
+## 3. Dependency injection
+
+Dependencies are explicit constructor/factory inputs typed against public contracts. Composition must be deterministic and versioned. Test composition may substitute approved test adapters without changing domain contracts.
+
+The composition root does not contain business rules, analysis algorithms, safety decisions, or persistence semantics.
+
+## 4. Presentation separation
+
+17-presentation consumes the public application presentation/read interfaces. It may compose views and view models but cannot create or access private domain services. UI events return through typed 03 command/query envelopes and 16-application.
+
+## 5. Platform separation
+
+04-platform owns native OS adapters. 16-application selects and wires approved adapters; domain logic does not call Windows/MT5 APIs directly.
+
+## 6. Failure behavior
+
+Missing required adapter, duplicate binding, incompatible contract version, or unresolved dependency prevents application readiness. No fallback to a private implementation or service locator is permitted.
+
+## 7. Dependency direction
+
+domain public ports + 04 platform adapter contracts → 16 composition root → runtime services; 17 presentation consumes public application interfaces
+
+The composition root is always an outer consumer, never an upstream dependency.
+
+## 8. Required verification
+
+Test single composition root, explicit dependency binding, missing/duplicate adapter, incompatible version, test substitution, and absence of domain imports from 16/17.
+

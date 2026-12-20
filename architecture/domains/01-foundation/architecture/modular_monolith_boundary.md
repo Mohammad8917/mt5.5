@@ -13,7 +13,7 @@ SUBDOMAIN: architecture
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,38 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Modular Monolith Boundary
+
+## 1. Responsibility
+
+This policy defines the deployment and module boundary: one coherent application composed of independently owned modules. It does not define per-domain dependencies, packaging implementation, or microservice deployment.
+
+## 2. Deployment model
+
+The default architecture is a modular monolith with explicit domain boundaries and one application composition root. Domain modules remain separately testable and independently versioned at their public-contract boundaries while being deployed as one coordinated product for each supported platform.
+
+No network service, message broker, remote database, or microservice is introduced without an approved ADR proving a concrete requirement and operational benefit.
+
+## 3. Module isolation
+
+Each domain owns its internal packages, state, invariants, and public ports. Cross-domain calls are in-process contract calls unless an approved future architecture decision changes the transport. The transport must not alter contract semantics.
+
+A shared runtime process does not authorize shared mutable state or private imports.
+
+## 4. Platform evolution
+
+Windows/MT5-specific capabilities remain behind 04-platform and 07-terminal contracts. Future platform targets such as Android require their own platform adapter and compatibility evidence; they do not justify leaking platform checks into domain logic.
+
+## 5. Extraction criteria
+
+A domain may be extracted into a separate process/service only after an ADR defines ownership, network failure semantics, identity/authentication, version compatibility, observability, deployment/rollback, data consistency, and measurable operational need.
+
+## 6. Failure behavior
+
+If a proposed distributed boundary lacks those contracts/evidence, the architecture remains modular-monolith and the extraction proposal is BLOCKED.
+
+## 7. Required verification
+
+Test module boundaries, independent domain tests, no hidden network dependencies, single composition root, and no platform leakage into domain policy.
+

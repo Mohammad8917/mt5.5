@@ -13,7 +13,7 @@ SUBDOMAIN: architecture
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,46 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Global Dependency Direction Rules
+
+## 1. Responsibility
+
+This policy defines the global direction and admissibility rules for dependencies among the 18 domains. It does not enumerate every file-level edge or replace each file's explicit dependency declaration.
+
+## 2. Core direction
+
+Dependencies point toward stable policy and public contracts. Implementations and adapters depend inward on contracts; inner policy does not import outer implementation.
+
+The project has these architectural roles:
+- 01-foundation: normative engineering/architecture policy; no domain implementation dependencies.
+- 03-contracts: stable cross-domain identity, envelope, result, error, evidence, and trace contracts; depends only on foundation policy.
+- 04-platform: operating-system/runtime adapters and primitives; depends on foundation and approved public contracts.
+- 02-configuration and 14-safety: cross-cutting configuration/safety policies; they may consume foundational/platform/public contracts but must not depend on application or presentation.
+- 05–15: bounded domain capabilities and their public contracts; each edge must be explicitly declared by the owning file.
+- 16-application: composition/orchestration layer; consumes public domain ports and does not become a dependency of domain logic.
+- 17-presentation: outer user-facing layer; consumes application read models and approved domain display references.
+- 18-validation: read-only governance/validation layer; inspects policies, contracts, implementation, and evidence but is not imported by runtime domains.
+
+## 3. Cross-domain collaboration
+
+A domain may consume another domain only through an explicitly published public contract owned by the source domain or a neutral contract owner. Private implementation imports, direct shared mutable state, hidden database access, and undocumented callbacks across domains are forbidden.
+
+The persistence layer may implement storage adapters for domain-owned schemas. Domain workflows MUST NOT depend on persistence implementation details. Where a domain needs a repository port, the port belongs to that domain or 03-contracts; 15-persistence implements it. Application orchestration may also call persistence-owned generic ports when no domain-owned port is required.
+
+## 4. Acyclicity
+
+The file-level dependency graph MUST be a directed acyclic graph. Every edge must be traceable to an exact public contract and declared in the consumer file. A dependency cycle is an architecture failure; it cannot be waived by describing it as a runtime-only relationship.
+
+## 5. Composition and presentation
+
+16-application is the only composition root for domain services and platform adapters. 17-presentation may compose views but cannot construct private domain services or bypass 16. No domain imports 16, 17, or 18.
+
+## 6. Enforcement
+
+Every file declares allowed and forbidden dependencies. 18-validation compares declarations with actual references and checks the complete graph. Missing/truncated tree evidence or unresolved edges produce BLOCKED, not PASS.
+
+## 7. Required verification
+
+Test inward dependency direction, public-contract mediation, forbidden private imports, application/presentation isolation, persistence-port ownership, and cycle detection.
+
