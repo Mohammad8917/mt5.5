@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the required quality criteria and evidence thresholds that changes must satisfy before acceptance.
-SCOPE: Quality dimensions, mandatory gates, waiver constraints, and acceptance criteria at policy level.
-OUT_OF_SCOPE: Execution of CI workflows, tool configuration, and validation-domain gate enforcement mechanics.
+PRIMARY_RESPONSIBILITY: Defines the mandatory quality dimensions and acceptance thresholds that changes must satisfy before engineering acceptance or promotion.
+SCOPE: Required quality dimensions, mandatory gate classes, threshold governance, waiver constraints, and criteria ownership.
+OUT_OF_SCOPE: CI workflow execution, validator implementation, GitHub branch rules, and quality verdict aggregation mechanics.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Engineering invariants, verification evidence policy, and approved change-control rules only.
-FORBIDDEN_DEPENDENCIES: Implementing CI runners, bypassing validation evidence, or changing enforcement mechanics owned by validation.
-DEPENDENCY_DIRECTION: Foundation policy is consumed by all domains; no implementation domain may reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: Approved foundation policies and public contracts only.
-DOWNSTREAM_CONSUMERS: All architecture domains, validation, and repository maintainers.
+ALLOWED_DEPENDENCIES: Engineering invariants, verification evidence policy, technical-debt policy, and change-control policy only.
+FORBIDDEN_DEPENDENCIES: Passing with missing/stale evidence, waiving safety/security gates through ordinary debt acceptance, and implementing CI details here.
+DEPENDENCY_DIRECTION: Foundation defines criteria and waiver limits; 18-validation evaluates/aggregates results; repository automation enforces merge/promotion controls.
+UPSTREAM_DEPENDENCIES: Engineering invariants; verification evidence policy; technical-debt/change-control policies.
+DOWNSTREAM_CONSUMERS: 18-validation quality gate enforcement, CI/package release, and all domain quality owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the cross-project policy stated here; domain-specific data and enforcement remain with their designated owners.
+DATA_OWNERSHIP: 01-foundation owns normative quality criteria and waiver policy. 18-validation owns gate evaluation mechanics; CI/repository admins own enforcement.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

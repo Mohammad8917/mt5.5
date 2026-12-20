@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the prohibition on silently suppressing failures and the minimum visibility obligations for failed operations.
-SCOPE: Failure propagation, explicit outcome classification, and requirements for observable handling of suppressed or recovered failures.
-OUT_OF_SCOPE: Fail-closed authorization decisions, logging backend design, and domain-specific retry algorithms.
+PRIMARY_RESPONSIBILITY: Defines the prohibition on silently suppressing failed, rejected, incomplete, or uncertain operations and the minimum visibility obligations for each outcome.
+SCOPE: Explicit outcome classification, failure propagation, observability obligations, and requirements for reporting recovered/suppressed failures.
+OUT_OF_SCOPE: Fail-closed authorization decisions, canonical error taxonomy, log backend design, and domain-specific retry algorithms.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Engineering invariants and approved observability/error contracts only.
-FORBIDDEN_DEPENDENCIES: Swallowing errors without an explicit policy, fabricating success, or owning domain-specific recovery behavior.
-DEPENDENCY_DIRECTION: Foundation policy is consumed by all domains; no implementation domain may reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: Approved foundation policies and public contracts only.
-DOWNSTREAM_CONSUMERS: All architecture domains, validation, and repository maintainers.
+ALLOWED_DEPENDENCIES: Engineering invariants, domain error taxonomy, operation result, and structured diagnostic/log contracts only.
+FORBIDDEN_DEPENDENCIES: Swallowing exceptions, reporting success after partial failure, silently dropping failures, and exposing sensitive diagnostic payloads.
+DEPENDENCY_DIRECTION: Every operation emits an explicit success/failure/rejected/unknown outcome; recovery does not erase the original failure record.
+UPSTREAM_DEPENDENCIES: Engineering invariants; 03-contracts domain error and operation result; diagnostic/log contracts; 14-safety redaction.
+DOWNSTREAM_CONSUMERS: All domain/application workflows, platform runtime, diagnostics, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the cross-project policy stated here; domain-specific data and enforcement remain with their designated owners.
+DATA_OWNERSHIP: 01-foundation owns the cross-project no-silent-failure principle. Domains own failure detection; 03-contracts owns result/error shapes; 14-safety owns redaction.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

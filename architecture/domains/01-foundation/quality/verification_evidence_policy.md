@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines what constitutes valid, attributable, reproducible, and reviewable evidence for engineering claims and acceptance.
-SCOPE: Evidence provenance, freshness, reproducibility, traceability, and limits on claims supported by evidence.
-OUT_OF_SCOPE: Quality-gate threshold definitions, evidence storage implementation, and test execution orchestration.
+PRIMARY_RESPONSIBILITY: Defines the cross-project admissibility criteria for evidence used to substantiate engineering, architecture, and acceptance claims.
+SCOPE: Evidence authenticity, provenance, freshness, reproducibility, completeness, traceability, and limits on what evidence can prove.
+OUT_OF_SCOPE: Evidence storage/hash implementation, test execution orchestration, and domain-specific acceptance thresholds.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Quality-gate policy, change-control policy, and approved evidence contracts only.
-FORBIDDEN_DEPENDENCIES: Inventing verification results, altering source evidence, or owning evidence persistence mechanisms.
-DEPENDENCY_DIRECTION: Foundation policy is consumed by all domains; no implementation domain may reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: Approved foundation policies and public contracts only.
-DOWNSTREAM_CONSUMERS: All architecture domains, validation, and repository maintainers.
+ALLOWED_DEPENDENCIES: Quality gate policy, authoritative-reference policy, evidence/provenance contracts, and ADR governance only.
+FORBIDDEN_DEPENDENCIES: Accepting unverifiable screenshots/logs, stale or unattributed artifacts, altering source evidence, and claiming more than evidence supports.
+DEPENDENCY_DIRECTION: Evidence producers preserve provenance; persistence protects stored artifacts; independent validation reviews evidence fitness against a stated claim.
+UPSTREAM_DEPENDENCIES: Quality gate policy; authoritative-reference policy; 03-contracts evidence/provenance; ADR policy.
+DOWNSTREAM_CONSUMERS: 18-validation independent evidence review, all domain acceptance evaluations, architecture decisions, and quality gates.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the cross-project policy stated here; domain-specific data and enforcement remain with their designated owners.
+DATA_OWNERSHIP: 01-foundation owns cross-project evidence admissibility policy. 15-persistence owns durable integrity/storage; 18-validation owns independent review.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

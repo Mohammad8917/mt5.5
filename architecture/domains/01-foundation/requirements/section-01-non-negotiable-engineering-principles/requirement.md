@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the mandatory engineering principles that apply without exception across the project.
-SCOPE: Non-negotiable project-wide principles and their normative force.
-OUT_OF_SCOPE: Detailed architecture boundaries, implementation standards, and quality verification procedures.
+PRIMARY_RESPONSIBILITY: Defines the normative requirement statements for project-wide engineering principles that no domain or implementation may weaken.
+SCOPE: Non-negotiable principles, precedence over local design choices, and traceability from each principle to its governing policy.
+OUT_OF_SCOPE: Detailed architecture boundary wording, implementation standards, and verification procedure.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Foundation architecture/governance policies, approved ADRs, and authoritative project requirements only.
+FORBIDDEN_DEPENDENCIES: Duplicating detailed policy mechanisms, allowing local exceptions without governance, and treating this section as an implementation guide.
+DEPENDENCY_DIRECTION: This section states obligations; dedicated foundation policy files define normative mechanics and validation independently checks compliance.
+UPSTREAM_DEPENDENCIES: Engineering invariants; fail-closed; no-silent-failure; quality and evidence policies; approved ADRs.
+DOWNSTREAM_CONSUMERS: All domains, architecture review, quality gate evaluation, and change control.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns the normative requirement statements in this section. Dedicated policy files own detailed rules; domains own implementation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
