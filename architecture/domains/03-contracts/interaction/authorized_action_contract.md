@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: interaction
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,56 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Authorized Action Exchange Contract
+
+
+## 1. Responsibility
+
+This contract defines the immutable typed representation of one exact action after 14-safety has issued an authoritative authorization decision. It owns the exchange schema and exact-action binding, not permission policy or execution.
+
+## 2. Required fields
+
+Every authorized-action record MUST contain:
+- action identity and registered action type;
+- exact target/resource reference;
+- target generation/revision reference where the target is versioned;
+- immutable action-intent/payload reference;
+- actor/caller identity;
+- authorization-decision/grant reference from 14-safety;
+- permitted operation/scope reference;
+- human-confirmation reference when the action class requires it;
+- issue and expiry timestamps;
+- idempotency/one-use reference where required;
+- contract schema version.
+
+All references are opaque and must resolve through their owning contracts.
+
+## 3. Exact binding invariants
+
+- Authorization applies only to the exact action type, target, target generation, actor, payload/intent, and permitted scope named in the record.
+- Any change to action, target, payload, actor, or scope invalidates the authorized-action record and requires a new safety decision.
+- Expired, revoked, missing, or mismatched authorization cannot be consumed.
+- A human-confirmation reference, when required, must bind to the same exact action intent and target.
+- This record does not grant permission; it transports a decision already made by 14-safety.
+- Order execution and other explicitly prohibited action classes remain prohibited regardless of this envelope.
+
+## 4. Inputs and outputs
+
+Inputs are the immutable action intent, target identity/generation, actor identity, 14-safety authorization decision, and required human-confirmation reference.
+
+Output is one immutable authorized-action exchange record. Consumers validate the record before dispatch; they cannot broaden its scope.
+
+## 5. Failure behavior
+
+Missing/invalid action identity, target mismatch, payload mismatch, absent required confirmation, expired/revoked grant, or schema mismatch rejects the record. Any uncertainty blocks dispatch. A rejected record cannot be repaired by changing fields in place; a new authorization decision and record are required.
+
+## 6. Dependency direction
+
+`action intent + target + actor → 14-safety authorization decision → authorized-action exchange → 05-interaction / 04-platform consumers`
+
+This contract does not depend on execution results or terminal input implementation.
+
+## 7. Required verification
+
+Test exact target/action binding, payload immutability, target-generation mismatch, expiry, revocation, required confirmation, scope non-broadening, prohibited action rejection, and no dispatch from an invalid record.
