@@ -121,7 +121,7 @@ Not every check is applicable to every drawing; applicability is explicit in the
 
 ## 4. Output
 
-Output is an immutable monitoring result with drawing IDs/revisions, chart snapshot/generation, check outcomes, source evidence, policy version, and recommended next workflow (no-op, revalidate, update proposal, removal proposal, or manual review).
+Output is an immutable monitoring result with drawing IDs/revisions, chart snapshot/generation, check outcomes (including the separately produced reconciliation result where applicable), source evidence, policy version, and recommended next workflow (no-op, revalidate, update proposal, removal proposal, or manual review). Reconciliation is an upstream check; monitoring does not request or trigger reconciliation.
 
 A recommendation is not authorization or execution.
 
@@ -131,7 +131,7 @@ Stale/incomplete capture, unknown ownership, missing policy, or unavailable char
 
 ## 6. Dependency direction
 
-chart/market evidence + managed drawing state + monitoring profile → monitoring result → refresh/revalidation/cleanup/reconciliation workflows
+chart/market evidence + managed drawing state + reconciliation result + monitoring profile → monitoring result → refresh/revalidation/cleanup workflows
 
 Monitoring does not depend on interaction execution.
 
