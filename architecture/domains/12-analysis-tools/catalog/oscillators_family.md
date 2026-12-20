@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,34 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Oscillator Indicator Family Contract
+
+
+## 1. Responsibility
+
+This contract defines membership and descriptive capability metadata for native oscillator indicators. It does not define oscillator formulas, thresholds, signal interpretation, overbought/oversold rules, or market-state classification.
+
+## 2. Membership rule
+
+An indicator belongs to this family only when authoritative metadata establishes that its primary output is an oscillator-type measure under a documented scale/representation. A name that sounds oscillatory is not sufficient. The classification rationale and output-scale evidence must be recorded for each member.
+
+## 3. Member metadata
+
+Each member records canonical indicator identity, family evidence, output representation/scale reference, declared inputs, parameter-schema reference where applicable, capability-profile reference, and provenance/version.
+
+Scale semantics must be explicit where documented (for example bounded, centered, or unbounded); the family contract does not impose a universal numerical range or threshold.
+
+## 4. Invariants and failure behavior
+
+Unknown output scale remains unknown. No threshold or trading signal may be inferred from family membership. Ambiguous classification is not assigned. Conflicting family ownership is rejected pending catalog resolution.
+
+## 5. Dependency direction
+
+`native indicator catalog + approved capability vocabulary + authoritative source → oscillator family metadata → indicator metadata / availability / suitability`
+
+The family does not consume market-state conclusions, availability verdicts, suitability scores, or runtime instance state.
+
+## 6. Verification
+
+Verify source-backed membership, scale-reference validity, stable identity, no duplicate named-family ownership, and no market interpretation or threshold encoded in the family catalog.
