@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market data feeds, broker symbol APIs, market-l
 DEPENDENCY_DIRECTION: Extractor emits raw observed price-axis labels; precision resolution and observed-price models consume these results without changing the source text/evidence.
 UPSTREAM_DEPENDENCIES: 06-observation captured frame/OCR; 08-chart price-axis and viewport geometry; visible viewport-only policy.
 DOWNSTREAM_CONSUMERS: Price precision resolution, observed price-level model, completeness/uncertainty checks, and 10-market-structure.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: VisiblePriceAxisExtractor.extract(frame_ref, chart_snapshot_ref, viewport_ref, axis_geometry_ref, source_admissibility_ref, deadline) → VisiblePriceAxisExtractionResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: 06 admitted captured frame; 08 chart snapshot/viewport and price-axis geometry; source-admissibility verdict; extraction method/version; bounded deadline.
+OUTPUTS: Immutable raw price-axis label observations with exact recognized text, pixel position, axis/scale references, per-label recognition status, and provenance.
+PRECONDITIONS: Frame integrity/freshness admission passed; chart/viewport generation verified; axis region is within captured bounds; source is admissible.
+POSTCONDITIONS: Raw label text is preserved exactly; no normalized price or precision is claimed; every label links to exact frame region.
+ERROR_CONTRACT: FRAME_NOT_ADMITTED; VIEWPORT_MISMATCH; AXIS_GEOMETRY_UNKNOWN; SOURCE_INADMISSIBLE; OCR_AMBIGUOUS; DEADLINE_EXPIRED; EXTRACTION_FAILED.
+FAILURE_BEHAVIOR: Emit explicit partial/unknown result or failure; never guess digits or combine labels across chart generations.
+VALIDATION_RULES: Check visible bounds, frame/viewport identity, axis/scale identity, exact raw text retention, region provenance, and extraction version.
 DATA_OWNERSHIP: 09-market-data owns extraction of visible axis labels and their raw evidence. 08-chart owns axis geometry; precision resolution owns normalized numeric precision.
 
-INVARIANTS: TBD
+INVARIANTS: Only visible axis labels are emitted; raw text remains immutable; normalization belongs to precision resolver.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Concurrent extraction only against immutable frame and geometry references.
+THREAD_SAFETY: Image/OCR resources are not shared mutably across extraction workers.
+RESOURCE_MANAGEMENT: Frame buffers remain owned by 06-observation; extractor retains references only.
+SECURITY_REQUIREMENTS: No external data/API source; reject unverified frame and viewport.
+PRIVACY_REQUIREMENTS: Capture only approved axis region; do not retain unrelated desktop pixels.
+LOGGING_POLICY: No raw screenshots/OCR text in routine logs; log opaque reference and reason code.
+OBSERVABILITY: Expose label count, ambiguous count, extraction duration, and failure reason.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Synthetic axis-image tests and integration tests against chart viewport evidence.
+UNIT_TESTS: Label region extraction, raw text preservation, geometry mapping.
+INTEGRATION_TESTS: 06 frame admission and 08 chart axis geometry.
+CONTRACT_TESTS: Price precision resolver consumes raw labels and references only.
+REGRESSION_TESTS: No normalization in extractor; no OCR autocorrection of ambiguous digits.
+NEGATIVE_TESTS: Off-screen label, stale frame, wrong chart generation, inadmissible source.
+EDGE_CASE_TESTS: Overlapping labels, fractional labels, scale mode changes, clipped axis.
+ACCEPTANCE_CRITERIA: Every emitted label has exact frame/region/viewport provenance and preserves ambiguity.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Raw label record and extraction outcomes are versioned.
+BACKWARD_COMPATIBILITY: Changes to raw label schema require explicit version compatibility.
+BREAKING_CHANGE_POLICY: Breaking extraction semantics require ADR and consumer tests.
+DEPRECATION_POLICY: Deprecated raw-label fields require replacement mapping.
+MIGRATION_REQUIREMENTS: Raw source evidence is immutable; re-extraction creates a new record linked to original frame.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

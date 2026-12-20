@@ -24,55 +24,55 @@ OUT_OF_SCOPE: Raw frame freshness/deduplication, completeness measurement, uncer
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Normalized observation/batch models, capture timestamps from 06-observation, resolved chart time anchors, and approved timeframe contracts only.
+ALLOWED_DEPENDENCIES: Normalized observation/batch models, 06-observation capture/frame-freshness contracts, 04-platform monotonic clock/deadline contract, approved timeframe identity, and purpose-specific freshness profile only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, changing source timestamps, treating missing timestamps as fresh, market interpretation, and trading APIs.
 DEPENDENCY_DIRECTION: Consumes observation and capture timestamps to classify market-data freshness; 06-observation owns frame freshness and 10-market-structure owns its stricter structural evidence acceptance policy.
-UPSTREAM_DEPENDENCIES: Observation batch/candle models; 06-observation capture timestamp/freshness contracts; time-axis resolution; timeframe identity.
+UPSTREAM_DEPENDENCIES: Observation batch/candle models; 06-observation capture timestamp/frame-freshness; 04-platform monotonic elapsed-time primitive; approved timeframe and freshness profile.
 DOWNSTREAM_CONSUMERS: All market-structure rules, 11-intelligence analysis, application readiness, and validation.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: MarketObservationFreshness.evaluate(batch_ref, capture_time_ref, frame_freshness_ref, monotonic_age_ref, purpose_profile_ref, policy_version) → FreshnessVerdict.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable batch reference; trusted capture timestamp/provenance; 06 frame-freshness verdict; same-runtime monotonic elapsed-age result; approved purpose-specific freshness profile and policy version.
+OUTPUTS: Immutable FRESH, STALE, or UNKNOWN verdict with measured age when valid, purpose/profile reference, policy version, and reason codes.
+PRECONDITIONS: Capture timestamp is traceable; frame-freshness result refers to the same capture; monotonic age was measured in one valid clock domain; purpose threshold is approved/versioned.
+POSTCONDITIONS: Verdict is immutable and bound to the exact batch/capture/purpose; re-evaluation creates a new verdict; candle open time is never used as capture age.
+ERROR_CONTRACT: CAPTURE_TIME_UNTRUSTED; FRAME_FRESHNESS_UNKNOWN; CLOCK_DOMAIN_INVALID; MONOTONIC_AGE_UNAVAILABLE; PURPOSE_PROFILE_UNKNOWN; POLICY_VERSION_UNSUPPORTED.
+FAILURE_BEHAVIOR: Return UNKNOWN on missing/untrusted time, cross-domain age, or missing policy; never substitute wall-clock or market candle time.
+VALIDATION_RULES: Validate capture/frame identity, clock-domain provenance, non-negative age, purpose profile, policy version, and threshold approval.
 DATA_OWNERSHIP: 09-market-data owns freshness semantics for normalized market observations. 06-observation owns frame capture freshness; 10-market-structure owns structure-specific freshness acceptance.
 
-INVARIANTS: TBD
+INVARIANTS: UNKNOWN is never FRESH; freshness is distinct from completeness/uncertainty; persisted monotonic readings are not compared across runtime restarts.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Evaluation is deterministic from immutable inputs and versioned purpose policy.
+THREAD_SAFETY: Read-only evaluator is safe for concurrent calls.
+RESOURCE_MANAGEMENT: No frame buffers are retained; only immutable references and verdict metadata are used.
+SECURITY_REQUIREMENTS: No external market data or unauthenticated timestamp source may establish freshness.
+PRIVACY_REQUIREMENTS: Verdicts contain no account secrets or unnecessary terminal/window metadata.
+LOGGING_POLICY: Log batch identity, age classification, profile version, and reason code; no raw screenshot or sensitive values.
+OBSERVABILITY: Expose FRESH/STALE/UNKNOWN counts and age distribution only where age is valid.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Deterministic clock tests and cross-contract tests for capture identity, purpose profile, and UNKNOWN handling.
+UNIT_TESTS: Threshold boundaries, unknown inputs, invalid age, purpose-profile validation.
+INTEGRATION_TESTS: 06 frame freshness and 04 monotonic clock integration.
+CONTRACT_TESTS: 10-market-structure and 11-intelligence consume verdicts without mutating batches.
+REGRESSION_TESTS: No wall-clock substitution; no candle-open-time age; no persisted monotonic comparison across restarts.
+NEGATIVE_TESTS: Missing timestamp, cross-clock-domain age, unapproved threshold, frame mismatch.
+EDGE_CASE_TESTS: Exact threshold boundary, zero age, runtime restart, delayed processing.
+ACCEPTANCE_CRITERIA: Only trusted same-runtime capture age evaluated against approved purpose policy can produce FRESH or STALE; all uncertainty produces UNKNOWN.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Freshness status vocabulary and purpose-profile binding are versioned.
+BACKWARD_COMPATIBILITY: Threshold and status semantics changes require policy version and consumer review.
+BREAKING_CHANGE_POLICY: Breaking freshness semantics require ADR and downstream contract tests.
+DEPRECATION_POLICY: Deprecated purpose profiles require replacement and retirement date.
+MIGRATION_REQUIREMENTS: Historical verdicts retain their original policy/profile and clock-domain provenance.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

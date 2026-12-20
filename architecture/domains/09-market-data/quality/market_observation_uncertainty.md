@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: Converting OCR confidence directly into market-analysis 
 DEPENDENCY_DIRECTION: Evaluates raw extraction and resolution evidence to produce field-level uncertainty records; normalized observation models reference these records without feeding them back.
 UPSTREAM_DEPENDENCIES: 06-observation OCR/visual evidence and image quality; raw visible candle/axis extraction; price/time resolution; capture provenance.
 DOWNSTREAM_CONSUMERS: Observation batch, market-data consumers, 10-market-structure evidence acceptance, and 11-intelligence confidence/abstention.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: MarketObservationUncertainty.evaluate(raw_candidate_ref, visual_evidence_ref, image_quality_ref, coordinate_result_ref, precision_result_ref, time_result_ref, provenance_ref, policy_version) → FieldUncertaintyResultSet.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Raw extraction candidates; 06 OCR/visual evidence and image-quality verdicts; coordinate mapping results; price/time resolution results; exact source provenance; uncertainty policy version.
+OUTPUTS: Immutable per-field uncertainty records with dimension statuses, reason codes, evidence references, and policy version; no uncalibrated aggregate score.
+PRECONDITIONS: All evidence references are valid and refer to the same source frame/viewport context; evaluator consumes raw candidates, not normalized records that already reference its output.
+POSTCONDITIONS: Each field retains explicit RESOLVED/UNCERTAIN/UNKNOWN/INVALID state; uncertainty is not converted into analytical confidence; output has no dependency back into evaluator inputs.
+ERROR_CONTRACT: EVIDENCE_MISSING; SOURCE_CONTEXT_MISMATCH; QUALITY_VERDICT_UNKNOWN; COORDINATE_MAPPING_UNKNOWN; PRECISION_CONFLICT; TIME_AMBIGUOUS; POLICY_UNSUPPORTED.
+FAILURE_BEHAVIOR: Return explicit UNKNOWN/INVALID uncertainty records with reasons; never suppress ambiguity or invent a numeric confidence score.
+VALIDATION_RULES: Validate per-field lineage, source context, dimension applicability, evidence identity, and policy version; numeric scores require a separately approved calibration contract.
 DATA_OWNERSHIP: 09-market-data owns source-level uncertainty semantics and verdicts. 06-observation owns raw OCR/capture evidence; 11-intelligence owns confidence in interpretations, not extraction certainty.
 
-INVARIANTS: TBD
+INVARIANTS: Uncertainty evaluation is one-way from raw evidence to uncertainty records; OCR confidence is not market-analysis confidence.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Evaluation is deterministic from immutable evidence and policy inputs.
+THREAD_SAFETY: Read-only evaluator is safe for concurrent use.
+RESOURCE_MANAGEMENT: Uses evidence references; source image buffers remain owned by 06-observation.
+SECURITY_REQUIREMENTS: Do not accept external feed values as uncertainty evidence or let downstream consumers override UNKNOWN.
+PRIVACY_REQUIREMENTS: Do not duplicate unrelated desktop pixels or personal data into uncertainty records.
+LOGGING_POLICY: Log dimension/reason codes and opaque evidence references; omit raw OCR/image payloads.
+OBSERVABILITY: Expose counts by uncertainty dimension and status without aggregating into unsupported confidence.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Contract tests for uncertainty dimensions, one-way dependency, and preservation of ambiguous values.
+UNIT_TESTS: Dimension classification, per-field propagation, unknown and invalid states.
+INTEGRATION_TESTS: 06 evidence/quality and precision/time resolver integration.
+CONTRACT_TESTS: Observation models reference uncertainty records without feeding them back into evaluation.
+REGRESSION_TESTS: No global score without calibration; no OCR-confidence-to-analysis-confidence conversion.
+NEGATIVE_TESTS: Missing evidence, context mismatch, ambiguous label forced to resolved, external value substitution.
+EDGE_CASE_TESTS: Mixed uncertainty dimensions, partially occluded glyphs, precision conflict, DST ambiguity.
+ACCEPTANCE_CRITERIA: Every unresolved field preserves explicit uncertainty and provenance; no fabricated certainty or unapproved numeric score.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Dimension/status vocabulary is versioned.
+BACKWARD_COMPATIBILITY: New uncertainty dimensions are additive only under explicit schema compatibility rules.
+BREAKING_CHANGE_POLICY: Status meaning changes require ADR and consumer migration.
+DEPRECATION_POLICY: Deprecated dimensions require replacement mapping and review.
+MIGRATION_REQUIREMENTS: Historical uncertainty records remain immutable; reevaluation creates a new version.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market data feeds, substituting the machine clo
 DEPENDENCY_DIRECTION: Consumes raw visible labels and approved time context to produce normalized time anchors; platform owns environment context and terminal owns broker/chart time facts.
 UPSTREAM_DEPENDENCIES: Visible time-axis observation; 08-chart timeframe/axis contracts; 07-terminal server/account time context; 04-platform locale/time primitives.
 DOWNSTREAM_CONSUMERS: Observed candle and market-observation batch models, market-data freshness, and 10-market-structure timeframe analysis.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: TimeAxisResolver.resolve(raw_label_refs, chart_timeframe_ref, axis_geometry_ref, terminal_time_context_ref, locale_context_ref, policy_version) → TimeAxisResolutionResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable visible raw time-axis labels; 08 chart timeframe/axis geometry; 07 verified terminal server/account time context where available; 04 locale/time primitives; viewport and provenance references; policy version.
+OUTPUTS: Immutable RESOLVED, AMBIGUOUS, INVALID, or UNKNOWN result with timezone-aware UTC anchors, raw-label references, timeframe boundaries, context references, and method/version when resolved.
+PRECONDITIONS: Raw labels and geometry belong to one chart snapshot/viewport; any timezone/server context is independently verified and source-linked.
+POSTCONDITIONS: Original raw labels remain unchanged; resolved anchors are unambiguous and ordered; unresolved timezone/locale context never becomes an inferred timestamp.
+ERROR_CONTRACT: TIME_LABEL_INVALID; TIMEZONE_UNKNOWN; LOCALE_CONTEXT_UNKNOWN; CHART_CONTEXT_MISMATCH; CHRONOLOGY_INVALID; TIMEFRAME_UNRESOLVED; PROVENANCE_MISSING.
+FAILURE_BEHAVIOR: Return AMBIGUOUS/INVALID/UNKNOWN with reasons; never substitute machine clock, guess timezone, or infer market session.
+VALIDATION_RULES: Validate label format, locale, timezone provenance, timeframe, chart direction, DST transitions, chronology, and viewport generation.
 DATA_OWNERSHIP: 09-market-data owns chart-label-to-time-anchor resolution. 06-observation owns raw label evidence; 07-terminal owns server/account time facts; 04-platform owns locale/time primitives.
 
-INVARIANTS: TBD
+INVARIANTS: Chart time is distinct from capture wall/monotonic time; original label evidence is immutable; only verified context resolves timezone.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Resolution is deterministic from immutable label/context inputs and versioned policy.
+THREAD_SAFETY: Read-only resolver is safe for concurrent use.
+RESOURCE_MANAGEMENT: No platform locale mutation or retained native handles.
+SECURITY_REQUIREMENTS: Only verified terminal time context may inform interpretation; external feeds and system-clock substitution are prohibited.
+PRIVACY_REQUIREMENTS: Time context stores only required timezone/server convention references, not credentials.
+LOGGING_POLICY: Log resolution status and reason codes; preserve raw labels in evidence, not routine logs.
+OBSERVABILITY: Expose resolved/ambiguous/invalid/unknown counts and timezone-context source.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Timezone/locale/DST property tests and cross-domain contract tests.
+UNIT_TESTS: Raw label parsing, timezone resolution, chronology, timeframe boundaries.
+INTEGRATION_TESTS: 07 terminal time context and 04 locale/time primitive integration.
+CONTRACT_TESTS: Observed candle/batch consumers accept only resolved anchors or explicit unresolved states.
+REGRESSION_TESTS: No machine-clock substitution, timezone guessing, or raw-label rewrite.
+NEGATIVE_TESTS: Missing timezone, ambiguous locale, invalid chronology, stale chart context.
+EDGE_CASE_TESTS: DST repeated/skipped hour, locale digits, date rollover, timeframe boundary.
+ACCEPTANCE_CRITERIA: RESOLVED requires one unambiguous timezone-aware interpretation supported by verified context.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Resolution status and timestamp semantics are versioned.
+BACKWARD_COMPATIBILITY: Changes to timezone/locale interpretation require explicit policy version and review.
+BREAKING_CHANGE_POLICY: Breaking time semantics require ADR and downstream migration.
+DEPRECATION_POLICY: Deprecated locale/time fields require replacement mapping.
+MIGRATION_REQUIREMENTS: Historical raw labels and prior resolutions remain immutable; re-resolution creates a new result.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD

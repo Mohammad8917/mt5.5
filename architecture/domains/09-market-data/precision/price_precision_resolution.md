@@ -29,50 +29,50 @@ FORBIDDEN_DEPENDENCIES: External market data feeds, undocumented broker APIs, gu
 DEPENDENCY_DIRECTION: Consumes raw visible axis labels and scale metadata to produce a precision verdict; normalized candle/price models consume this verdict and do not feed it back.
 UPSTREAM_DEPENDENCIES: Visible price-axis observation; 08-chart price-axis/scale metadata; 06-observation evidence and provenance.
 DOWNSTREAM_CONSUMERS: Observed candle/price-level normalization, support/resistance and other market-structure rules, and validation.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: PricePrecisionResolver.resolve(raw_axis_observations, chart_scale_ref, provenance_refs, policy_version) → PricePrecisionVerdict.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: TBD — typed contract required where applicable.
-OUTPUTS: TBD — typed contract required where applicable.
-PRECONDITIONS: TBD
-POSTCONDITIONS: TBD
-ERROR_CONTRACT: TBD
-FAILURE_BEHAVIOR: TBD
-VALIDATION_RULES: TBD
+INPUTS: Immutable raw visible price-axis labels; 08 chart scale/axis metadata; frame/region/provenance references; optional independently visible symbol precision evidence; policy version.
+OUTPUTS: Immutable RESOLVED, CONFLICT, or UNKNOWN precision verdict with canonical decimal scale, evidence basis, and source references when resolved.
+PRECONDITIONS: Axis labels and scale metadata belong to the same chart snapshot/viewport; source labels are admissible and unmodified.
+POSTCONDITIONS: Raw text remains unchanged; precision verdict is bound to exact chart/viewport generation; no precision is inferred from symbol name alone.
+ERROR_CONTRACT: AXIS_EVIDENCE_MISSING; SCALE_CONTEXT_MISMATCH; LABEL_CONFLICT; PRECISION_UNSUPPORTED; SOURCE_PROVENANCE_INVALID.
+FAILURE_BEHAVIOR: Return CONFLICT/UNKNOWN with evidence; do not guess, round, or query broker/external APIs.
+VALIDATION_RULES: Validate raw label syntax, axis identity, scale mode, viewport generation, source provenance, and consistency of decimal scale.
 DATA_OWNERSHIP: 09-market-data owns price precision resolution rules and verdicts. 08-chart owns axis/scale state; 06-observation owns raw visual evidence; source observations remain immutable.
 
-INVARIANTS: TBD
+INVARIANTS: Precision resolution is independent from normalized candle values; only visible, source-linked evidence may establish precision.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
-CONCURRENCY_SAFETY: Define if applicable.
-THREAD_SAFETY: Define if applicable.
-RESOURCE_MANAGEMENT: Define if applicable.
-SECURITY_REQUIREMENTS: TBD
-PRIVACY_REQUIREMENTS: TBD
-LOGGING_POLICY: TBD
-OBSERVABILITY: TBD
+CONCURRENCY_SAFETY: Resolution is deterministic from immutable raw labels and chart context.
+THREAD_SAFETY: Read-only resolver is safe for concurrent use.
+RESOURCE_MANAGEMENT: Retains references only; raw frames remain owned by 06-observation.
+SECURITY_REQUIREMENTS: No broker API or external market-data source may supply precision facts.
+PRIVACY_REQUIREMENTS: No unrelated desktop or account data is retained.
+LOGGING_POLICY: Log verdict, chart reference, and reason code; preserve raw labels in evidence store, not routine logs.
+OBSERVABILITY: Expose resolved/conflict/unknown counts and reason categories.
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: TBD — must be defined before implementation.
-UNIT_TESTS: TBD
-INTEGRATION_TESTS: TBD
-CONTRACT_TESTS: TBD
-REGRESSION_TESTS: TBD
-NEGATIVE_TESTS: TBD
-EDGE_CASE_TESTS: TBD
-ACCEPTANCE_CRITERIA: TBD — objectively verifiable.
+TEST_REQUIREMENTS: Property/contract tests for visible-label parsing and scale-context consistency.
+UNIT_TESTS: Decimal scale parsing, trailing-zero ambiguity, conflict detection.
+INTEGRATION_TESTS: 08 chart scale and visible axis extraction integration.
+CONTRACT_TESTS: Observed candle/price models consume only resolved precision references.
+REGRESSION_TESTS: No symbol-name guess; no broker/external API; no raw text mutation.
+NEGATIVE_TESTS: Missing labels, conflicting scale, stale viewport, invalid raw text.
+EDGE_CASE_TESTS: Trailing zeros, fractional tick labels, nonstandard scale, mixed axis labels.
+ACCEPTANCE_CRITERIA: RESOLVED requires sufficient visible evidence for exactly one decimal representation; otherwise CONFLICT/UNKNOWN.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
 
 SUPPORTED_PLATFORMS: TBD
 DEPENDENCY_COMPATIBILITY: TBD
-API_STABILITY: TBD
-BACKWARD_COMPATIBILITY: TBD
-BREAKING_CHANGE_POLICY: TBD
-DEPRECATION_POLICY: TBD
-MIGRATION_REQUIREMENTS: TBD
+API_STABILITY: Precision verdict and decimal-scale semantics are versioned.
+BACKWARD_COMPATIBILITY: Changes to decimal representation require schema-version review.
+BREAKING_CHANGE_POLICY: Breaking precision semantics require ADR and consumer migration.
+DEPRECATION_POLICY: Deprecated scale fields require replacement mapping.
+MIGRATION_REQUIREMENTS: Historical raw labels remain immutable; new resolution creates a new verdict.
 LIFECYCLE_STATUS: SPECIFICATION_PENDING
 
 REQUIREMENT_IDS: TBD
