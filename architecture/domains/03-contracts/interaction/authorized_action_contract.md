@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for an action that has passed authorization and is eligible for controlled execution.
-SCOPE: Action identity, requested operation, authorization decision reference, permitted scope, expiry, and execution constraints.
-OUT_OF_SCOPE: Authorization policy ownership, human confirmation UI, and terminal input execution implementation.
+PRIMARY_RESPONSIBILITY: Defines the typed contract representing one exact action and target after an authoritative safety authorization grant has been issued.
+SCOPE: Action identity, target/generation binding, requested operation, authorization decision reference, permitted scope, expiry, and execution constraints.
+OUT_OF_SCOPE: Authorization policy/decision, human confirmation workflow, input allowlist, and terminal input execution.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced stable identifier, evidence, provenance, or authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Storage implementations, capture adapters, user-interface implementations, and domain-private state.
-DEPENDENCY_DIRECTION: Producers and consumers depend on stable contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Domains that exchange identifiers, evidence, provenance, or authorized action requests.
+ALLOWED_DEPENDENCIES: Stable identifier, action identity, authorization grant/decision, terminal target binding, and expiry/clock contracts only.
+FORBIDDEN_DEPENDENCIES: Granting permission, broadening authorized scope, changing action after approval, embedding execution implementation, and order-execution capability.
+DEPENDENCY_DIRECTION: 14-safety issues the authoritative grant; 05-interaction validates and consumes this contract; platform executes only the permitted normalized input.
+UPSTREAM_DEPENDENCIES: 14-safety authorization decision/grant; stable identifier; 07-terminal target/generation binding; 04-platform monotonic time.
+DOWNSTREAM_CONSUMERS: 05-interaction action authorization/expiry workflows, 04-platform input adapter, and audit result contracts.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; underlying business data and evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 03-contracts owns the typed authorized-action exchange schema. 14-safety owns authorization decision semantics; 05-interaction owns consumption; 04-platform owns input primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

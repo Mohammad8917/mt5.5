@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for stable identifiers exchanged across domains and persisted across process lifetimes.
-SCOPE: Identifier uniqueness scope, canonical representation, generation/validation semantics, and stability guarantees.
-OUT_OF_SCOPE: Domain-specific identifier meaning, storage implementation, and user-facing naming.
+PRIMARY_RESPONSIBILITY: Defines the canonical format, uniqueness scope, and lifecycle guarantees for identifiers exchanged across domains and persisted across process lifetimes.
+SCOPE: Identifier type namespaces, canonical representation, uniqueness boundaries, generation/validation semantics, and stability across restart/version changes.
+OUT_OF_SCOPE: Domain-specific identifier meaning, entity schemas, storage implementation, and user-facing names.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced stable identifier, evidence, provenance, or authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Storage implementations, capture adapters, user-interface implementations, and domain-private state.
-DEPENDENCY_DIRECTION: Producers and consumers depend on stable contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Domains that exchange identifiers, evidence, provenance, or authorized action requests.
+ALLOWED_DEPENDENCIES: Foundation identity/immutability policies and explicitly referenced entity/evidence/event identity contracts only.
+FORBIDDEN_DEPENDENCIES: Embedding business semantics in generic IDs, reusing identifiers across incompatible scopes, exposing secrets, and implementation-specific database keys as public IDs.
+DEPENDENCY_DIRECTION: Domain owners define what an identifier refers to; this contract defines interoperable identifier representation and guarantees.
+UPSTREAM_DEPENDENCIES: Foundation identity and immutability rules; explicitly referenced domain entity identity concepts.
+DOWNSTREAM_CONSUMERS: All public domain contracts, event/message/evidence envelopes, persistence references, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; underlying business data and evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 03-contracts owns stable identifier representation and interoperability guarantees. Each domain owns the identity meaning and lifecycle of its entities.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

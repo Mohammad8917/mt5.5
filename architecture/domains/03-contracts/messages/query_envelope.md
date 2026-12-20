@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical contract for a query message requesting information without requesting state mutation.
-SCOPE: Query identity, target, correlation metadata, query parameters, and response correlation boundary.
-OUT_OF_SCOPE: Command execution, authorization policy, and query handler implementation.
+PRIMARY_RESPONSIBILITY: Defines the canonical message schema for a read-only query requesting information from a target component.
+SCOPE: Query identity, target reference, correlation/deadline metadata, typed query parameters, and response correlation boundary.
+OUT_OF_SCOPE: State-changing command semantics, authorization for protected actions, query handler implementation, and response business meaning.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced message, event, correlation, and diagnostic contracts only.
-FORBIDDEN_DEPENDENCIES: Transport implementations, domain-private state, presentation implementations, and ownership of other observability signals.
-DEPENDENCY_DIRECTION: Message producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public envelope/correlation contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, domain handlers, and observability consumers as applicable.
+ALLOWED_DEPENDENCIES: Stable identifier, trace context, domain error taxonomy, and generic deadline/correlation contracts only.
+FORBIDDEN_DEPENDENCIES: Mutating state through query handlers, embedding transport-specific details, owning source data schemas, and treating queries as commands.
+DEPENDENCY_DIRECTION: Callers issue read-only query envelopes; target domains own query execution and returned data semantics; application coordinates composition.
+UPSTREAM_DEPENDENCIES: Stable identifier; trace context; domain error taxonomy; runtime deadline contract.
+DOWNSTREAM_CONSUMERS: 16-application query orchestration, domain query handlers, operation result contract, and platform messaging adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; command/query intent and diagnostic facts remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns query envelope schema and read-only semantics. Target domains own queried data and handler behavior; application owns orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

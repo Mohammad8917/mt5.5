@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the structured contract for a diagnostic event describing a notable runtime or domain condition.
-SCOPE: Diagnostic event identity, severity, category, safe context, correlation, and diagnostic outcome semantics.
-OUT_OF_SCOPE: Generic domain event envelope ownership, log transport, and metric aggregation.
+PRIMARY_RESPONSIBILITY: Defines the structured diagnostic-event payload contract for reporting a notable runtime, operational, or domain condition.
+SCOPE: Diagnostic identity, category/severity, occurrence context, safe source references, correlation, and diagnostic outcome semantics.
+OUT_OF_SCOPE: Generic event envelope, structured log record schema, metric measurement, transport, redaction policy, and diagnostic workflow.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced message, event, correlation, and diagnostic contracts only.
-FORBIDDEN_DEPENDENCIES: Transport implementations, domain-private state, presentation implementations, and ownership of other observability signals.
-DEPENDENCY_DIRECTION: Message producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public envelope/correlation contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, domain handlers, and observability consumers as applicable.
+ALLOWED_DEPENDENCIES: Domain event envelope, domain error taxonomy, trace context, evidence/provenance references, and 14-safety redaction policy only.
+FORBIDDEN_DEPENDENCIES: Embedding raw secrets/personal data, duplicating generic envelope fields as payload fields, implementing log transport, and changing source-domain error meaning.
+DEPENDENCY_DIRECTION: Diagnostic events use the generic event envelope; this contract defines only diagnostic-specific payload semantics and safe references.
+UPSTREAM_DEPENDENCIES: Domain event envelope; domain error taxonomy; trace context; evidence/provenance; 14-safety redaction policy.
+DOWNSTREAM_CONSUMERS: Structured log/telemetry adapters, 16-application crash/support workflows, 15-persistence diagnostic records, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; command/query intent and diagnostic facts remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns diagnostic-event payload schema and semantics. Source domains own diagnostic facts; 14-safety owns redaction policy; platform owns transport.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

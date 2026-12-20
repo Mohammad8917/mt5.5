@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical contract for a command message requesting a state-changing operation.
-SCOPE: Command identity, target, intent, correlation/idempotency metadata, and command payload boundary.
-OUT_OF_SCOPE: Authorization decisions, command execution workflow, and event/query message semantics.
+PRIMARY_RESPONSIBILITY: Defines the canonical message schema for a command request that asks a target component to perform a state-changing operation.
+SCOPE: Command identity, target reference, operation intent, correlation/idempotency metadata, deadline, and typed payload boundary.
+OUT_OF_SCOPE: Authorization grant, command execution state machine, operation result, query semantics, and transport implementation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced message, event, correlation, and diagnostic contracts only.
-FORBIDDEN_DEPENDENCIES: Transport implementations, domain-private state, presentation implementations, and ownership of other observability signals.
-DEPENDENCY_DIRECTION: Message producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public envelope/correlation contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, domain handlers, and observability consumers as applicable.
+ALLOWED_DEPENDENCIES: Stable identifier, trace context, domain error taxonomy, authorized-action contract where required, and generic resource/deadline references only.
+FORBIDDEN_DEPENDENCIES: Assuming command receipt equals authorization, embedding transport-specific details, owning business payload schemas, and using command envelope for read-only queries.
+DEPENDENCY_DIRECTION: Callers create command envelopes; application validates and orchestrates them; target domains own command payload meaning and execution behavior.
+UPSTREAM_DEPENDENCIES: Stable identifier; trace context; domain error taxonomy; authorized-action contract for protected commands.
+DOWNSTREAM_CONSUMERS: 16-application command orchestration, domain command handlers, operation result contract, and platform messaging adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; command/query intent and diagnostic facts remain owned by their source domains.
+DATA_OWNERSHIP: 03-contracts owns command envelope schema and interoperability. Source domains own command intent/payload semantics; 14-safety owns authorization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
