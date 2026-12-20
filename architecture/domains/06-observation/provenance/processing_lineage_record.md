@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 06-observation
 SUBDOMAIN: provenance
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,55 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Observation Processing Lineage Contract
+
+
+## 1. Responsibility
+
+This contract defines the append-only ordered lineage of transformations applied to an observation after its initial capture/extraction. It owns transformation-step attribution and lineage completeness, not the transformation algorithm.
+
+## 2. Processing-step record
+
+Each step MUST record:
+- stable processing-step identity and sequence/revision;
+- input observation/evidence references;
+- output observation reference(s);
+- transformation/processor identity and version;
+- processing timestamp;
+- relevant configuration/policy version references;
+- success/failure/partial outcome;
+- predecessor lineage reference;
+- lineage schema version.
+
+A step with no output must state why; it must not invent an output observation.
+
+## 3. Lineage invariants
+
+- Lineage is append-only; prior steps are never overwritten.
+- Step order is explicit and deterministic.
+- Every derived output links to its direct input(s).
+- A transformation version/configuration change creates a distinct step.
+- Partial or failed transformations remain visible in lineage.
+- Lineage completeness is explicit; missing steps cannot be silently skipped.
+- The record does not store full transformation payloads or source artifact bytes.
+
+## 4. Inputs and outputs
+
+Inputs are original observation provenance, immutable input/output observation references, processor identity/version, and processing outcome.
+
+Output is an immutable ordered lineage record with a completeness verdict and generic provenance reference.
+
+## 5. Failure behavior
+
+Missing input/output references, duplicate sequence positions, cyclic predecessor links, mismatched processor version, or untraceable transformation invalidates the lineage. Partial processing must be marked partial and cannot be presented as complete.
+
+## 6. Dependency direction
+
+`observation provenance + processor inputs/outputs → processing lineage → 09-market-data derived observation consumers`
+
+The lineage record does not depend on downstream market interpretation or persistence implementation.
+
+## 7. Required verification
+
+Test append-only history, ordered steps, multi-input/multi-output traceability, cycle detection, partial/failure preservation, processor version binding, and deterministic lineage reconstruction.
