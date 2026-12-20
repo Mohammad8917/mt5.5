@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for obtaining explicit human confirmation when an action requires it.
-SCOPE: Confirmation request, presentation handoff, explicit accept/reject, timeout/cancel outcome, and binding approval to the exact action.
-OUT_OF_SCOPE: Safety invariant ownership, authorization policy criteria, and terminal input dispatch.
+PRIMARY_RESPONSIBILITY: Defines the user-facing interaction sequence for obtaining and binding an explicit human response to a specific protected action request.
+SCOPE: Confirmation prompt handoff, exact action/target summary binding, accept/reject/cancel/timeout response handling, and response correlation.
+OUT_OF_SCOPE: Safety confirmation invariant, authorization decision criteria, application-wide approval workflow orchestration, and terminal input dispatch.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Safety-owned authorization contracts, human-confirmation contracts, and approved interaction action interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct safety policy ownership, direct terminal input implementation, market-analysis logic, and presentation internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume safety decisions and platform input interfaces; safety policy does not depend on interaction implementation.
-UPSTREAM_DEPENDENCIES: Approved safety contracts and interaction action contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction handlers.
+ALLOWED_DEPENDENCIES: 14-safety human-confirmation/authorization contracts, 17-presentation confirmation interface, 16-application approval workflow contract, and canonical action identity only.
+FORBIDDEN_DEPENDENCIES: Treating silence/timeout as approval, changing the action after confirmation, implementing safety policy, and bypassing the application workflow.
+DEPENDENCY_DIRECTION: Application coordinates the approval workflow; interaction obtains the explicit response; presentation renders the prompt; safety validates whether the response satisfies the invariant.
+UPSTREAM_DEPENDENCIES: 14-safety human-confirmation invariant; 16-application approval workflow; 17-presentation confirmation interface; 03-contracts action identity.
+DOWNSTREAM_CONSUMERS: 16-application approval workflow and action authorization flow; no direct terminal action is performed here.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing; authorization policy and terminal state remain owned by their designated domains.
+DATA_OWNERSHIP: 05-interaction owns confirmation response acquisition and exact-request binding. 14-safety owns confirmation validity policy; 17-presentation owns prompt rendering; 16-application owns workflow orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

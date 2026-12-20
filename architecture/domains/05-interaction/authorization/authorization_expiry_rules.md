@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines validity duration and invalidation conditions for previously granted interaction authorization.
-SCOPE: Authorization expiry, revocation triggers, stale approval rejection, and reauthorization requirements.
-OUT_OF_SCOPE: Authorization decision criteria, human confirmation UX, and action execution mechanics.
+PRIMARY_RESPONSIBILITY: Defines how interaction workflows detect and reject expired, revoked, or stale authorization grants before input dispatch.
+SCOPE: Grant expiry timestamp validation, revocation/freshness checks, action/target/generation mismatch rejection, and reauthorization handoff.
+OUT_OF_SCOPE: Setting normative authorization lifetimes, defining grant scope, deciding whether an action is permitted, and audit persistence.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Safety-owned authorization contracts, human-confirmation contracts, and approved interaction action interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct safety policy ownership, direct terminal input implementation, market-analysis logic, and presentation internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume safety decisions and platform input interfaces; safety policy does not depend on interaction implementation.
-UPSTREAM_DEPENDENCIES: Approved safety contracts and interaction action contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction handlers.
+ALLOWED_DEPENDENCIES: 14-safety authorization grant/expiry/revocation contracts, terminal generation/target binding, action identity, and platform monotonic-clock contract only.
+FORBIDDEN_DEPENDENCIES: Extending grant lifetime, overriding safety expiry, reusing grants across targets/actions/generations, and dispatching input directly.
+DEPENDENCY_DIRECTION: Interaction validates a received grant against the authoritative safety contract and rejects any expired/unknown grant; 14-safety defines grant validity.
+UPSTREAM_DEPENDENCIES: 14-safety authorization grant and revocation/expiry contract; 07-terminal target/generation binding; 04-platform monotonic clock.
+DOWNSTREAM_CONSUMERS: Action authorization flow and all protected interaction workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing; authorization policy and terminal state remain owned by their designated domains.
+DATA_OWNERSHIP: 05-interaction owns pre-dispatch expiry enforcement and reauthorization handoff. 14-safety owns normative expiry/revocation policy and grant semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

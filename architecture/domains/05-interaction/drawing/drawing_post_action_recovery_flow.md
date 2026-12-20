@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction recovery sequence when a drawing action produces an unexpected or partially applied chart state.
-SCOPE: Post-action discrepancy detection handoff, safe cancellation/recovery sequencing, and escalation outcome.
-OUT_OF_SCOPE: Drawing reconciliation contract semantics, drawing geometry policy, and native chart object implementation.
+PRIMARY_RESPONSIBILITY: Defines the interaction recovery sequence when a drawing input operation leaves the chart in an unexpected or uncertain state.
+SCOPE: Detection handoff for a failed drawing postcondition, stop/cancel behavior, bounded safe retry eligibility, re-observation request, and escalation outcome.
+OUT_OF_SCOPE: Drawing reconciliation truth, object ownership, geometry/style rules, and chart-object cleanup policy.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Safety-owned authorization contracts, human-confirmation contracts, and approved interaction action interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct safety policy ownership, direct terminal input implementation, market-analysis logic, and presentation internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume safety decisions and platform input interfaces; safety policy does not depend on interaction implementation.
-UPSTREAM_DEPENDENCIES: Approved safety contracts and interaction action contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction handlers.
+ALLOWED_DEPENDENCIES: 13-drawing ownership/reconciliation contracts, 08-chart adjustment recovery and postconditions, 06-observation fresh capture, and 14-safety fail-closed interaction rules only.
+FORBIDDEN_DEPENDENCIES: Blind repeated clicks, deleting objects to force consistency, modifying user-owned/unknown objects, and direct drawing-state mutation.
+DEPENDENCY_DIRECTION: Interaction stops and requests fresh verification/reconciliation; 13-drawing determines object state and safe remediation while terminal/platform execute only approved input.
+UPSTREAM_DEPENDENCIES: 13-drawing ownership/reconciliation and safe-removal contracts; 08-chart postconditions/recovery; 06-observation capture; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: Application drawing workflow and 13-drawing reconciliation/cleanup proposals.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing; authorization policy and terminal state remain owned by their designated domains.
+DATA_OWNERSHIP: 05-interaction owns recovery sequencing after failed drawing input. 13-drawing owns object ownership and reconciliation; 14-safety owns protection invariants.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction-layer flow that evaluates whether a requested UI/terminal action is permitted before dispatch.
-SCOPE: Authorization request sequence, policy evaluation handoff, allow/deny outcome, and authorization evidence reference.
-OUT_OF_SCOPE: Safety policy ownership, human confirmation presentation, and low-level input dispatch.
+PRIMARY_RESPONSIBILITY: Defines the interaction-layer sequence for submitting a requested action to the authoritative safety authorization boundary and handling its verdict.
+SCOPE: Action identity binding, authorization request formation, safety verdict receipt, deny/unknown handling, and handoff to permitted input workflow.
+OUT_OF_SCOPE: Normative authorization criteria, human confirmation presentation, audit storage, and low-level input dispatch.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Safety-owned authorization contracts, human-confirmation contracts, and approved interaction action interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct safety policy ownership, direct terminal input implementation, market-analysis logic, and presentation internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume safety decisions and platform input interfaces; safety policy does not depend on interaction implementation.
-UPSTREAM_DEPENDENCIES: Approved safety contracts and interaction action contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction handlers.
+ALLOWED_DEPENDENCIES: 14-safety authorization/prohibited-action contracts, 03-contracts action identity, 05-interaction action allowlists, and 07-terminal verified target binding only.
+FORBIDDEN_DEPENDENCIES: Implementing or overriding safety policy, treating missing verdict as allow, direct input injection, market analysis, and order execution.
+DEPENDENCY_DIRECTION: Interaction submits the exact action/target to 14-safety and proceeds only on an explicit valid grant; safety policy remains independent of interaction implementation.
+UPSTREAM_DEPENDENCIES: 14-safety authorization scope and fail-closed gate; 03-contracts action identity; terminal target binding; action allowlists.
+DOWNSTREAM_CONSUMERS: Human-confirmation interaction where required and the authorized keyboard/mouse/drawing/navigation workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing; authorization policy and terminal state remain owned by their designated domains.
+DATA_OWNERSHIP: 05-interaction owns authorization request sequencing and verdict handling. 14-safety exclusively owns authorization policy and grant scope; 15-persistence owns audit storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

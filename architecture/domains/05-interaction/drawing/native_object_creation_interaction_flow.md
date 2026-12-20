@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the user-interface interaction sequence for creating a native chart object through permitted MT5 controls.
-SCOPE: Creation intent, target chart selection, input sequence, completion/cancellation, and handoff for verification.
-OUT_OF_SCOPE: Drawing object schema, geometry calculations, style policy, and object reconciliation.
+PRIMARY_RESPONSIBILITY: Defines the user-input sequence for initiating creation of a native chart object using an already approved drawing proposal and tool.
+SCOPE: Tool activation handoff, chart target selection, anchor placement input, completion/cancellation, and verification handoff.
+OUT_OF_SCOPE: Drawing proposal semantics, anchor calculation, tool catalog/availability, style policy, and managed object lifecycle.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction action contracts, drawing object identity contracts, and chart/window interaction interfaces only.
-FORBIDDEN_DEPENDENCIES: Drawing geometry/style ownership, market-analysis logic, safety authorization policy implementation, and platform input internals.
-DEPENDENCY_DIRECTION: Interaction workflows consume drawing/chart contracts and authorized input interfaces; they do not own drawing state or platform adapters.
-UPSTREAM_DEPENDENCIES: Approved drawing/chart contracts and authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and chart-interaction services.
+ALLOWED_DEPENDENCIES: 12-analysis-tools tool identity/availability contracts, 13-drawing proposal/anchor contracts, 08-chart coordinate mapping, 07-terminal target binding, and 14-safety authorization only.
+FORBIDDEN_DEPENDENCIES: Inventing drawing geometry, selecting unsupported tools, creating unapproved objects, direct object API mutation, and bypassing human confirmation.
+DEPENDENCY_DIRECTION: Interaction executes the approved proposal through permitted UI input; 13-drawing owns intended object semantics and verifies/reconciles the resulting object.
+UPSTREAM_DEPENDENCIES: 12-analysis-tools native drawing tool metadata/availability; 13-drawing proposal and anchor contracts; 08-chart coordinate mapping; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: 13-drawing post-action verification/reconciliation and 16-application drawing proposal workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns user-action sequencing; drawing objects and chart state remain owned by drawing/chart domains.
+DATA_OWNERSHIP: 05-interaction owns native object creation input sequencing. 12-analysis-tools owns tool metadata; 13-drawing owns managed drawing meaning/lifecycle; 08-chart owns coordinates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
