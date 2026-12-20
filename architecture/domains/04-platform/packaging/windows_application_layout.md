@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Installer execution, upgrade/uninstall orchestration, runtime repo
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Windows filesystem capability contracts, application packaging requirements, platform resource ownership, and persistence directory requirements only.
+ALLOWED_DEPENDENCIES: Windows filesystem capability contracts, application packaging requirements, and platform resource ownership only.
 FORBIDDEN_DEPENDENCIES: Embedding runtime code behavior, domain-specific data schema, writing outside approved roots, and assuming elevated privileges.
 DEPENDENCY_DIRECTION: Packaging establishes the installed path layout; platform/runtime and persistence components consume their assigned paths without owning installer mechanics.
-UPSTREAM_DEPENDENCIES: Section 09 CI/package/release requirements; Windows filesystem/security capabilities; 15-persistence directory needs.
+UPSTREAM_DEPENDENCIES: Section 09 CI/package/release requirements; Windows filesystem/security capabilities.
 DOWNSTREAM_CONSUMERS: Windows installer boundary, runtime path configuration, persistence storage, and packaging validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
