@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native arrow and marker drawing tools.
-SCOPE: Arrow/marker tool identities, visual semantics, supported properties, and family membership.
-OUT_OF_SCOPE: General graphical object catalog, shapes, and drawing execution workflow.
+SCOPE: Arrow/marker tool identities, visual/anchor semantics, supported properties, and family membership references.
+OUT_OF_SCOPE: General graphical-object taxonomy, shapes, drawing state reconciliation, and drawing execution workflow.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator availability evidence, catalog schema, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, indicator calculation implementations, and tool selection decisions.
-DEPENDENCY_DIRECTION: Catalog definitions are consumed by availability, suitability, selection, and drawing/indicator lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, native tool availability, and catalog schema policy.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing catalog schema/version policy, target-build inventory/availability evidence, and shared tool capability metadata only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, external market data feeds, order execution, drawing lifecycle implementation, and UI rendering internals.
+DEPENDENCY_DIRECTION: Family metadata specializes the canonical drawing catalog; availability and suitability consume it without depending on family implementation details.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; catalog version compatibility; target-build inventory and availability evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, 13-drawing proposal/lifecycle consumers, and tool metadata.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns native tool catalog taxonomy and metadata; actual target-build evidence remains separately sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns arrow/marker family taxonomy and capability metadata. 13-drawing owns actual managed drawing records and lifecycle; 17-presentation owns rendering.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

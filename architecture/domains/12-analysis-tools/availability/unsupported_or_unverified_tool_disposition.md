@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the mandatory handling disposition for tools proven unsupported or not yet verified in the target environment.
-SCOPE: Unsupported/unverified status, prohibition or quarantine behavior, re-verification prerequisites, and traceability.
-OUT_OF_SCOPE: Tool discovery implementation, catalog contents, and substitution strategy selection.
+PRIMARY_RESPONSIBILITY: Defines the mandatory disposition for a tool proven unsupported or not yet verified in the target environment.
+SCOPE: Unsupported/unverified status, quarantine/prohibition from selection, re-verification prerequisites, status provenance, and controlled status promotion.
+OUT_OF_SCOPE: Tool discovery, evidence collection, native catalog taxonomy, and selecting substitute tools.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator catalogs, capability evidence, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Availability and compatibility evidence feeds tool suitability and selection through public tool metadata.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata and native tool catalog.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: Tool/indicator availability and compatibility verdicts, target-build inventory, capability evidence, and suitability/selection contracts only.
+FORBIDDEN_DEPENDENCIES: Promoting unknown to supported, bypassing evidence requirements, silently substituting tools, external market feeds, and order execution.
+DEPENDENCY_DIRECTION: Consumes authoritative availability/compatibility status and prevents unsupported or unknown tools from being selected until new evidence changes disposition.
+UPSTREAM_DEPENDENCIES: Tool/indicator availability; native tool build compatibility; target-build inventory; actual build evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability and selection, indicator/drawing lifecycle, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns tool availability/compatibility disposition; terminal build evidence remains terminal-owned.
+DATA_OWNERSHIP: 12-analysis-tools owns unsupported/unverified tool disposition and promotion rules. Source build facts and evidence remain terminal/evidence owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

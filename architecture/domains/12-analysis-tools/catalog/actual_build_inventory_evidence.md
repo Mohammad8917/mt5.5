@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the evidence record proving which native MT5 chart tools and indicators were actually observed in a specific target build.
-SCOPE: Inventory capture provenance, evidence artifacts, build identity binding, completeness, and verification date.
-OUT_OF_SCOPE: Tool family taxonomy, build compatibility interpretation, and capability selection.
+PRIMARY_RESPONSIBILITY: Defines the evidence package and provenance record proving which native MT5 tools and indicators were observed in a specific target build.
+SCOPE: Evidence artifact references, capture method, terminal/build binding, inventory coverage, reviewer/verifier identity, and evidence freshness.
+OUT_OF_SCOPE: Structured inventory schema, catalog taxonomy, compatibility interpretation, and tool selection.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator availability evidence, catalog schema, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, indicator calculation implementations, and tool selection decisions.
-DEPENDENCY_DIRECTION: Catalog definitions are consumed by availability, suitability, selection, and drawing/indicator lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, native tool availability, and catalog schema policy.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: 07-terminal build identity evidence, native tool/indicator catalog identifiers, 06-observation evidence/provenance, and 15-persistence evidence references only.
+FORBIDDEN_DEPENDENCIES: Treating undocumented claims as proof, editing source evidence, external tool registries as local evidence, and making suitability decisions.
+DEPENDENCY_DIRECTION: Evidence substantiates the target-build inventory; the inventory and availability policies consume these immutable references to produce capability status.
+UPSTREAM_DEPENDENCIES: 07-terminal target-build identity; 06-observation visual evidence; native tool/indicator catalog; evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: Target-build inventory, tool availability/compatibility, unsupported disposition, and independent validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns native tool catalog taxonomy and metadata; actual target-build evidence remains separately sourced.
+DATA_OWNERSHIP: 12-analysis-tools owns required evidence semantics for native tool inventory. 07-terminal owns build facts; 06-observation owns original frames; 15-persistence owns durable evidence storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

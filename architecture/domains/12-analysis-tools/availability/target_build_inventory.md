@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the structured inventory of the actual MT5 terminal build and its observed native capabilities.
-SCOPE: Target build identity, observed native tool/indicator inventory, evidence references, and inventory completeness.
-OUT_OF_SCOPE: Compatibility interpretation, catalog taxonomy, and tool selection.
+PRIMARY_RESPONSIBILITY: Defines the structured inventory of the actual MT5 terminal build and the native tool/indicator capabilities observed for that build.
+SCOPE: Target build identity reference, observed tool/indicator inventory membership, build-specific capability status, and inventory completeness.
+OUT_OF_SCOPE: Evidence artifact/provenance record, per-tool compatibility rules, session availability checks, and tool selection.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator catalogs, capability evidence, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Availability and compatibility evidence feeds tool suitability and selection through public tool metadata.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata and native tool catalog.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: 07-terminal target build identity, native tool/indicator catalog, actual build inventory evidence, and catalog version policy only.
+FORBIDDEN_DEPENDENCIES: Assuming unobserved tools exist, using external build registries as proof of local availability, order execution, and indicator implementation internals.
+DEPENDENCY_DIRECTION: Inventory composes terminal-owned build facts and catalog identities; availability/compatibility services evaluate individual entries using its references.
+UPSTREAM_DEPENDENCIES: 07-terminal target build metadata; native tool/indicator catalog; actual build inventory evidence; catalog version policy.
+DOWNSTREAM_CONSUMERS: Native tool compatibility, tool/indicator availability, suitability, selection, and unsupported disposition.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns tool availability/compatibility disposition; terminal build evidence remains terminal-owned.
+DATA_OWNERSHIP: 12-analysis-tools owns the structured target-build capability inventory. 07-terminal owns actual terminal build facts; evidence file owns proof artifacts; catalog owns tool identity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

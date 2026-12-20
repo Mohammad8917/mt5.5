@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines availability evaluation for a chart tool or drawing capability in the observed MT5 environment.
-SCOPE: Tool presence, accessibility, loadability, target-build evidence, and available/unavailable/unknown outcome.
-OUT_OF_SCOPE: Indicator-only availability, catalog family definitions, and tool suitability scoring.
+PRIMARY_RESPONSIBILITY: Defines availability evaluation for a native chart drawing tool or tool capability in the observed MT5 environment.
+SCOPE: Tool identity resolution, target-build presence, current-environment accessibility, evidence sufficiency, and available/unavailable/unknown verdict.
+OUT_OF_SCOPE: Indicator-only availability, catalog family semantics, suitability scoring, and drawing/indicator lifecycle execution.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator catalogs, capability evidence, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Availability and compatibility evidence feeds tool suitability and selection through public tool metadata.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata and native tool catalog.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: Native drawing tool catalog, target-build inventory, compatibility verdicts, 07-terminal environment identity, and visual evidence provenance only.
+FORBIDDEN_DEPENDENCIES: Treating catalog membership as proof of current availability, external market feeds, order execution, and direct terminal object mutation.
+DEPENDENCY_DIRECTION: Availability determines whether a tool can be used in the observed environment; suitability consumes this verdict and separately decides whether it fits an analysis context.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; target-build inventory and compatibility; 07-terminal environment identity; 06-observation evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, drawing tool lifecycle, and unsupported/unverified disposition.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns tool availability/compatibility disposition; terminal build evidence remains terminal-owned.
+DATA_OWNERSHIP: 12-analysis-tools owns tool availability verdict semantics. 07-terminal owns environment/build facts; catalog owns tool identity; 13-drawing owns managed drawing lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
