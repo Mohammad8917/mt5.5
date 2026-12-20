@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the canonical metadata model for a chart tool independent of its target-build availability and runtime use.
-SCOPE: Tool identity, family, purpose descriptor, input/output capabilities, and stable catalog references.
+SCOPE: Tool identity, family, canonical name/display label, purpose descriptor, stable catalog references, and links to separately owned capability/parameter profiles.
 OUT_OF_SCOPE: Actual build availability evidence, tool suitability decisions, and runtime drawing object state.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
