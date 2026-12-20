@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Candidate level discovery, individual touch/reaction detection, ro
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Candidate support/resistance levels, level-touch evidence, level reaction/rejection assessments, and structure evidence freshness/provenance only.
+ALLOWED_DEPENDENCIES: Candidate support/resistance levels, level-touch evidence, level reaction/rejection assessments, structure evidence freshness/provenance, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: Counting correlated touches as independent without justification, inventing volume/order-flow evidence, external market feeds, and order execution.
 DEPENDENCY_DIRECTION: Consumes candidate level plus independently produced touch/reaction evidence and emits strength/qualification; downstream retest/role-reversal rules consume only qualified results.
-UPSTREAM_DEPENDENCIES: Candidate support/resistance detection; touch evidence; reaction/rejection assessment; structure evidence freshness.
+UPSTREAM_DEPENDENCIES: Candidate support/resistance detection; touch evidence; reaction/rejection assessment; structure evidence freshness; rulebook version.
 DOWNSTREAM_CONSUMERS: Qualified-level consumers including retest/role-reversal, liquidity-reference, breakout, conflict, and 11-intelligence rules.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -127,7 +127,7 @@ Strength classification is a separate field whose values and boundaries must be 
 
 ## 5. Output and lifecycle
 
-The result references candidate ID, qualified-level ID if promoted, member swing IDs, touch/reaction evidence IDs, distinct episode count, timeframe, precision, freshness, provenance, rulebook version, qualification outcome, and strength class.
+The result retains the same stable candidate-level ID through qualification, member swing IDs, touch/reaction evidence IDs, distinct episode count, timeframe, precision, freshness, provenance, rulebook version, qualification outcome, and strength class. Qualification changes the level state, not its identity.
 
 A qualified level is immutable as a historical qualification result. Later evidence creates a new assessment/supersession or invalidation record; it does not rewrite the prior assessment.
 

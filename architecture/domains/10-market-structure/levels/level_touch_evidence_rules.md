@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Level discovery, reaction/rejection interpretation, retest classif
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, canonical price precision, candidate/qualified level references from support-resistance detection, and structure evidence freshness only.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations and precision, stable candidate-level identity from support/resistance candidate generation, structure evidence freshness, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book data, order execution, trade recommendations, and chart UI implementation.
 DEPENDENCY_DIRECTION: Consumes candidate or qualified level geometry and normalized price observations and emits geometric touch evidence; it does not qualify the level or interpret reaction/strength.
 UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations and precision; candidate level generation; structure evidence freshness.
@@ -91,10 +91,10 @@ REVIEWER: PENDING
 ## Normative specification — level touch evidence
 
 ### Ownership boundary
-This file owns only the determination that a visible price observation geometrically interacted with a candidate or qualified level. It does not discover levels, interpret rejection, classify retests, or decide breakout/sweep outcomes.
+This file owns only the determination that a visible price observation geometrically interacted with a stable candidate-level identity. It does not discover levels, interpret rejection, classify retests, or decide breakout/sweep outcomes.
 
 ### Inputs and preconditions
-A touch assessment requires a candidate or qualified level identity and its canonical lower/upper bounds; a normalized OHLC observation or explicitly identified visible price observation; symbol precision and timeframe identity; source-evidence provenance and viewport bounds; evidence freshness; and the applicable rulebook version.
+A touch assessment requires a stable candidate-level identity and its canonical lower/upper bounds; a normalized OHLC observation or explicitly identified visible price observation; symbol precision and timeframe identity; source-evidence provenance and viewport bounds; evidence freshness; and the applicable rulebook version.
 Missing level identity, invalid OHLC ordering, unknown precision, incompatible timeframe, stale evidence, or missing provenance MUST produce a typed invalid/indeterminate result rather than a positive touch.
 
 ### Geometric rule
@@ -112,7 +112,7 @@ Wick intersection and body intersection MUST be recorded as separate evidence at
 An open/in-progress candle may emit provisional touch evidence only, explicitly marked provisional. It MUST NOT be treated as a final/confirmed touch event. A closed candle may emit a finalized touch assessment if all other preconditions pass. If the source cannot establish candle finality, the result is ambiguous.
 
 ### Output semantics
-The semantic result must preserve candidate/qualified level ID, observation ID, timeframe, candle finality, wick/body intersection flags, close relation (below, inside, above, unknown), tolerance/precision basis, timestamp, freshness, provenance, rulebook version, and verdict. Stable field names and wire types are owned by 03-contracts.
+The semantic result must preserve candidate level ID, observation ID, timeframe, candle finality, wick/body intersection flags, close relation (below, inside, above, unknown), tolerance/precision basis, timestamp, freshness, provenance, rulebook version, and verdict. Stable field names and wire types are owned by 03-contracts.
 
 ### Prohibited inference
 A touch does not imply level qualification/strength, rejection, a retest, a liquidity sweep, a breakout, or a BOS. Downstream classifiers MUST consume this evidence instead of independently reimplementing touch geometry.

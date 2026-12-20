@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Initial level touch detection, first reaction assessment, role rev
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Qualified level identity/history from support/resistance strength assessment, 09-market-data candle/price observations, level-touch and reaction assessment outputs, and structure evidence freshness only.
+ALLOWED_DEPENDENCIES: Qualified level identity/history from support/resistance strength assessment, 09-market-data candle/price observations, level-touch and reaction assessment outputs, structure evidence freshness, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: Re-detecting the original level, using unverified intrabar data as confirmed retest, external market feeds, and order execution.
 DEPENDENCY_DIRECTION: Consumes established level history and new touch/reaction evidence to classify a later retest; it does not own level discovery or the separate role-reversal transition.
 UPSTREAM_DEPENDENCIES: Support/resistance candidate generation and strength/qualification; level-touch evidence; level reaction/rejection assessment; 09-market-data candle/price observations.
