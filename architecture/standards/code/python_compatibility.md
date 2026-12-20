@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Authoritative minimum/supported Python range, dependency package s
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 04-platform Python version policy and runtime compatibility matrix, foundation coding standards, and CI compatibility evidence contract only.
+ALLOWED_DEPENDENCIES: 04-platform Python version policy and runtime compatibility matrix, and foundation coding standards only.
 FORBIDDEN_DEPENDENCIES: Declaring a conflicting support range, relying on undocumented interpreter behavior, and using unsupported syntax/features without an approved compatibility path.
 DEPENDENCY_DIRECTION: This standard governs source compatibility practices; 04-platform alone owns the supported interpreter range and 18-validation evaluates evidence.
 UPSTREAM_DEPENDENCIES: 04-platform section 19 Python version policy; Python runtime compatibility matrix; section 04 compatibility acceptance.
