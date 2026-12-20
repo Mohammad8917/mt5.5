@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: identity
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,62 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Chart Identity Contract
+
+## 1. Responsibility
+
+This contract defines the stable logical identity of one chart instance within one identified MT5 terminal context. It owns chart identity meaning, uniqueness scope, and comparison semantics.
+
+It does not own terminal identity, chart settings, symbol/timeframe values, viewport/navigation state, window enumeration, or evidence artifacts.
+
+## 2. Identity model
+
+A chart identity MUST contain:
+- stable chart identifier in the registered chart namespace;
+- terminal identity and terminal-generation reference;
+- identity scope (one chart instance within that terminal generation);
+- identity source/reference used to resolve the chart;
+- identity schema version.
+
+The chart identifier is opaque. It MUST NOT be generated solely from mutable symbol, timeframe, display title, tab order, window position, or chart contents.
+
+## 3. Mutable attributes are not identity
+
+Symbol and timeframe are observed chart attributes, not stable chart identity. A symbol/timeframe change on the same logical chart does not create a new chart identity unless authoritative terminal evidence establishes that the underlying chart instance was replaced.
+
+Window title, active-tab status, visual layout, zoom, scroll, and viewport are mutable observations and MUST NOT be treated as durable identity keys.
+
+## 4. Uniqueness and lifecycle
+
+- A chart identity is unique within its terminal-generation scope.
+- A chart identity MUST NOT be reused for a different chart instance within that scope.
+- Terminal restart/generation change requires explicit re-resolution; identity continuity must not be assumed without evidence.
+- If the platform source does not expose a durable chart identity, the resolver must use an approved correlation strategy and record its evidence; if ambiguity remains, chart identity is UNKNOWN.
+- Multiple candidate charts with indistinguishable evidence produce AMBIGUOUS, not arbitrary selection.
+
+## 5. Inputs and outputs
+
+Inputs are terminal identity/generation, observed chart candidates, chart identity evidence, and symbol/timeframe observations as supporting mutable attributes.
+
+Outputs are a validated chart identity reference and resolution outcome: `RESOLVED`, `NOT_FOUND`, `AMBIGUOUS`, or `UNKNOWN`.
+
+A resolved identity does not assert that chart state, geometry, or viewport is fresh or verified.
+
+## 6. Failure behavior
+
+Missing terminal identity/generation, stale or conflicting identity evidence, ambiguous chart candidates, or untrusted platform identifiers prevent RESOLVED. Consumers MUST NOT substitute symbol/timeframe equality or window title similarity as proof of identity.
+
+## 7. Dependency direction
+
+`07-terminal identity/generation + chart identity evidence → chart identity → chart state / chart snapshot / downstream chart consumers`
+
+Chart identity does not depend on chart state, geometry, navigation, market data, drawing records, or tool availability.
+
+## 8. Required verification
+
+Tests must prove identity stability across symbol/timeframe changes, uniqueness within terminal generation, no reuse, restart re-resolution, ambiguous-candidate handling, and rejection of title/index-only identity.
+
+## 9. Readiness limitation
+
+The terminal-generation, chart identity evidence, and generic stable-identifier contracts must be typed and cross-tested before this identity can be used as an authoritative lifecycle key.
