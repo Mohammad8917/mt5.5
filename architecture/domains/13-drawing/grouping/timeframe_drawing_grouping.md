@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only the immutable association between a managed drawing revision and its originating timeframe group, including grouping identity and provenance references. Managed drawing identity and revision lineage are owned by their respective contracts; chart identity/generation and source timeframe facts remain owned by 08-chart and 09-market-data.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
