@@ -19,7 +19,7 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the stable identifier for a drawing object that is owned and managed by the application.
-SCOPE: Identifier namespace, uniqueness scope, generation rules, and stable association with drawing revisions.
+SCOPE: Drawing-domain uniqueness scope, logical identity lifecycle, and stable association with revisions/replacements; canonical namespace and allocation mechanism remain owned by 03-contracts.
 OUT_OF_SCOPE: Drawing geometry, chart-native object IDs, and ownership evidence classification.
 OWNER: 13-drawing
 MAINTAINER: TBD
@@ -29,7 +29,7 @@ FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct term
 DEPENDENCY_DIRECTION: Defines the stable logical identity used by all 13-drawing records; it does not depend on chart state, proposals, reconciliation, or interaction.
 UPSTREAM_DEPENDENCIES: 03-contracts stable identifier contract.
 DOWNSTREAM_CONSUMERS: Interaction workflows, drawing reconciliation, persistence, and presentation consumers.
-PUBLIC_INTERFACES: TBD
+PUBLIC_INTERFACES: ManagedDrawingIdentityLookup and ManagedDrawingIdentityResolution logical interfaces; wire schema BLOCKED on 03-contracts and revision lineage.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: Resolved identity is unique and immutable; non-resolved outcomes
 ERROR_CONTRACT: INVALID, NOT_FOUND, DUPLICATE, UNKNOWN and canonical validation failure; shared serialized error types BLOCKED.
 FAILURE_BEHAVIOR: Fail closed; no local identifier generation, no inferred identity, no duplicate winner, no mutation on unresolved identity.
 VALIDATION_RULES: Canonical validation delegated to 03-contracts; drawing-domain uniqueness and lifecycle invariants defined in body.
-DATA_OWNERSHIP: 13-drawing owns the identity meaning, generation, uniqueness scope, and lifecycle of managed drawing identifiers; 03-contracts owns the canonical interoperable identifier representation and guarantees; chart identity and market facts remain owned by their source domains.
+DATA_OWNERSHIP: 13-drawing owns the managed-drawing identity meaning, drawing-domain uniqueness/lifecycle rules, and revision/replacement relationship; 03-contracts owns canonical identifier representation, namespace, allocation and collision guarantees; chart identity and market facts remain owned by their source domains.
 
 INVARIANTS: One immutable MDI per logical drawing; updates preserve MDI; replacements allocate a new MDI; never reuse historical IDs; native IDs are not MDIs.
 TYPE_SAFETY: REQUIRED
