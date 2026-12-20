@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Indicator runtime instance state, parameter values, and indicator 
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native indicator catalog identity/family references, stable-identifier representation, capability profile references, parameter schema references, and provenance contracts only.
+ALLOWED_DEPENDENCIES: Native indicator catalog identity, family metadata, stable-identifier representation, capability profile references, parameter schema references, and provenance contracts only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
 DEPENDENCY_DIRECTION: Indicator descriptive and semantic metadata is consumed by capability, parameter, availability, suitability, and lifecycle contracts; it does not consume their runtime results.
-UPSTREAM_DEPENDENCIES: Native indicator catalog identity/family references; capability profile; parameter schema; provenance contracts.
+UPSTREAM_DEPENDENCIES: Native indicator catalog identity; authoritative family metadata; capability profile; parameter schema; provenance contracts.
 DOWNSTREAM_CONSUMERS: Indicator availability, parameter configuration, suitability, and attachment lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
