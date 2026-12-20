@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical installed filesystem layout for the Windows application and its runtime-owned directories.
-SCOPE: Installation paths, directory roles, writable/read-only boundaries, and location compatibility rules.
-OUT_OF_SCOPE: Installer execution, update delivery, runtime data schema, and application feature configuration.
+PRIMARY_RESPONSIBILITY: Defines the canonical filesystem layout and directory ownership of an installed Windows MT5.5 application.
+SCOPE: Installation root, executable/resource/configuration/data/log/cache directory roles, writable permissions, and path stability across upgrades.
+OUT_OF_SCOPE: Installer execution, upgrade/uninstall orchestration, runtime repository schema, and user-specific configuration semantics.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundation architecture policies, approved platform contracts, and authoritative Python compatibility requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, feature-domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative platform requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Foundation policies and authoritative Python compatibility decisions.
-DOWNSTREAM_CONSUMERS: Platform maintainers, packaging owners, CI maintainers, and Python source owners.
+ALLOWED_DEPENDENCIES: Windows filesystem capability contracts, application packaging requirements, platform resource ownership, and persistence directory requirements only.
+FORBIDDEN_DEPENDENCIES: Embedding runtime code behavior, domain-specific data schema, writing outside approved roots, and assuming elevated privileges.
+DEPENDENCY_DIRECTION: Packaging establishes the installed path layout; platform/runtime and persistence components consume their assigned paths without owning installer mechanics.
+UPSTREAM_DEPENDENCIES: Section 09 CI/package/release requirements; Windows filesystem/security capabilities; 15-persistence directory needs.
+DOWNSTREAM_CONSUMERS: Windows installer boundary, runtime path configuration, persistence storage, and packaging validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns platform-level compatibility requirements; source coding policy remains with foundation.
+DATA_OWNERSHIP: 04-platform owns canonical installed directory layout and path-role definitions. 15-persistence owns stored record formats; installer file owns installation actions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

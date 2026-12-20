@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the supported Windows operating-system versions and the platform capability baseline required by the application.
-SCOPE: Supported Windows release families, minimum platform capabilities, unsupported environments, and compatibility verification.
-OUT_OF_SCOPE: Windows installer packaging, display/window adapter behavior, and application deployment execution.
+PRIMARY_RESPONSIBILITY: Defines the Windows operating-system release support boundary and required OS capabilities for the current desktop platform.
+SCOPE: Supported Windows release families, minimum API capabilities, unsupported session/environment states, and compatibility evidence requirements.
+OUT_OF_SCOPE: Windows installer behavior, per-adapter API implementation, and application deployment orchestration.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral contracts, and verified operating-system/interpreter capability sources only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, trading-policy, and presentation domain internals; platform-specific implementation outside this file's assigned concern.
-DEPENDENCY_DIRECTION: Platform capabilities are exposed through approved adapters/contracts; feature domains consume them and do not depend on unrelated platform internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Platform adapters, application runtime, and authorized feature-domain consumers.
+ALLOWED_DEPENDENCIES: Foundation platform support policy, official Windows capability documentation, and approved platform adapter contracts only.
+FORBIDDEN_DEPENDENCIES: Assuming unsupported OS behavior, embedding Windows API calls in domain code, and treating future Android support as part of this policy.
+DEPENDENCY_DIRECTION: This policy defines the supported OS baseline; individual adapters implement and validate their own required capabilities against it.
+UPSTREAM_DEPENDENCIES: Foundation platform strategy; official Windows support/capability evidence; platform-neutral adapter contracts.
+DOWNSTREAM_CONSUMERS: All Windows adapters, installer/package requirements, CI compatibility matrix, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns only the platform compatibility or boundary policy defined by this file.
+DATA_OWNERSHIP: 04-platform owns supported Windows OS baseline and capability requirements. Individual adapter files own adapter-specific behavior.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines platform-wide locale, text encoding, normalization, and decoding compatibility requirements.
-SCOPE: Locale-independent internal representation, encoding defaults, decoding failure handling, and cross-platform text interoperability.
-OUT_OF_SCOPE: OCR language selection, user-facing translation, and domain-specific text interpretation.
+PRIMARY_RESPONSIBILITY: Defines platform-wide locale, character encoding, normalization, and decoding behavior for text crossing operating-system boundaries.
+SCOPE: Internal encoding baseline, explicit decoding, invalid-byte handling, Unicode normalization, locale detection exposure, and deterministic text conversion.
+OUT_OF_SCOPE: OCR language selection, translated UI content, market-specific number/date interpretation, and presentation formatting.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral contracts, and verified operating-system/interpreter capability sources only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, trading-policy, and presentation domain internals; platform-specific implementation outside this file's assigned concern.
-DEPENDENCY_DIRECTION: Platform capabilities are exposed through approved adapters/contracts; feature domains consume them and do not depend on unrelated platform internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Platform adapters, application runtime, and authorized feature-domain consumers.
+ALLOWED_DEPENDENCIES: Python runtime compatibility, operating-system locale/encoding APIs, and platform-neutral text contracts only.
+FORBIDDEN_DEPENDENCIES: Domain-specific parsing rules, changing machine locale, implicit locale-dependent serialization, and presentation translation resources.
+DEPENDENCY_DIRECTION: Platform exposes normalized locale/encoding facts and deterministic text primitives; consumers apply domain-specific parsing or display rules at their own boundaries.
+UPSTREAM_DEPENDENCIES: Python runtime compatibility; Windows locale/encoding capability; platform-neutral text contracts.
+DOWNSTREAM_CONSUMERS: 06-observation OCR language policy, 07-terminal version normalization, 09-market-data numeric/time parsing, and 17-presentation localization.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns only the platform compatibility or boundary policy defined by this file.
+DATA_OWNERSHIP: 04-platform owns OS locale/encoding detection and platform text conversion guarantees. 06-observation owns OCR language selection; 09-market-data owns market numeric/time interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

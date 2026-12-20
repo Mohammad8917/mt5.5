@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the platform runtime compatibility obligations for supported Python interpreter releases.
-SCOPE: Supported interpreter range, runtime-specific constraints, compatibility verification, and interpreter capability assumptions.
-OUT_OF_SCOPE: Project-wide coding style, dependency version selection, and feature-domain behavior.
+PRIMARY_RESPONSIBILITY: Defines the verified interpreter capability and compatibility matrix for each Python release supported by the project.
+SCOPE: Interpreter feature availability, runtime behavior differences, compatibility test evidence, and release-specific constraints.
+OUT_OF_SCOPE: Authoritative support-range policy, project coding standards, dependency package selection, and interpreter installation.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral contracts, and verified operating-system/interpreter capability sources only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, trading-policy, and presentation domain internals; platform-specific implementation outside this file's assigned concern.
-DEPENDENCY_DIRECTION: Platform capabilities are exposed through approved adapters/contracts; feature domains consume them and do not depend on unrelated platform internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Platform adapters, application runtime, and authorized feature-domain consumers.
+ALLOWED_DEPENDENCIES: Authoritative Python version policy, verified Python documentation/capability evidence, and platform runtime requirements only.
+FORBIDDEN_DEPENDENCIES: Changing the supported version range without policy approval, unsupported interpreter assumptions, and feature-domain implementation dependencies.
+DEPENDENCY_DIRECTION: This compatibility specification records verified interpreter facts; the version-policy requirement defines which releases are supported and validation proves conformance.
+UPSTREAM_DEPENDENCIES: Section 19 Python version policy; official interpreter capability evidence; foundation language/toolchain decisions.
+DOWNSTREAM_CONSUMERS: All Python source owners, packaging/CI, dependency compatibility, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns only the platform compatibility or boundary policy defined by this file.
+DATA_OWNERSHIP: 04-platform owns the Python interpreter compatibility matrix and verified runtime facts. Section 19 requirement owns support policy; foundation owns coding standards.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

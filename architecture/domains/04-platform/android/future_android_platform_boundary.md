@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the architectural boundary and constraints for a future Android platform adapter without implementing Android support now.
-SCOPE: Future Android platform scope, platform-neutral interface expectations, and explicit deferred implementation status.
-OUT_OF_SCOPE: Android application implementation, mobile UI design, and current Windows platform behavior.
+PRIMARY_RESPONSIBILITY: Defines the platform abstraction boundary and prerequisites for a future Android adapter without authorizing current Android implementation.
+SCOPE: Platform-neutral contracts that must remain free of Windows-only assumptions, Android-specific adapter isolation, capability negotiation, and explicit deferred status.
+OUT_OF_SCOPE: Android application/UI implementation, mobile distribution, remote control, and current Windows adapter behavior.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral contracts, and verified operating-system/interpreter capability sources only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, trading-policy, and presentation domain internals; platform-specific implementation outside this file's assigned concern.
-DEPENDENCY_DIRECTION: Platform capabilities are exposed through approved adapters/contracts; feature domains consume them and do not depend on unrelated platform internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral contracts.
-DOWNSTREAM_CONSUMERS: Platform adapters, application runtime, and authorized feature-domain consumers.
+ALLOWED_DEPENDENCIES: 01-foundation platform strategy, 03-contracts platform-neutral interfaces, 14-safety security constraints, and approved future-platform phase gates only.
+FORBIDDEN_DEPENDENCIES: Android SDK dependencies in core/domain layers, unapproved remote command execution, and claiming Android support before independent validation.
+DEPENDENCY_DIRECTION: Core/application contracts remain platform-neutral; a future Android adapter may implement those contracts only after separate approval and validation.
+UPSTREAM_DEPENDENCIES: Foundation platform strategy; platform-neutral contracts; 14-safety future phase gates.
+DOWNSTREAM_CONSUMERS: Future separately approved Android adapter and platform compatibility validation; no current runtime component is authorized.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns only the platform compatibility or boundary policy defined by this file.
+DATA_OWNERSHIP: 04-platform owns the future Android platform boundary and adapter prerequisites. No Android implementation or release support is owned by this file.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
