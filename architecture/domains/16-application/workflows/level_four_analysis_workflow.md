@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Market-structure rule definitions, indicator selection algorithms,
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation, 08-chart, 10-market-structure, 11-intelligence, and 12-analysis-tools public contracts; canonical analysis/evidence contracts; 14-safety product boundaries only.
+ALLOWED_DEPENDENCIES: 06-observation, 08-chart, 10-market-structure, 11-intelligence, and 12-analysis-tools public contracts; 15-persistence generic analysis/evidence repository ports; canonical analysis/evidence contracts; 14-safety product boundaries only.
 FORBIDDEN_DEPENDENCIES: Implementing analysis algorithms, fabricating missing observations, bypassing uncertainty/quality gates, issuing buy/sell instructions, order execution, and direct chart mutation.
-DEPENDENCY_DIRECTION: Application sequences independently owned analysis capabilities and passes their typed results/provenance; each domain retains exclusive ownership of its algorithm and output semantics.
-UPSTREAM_DEPENDENCIES: Observation/chart snapshot contracts; 10-market-structure analysis outputs; 12-analysis-tools suitability outputs; 11-intelligence analysis/report contracts; 14-safety restrictions.
+DEPENDENCY_DIRECTION: Application sequences independently owned analysis capabilities, persists versioned results through public 15-persistence ports, and passes typed provenance; each domain retains exclusive ownership of its algorithm and output semantics.
+UPSTREAM_DEPENDENCIES: Observation/chart snapshot contracts; 10-market-structure analysis outputs; 12-analysis-tools suitability outputs; 11-intelligence analysis/report contracts; 15-persistence generic analysis/evidence repository ports; 14-safety restrictions.
 DOWNSTREAM_CONSUMERS: Analyze-chart use case, report presentation, and separately gated drawing-proposal use case.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -119,7 +119,8 @@ The workflow MUST NOT infer a required tool set from a market conclusion that ha
 6. **Create analysis-cycle context** — publish the immutable 11-intelligence cycle context containing exact source snapshots, symbol/timeframes, rulebook/model versions, and the explicit required capability/output references.
 7. **Evaluate tool eligibility and selection** — invoke 12-analysis-tools availability/disposition/suitability/minimum-sufficient selection. The selector receives the same versioned analysis context and may return SELECTED, INSUFFICIENT_COVERAGE, INDETERMINATE, or AMBIGUOUS_MINIMUM_SET.
 8. **Perform intelligence analysis** — invoke 11-intelligence analysis using only accepted source references and any valid tool-selection result permitted by the analysis request.
-9. **Assemble report** — pass domain-owned result references and completeness/uncertainty metadata to the report contract and presentation use case.
+9. **Persist accepted analysis/evidence** — submit the schema-versioned analysis envelope and required evidence references through 15-persistence public repository ports; require confirmed integrity/transaction commit before claiming durable completion.
+10. **Assemble report** — pass domain-owned result references, persistence commit references, and completeness/uncertainty metadata to the report contract and presentation use case.
 
 Each stage MUST use public typed contracts. The workflow MUST preserve the exact source/version references across handoffs.
 
@@ -143,7 +144,7 @@ If tool selection is required and returns anything other than SELECTED, the work
 
 ## 6. Inputs and outputs
 
-Inputs are the analysis request, observation/evidence references, chart snapshot/verification, market observation batch, market-structure outputs, analysis-cycle context, tool-selection result, rulebook/model versions, and safety/product policy references.
+Inputs are the analysis request, observation/evidence references, chart snapshot/verification, market observation batch, market-structure outputs, analysis-cycle context, tool-selection result, rulebook/model versions, 15 persistence commit results, and safety/product policy references.
 
 Output is an immutable workflow result containing:
 - request/cycle identity and correlation;
@@ -169,7 +170,7 @@ The workflow does not embed domain-owned payloads or rewrite their semantics.
 
 ## 8. Dependency direction
 
-`request → observation/chart/market data → market structure + analysis context → tool selection → intelligence analysis → report handoff`
+`request → observation/chart/market data → market structure + analysis context → tool selection → intelligence analysis → 15 persistence commit → report handoff`
 
 The application coordinates public ports. Domain algorithms and invariants remain exclusively owned by their domains. The workflow does not create dependencies from domains back into application orchestration.
 

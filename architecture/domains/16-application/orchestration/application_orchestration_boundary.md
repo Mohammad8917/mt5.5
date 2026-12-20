@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Specific use-case sequences, domain algorithms, adapter implementa
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Public domain use-case contracts, application workflow/use-case contracts, canonical cross-domain contracts, and platform abstraction ports only.
+ALLOWED_DEPENDENCIES: Public domain use-case contracts, application workflow/use-case contracts, canonical cross-domain contracts, 15-persistence generic public repository ports, and platform abstraction ports only.
 FORBIDDEN_DEPENDENCIES: Domain-private imports, duplicated domain invariants, direct database/terminal APIs, cross-layer service locator patterns, and circular dependencies.
-DEPENDENCY_DIRECTION: Application may depend inward on public domain ports and coordinate them; domain modules must not import or depend on application orchestration.
-UPSTREAM_DEPENDENCIES: 03-contracts public interface/error/event contracts; domain public use-case ports; 04-platform abstractions; foundation dependency-direction rules.
+DEPENDENCY_DIRECTION: Application may depend inward on public domain ports and 15-persistence generic public repository ports; domain modules must not import or depend on application orchestration.
+UPSTREAM_DEPENDENCIES: 03-contracts public interface/error/event contracts; domain public use-case ports; 15-persistence generic repository ports; 04-platform abstractions; foundation dependency-direction rules.
 DOWNSTREAM_CONSUMERS: All application use cases, workflows, runtime composition, and delivery orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -99,6 +99,7 @@ This contract defines what application orchestration may coordinate across domai
 
 Application orchestration MAY:
 - validate and normalize an incoming use-case request;
+- coordinate reads/writes through public 15-persistence generic repository ports while preserving source-domain schema identity and payload semantics;
 - invoke domain public ports in an explicit order;
 - pass stable identity, version, provenance, and correlation references;
 - coordinate deadlines, cancellation, idempotency, and workflow state;
@@ -164,7 +165,7 @@ Outputs are coordinated workflow results, stage/correlation lineage, and operati
 
 ## 9. Dependency direction
 
-`application use case → public domain ports/contracts → domain-owned results`
+`application use case → public domain ports/contracts + 15 generic repository ports → domain-owned results and persistence commit references`
 
 Domains MUST NOT depend on application orchestration. Application MUST NOT import private domain implementation or become a second owner of domain policy.
 
