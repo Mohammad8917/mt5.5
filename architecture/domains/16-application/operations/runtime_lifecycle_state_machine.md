@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the authoritative application-runtime lifecycle states and legal transitions from bootstrap through running, stopping, stopped, and failed.
+SCOPE: Runtime state vocabulary, transition graph, transition guards, terminal states, invalid-transition handling, and lifecycle-state observation.
+OUT_OF_SCOPE: Capability-level lifecycle, shutdown ordering, restart sequencing, process supervision, and UI status rendering.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Application bootstrap and shutdown contracts, platform process lifecycle events, resource lifecycle contracts, and application health/readiness predicates only.
+FORBIDDEN_DEPENDENCIES: Owning capability-specific states, direct process manipulation, implementing shutdown cleanup, and overriding safety or readiness denials.
+DEPENDENCY_DIRECTION: The runtime lifecycle state machine governs application-wide lifecycle only; capability state and OS process state are inputs from their respective owners.
+UPSTREAM_DEPENDENCIES: 04-platform process lifecycle events; 03-contracts resource lifecycle; application bootstrap/shutdown contracts; application readiness contract.
+DOWNSTREAM_CONSUMERS: Composition root, use-case admission control, shutdown/restart orchestration, and operational status reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns application runtime lifecycle states and transition rules. Component/capability state remains with each component owner; OS process state remains platform owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

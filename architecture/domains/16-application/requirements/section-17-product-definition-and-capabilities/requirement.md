@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the externally supportable product capability set and the evidence required to describe each MT5.5 capability accurately.
+SCOPE: Product capability inventory, capability descriptions, supported user outcomes, availability classification, explicit non-capabilities, and traceability from each published claim to its owning domain and verification evidence.
+OUT_OF_SCOPE: Normative safety prohibitions, domain implementation details, technical capability metadata schema, UI copy layout, and future roadmap prioritization.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved capability declarations from domain owners, capability lifecycle contracts, evidence/provenance contracts, and 14-safety product-boundary constraints only.
+FORBIDDEN_DEPENDENCIES: Claiming unimplemented or unverified behavior, redefining safety prohibitions, owning domain capability internals, and promising automated trading or broker-side actions without separate approval.
+DEPENDENCY_DIRECTION: Capability owners provide verified facts; application maintains the product-level inventory and claim traceability; presentation publishes only approved claims; safety policy constrains admissibility.
+UPSTREAM_DEPENDENCIES: Domain-owned capability declarations and verification evidence; 14-safety product boundary and claim-evidence policy; capability lifecycle contract.
+DOWNSTREAM_CONSUMERS: Product documentation, presentation capability catalogue, release readiness, and roadmap planning.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns the product-level capability inventory and claim traceability. Domain owners own capability truth and evidence; 14-safety owns prohibited-scope and claim admissibility rules.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

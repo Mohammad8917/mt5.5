@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines product requirements for repeatable CI validation, artifact packaging, and controlled release delivery of MT5.5.
+SCOPE: Build/test workflow expectations, reproducible artifact identity, package contents and metadata, supported platform compatibility checks, release provenance, signing policy requirements, and gated publication criteria.
+OUT_OF_SCOPE: Specific GitHub Actions implementation, platform installer internals, domain test cases, release readiness aggregation, and final human approval authority.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Approved foundation quality/reproducibility policies, 18-validation acceptance contracts, platform/package compatibility contracts, and release provenance/evidence contracts only.
+FORBIDDEN_DEPENDENCIES: Disabling or weakening tests to pass, publishing unverified artifacts, embedding secrets in build artifacts, and granting release approval to CI automation.
+DEPENDENCY_DIRECTION: This requirement defines acceptance obligations; CI/package owners implement them, validation owns test verdicts, and application release governance aggregates readiness without redefining criteria.
+UPSTREAM_DEPENDENCIES: 01-foundation quality and supply-chain policies; 04-platform supported platform/package contracts; 18-validation gates; 14-safety security requirements.
+DOWNSTREAM_CONSUMERS: CI configuration, packaging/release engineering, release readiness workflow, and release evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns product-level CI/package/release acceptance requirements. CI implementation, validation criteria, platform packaging mechanics, and final release authorization remain with their designated owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

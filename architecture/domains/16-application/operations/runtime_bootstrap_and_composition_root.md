@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the composition-root responsibility for constructing and wiring the application dependency graph before runtime activation.
+SCOPE: Composition order, dependency injection boundaries, adapter binding, configuration-to-component handoff, startup prerequisite checks, and prevention of service-locator leakage.
+OUT_OF_SCOPE: Runtime lifecycle state transitions, domain object construction internals, configuration parsing, platform adapter implementation, and application use-case execution.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Validated configuration interfaces, domain public ports/contracts, platform adapter interfaces, and runtime lifecycle/bootstrap contracts only.
+FORBIDDEN_DEPENDENCIES: Importing domain-private implementations across boundaries, performing business workflows during composition, creating hidden global service locators, and bypassing configuration validation.
+DEPENDENCY_DIRECTION: The composition root is the outermost assembly point and may wire inward-facing ports; domain/application services must not depend on the composition root.
+UPSTREAM_DEPENDENCIES: 02-configuration validated configuration contract; public ports from domain owners; 04-platform adapter interfaces; application runtime lifecycle contract.
+DOWNSTREAM_CONSUMERS: Application entrypoint and runtime lifecycle coordinator.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns dependency graph composition and binding decisions. Domain owners own service semantics; platform owns adapter implementations; configuration owns parsed configuration values.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

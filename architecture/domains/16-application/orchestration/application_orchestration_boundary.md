@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines the architectural boundary and dependency rules for application orchestration services coordinating domain use cases.
+SCOPE: Allowed orchestration responsibilities, public-port-only interaction, transaction/workflow coordination boundaries, error propagation, and prohibition on domain logic duplication.
+OUT_OF_SCOPE: Specific use-case sequences, domain algorithms, adapter implementation, user-interface flow, and persistence schema/repository implementation.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Public domain use-case contracts, application workflow/use-case contracts, canonical cross-domain contracts, and platform abstraction ports only.
+FORBIDDEN_DEPENDENCIES: Domain-private imports, duplicated domain invariants, direct database/terminal APIs, cross-layer service locator patterns, and circular dependencies.
+DEPENDENCY_DIRECTION: Application may depend inward on public domain ports and coordinate them; domain modules must not import or depend on application orchestration.
+UPSTREAM_DEPENDENCIES: 03-contracts public interface/error/event contracts; domain public use-case ports; 04-platform abstractions; foundation dependency-direction rules.
+DOWNSTREAM_CONSUMERS: All application use cases, workflows, runtime composition, and delivery orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns cross-domain orchestration policy and coordination boundaries. Domain semantics, invariants, records, and adapter mechanisms remain owned by their respective domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
