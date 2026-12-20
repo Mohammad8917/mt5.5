@@ -13,7 +13,7 @@ SUBDOMAIN: secrets
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Secret vault/provider implementation, credential lifecycle, access
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 14-safety secret-handling/redaction policy, 04-platform secret-provider interface, and configuration schema only.
+ALLOWED_DEPENDENCIES: 14-safety runtime secret-handling/redaction constraints and 02-configuration canonical schema only; an approved secret-provider contract is a required but currently missing dependency.
 FORBIDDEN_DEPENDENCIES: Plaintext secret values in configuration files/logs, direct vault implementation, environment dumps, and bypassing provider authorization.
 DEPENDENCY_DIRECTION: Configuration retains references and delegates resolution to the approved provider; consumers receive only permitted material and 14-safety controls disclosure.
-UPSTREAM_DEPENDENCIES: 14-safety runtime secrets/redaction policy; 04-platform secret-provider interface; configuration schema.
+UPSTREAM_DEPENDENCIES: 14-safety runtime secret-handling/redaction policy; 02-configuration canonical schema; approved secret-provider contract (not yet present; runtime resolution remains blocked).
 DOWNSTREAM_CONSUMERS: Application runtime composition, credential-consuming adapters, and safe diagnostic handling.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,42 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Secret Reference and Resolution Boundary Policy
+
+## 1. Responsibility
+
+This policy defines how configuration represents references to secret material without embedding the secret itself. It does not implement a vault/provider or authorize access.
+
+## 2. Reference semantics
+
+A secret-valued configuration field contains an opaque typed SecretReference, not plaintext. The exact provider-specific syntax and resolution protocol must be defined by an approved provider-boundary contract; this document does not invent a URI scheme or provider identifier format.
+
+A reference must identify the intended secret and version/scope sufficiently for the approved provider to resolve it deterministically. Floating "latest" references are disallowed unless the provider contract explicitly defines and audits rotation semantics.
+
+## 3. Resolution boundary
+
+Resolution occurs only through an approved provider interface and only for an authorized consumer at the point of use. The resolved secret is held in memory for the minimum required lifetime and is never written into the immutable configuration snapshot, persisted records, logs, diagnostics, screenshots, or exception text.
+
+## 4. Failure outcomes
+
+Expected outcomes are RESOLVED, NOT_FOUND, EXPIRED, DENIED, PROVIDER_UNAVAILABLE, and UNKNOWN. Missing, denied, expired, or unavailable secret material blocks the dependent operation. Empty-string or default-secret fallback is forbidden.
+
+## 5. Security boundary
+
+14-safety owns runtime secret exposure/redaction constraints. 04-platform or another explicitly approved provider owner must define the provider contract and adapter. 02-configuration validates reference structure and passes the opaque reference onward; it does not access provider internals.
+
+## 6. Production blocker
+
+No provider-boundary contract currently exists in 04-platform or another approved domain. Therefore, secret references may be represented and structurally validated, but runtime secret resolution MUST remain disabled/blocked until that contract, authorization model, and verification evidence are approved.
+
+## 7. Dependency direction
+
+02 schema + 14-safety handling constraints + future approved provider contract → opaque reference validation/resolution handoff → 16 application consumers
+
+This policy does not depend on provider implementation.
+
+## 8. Required verification
+
+Test plaintext rejection, opaque reference preservation, missing/expired/denied provider results, provider unavailable, redaction, no snapshot persistence of resolved material, and fail-closed behavior while provider contract is absent.
+

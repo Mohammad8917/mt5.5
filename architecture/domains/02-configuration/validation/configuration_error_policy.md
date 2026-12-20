@@ -13,7 +13,7 @@ SUBDOMAIN: validation
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Configuration Error Classification and Failure Policy
+
+## 1. Responsibility
+
+This policy classifies failures arising during configuration acquisition, decoding, merge, schema validation, profile selection, secret-reference validation, and snapshot publication. It does not replace the canonical 03-contracts error taxonomy.
+
+## 2. Configuration failure stages
+
+Every failure records stage, source/profile/candidate reference, canonical key path where safe, stable 03 error reference, severity, and reason code.
+
+Local failure categories include:
+- SOURCE_NOT_FOUND / SOURCE_UNREADABLE;
+- DECODE_FAILED;
+- SOURCE_CONFLICT;
+- SCHEMA_INVALID / TYPE_MISMATCH / CONSTRAINT_VIOLATION;
+- UNKNOWN_KEY;
+- PROFILE_UNAVAILABLE / PROFILE_AMBIGUOUS;
+- SECRET_REFERENCE_INVALID / SECRET_PROVIDER_UNAVAILABLE;
+- CONFIGURATION_REJECTED;
+- SNAPSHOT_PUBLICATION_FAILED / PUBLICATION_UNKNOWN.
+
+These are stage classifications mapped to stable 03-contracts error identifiers; this file does not create competing global error IDs.
+
+## 3. Severity and activation
+
+Errors affecting required sources, required fields, safety/security fields, profile identity, secret references, or snapshot consistency are fatal to the candidate. A warning is allowed only where the schema explicitly marks the source/field optional and the owning policy defines the warning behavior.
+
+No malformed required value may be silently ignored or replaced by an implicit default.
+
+## 4. Diagnostic safety
+
+Error details may include source ID, canonical key path, expected type/constraint, actual type, stage, and stable reason code. Raw values are omitted for secret/sensitive fields. 14-safety redaction applies before logs, reports, or exports.
+
+## 5. Propagation
+
+Failures return typed outcomes to configuration lifecycle and runtime snapshot publication. Fatal errors result in REJECTED/BLOCKED; uncertain publication results require reconciliation. The active snapshot is never partially modified.
+
+## 6. Dependency direction
+
+loaders/precedence/schema/profile/secret-reference stages + 03 error taxonomy + 14 redaction → configuration error classification → lifecycle/snapshot/application consumers
+
+## 7. Required verification
+
+Test each failure stage, fatal versus optional source, unknown key, secret redaction, stable 03 mapping, publication uncertainty, and no default substitution.
+

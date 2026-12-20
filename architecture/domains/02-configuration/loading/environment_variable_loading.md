@@ -13,7 +13,7 @@ SUBDOMAIN: loading
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: General file loading, cross-source precedence, schema field defini
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 04-platform environment access/encoding contracts, configuration source inventory, and approved variable naming conventions only.
+ALLOWED_DEPENDENCIES: 02-configuration canonical schema and an approved platform environment-access adapter contract; the adapter contract is currently absent.
 FORBIDDEN_DEPENDENCIES: Changing machine environment, reading arbitrary variables outside the allowlist, applying cross-source precedence, and exposing secret values in diagnostics.
 DEPENDENCY_DIRECTION: Platform exposes environment values; this file maps and decodes approved names; precedence and schema validation operate afterward.
-UPSTREAM_DEPENDENCIES: 04-platform environment/encoding interfaces; approved configuration source inventory and naming policy.
+UPSTREAM_DEPENDENCIES: 02-configuration canonical schema; approved platform environment-access adapter contract (required but not yet defined).
 DOWNSTREAM_CONSUMERS: Configuration source precedence, schema validation, and runtime configuration lifecycle.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,39 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Environment Variable Configuration Source Contract
+
+## 1. Responsibility
+
+This contract defines mapping and decoding of explicitly approved environment variables into raw configuration source values. It does not modify the process environment or decide cross-source precedence.
+
+## 2. Allowlisted mapping
+
+Every environment variable mapping is declared by the configuration schema/source definition and binds one exact variable name to one canonical configuration key and expected decoder. The loader MUST NOT enumerate or import arbitrary environment variables.
+
+No environment prefix or key mapping is assumed unless explicitly declared by the schema. Unknown/unmapped variables are ignored only when outside the approved namespace; unknown names inside the approved namespace follow the strict unknown-key policy.
+
+## 3. Decoding
+
+Each mapping declares scalar/list encoding and absent-versus-empty semantics. Decoding is deterministic and locale-independent. Values are not silently trimmed, coerced, or case-normalized unless the field schema explicitly requires it.
+
+Until an approved platform environment-access adapter contract exists, runtime environment acquisition remains BLOCKED. This domain MUST NOT call operating-system environment APIs directly or bypass the platform boundary.
+
+Environment variables may carry opaque secret references. Raw secret values MUST NOT be included in diagnostic output; secret material is resolved only through the separate approved secret-provider boundary.
+
+## 4. Output
+
+Output is a raw source-value map with canonical key identity, source name, decode status, and provenance. Source values are immutable for the duration of one configuration candidate.
+
+## 5. Failure behavior
+
+Malformed encoding, invalid scalar/list representation, disallowed variable, or ambiguous mapping produces a typed source error. Required invalid values reject the candidate; optional invalid values follow the explicit field policy and are never silently substituted.
+
+## 6. Dependency direction
+
+approved platform environment access + 02 schema mapping → decoded environment source → source precedence/schema validation
+
+## 7. Required verification
+
+Test absent/empty distinction, exact mapping, malformed values, unknown approved-namespace variable, deterministic list parsing, secret redaction, and no arbitrary environment enumeration.

@@ -13,7 +13,7 @@ SUBDOMAIN: loading
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Source precedence, environment-variable parsing, schema validation
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 04-platform filesystem/path/encoding contracts and approved configuration source-location contract only.
+ALLOWED_DEPENDENCIES: 04-platform filesystem/path/encoding contracts only.
 FORBIDDEN_DEPENDENCIES: Arbitrary filesystem crawling, reading outside approved roots, secret resolution, schema validation, and application workflow orchestration.
 DEPENDENCY_DIRECTION: Platform adapter reads approved files and returns raw documents; configuration domain applies precedence and validates them separately.
-UPSTREAM_DEPENDENCIES: 04-platform filesystem/path/encoding; configuration source-location contract; locale/encoding policy.
+UPSTREAM_DEPENDENCIES: 04-platform filesystem/path/encoding and locale/encoding policy.
 DOWNSTREAM_CONSUMERS: Configuration source precedence, configuration schema validation, configuration lifecycle, and runtime snapshot.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,38 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Configuration File Acquisition Contract
+
+## 1. Responsibility
+
+This contract defines safe acquisition of configuration documents from approved locations and conversion into raw bytes/text. It does not merge sources, resolve secrets, or validate configuration semantics.
+
+## 2. Approved source locations
+
+The approved root allowlist and filenames are owned by this contract and supplied through an owner-approved deployment profile. A source path is accepted only when it matches that explicit allowlist. The loader MUST NOT crawl arbitrary directories, search the whole disk, or accept an unapproved path supplied by untrusted input.
+
+Path resolution must remain within the approved root after normalization. Path traversal, unexpected symlink escape, device paths, and ambiguous duplicate files are rejected.
+
+## 3. Read and decode behavior
+
+The loader uses only 04-platform filesystem/path/encoding interfaces. Encoding is explicit in the source definition or schema; no heuristic encoding fallback is permitted. Raw bytes, source identity, resolved safe path reference, byte length, and decode status are returned.
+
+The loader enforces approved file-size/resource limits. It does not interpret keys or values.
+
+## 4. Outcomes
+
+Return ACQUIRED, NOT_FOUND, UNREADABLE, DECODE_FAILED, PATH_REJECTED, TOO_LARGE, or UNKNOWN with source reference and reason code. A missing optional source is distinct from a missing required source.
+
+## 5. Security and privacy
+
+Do not log full configuration contents. Secret-bearing values and private paths are redacted. Raw source text is passed only to the next approved configuration stage.
+
+## 6. Dependency direction
+
+04 filesystem/path/encoding → raw configuration document acquisition → source precedence/schema validation
+
+## 7. Required verification
+
+Test approved root, path traversal, symlink escape, missing/unreadable file, invalid encoding, oversized file, optional/required source, and secret redaction.
+

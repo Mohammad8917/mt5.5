@@ -13,7 +13,7 @@ SUBDOMAIN: validation
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,40 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Unknown Configuration Key Policy
+
+## 1. Responsibility
+
+This policy defines the disposition of configuration keys not recognized by the active schema version. It does not define recognized fields or mutate source documents.
+
+## 2. Default behavior
+
+The default disposition is REJECT. An unknown key MUST NOT be silently ignored, copied into the active snapshot, coerced to a known key, or deleted from the source.
+
+Unknown keys in an approved configuration namespace produce an explicit UNKNOWN_KEY error with source ID and safe key path.
+
+## 3. Compatibility exceptions
+
+A compatibility exception is allowed only when an explicit versioned allowlist entry identifies the exact key, source scope, owning domain, permitted disposition, reason, introduction/removal version, and expiry/review condition.
+
+An allowlisted compatibility key is not treated as an ordinary recognized field and MUST NOT affect runtime behavior unless a schema version explicitly defines it. Expired or ambiguous exceptions revert to REJECT.
+
+## 4. Version handling
+
+A configuration document declares its schema version. A newer/older schema version is handled by the migration/compatibility policy; it is not treated as permission to ignore arbitrary unknown keys.
+
+## 5. Failure behavior
+
+Unknown or expired key, missing schema version, or ambiguous compatibility exception rejects the candidate. No warning-only behavior is permitted without a precise approved allowlist entry.
+
+## 6. Dependency direction
+
+02 canonical schema/version + 02 error policy + 01 compatibility governance → unknown-key disposition → configuration validation/lifecycle/snapshot
+
+The schema owns known fields; this policy owns unknown-key behavior.
+
+## 7. Required verification
+
+Test strict rejection, exact allowlist match, expired exception, unknown key in unapproved source, schema-version mismatch, and no silent source mutation.
+

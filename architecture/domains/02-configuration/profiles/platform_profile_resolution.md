@@ -13,7 +13,7 @@ SUBDOMAIN: profiles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Runtime mode/profile selection, reading profile files, and applyin
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 04-platform verified OS/runtime capability contracts, configuration profile catalogue, and configuration schema only.
+ALLOWED_DEPENDENCIES: 04-platform verified platform capability/compatibility contracts and 02-configuration canonical schema/profile registry only.
 FORBIDDEN_DEPENDENCIES: Detecting OS capabilities through direct system calls, selecting user operating mode, and applying configuration values.
 DEPENDENCY_DIRECTION: 04-platform supplies verified platform facts; configuration resolves the corresponding platform profile and loaders acquire its values.
-UPSTREAM_DEPENDENCIES: 04-platform OS/runtime capability and compatibility contracts; configuration profile catalogue/schema.
+UPSTREAM_DEPENDENCIES: 04-platform verified platform capability/compatibility contracts; 02-configuration canonical schema/profile registry.
 DOWNSTREAM_CONSUMERS: Configuration file loading, runtime profile selection, and configuration snapshot construction.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,38 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Profile Resolution Contract
+
+## 1. Responsibility
+
+This contract selects the configuration profile matching verified platform capability facts. It does not detect the operating system or apply profile values.
+
+## 2. Required inputs
+
+Inputs are verified 04-platform capability/compatibility facts and their evidence references, the declared platform-profile catalogue/version, and configuration schema version.
+
+## 3. Resolution rules
+
+Every profile declares an explicit predicate over verified platform facts and a unique profile identity. Resolution must produce exactly one matching supported profile.
+
+No match returns UNSUPPORTED_PLATFORM. Multiple matches return AMBIGUOUS_PROFILE. Missing/unknown capability facts return UNKNOWN and cannot be treated as a match.
+
+The resolver MUST NOT perform direct OS/system calls or infer capabilities from a display string or hostname.
+
+## 4. Output
+
+Output is one immutable platform-profile reference with catalogue/schema versions, matched capability evidence, and resolution reason.
+
+## 5. Failure behavior
+
+Unsupported, ambiguous, stale, or incomplete platform evidence blocks profile selection and configuration activation. No fallback to a generic profile is permitted unless the catalogue explicitly defines and approves one.
+
+## 6. Dependency direction
+
+04 verified platform facts + 02 profile catalogue/schema → platform profile reference → runtime profile selection/configuration loading
+
+## 7. Required verification
+
+Test exact match, no match, multiple matches, unknown capability, stale platform facts, catalogue version mismatch, and no implicit fallback.
+

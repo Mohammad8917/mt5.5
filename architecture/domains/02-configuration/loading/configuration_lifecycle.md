@@ -13,7 +13,7 @@ SUBDOMAIN: loading
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Source-specific loading, precedence resolution, and atomic publica
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Configuration file/environment loading, source precedence, configuration schema/error policy, and runtime snapshot publication contract only.
+ALLOWED_DEPENDENCIES: Configuration file/environment loading, source precedence, configuration schema/error/unknown-key policies, and 03-contracts stable identity/version references only.
 FORBIDDEN_DEPENDENCIES: Implementing source parsers, selecting runtime/platform profiles, and directly mutating active snapshots outside the reload policy.
 DEPENDENCY_DIRECTION: Lifecycle coordinates logical configuration status; reload policy publishes snapshots and source loaders provide raw inputs.
-UPSTREAM_DEPENDENCIES: Configuration source loading; precedence; schema/error/unknown-key validation; runtime snapshot policy.
-DOWNSTREAM_CONSUMERS: Application bootstrap, runtime configuration reload, and configuration readiness consumers.
+UPSTREAM_DEPENDENCIES: Configuration file/environment loading; source precedence; schema/error/unknown-key validation; 03 stable identity/version references.
+DOWNSTREAM_CONSUMERS: Runtime configuration snapshot publication; 16-application bootstrap/reload coordination; configuration readiness consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Configuration Lifecycle State Model
+
+## 1. Responsibility
+
+This model defines logical configuration-set lifecycle states and legal transitions from acquisition through validation, activation, supersession, and retirement. It does not acquire sources or publish runtime snapshots.
+
+## 2. Lifecycle states
+
+A configuration candidate has exactly one state:
+- UNLOADED: no source material acquired;
+- ACQUIRED: all required source inputs acquired;
+- MERGED: deterministic source precedence resolved;
+- VALIDATED: schema, unknown-key, secret-reference, and cross-field checks passed;
+- ACTIVE: published as the current immutable configuration generation;
+- REJECTED: candidate failed acquisition/merge/validation;
+- SUPERSEDED: a newer valid generation replaced it;
+- RETIRED: no longer eligible for activation or use.
+
+## 3. Legal transitions
+
+UNLOADED → ACQUIRED → MERGED → VALIDATED → ACTIVE → SUPERSEDED → RETIRED.
+
+Failure before ACTIVE transitions the candidate to REJECTED. REJECTED and RETIRED are terminal for that candidate. Reprocessing creates a new candidate identity; states are not rewritten in place.
+
+## 4. Transition guards
+
+A candidate may enter VALIDATED only when every required source is present, precedence is deterministic, schema checks pass, unknown-key policy passes, and all secret references are structurally valid. ACTIVE is assigned only by the separate runtime snapshot publisher after atomic publication succeeds.
+
+## 5. Invariants
+
+At most one generation is designated ACTIVE for a given configuration scope. Readers observe one complete immutable generation. A rejected candidate never partially changes the active configuration.
+
+## 6. Failure behavior
+
+Missing required source, unresolved conflict, invalid schema, unknown key under strict policy, secret reference failure, or publication uncertainty prevents ACTIVE. The last known-good generation may remain available only if its own validity and revocation status are still current.
+
+## 7. Dependency direction
+
+source acquisition + precedence + schema/error/unknown-key validation → configuration lifecycle → runtime snapshot publication
+
+This lifecycle model does not depend on snapshot publication mechanics.
+
+## 8. Required verification
+
+Test every legal/illegal transition, concurrent candidates, rejected reload, supersession, active-generation uniqueness, and no partial activation.
+

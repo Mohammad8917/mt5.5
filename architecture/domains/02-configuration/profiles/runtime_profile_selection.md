@@ -13,7 +13,7 @@ SUBDOMAIN: profiles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Platform capability detection, loading profile files, source prece
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved product/runtime profile catalogue, explicit user/application selection input, and platform-profile resolution result only.
+ALLOWED_DEPENDENCIES: 02-configuration canonical schema/profile registry and platform-profile resolution result; the explicit operator/user profile request is an input defined by this contract.
 FORBIDDEN_DEPENDENCIES: Selecting unsupported platform profiles, silently switching modes, reading configuration files, and implementing application workflows.
 DEPENDENCY_DIRECTION: Application supplies requested mode and platform resolution; this policy selects one declared runtime profile and delegates acquisition/application.
-UPSTREAM_DEPENDENCIES: Platform profile resolution; approved runtime profile catalogue; explicit application selection input.
+UPSTREAM_DEPENDENCIES: 02 canonical schema/profile registry; 02 platform-profile resolution; explicit operator/user profile-request value.
 DOWNSTREAM_CONSUMERS: Configuration file loading, configuration lifecycle, and runtime snapshot publication.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,39 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Runtime Profile Selection Contract
+
+## 1. Responsibility
+
+This contract selects one approved application runtime profile for a session. It does not detect platform capabilities, read profile files, or apply runtime snapshots.
+
+## 2. Required inputs
+
+Inputs are an explicit operator/user profile request when supplied, the approved runtime-profile catalogue/version, the verified platform-profile reference, and configuration schema version.
+
+## 3. Selection rules
+
+- An explicit request must match one declared profile and be compatible with the resolved platform profile.
+- When no explicit request exists, use a default only if the catalogue contains exactly one approved default for that platform/context.
+- No default, multiple defaults, unsupported profile, or incompatible platform/profile pair returns BLOCKED/UNKNOWN.
+- The resolver MUST NOT silently switch to a different operating mode or weaken safety configuration.
+
+Profile names and available modes are catalogue data; this contract does not invent profile identifiers.
+
+## 4. Output
+
+Output is one immutable runtime-profile reference with requested/default provenance, platform-profile reference, catalogue/schema versions, and resolution reason.
+
+## 5. Failure behavior
+
+Ambiguous request, missing profile, unsupported combination, or stale platform facts blocks configuration activation. No "closest match" fallback is permitted.
+
+## 6. Dependency direction
+
+explicit request + 02 runtime profile catalogue + verified platform profile → selected runtime-profile reference → configuration acquisition/lifecycle
+
+## 7. Required verification
+
+Test explicit selection, unique default, no default, multiple defaults, unsupported profile, platform mismatch, and no silent profile substitution.
+
