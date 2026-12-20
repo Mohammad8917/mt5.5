@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Semantic style-token vocabulary and meaning, timeframe-to-palette 
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing managed identity/timeframe grouping/color mapping/palette versions and 15-persistence public persistence contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis logic, drawing geometry, terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Defines the logical timeframe-color state that must survive restart; 15-persistence stores/restores it through its public port.
-UPSTREAM_DEPENDENCIES: 13-drawing managed identity, timeframe grouping, color mapping, palette registry; 15-persistence persistence contract.
-DOWNSTREAM_CONSUMERS: 13-drawing restoration/reconciliation; 15-persistence adapters; 18-validation.
+ALLOWED_DEPENDENCIES: 13-drawing managed identity/timeframe grouping/color mapping/palette versions and the technology-neutral 03-contracts Repository Port only.
+FORBIDDEN_DEPENDENCIES: Market-analysis logic, drawing geometry, terminal input implementation, 15-persistence adapter implementations, and persistence backend internals.
+DEPENDENCY_DIRECTION: This domain policy depends on the technology-neutral Repository Port owned by 03-contracts; 15-persistence implements that port and consumes this policy through downstream adapters to store and restore the logical timeframe-color state.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, timeframe grouping, color mapping, palette registry; 03-contracts technology-neutral Repository Port.
+DOWNSTREAM_CONSUMERS: 13-drawing restoration/reconciliation; 15-persistence repository adapters implementing the 03-contracts Repository Port; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -113,7 +113,7 @@ If the mapping/palette version is missing, incompatible, or unavailable, the col
 
 ## 4. Dependency direction
 
-13-drawing logical color assignment + 15-persistence public contract → persistence adapter → drawing restore/reconciliation
+13-drawing logical color assignment + 03-contracts technology-neutral Repository Port → 15-persistence repository adapter → drawing restore/reconciliation
 
 This policy does not depend on storage implementation details.
 
