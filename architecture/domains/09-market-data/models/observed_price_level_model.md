@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the normalized data model for one price level directly observed from visible chart evidence.
-SCOPE: Observed numeric price, source axis/region, precision, evidence reference, and uncertainty attributes.
-OUT_OF_SCOPE: Support/resistance interpretation, inferred price levels, and price-axis extraction mechanics.
+PRIMARY_RESPONSIBILITY: Defines the normalized data model for one numeric price level directly observed from visible chart evidence.
+SCOPE: Observed numeric price, raw label reference, axis/viewport location, resolved precision, source evidence, and uncertainty attributes.
+OUT_OF_SCOPE: Support/resistance interpretation, inferred price levels, price-axis extraction mechanics, and precision resolution algorithms.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price/time observations, chart identity/viewport, and evidence-reference contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, and chart rendering/state mutation.
-DEPENDENCY_DIRECTION: Market-data models consume observation evidence and publish normalized visible facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved visual observation, chart viewport, and price/time precision evidence.
-DOWNSTREAM_CONSUMERS: Market structure, analysis, persistence, and validation consumers.
+ALLOWED_DEPENDENCIES: Visible price-axis extraction, price precision resolution, chart viewport/axis identity, and evidence-reference contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, chart state mutation, and direct persistence backend access.
+DEPENDENCY_DIRECTION: Model stores an observed price fact; market-structure derives semantic levels separately and must preserve provenance back to this observation.
+UPSTREAM_DEPENDENCIES: Visible price-axis observation; price precision resolution; 08-chart axis/viewport geometry; evidence provenance.
+DOWNSTREAM_CONSUMERS: Market observation batch, market-data quality policies, and 10-market-structure level detection.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns normalized visible observation data; source frames and analytical interpretations remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns normalized observed-price-level schema and meaning. Axis extraction owns raw labels; precision resolution owns normalization rules; market-structure owns inferred levels.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how completeness of a visible market observation set is measured and classified.
-SCOPE: Expected versus observed visible elements, missing segments, partial visibility, and completeness verdict semantics.
-OUT_OF_SCOPE: Observation uncertainty scoring, raw extraction, and market analysis interpretation.
+PRIMARY_RESPONSIBILITY: Defines how completeness of a visible market observation set is measured and classified against the expected visible chart scope.
+SCOPE: Expected versus observed candles/axis labels, missing intervals, viewport edge truncation, partial candle coverage, and completeness verdict semantics.
+OUT_OF_SCOPE: Raw extraction algorithms, uncertainty scoring, freshness classification, and market interpretation.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation models, visual observation/evidence, chart time-axis, and capture freshness contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market-analysis algorithms, trading APIs, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data quality policies validate extracted observations before publication to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation models and visual/chart observation contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through normalized market observation contracts.
+ALLOWED_DEPENDENCIES: Observation batch/candle/price/time models, 08-chart viewport/visible-range contracts, and 06-observation capture evidence only.
+FORBIDDEN_DEPENDENCIES: Filling missing values from external feeds, interpolating absent candles as facts, changing source evidence, and market analysis algorithms.
+DEPENDENCY_DIRECTION: Consumes the declared visible viewport scope and extracted observations to classify completeness; it never manufactures missing observations.
+UPSTREAM_DEPENDENCIES: 08-chart viewport/visible-range; 06-observation capture evidence; visible candle/axis extraction; observation batch model.
+DOWNSTREAM_CONSUMERS: 10-market-structure and 11-intelligence consumers, analysis abstention, and application workflow quality gates.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns quality/freshness/uncertainty semantics for visible observations; source evidence and downstream analysis remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns completeness criteria and verdicts for normalized market observations. 08-chart owns expected viewport scope; 06-observation owns captured frame evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

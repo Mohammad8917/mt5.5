@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines uncertainty representation and propagation for extracted visible market observations.
-SCOPE: Uncertainty sources, confidence semantics, ambiguity representation, and uncertainty propagation constraints.
-OUT_OF_SCOPE: Completeness measurement, OCR engine confidence internals, and analytical confidence inferences.
+SCOPE: Uncertainty sources from OCR ambiguity, pixel/axis mapping, partial visibility, precision conflicts, and timestamp ambiguity; uncertainty labels and propagation rules.
+OUT_OF_SCOPE: OCR engine confidence internals, completeness measurement, freshness classification, and intelligence-level analytical confidence.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation models, visual observation/evidence, chart time-axis, and capture freshness contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market-analysis algorithms, trading APIs, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data quality policies validate extracted observations before publication to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation models and visual/chart observation contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through normalized market observation contracts.
+ALLOWED_DEPENDENCIES: Normalized observation models, raw OCR/visual evidence references, price/time resolution verdicts, and capture provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Converting OCR confidence directly into market-analysis confidence, suppressing ambiguity, fabricating exact values from uncertain pixels, and external market data substitution.
+DEPENDENCY_DIRECTION: Consumes extraction/resolution evidence and attaches source-level uncertainty to observations; 11-intelligence separately evaluates analytical confidence using these facts.
+UPSTREAM_DEPENDENCIES: 06-observation OCR/visual evidence; observed candle/price models; price/time precision resolution; capture provenance.
+DOWNSTREAM_CONSUMERS: Observation batch, market-data consumers, 10-market-structure evidence acceptance, and 11-intelligence confidence/abstention.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns quality/freshness/uncertainty semantics for visible observations; source evidence and downstream analysis remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns uncertainty representation for extracted market observations. 06-observation owns OCR/capture evidence; 11-intelligence owns confidence in interpretations, not source extraction certainty.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

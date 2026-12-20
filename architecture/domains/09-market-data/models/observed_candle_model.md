@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the normalized data model for one candle observed from visible chart evidence.
-SCOPE: Observed OHLC values, time anchor, source region/evidence, precision, and observation uncertainty.
-OUT_OF_SCOPE: Candlestick pattern recognition, candle aggregation from hidden data, and chart rendering.
+SCOPE: Observed OHLC values, resolved time anchor, source viewport/region, precision reference, evidence linkage, and observation-level uncertainty.
+OUT_OF_SCOPE: Candlestick pattern recognition, candle aggregation from hidden data, candle extraction mechanics, and chart rendering.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price/time observations, chart identity/viewport, and evidence-reference contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, and chart rendering/state mutation.
-DEPENDENCY_DIRECTION: Market-data models consume observation evidence and publish normalized visible facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved visual observation, chart viewport, and price/time precision evidence.
-DOWNSTREAM_CONSUMERS: Market structure, analysis, persistence, and validation consumers.
+ALLOWED_DEPENDENCIES: Visible candle extraction result, time-axis resolution, price precision resolution, chart identity/viewport, and evidence-reference contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, chart state mutation, and persistence backend details.
+DEPENDENCY_DIRECTION: Model represents extracted candle facts without interpretation; batch/quality models consume it and market-structure rules interpret it.
+UPSTREAM_DEPENDENCIES: Visible candle observation; time-axis resolution; price precision resolution; chart identity/viewport and evidence references.
+DOWNSTREAM_CONSUMERS: Market observation batch, completeness/freshness/uncertainty policies, 10-market-structure and 11-intelligence consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns normalized visible observation data; source frames and analytical interpretations remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns normalized observed-candle schema and field semantics. Extraction owns raw acquisition; source frame evidence belongs to 06-observation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

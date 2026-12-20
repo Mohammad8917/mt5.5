@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines freshness criteria for normalized market observations and observation batches before downstream analysis.
-SCOPE: Observation age limits, source capture time, stale-data classification, and freshness verdict semantics.
-OUT_OF_SCOPE: Frame capture freshness policy, observation completeness, and uncertainty scoring.
+SCOPE: Capture-to-consumption age, source observation time, timeframe-relative staleness, stale-data states, and freshness verdict semantics.
+OUT_OF_SCOPE: Raw frame freshness/deduplication, completeness measurement, uncertainty scoring, and market-structure evidence freshness policy.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation models, visual observation/evidence, chart time-axis, and capture freshness contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market-analysis algorithms, trading APIs, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data quality policies validate extracted observations before publication to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation models and visual/chart observation contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through normalized market observation contracts.
+ALLOWED_DEPENDENCIES: Normalized observation/batch models, capture timestamps from 06-observation, resolved chart time anchors, and approved timeframe contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, changing source timestamps, treating missing timestamps as fresh, market interpretation, and trading APIs.
+DEPENDENCY_DIRECTION: Consumes observation and capture timestamps to classify market-data freshness; 06-observation owns frame freshness and 10-market-structure owns its stricter structural evidence acceptance policy.
+UPSTREAM_DEPENDENCIES: Observation batch/candle models; 06-observation capture timestamp/freshness contracts; time-axis resolution; timeframe identity.
+DOWNSTREAM_CONSUMERS: All market-structure rules, 11-intelligence analysis, application readiness, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns quality/freshness/uncertainty semantics for visible observations; source evidence and downstream analysis remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns freshness semantics for normalized market observations. 06-observation owns frame capture freshness; 10-market-structure owns structure-specific freshness acceptance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

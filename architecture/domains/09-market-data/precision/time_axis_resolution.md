@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how timestamps and time intervals are resolved from visible chart time-axis labels and chart timeframe context.
-SCOPE: Time label parsing, timezone/locale ambiguity handling, interval resolution, and canonical timestamp representation.
-OUT_OF_SCOPE: General platform locale policy, time-axis OCR extraction, and market session interpretation.
+PRIMARY_RESPONSIBILITY: Defines interpretation and normalization of visible chart time-axis labels into ordered time anchors and intervals.
+SCOPE: Time label parsing, chart timeframe interval, locale/timezone ambiguity, chronology checks, daylight-saving ambiguity, and unresolved timestamp outcomes.
+OUT_OF_SCOPE: Raw time-axis OCR extraction, platform-wide locale/timezone policy, market-session interpretation, and application scheduling.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation models, visual observation/evidence, chart time-axis, and capture freshness contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market-analysis algorithms, trading APIs, and chart state mutation.
-DEPENDENCY_DIRECTION: Market-data quality policies validate extracted observations before publication to analysis consumers.
-UPSTREAM_DEPENDENCIES: Approved market observation models and visual/chart observation contracts.
-DOWNSTREAM_CONSUMERS: Market structure and analysis domains through normalized market observation contracts.
+ALLOWED_DEPENDENCIES: Visible time-axis labels, chart timeframe/time-axis contracts, approved terminal server/account time context, platform locale/time primitives, and evidence provenance only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, substituting the machine clock for chart time, guessing timezone without evidence, mutating system locale, and market-session inference.
+DEPENDENCY_DIRECTION: Consumes raw visible labels and approved time context to produce normalized time anchors; platform owns environment context and terminal owns broker/chart time facts.
+UPSTREAM_DEPENDENCIES: Visible time-axis observation; 08-chart timeframe/axis contracts; 07-terminal server/account time context; 04-platform locale/time primitives.
+DOWNSTREAM_CONSUMERS: Observed candle and market-observation batch models, market-data freshness, and 10-market-structure timeframe analysis.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns quality/freshness/uncertainty semantics for visible observations; source evidence and downstream analysis remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns chart-label-to-time-anchor resolution. 06-observation owns raw label evidence; 07-terminal owns server/account time facts; 04-platform owns locale/time primitives.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

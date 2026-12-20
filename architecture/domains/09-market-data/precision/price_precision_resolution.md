@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how the precision and decimal representation of observed prices are resolved from visible chart and terminal evidence.
-SCOPE: Price precision sources, decimal normalization, conflicting precision evidence, and unresolved precision outcomes.
-OUT_OF_SCOPE: Price-axis OCR extraction, broker symbol specification retrieval, and market level interpretation.
+PRIMARY_RESPONSIBILITY: Defines how the decimal precision and normalized numeric representation of observed prices are resolved from approved visible evidence and symbol context.
+SCOPE: Precision source precedence, visible axis-label consistency, symbol precision context, decimal normalization, conflicting evidence, and unresolved precision outcomes.
+OUT_OF_SCOPE: Price-axis OCR extraction, broker contract specification retrieval, price-level inference, and market analysis.
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved visible candle/price/time observations, chart identity/viewport, and evidence-reference contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, and chart rendering/state mutation.
-DEPENDENCY_DIRECTION: Market-data models consume observation evidence and publish normalized visible facts to analysis domains.
-UPSTREAM_DEPENDENCIES: Approved visual observation, chart viewport, and price/time precision evidence.
-DOWNSTREAM_CONSUMERS: Market structure, analysis, persistence, and validation consumers.
+ALLOWED_DEPENDENCIES: Visible price-axis observations, observed candle values, approved terminal symbol identity/precision context, and evidence provenance contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, undocumented broker APIs, guessing precision from symbol name alone, changing raw observations, and trading APIs.
+DEPENDENCY_DIRECTION: Consumes raw visible numeric evidence and approved symbol context to produce a precision verdict; all source values and conflicts remain traceable.
+UPSTREAM_DEPENDENCIES: Visible price-axis observation; observed candle model; 07-terminal approved symbol identity context; 06-observation evidence.
+DOWNSTREAM_CONSUMERS: Observed candle/price-level normalization, support/resistance and other market-structure rules, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns normalized visible observation data; source frames and analytical interpretations remain separately owned.
+DATA_OWNERSHIP: 09-market-data owns price precision resolution rules and verdicts. 07-terminal owns symbol identity facts; 06-observation owns raw visual evidence; source observations remain immutable.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
