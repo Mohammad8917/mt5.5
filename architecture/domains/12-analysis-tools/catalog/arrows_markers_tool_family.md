@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Arrow and Marker Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines family membership and declarative capability metadata for native arrow and marker drawing tools. It does not own the canonical tool catalog, graphical-object base taxonomy, chart rendering, managed drawing lifecycle, or market interpretation.
+
+## 2. Membership and identity
+
+A member must resolve to one canonical drawing-tool identity and have authoritative evidence that its primary function is to place an arrow, marker, or symbol-like chart annotation. The family owns classification rationale and family-specific metadata; the native drawing catalog owns identity and primary family assignment.
+
+## 3. Required member metadata
+
+Record the canonical tool identity, graphical-object type reference, anchor/coordinate model, marker or glyph capability references, configurable visual properties, supported operations, source/build-independent provenance, and metadata version. Exact property support must be evidenced per tool; do not assume all markers share identical properties.
+
+## 4. Invariants and failure behavior
+
+No marker type, glyph, anchor count, or style property may be inferred from a display name. Unknown platform type/property remains unknown and cannot be advertised as supported. Duplicate family ownership or unresolved taxonomy references block publication.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + approved capability vocabulary → arrow/marker family metadata → availability / suitability / 13-drawing consumers`
+
+This family does not consume target-build availability, drawing lifecycle state, or presentation rendering internals.
+
+## 6. Verification
+
+Verify canonical identity, taxonomy references, per-tool property evidence, anchor-model integrity, family uniqueness, and no market/execution semantics.
