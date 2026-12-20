@@ -87,3 +87,65 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Windows Installer Security and Responsibility Boundary
+
+## 1. Responsibility
+
+This contract constrains installer-owned installation, upgrade, and uninstall actions. It does not define the directory layout, build/sign artifacts, execute application workflows, or manage runtime/user-data lifecycle.
+
+## 2. Allowed installer operations
+
+The installer may:
+- validate package identity, version, architecture, and declared installation scope;
+- create or update installer-owned files under the approved INSTALL_ROOT;
+- create explicitly declared shortcuts and uninstall registration;
+- apply only the minimum filesystem permissions required by the approved layout;
+- run a declared, bounded, reversible migration prerequisite when the release manifest explicitly requires it;
+- record an installation/upgrade/uninstall result and hand off to the application bootstrap.
+
+Every action MUST be enumerated in the package manifest and constrained to the approved installation scope and roots. Undeclared side effects are prohibited.
+
+## 3. Privilege and trust boundary
+
+Per-user installation MUST NOT request administrative elevation. Machine-wide installation may request elevation only when the selected scope requires it, with an explicit user-visible prompt and least-privilege execution. Silent privilege escalation, privilege persistence, and elevation for application runtime tasks are prohibited.
+
+Package identity and integrity MUST be checked against the approved release manifest before modifying the target installation. A digital-signature claim is permitted only when the release-signing policy and trust chain have been approved and verification evidence is available. If required package trust cannot be established, installation MUST stop without modifying the existing installation.
+
+The installer MUST NOT contain credentials, broker secrets, API tokens, or private signing keys.
+
+## 4. Upgrade and rollback
+
+Upgrade MUST identify the installed version and validate compatibility before replacing program files. It MUST stage new files separately, verify the staged package, and preserve the last known-good installation until the replacement is ready.
+
+A failed upgrade MUST leave either the prior known-good version usable or the installation in an explicit recoverable state. It MUST NOT report success after a partial file replacement or failed migration.
+
+Data/schema migration belongs to the approved persistence/application migration workflow. The installer may invoke only an explicitly declared migration entrypoint; it MUST NOT interpret or directly rewrite domain records.
+
+## 5. Uninstall boundary
+
+Uninstall removes only files and registrations owned by the installer and enumerated by the installed manifest. It MUST preserve CONFIG_ROOT, DATA_ROOT, evidence, logs, and backups by default.
+
+Removal of user data requires a separate explicit user choice, exact scope disclosure, and authorization through the approved retention/deletion policy. An uninstall flag or package script MUST NOT bypass legal hold, retention, privacy, or evidence-preservation constraints.
+
+The installer MUST NOT delete MetaTrader 5 terminal files, broker data, unrelated user files, or arbitrary directories.
+
+## 6. Application handoff
+
+After successful installation, the installer may launch the application bootstrap only as an explicit, declared handoff. The application owns runtime initialization, terminal discovery, authentication, analysis, and shutdown. Installer completion is not proof that the application is healthy or ready.
+
+## 7. Failure behavior and audit
+
+Return explicit outcomes for validation failure, trust failure, insufficient privilege, path conflict, migration failure, rollback failure, partial uninstall, and successful completion. Record package/version identity, selected scope, target roots, actions, result, and diagnostic references without recording secrets.
+
+On uncertainty, stop before destructive action. Never claim successful installation, upgrade, or uninstall when the resulting filesystem state is unknown.
+
+## 8. Dependency direction
+
+Approved release manifest + Windows application layout + OS/security capabilities → installer action boundary → installed application bootstrap.
+
+The installer does not own application runtime or persisted user data.
+
+## 9. Required verification
+
+Test untrusted/mismatched package, invalid manifest, per-user install without elevation, machine-scope elevation prompt, path escape, interrupted upgrade, rollback failure, user-data preservation, explicit data-removal consent, and proof that installer success does not imply runtime readiness.
