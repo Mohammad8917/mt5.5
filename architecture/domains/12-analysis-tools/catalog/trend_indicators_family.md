@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,34 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Trend Indicator Family Contract
+
+
+## 1. Responsibility
+
+This contract defines membership and descriptive capability metadata for native trend-following indicators. It does not classify the current market trend, define trend-state rules, interpret signals, or recommend trades.
+
+## 2. Membership rule
+
+Membership requires authoritative evidence that the indicator's declared purpose/output is trend-related. Classification is about the indicator's documented function, not whether its current value indicates an uptrend or downtrend.
+
+## 3. Member metadata
+
+Each member records canonical indicator identity, family-classification evidence, declared inputs/outputs, output scale/representation, parameter-schema reference where applicable, capability-profile reference, provenance, and metadata version.
+
+The metadata must distinguish a trend-related output from a market-structure event or a directional recommendation.
+
+## 4. Invariants and failure behavior
+
+Family membership never establishes current trend direction, trend strength, or signal validity. Missing output semantics remain unknown. Ambiguous or conflicting family assignment is rejected pending authoritative resolution.
+
+## 5. Dependency direction
+
+`native indicator catalog + approved capability vocabulary + authoritative source → trend family metadata → indicator metadata / availability / suitability`
+
+This family does not depend on 10-market-structure analysis results, availability, suitability, selection, or runtime state.
+
+## 6. Verification
+
+Verify evidence-backed membership, output semantics, identity uniqueness, parameter/capability reference integrity, and strict separation from market-structure interpretation.
