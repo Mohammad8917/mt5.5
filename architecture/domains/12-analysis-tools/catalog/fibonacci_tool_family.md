@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Fibonacci Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native Fibonacci drawing tools, including retracement, extension, and related Fibonacci tools. It does not define market-level Fibonacci interpretation or calculate price levels.
+
+## 2. Membership and identity
+
+A member must have authoritative platform evidence of a Fibonacci-specific drawing function and resolve to one canonical drawing-tool identity. Family assignment is based on native tool semantics, not on a chart level that happens to resemble a Fibonacci ratio.
+
+## 3. Required member metadata
+
+Record canonical identity, graphical-object type reference, anchor model/count, configurable level-set reference, level visibility/style capabilities, extension/placement properties, supported operations, provenance, and metadata version. Actual level values and defaults must come from verified tool metadata; no universal ratio list is assumed here.
+
+## 4. Invariants and failure behavior
+
+The family describes UI capability only. It does not assert that a Fibonacci level is significant, valid, or predictive. Unknown level defaults or anchor semantics remain unknown. Unsupported property claims invalidate the affected profile.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + capability vocabulary → Fibonacci family metadata → availability / suitability / 13-drawing consumers`
+
+No dependency on market-structure calculations, drawing lifecycle state, or execution is permitted.
+
+## 6. Verification
+
+Verify identity, level-set schema references, anchor/property evidence, no market interpretation, and stable family assignment.
