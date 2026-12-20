@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Bill Williams Indicator Family Contract
+
+
+## 1. Responsibility
+
+This family contract defines membership and family-specific metadata for native indicators classified under the Bill Williams family. It does not own the canonical indicator catalog, indicator calculation, signal interpretation, market-state classification, or attachment lifecycle.
+
+## 2. Membership rule
+
+An indicator may be assigned to this family only when an authoritative MT5/platform source or approved catalog evidence identifies it as a Bill Williams family member. Similar naming or a presumed trading methodology is insufficient. Each member must resolve to one canonical indicator identity in the native indicator catalog.
+
+The family owns the classification rationale and family-specific descriptive metadata; the native indicator catalog owns canonical identity and membership index.
+
+## 3. Member metadata
+
+For each member, record:
+- canonical indicator identity;
+- authoritative family-classification source;
+- declared input/output references;
+- output scale/representation characteristics where documented;
+- parameter-schema reference, if configurable;
+- capability-profile reference;
+- provenance and metadata version.
+
+Do not encode formulas, signal thresholds, market interpretations, or recommendations.
+
+## 4. Invariants and failure behavior
+
+A member must have exactly one canonical identity and traceable classification evidence. Ambiguous classification remains unassigned pending review. Conflicting family assignments are rejected and resolved by catalog governance; no automatic duplicate membership is allowed.
+
+Missing scale/input semantics remain explicitly unknown and cannot be inferred from display names.
+
+## 5. Dependency direction
+
+`native indicator catalog + approved family source → Bill Williams family metadata → indicator metadata / availability / suitability consumers`
+
+This family does not consume availability, suitability, selection, runtime state, or application workflow results.
+
+## 6. Verification
+
+Verify unique identity, authoritative family evidence, reference integrity, no duplicate ownership with other named families, and absence of calculation/signal semantics in this catalog contract.
