@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Defining individual quality criteria, running CI jobs, release rea
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 01-foundation quality policy, 18-validation architecture/contract/acceptance/evidence verdicts, 14-safety safety-policy conformance verdicts, and an approved exception-governance contract only.
+ALLOWED_DEPENDENCIES: 01-foundation quality policy, 18-validation architecture/contract/acceptance/evidence verdicts, 14-safety policy/contract versions as conformance subjects, and an approved exception-governance contract only.
 FORBIDDEN_DEPENDENCIES: Treating missing or stale results as passing, bypassing failed mandatory gates, modifying source code, and granting deployment/release permission.
 DEPENDENCY_DIRECTION: Individual validators own their criteria and evidence; quality gate enforcement aggregates authoritative results and blocks progression when required evidence is absent or failing.
-UPSTREAM_DEPENDENCIES: 01-foundation quality policy; 18-validation architecture/contract/acceptance/evidence verdicts; 14-safety safety-policy conformance verdicts; approved exception-governance contract.
+UPSTREAM_DEPENDENCIES: 01-foundation quality policy; 18-validation architecture/contract/acceptance/evidence verdicts including conformance results for 14-safety invariants; approved exception-governance contract.
 DOWNSTREAM_CONSUMERS: 16-application release readiness workflow, architecture governance, and engineering promotion controls.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -96,7 +96,7 @@ This contract defines fail-closed aggregation of mandatory validation verdicts i
 
 ## 2. Required inputs
 
-Inputs are the approved 01-foundation quality policy/version, required gate registry, architecture/contract/acceptance/evidence/safety verdicts, each result's baseline SHA and freshness, approved exception references, and current repository identity.
+Inputs are the approved 01-foundation quality policy/version, required gate registry, architecture/contract/acceptance/evidence verdicts, including conformance results for 14-safety invariants, each result's baseline SHA and freshness, approved exception references, and current repository identity.
 
 ## 3. Aggregation rules
 
@@ -128,7 +128,7 @@ Missing gate registry, missing validator result, stale evidence, exception ambig
 
 ## 7. Dependency direction
 
-01 quality policy + independent architecture/contract/acceptance/evidence/safety verdicts → quality-gate aggregate → 16-application promotion/release-readiness workflow
+01 quality policy + independent architecture/contract/acceptance/evidence verdicts, including 14-safety invariant conformance → quality-gate aggregate → 16-application promotion/release-readiness workflow
 
 Individual validators do not depend on this aggregate gate.
 
