@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the adapter boundary for discovering, identifying, focusing, and observing Windows application windows.
-SCOPE: Window identity, enumeration, title/process association, geometry, focus state, and window lifecycle observation.
-OUT_OF_SCOPE: Process lifecycle control, input event synthesis, display topology, and application interaction authorization.
+PRIMARY_RESPONSIBILITY: Defines the Windows adapter contract for discovering, inspecting, identifying, and controlling the foreground/focus state of native application windows.
+SCOPE: Window enumeration within approved scope, HWND identity, process association, title/visibility/geometry observations, focus/foreground operations, and native failure mapping.
+OUT_OF_SCOPE: Process launch/termination, monitor topology, screen pixel capture, keyboard/mouse injection, and terminal-specific target selection policy.
 OWNER: 04-platform
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved platform-neutral adapter contracts, and Windows capture/window APIs only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart, drawing, and trading internals; OCR/interpretation logic; direct ownership of sibling adapter concerns.
-DEPENDENCY_DIRECTION: Windows adapters implement platform boundaries consumed through approved interfaces; domain/application layers must not depend on unrelated adapter internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and platform-neutral adapter contracts.
-DOWNSTREAM_CONSUMERS: Observation, terminal, and application services through approved capture/window interfaces.
+ALLOWED_DEPENDENCIES: Windows OS/window APIs, platform-neutral window identity/inspection/focus contracts, process adapter references, and platform resource lifecycle only.
+FORBIDDEN_DEPENDENCIES: Market analysis, chart geometry semantics, OCR, domain business state, and direct application interaction workflow implementation.
+DEPENDENCY_DIRECTION: Adapter exposes native window facts and focus primitives through platform-neutral contracts; 07-terminal verifies terminal association and 05-interaction decides when focus is required.
+UPSTREAM_DEPENDENCIES: Windows OS support policy; platform-neutral window identity/inspection/focus contracts; process adapter; platform resource lifecycle.
+DOWNSTREAM_CONSUMERS: 07-terminal window identity/binding; 05-interaction target selection/focus; 06-observation capture targeting; application runtime.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 04-platform owns the Windows adapter boundary; captured content and business interpretation remain owned by observation/consumer domains.
+DATA_OWNERSHIP: 04-platform owns native Windows window adapter behavior and raw HWND/geometry/focus facts. 07-terminal owns terminal-to-window binding; 05-interaction owns focus workflow policy.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
