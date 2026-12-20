@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the terminal-domain snapshot contract combining terminal identity, process/window context, build metadata, and observed runtime state.
-SCOPE: Snapshot identity, capture timestamp, constituent references, completeness, and consistency guarantees.
-OUT_OF_SCOPE: Chart-specific snapshot contract, screenshot storage, and terminal discovery mechanics.
+PRIMARY_RESPONSIBILITY: Defines the public terminal-domain snapshot contract aggregating terminal identity, process/window association, build metadata, connection, lifecycle, and runtime state references.
+SCOPE: Snapshot identity, capture time, constituent terminal-owned references, generation consistency, completeness, and verification status.
+OUT_OF_SCOPE: Chart-domain snapshot, cross-domain generic envelope, screenshot/evidence artifact storage, and acquisition implementation.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, process/window adapter, terminal snapshot, and broker/server observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of process/window platform adapters.
-DEPENDENCY_DIRECTION: Terminal services consume platform process/window interfaces and publish terminal identity/snapshot contracts to application consumers.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform process/window contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart, and observation consumers through public contracts.
+ALLOWED_DEPENDENCIES: Terminal identity/process/window association, build metadata, broker/server connection, terminal lifecycle/runtime/readiness, and verification contracts only.
+FORBIDDEN_DEPENDENCIES: Chart-specific geometry/state, market-data observations, drawing state, direct platform adapter internals, and persistence schema.
+DEPENDENCY_DIRECTION: 07-terminal publishes this aggregate through its public contract; 08-chart and application consumers depend on the contract rather than terminal internals.
+UPSTREAM_DEPENDENCIES: Terminal identity and generation; process/window association; build metadata; broker/server/connection; lifecycle/runtime/readiness; verification.
+DOWNSTREAM_CONSUMERS: 08-chart chart snapshot composition, 06-observation capture context, 16-application orchestration, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal identity/discovery/connection semantics; process and window primitives remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns terminal snapshot composition and consistency semantics. 04-platform owns raw process/window observations; 08-chart owns chart snapshot; 03-contracts owns generic cross-domain envelopes.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

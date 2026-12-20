@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the observed connection state between the MT5 terminal and its broker/server endpoint.
-SCOPE: Connection state vocabulary, observed connection transitions, last-known connectivity evidence, and stale/disconnected classification.
-OUT_OF_SCOPE: Broker identity, server identity, connection initiation implementation, and trading permission policy.
+PRIMARY_RESPONSIBILITY: Defines the observed connectivity state between the selected MT5 terminal and its identified trading server endpoint.
+SCOPE: Connected/disconnected/reconnecting/unknown state, last successful connection evidence, state freshness, and connectivity transition facts.
+OUT_OF_SCOPE: Broker organization identity, server endpoint identity, reconnect orchestration, and trading permission.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, process/window adapter, terminal snapshot, and broker/server observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of process/window platform adapters.
-DEPENDENCY_DIRECTION: Terminal services consume platform process/window interfaces and publish terminal identity/snapshot contracts to application consumers.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform process/window contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart, and observation consumers through public contracts.
+ALLOWED_DEPENDENCIES: Broker identity, trading-server identity, terminal runtime state, and platform connection observation contracts only.
+FORBIDDEN_DEPENDENCIES: Market-data acquisition, account authorization policy, order execution, and direct network socket implementation.
+DEPENDENCY_DIRECTION: Consumes terminal/platform connectivity observations and publishes a terminal connection fact; application decides how workflows react.
+UPSTREAM_DEPENDENCIES: Broker and trading-server identity; terminal runtime state; 04-platform connection/process observation.
+DOWNSTREAM_CONSUMERS: Terminal readiness, terminal snapshot, 16-application health/recovery coordination, and read-only observation preconditions.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal identity/discovery/connection semantics; process and window primitives remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns terminal-to-server connection state semantics. 04-platform owns low-level connectivity observation; broker/server identity files own endpoint identities.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

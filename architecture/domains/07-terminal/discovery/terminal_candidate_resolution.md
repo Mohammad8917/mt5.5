@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how multiple discovered terminal candidates are ranked, disambiguated, and resolved to one target candidate.
-SCOPE: Candidate comparison criteria, ambiguity outcomes, deterministic tie handling, and selection evidence.
-OUT_OF_SCOPE: Raw candidate discovery, stable terminal identity schema, and window focus execution.
+PRIMARY_RESPONSIBILITY: Defines deterministic ranking and disambiguation of discovered MT5 terminal candidates to select one intended logical terminal target.
+SCOPE: Candidate comparison criteria, ambiguity handling, deterministic tie-breaking, explicit target preference, and resolution evidence.
+OUT_OF_SCOPE: Raw candidate discovery, stable terminal identity schema, terminal identity verification, and window focus execution.
 OWNER: 07-terminal
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal identity, process/window adapter, terminal snapshot, and broker/server observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, and direct ownership of process/window platform adapters.
-DEPENDENCY_DIRECTION: Terminal services consume platform process/window interfaces and publish terminal identity/snapshot contracts to application consumers.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and approved platform process/window contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration, terminal verification, chart, and observation consumers through public contracts.
+ALLOWED_DEPENDENCIES: Terminal discovery candidate records, stable terminal identity attributes, process/window identity references, and explicit target-selection policy only.
+FORBIDDEN_DEPENDENCIES: Discovering candidates, silently selecting among unresolved equal candidates, direct process/window APIs, market analysis, and trading actions.
+DEPENDENCY_DIRECTION: Consumes candidate records and resolves a target or returns ambiguity; verification subsequently proves the selected candidate is the intended terminal.
+UPSTREAM_DEPENDENCIES: Terminal discovery outputs; terminal/process/window identity contracts; explicit target-selection constraints.
+DOWNSTREAM_CONSUMERS: Terminal identity verification, target binding, and application bootstrap/orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 07-terminal owns terminal identity/discovery/connection semantics; process and window primitives remain platform-owned.
+DATA_OWNERSHIP: 07-terminal owns candidate resolution criteria and selection verdicts. 04-platform owns raw process/window discovery; identity files own canonical identity semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
