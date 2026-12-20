@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Pitchfork Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native pitchfork drawing tools. It does not calculate pitchfork anchors, validate market structure, interpret pitchfork reactions, or execute drawing actions.
+
+## 2. Membership and identity
+
+A member must be an evidenced native tool whose primary geometry is a pitchfork or pitchfork-like annotation. It must resolve to one canonical drawing-tool identity.
+
+## 3. Required member metadata
+
+Record canonical identity, graphical-object type reference, exact anchor model/count for that tool, line/median/boundary property capabilities where documented, configurable visual properties, supported operations, provenance, and metadata version. The family does not assume a universal anchor count or geometric construction unless the native tool evidence establishes it.
+
+## 4. Invariants and failure behavior
+
+Tool capability is not evidence that a pitchfork is analytically valid. Anchor calculation and market-structure validation remain separately owned. Unknown geometry or property support remains unknown and blocks capability claims.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + capability vocabulary → pitchfork family metadata → availability / suitability / 13-drawing consumers`
+
+This family does not consume market-structure verdicts or managed drawing state.
+
+## 6. Verification
+
+Verify identity, anchor-model evidence, supported geometry/properties, no market interpretation, and unique family assignment.
