@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the versioned data contract for proposing a market-analysis result for downstream review or use.
-SCOPE: Analysis proposal identity, source references, scope, status, confidence/evidence references, and consumer-facing guarantees.
-OUT_OF_SCOPE: Analysis algorithm ownership, trading decisions, and persistence implementation.
+PRIMARY_RESPONSIBILITY: Defines the versioned public data schema and invariants for an analysis proposal exchanged between intelligence, application, presentation, and persistence consumers.
+SCOPE: Proposal identity, analysis-cycle reference, scope, status, source/result references, evidence/confidence references, and compatibility guarantees.
+OUT_OF_SCOPE: Analysis algorithm, market interpretation, confidence calculation, report rendering, and repository implementation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced domain-owned source concepts only.
-FORBIDDEN_DEPENDENCIES: Concrete domain implementations, private domain state, and ownership of data outside this contract's declared schema.
-DEPENDENCY_DIRECTION: Contracts define stable boundaries; producers and consumers depend on contracts, while contracts do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Producer and consumer domains named by the contract.
+ALLOWED_DEPENDENCIES: Stable identifier, evidence/provenance, domain error, and explicitly referenced analysis-result contracts only.
+FORBIDDEN_DEPENDENCIES: Implementing analysis rules, owning source observations, adding trade/order fields without approval, and depending on private domain models.
+DEPENDENCY_DIRECTION: 11-intelligence owns proposal meaning and source fields; 03-contracts owns the stable exchange shape; application/presentation/persistence consume the public versioned contract.
+UPSTREAM_DEPENDENCIES: 11-intelligence analysis proposal semantics; stable identifiers; evidence/provenance references; domain error taxonomy.
+DOWNSTREAM_CONSUMERS: 16-application analysis workflow; 17-presentation report view models; 15-persistence analysis repository; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; source-domain data ownership remains with the originating domain.
+DATA_OWNERSHIP: 03-contracts owns analysis proposal wire/schema shape and compatibility. 11-intelligence owns analytical meaning and source facts; persistence owns stored representation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

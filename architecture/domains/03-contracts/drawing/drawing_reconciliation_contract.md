@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the inputs, outputs, and invariants for reconciling intended drawing state with observed chart drawings.
-SCOPE: Desired-versus-observed drawing state, reconciliation outcome, discrepancy classification, and idempotency guarantees.
-OUT_OF_SCOPE: Drawing policy decisions, chart object manipulation, and visual rendering implementation.
+PRIMARY_RESPONSIBILITY: Defines the public request/result contract for comparing intended managed-drawing state with freshly observed chart-object state.
+SCOPE: Managed drawing identity, desired-state reference, observed-state evidence reference, discrepancy classification, reconciliation verdict, and idempotency guarantees.
+OUT_OF_SCOPE: Drawing ownership policy, comparison algorithm, update/removal proposal policy, chart-object input, and visual rendering.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced domain-owned source concepts only.
-FORBIDDEN_DEPENDENCIES: Concrete domain implementations, private domain state, and ownership of data outside this contract's declared schema.
-DEPENDENCY_DIRECTION: Contracts define stable boundaries; producers and consumers depend on contracts, while contracts do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Producer and consumer domains named by the contract.
+ALLOWED_DEPENDENCIES: Stable identifiers, chart snapshot/evidence references, managed drawing identity/ownership contracts, and domain error taxonomy only.
+FORBIDDEN_DEPENDENCIES: Direct chart mutation, user-object ownership inference, market interpretation, and 03-contracts ownership of 13-drawing reconciliation rules.
+DEPENDENCY_DIRECTION: 13-drawing owns desired/observed comparison semantics and reconciliation decisions; 03-contracts defines the stable request/result boundary; application and interaction orchestrate execution.
+UPSTREAM_DEPENDENCIES: 13-drawing managed drawing identity/ownership/reconciliation semantics; 08-chart chart snapshot; evidence references; stable identifiers.
+DOWNSTREAM_CONSUMERS: 13-drawing reconciliation service, 16-application drawing workflows, 05-interaction post-action verification, 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; source-domain data ownership remains with the originating domain.
+DATA_OWNERSHIP: 03-contracts owns reconciliation request/result schema only. 13-drawing exclusively owns managed drawing state, reconciliation policy, and ownership evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

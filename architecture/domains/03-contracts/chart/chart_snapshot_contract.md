@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical contract for a captured chart-state snapshot exchanged between chart observation and consuming domains.
-SCOPE: Snapshot identity, chart context, capture provenance, viewport/state references, and completeness semantics.
-OUT_OF_SCOPE: Terminal-wide snapshot ownership, raw screenshot storage, and chart observation implementation.
+PRIMARY_RESPONSIBILITY: Defines the cross-domain public contract for referencing a coherent point-in-time chart snapshot without owning chart-domain state.
+SCOPE: Snapshot identity, chart context reference, chart-state/geometry/viewport references, observation time, generation consistency, and completeness status.
+OUT_OF_SCOPE: 08-chart internal snapshot aggregate, terminal-wide snapshot composition, screenshot bytes/storage, and chart observation implementation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced domain-owned source concepts only.
-FORBIDDEN_DEPENDENCIES: Concrete domain implementations, private domain state, and ownership of data outside this contract's declared schema.
-DEPENDENCY_DIRECTION: Contracts define stable boundaries; producers and consumers depend on contracts, while contracts do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Producer and consumer domains named by the contract.
+ALLOWED_DEPENDENCIES: Stable identifier, evidence reference, chart geometry/state/viewport public contracts, and terminal snapshot references only.
+FORBIDDEN_DEPENDENCIES: Owning chart submodels, direct platform capture APIs, market-data normalization, and presentation rendering.
+DEPENDENCY_DIRECTION: 08-chart owns chart snapshot contents and consistency; 03-contracts defines the cross-domain exchange shape; 07-terminal may compose it into a terminal snapshot.
+UPSTREAM_DEPENDENCIES: 08-chart chart snapshot/geometry/state/viewport contracts; stable identifiers; evidence references; terminal snapshot contract.
+DOWNSTREAM_CONSUMERS: 07-terminal terminal snapshot, 09-market-data observation batches, 13-drawing anchors, 16-application workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; source-domain data ownership remains with the originating domain.
+DATA_OWNERSHIP: 03-contracts owns cross-domain chart snapshot reference shape and compatibility. 08-chart exclusively owns chart snapshot content/state; 07-terminal owns terminal-wide aggregate.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

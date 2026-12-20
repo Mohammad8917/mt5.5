@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the shared stable taxonomy and semantics for errors crossing domain boundaries.
-SCOPE: Error identity, category, severity, retryability semantics, safe diagnostic context, and public error stability.
-OUT_OF_SCOPE: Domain-specific error detection, recovery algorithms, and logging backend implementation.
+PRIMARY_RESPONSIBILITY: Defines the stable cross-domain taxonomy and semantic classification of errors exposed at public boundaries.
+SCOPE: Canonical error codes/categories, severity meaning, retryability classification semantics, safe diagnostic context rules, and stability guarantees.
+OUT_OF_SCOPE: Error occurrence detection, domain-specific recovery algorithms, failure report serialization, and log transport.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced domain-owned source concepts only.
-FORBIDDEN_DEPENDENCIES: Concrete domain implementations, private domain state, and ownership of data outside this contract's declared schema.
-DEPENDENCY_DIRECTION: Contracts define stable boundaries; producers and consumers depend on contracts, while contracts do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Producer and consumer domains named by the contract.
+ALLOWED_DEPENDENCIES: Stable identifier contract, failure report contract, 14-safety diagnostic redaction requirements, and foundational compatibility policy only.
+FORBIDDEN_DEPENDENCIES: Domain-private error details as public codes, transport/vendor exceptions as canonical errors, sensitive payload disclosure, and implementation-specific stack traces in public contracts.
+DEPENDENCY_DIRECTION: Domain owners map internal failures into this taxonomy; failure reports serialize instances; platform/application decide recovery using explicit retryability semantics.
+UPSTREAM_DEPENDENCIES: Stable identifiers; failure report contract; 14-safety redaction policy; foundational error compatibility rules.
+DOWNSTREAM_CONSUMERS: All domain public APIs, operation result/failure report contracts, application recovery, observability and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; source-domain data ownership remains with the originating domain.
+DATA_OWNERSHIP: 03-contracts owns canonical cross-domain error identifiers and meanings. Each source domain owns internal failure detection; 14-safety owns redaction policy.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

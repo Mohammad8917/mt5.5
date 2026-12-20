@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical conceptual field model and semantic identity of a domain event envelope.
-SCOPE: Event identity, event type, producer identity, occurrence metadata, correlation references, and payload boundary.
-OUT_OF_SCOPE: Producer/consumer validation procedures, event transport, subscription lifecycle, and version migration policy.
+PRIMARY_RESPONSIBILITY: Defines the canonical field model and semantic identity of the common domain-event envelope shared by event producers and consumers.
+SCOPE: Event identity, event type, producer identity, occurrence metadata, correlation references, schema version reference, and payload boundary.
+OUT_OF_SCOPE: Producer/consumer validation obligations, event transport, subscription lifecycle, and event-version migration policy.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and the canonical event-envelope model/contract only where explicitly referenced.
-FORBIDDEN_DEPENDENCIES: Event transport implementation, producer/consumer private state, and unrelated domain internals.
-DEPENDENCY_DIRECTION: Event producers and consumers depend on these contracts; contracts do not depend on transport or domain implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and the canonical event envelope definition where required.
-DOWNSTREAM_CONSUMERS: Event-producing and event-consuming domains and event infrastructure.
+ALLOWED_DEPENDENCIES: Stable identifier, trace/correlation context, provenance reference, and canonical event-version identity contracts only.
+FORBIDDEN_DEPENDENCIES: Domain payload schemas, event bus implementation, application subscription lifecycle, and transport-specific metadata as mandatory domain fields.
+DEPENDENCY_DIRECTION: Producers populate the common envelope and own payload meaning; event envelope contract defines validation obligations; platform dispatches and application owns subscriptions.
+UPSTREAM_DEPENDENCIES: Stable identifier contract; trace context; provenance reference; event version identity policy.
+DOWNSTREAM_CONSUMERS: Event envelope contract, event versioning policy, platform dispatch, application subscriptions, and all event-producing domains.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and lifecycle semantics; event payload content remains owned by its producing domain.
+DATA_OWNERSHIP: 03-contracts owns common domain-event envelope field model and semantics. Producing domains own payload content; platform owns dispatch; application owns subscription lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
