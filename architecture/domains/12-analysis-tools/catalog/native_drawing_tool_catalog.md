@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: Catalog version compatibility, generic stable-identifier r
 FORBIDDEN_DEPENDENCIES: Assuming local availability from catalog membership, external tool registries as proof of local support, market interpretation, and drawing mutation.
 DEPENDENCY_DIRECTION: Canonical catalog lists tool identities and references family metadata; build inventory/availability evaluate what is actually supported in a target environment.
 UPSTREAM_DEPENDENCIES: Catalog version compatibility; generic stable-identifier representation; shared graphical-object taxonomy; approved authoritative source/provenance references.
-DOWNSTREAM_CONSUMERS: Drawing-tool family metadata, target-build inventory, tool availability/compatibility, suitability/selection, drawing lifecycle, and validation.
+DOWNSTREAM_CONSUMERS: Canonical tool descriptors, drawing-tool family metadata, target-build inventory, tool availability/compatibility, suitability/selection, drawing lifecycle, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
