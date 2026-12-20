@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Indicator-only availability, catalog family semantics, suitability
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing-tool catalog identity, target-build inventory, build-compatibility verdicts, 07-terminal environment/build identity, and 06-observation evidence/provenance only.
+ALLOWED_DEPENDENCIES: Native drawing-tool catalog identity, tool descriptor/capability metadata, target-build inventory, build-compatibility verdicts, 07-terminal environment/build identity, and 06-observation evidence/provenance only.
 FORBIDDEN_DEPENDENCIES: Treating catalog membership as proof of current availability, external market feeds, order execution, and direct terminal object mutation.
 DEPENDENCY_DIRECTION: Availability determines whether a tool can be used in the observed environment; suitability consumes this verdict and separately decides whether it fits an analysis context.
-UPSTREAM_DEPENDENCIES: Native drawing-tool catalog; target-build inventory; build-compatibility verdict; 07-terminal environment/build identity; 06-observation evidence.
+UPSTREAM_DEPENDENCIES: Native drawing-tool catalog; tool descriptor/capability metadata; target-build inventory; build-compatibility verdict; 07-terminal environment/build identity; 06-observation evidence.
 DOWNSTREAM_CONSUMERS: Unsupported/unverified disposition, tool suitability, minimum-sufficient selection, and drawing lifecycle authorization.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
