@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the common result contract returned by a completed or rejected operation.
-SCOPE: Operation identity, outcome status, result payload reference, failure reference, and completion metadata.
-OUT_OF_SCOPE: Acceptance verdict semantics, operation execution logic, and domain-specific result calculation.
+PRIMARY_RESPONSIBILITY: Defines the common public result envelope returned by an operation that completed, was rejected, or failed.
+SCOPE: Operation identity, outcome status, typed result reference, failure reference, correlation, and completion metadata.
+OUT_OF_SCOPE: Operation execution logic, acceptance verdict semantics, detailed failure report schema, and domain-specific result calculation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, domain error taxonomy, and explicitly referenced stable identifier or lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Platform-specific resource implementations, scheduler implementations, domain-private state, and persistence backends.
-DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public error/identifier contracts only.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and domain services using bounded work or resource lifecycle.
+ALLOWED_DEPENDENCIES: Stable identifier, domain error taxonomy, failure report contract, and command/query envelopes only.
+FORBIDDEN_DEPENDENCIES: Embedding domain-private payload schemas, conflating failure with acceptance verdict, and treating command receipt as successful completion.
+DEPENDENCY_DIRECTION: Operation owners produce typed outcomes; application coordinates results and domain payloads remain source-owned.
+UPSTREAM_DEPENDENCIES: Stable identifier; domain error taxonomy; failure report contract; command/query envelope.
+DOWNSTREAM_CONSUMERS: All application use cases, interaction workflows, persistence repositories, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; actual resource and work ownership remains with the responsible runtime/platform domain.
+DATA_OWNERSHIP: 03-contracts owns common operation-result envelope. Domain owners own payload meaning; failure report owns failure detail; validation owns acceptance verdict.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

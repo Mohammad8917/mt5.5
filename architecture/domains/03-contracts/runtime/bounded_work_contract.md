@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for work units constrained by explicit resource, time, or execution bounds.
-SCOPE: Work identity, declared limits, cancellation/timeout semantics, completion status, and resource-bound outcomes.
-OUT_OF_SCOPE: Scheduler implementation, platform resource enforcement, and domain-specific work algorithms.
+PRIMARY_RESPONSIBILITY: Defines the public contract for a work unit that must execute within explicit time, resource, and cancellation bounds.
+SCOPE: Work identity, declared resource/deadline limits, cancellation semantics, completion states, and bound-exceeded outcomes.
+OUT_OF_SCOPE: Scheduler/worker implementation, platform resource enforcement, domain-specific algorithm, and operation result envelope.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, domain error taxonomy, and explicitly referenced stable identifier or lifecycle contracts only.
-FORBIDDEN_DEPENDENCIES: Platform-specific resource implementations, scheduler implementations, domain-private state, and persistence backends.
-DEPENDENCY_DIRECTION: Runtime producers and consumers depend on contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public error/identifier contracts only.
-DOWNSTREAM_CONSUMERS: Application runtime, platform adapters, and domain services using bounded work or resource lifecycle.
+ALLOWED_DEPENDENCIES: Stable identifier, domain error taxonomy, resource lifecycle, runtime readiness, and shutdown/cancellation contracts only.
+FORBIDDEN_DEPENDENCIES: Unbounded work, silently extending deadlines, embedding platform scheduler types, and defining domain algorithms.
+DEPENDENCY_DIRECTION: Callers declare bounded work; platform enforces generic primitives; domain/application owners implement operation meaning and choose limits.
+UPSTREAM_DEPENDENCIES: Stable identifier; domain error taxonomy; resource lifecycle; runtime readiness and shutdown contracts.
+DOWNSTREAM_CONSUMERS: 04-platform worker/task and timeout primitives, 16-application orchestration, and bounded domain operations.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; actual resource and work ownership remains with the responsible runtime/platform domain.
+DATA_OWNERSHIP: 03-contracts owns bounded-work interface and semantics. 04-platform owns enforcement; domain/application owners own work meaning and limits.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

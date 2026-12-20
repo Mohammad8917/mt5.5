@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the stable result contract for an acceptance evaluation and its final verdict.
-SCOPE: Acceptance decision identity, verdict vocabulary, criteria outcomes, blockers, evidence references, and decision provenance.
-OUT_OF_SCOPE: Acceptance criteria definition, evaluation execution, and release authorization policy.
+PRIMARY_RESPONSIBILITY: Defines the stable public result schema for recording the outcome of an acceptance evaluation against declared criteria.
+SCOPE: Evaluation identity, criteria references/outcomes, pass/fail/blocked verdict, blockers, evidence references, reviewer/provenance, and completion time.
+OUT_OF_SCOPE: Acceptance criteria definition, test execution, quality gate aggregation, and release authorization.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved public contracts, and authoritative requirement/evidence references only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, direct writes to other domains' ownership records, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Normative requirement or result contract consumed by domain owners and acceptance evaluators; no dependency on implementation internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public contracts only.
-DOWNSTREAM_CONSUMERS: Architecture governance, domain owners, reviewers, and system acceptance evaluators.
+ALLOWED_DEPENDENCIES: Stable identifier, domain error taxonomy, evidence/provenance, and system-level acceptance matrix only.
+FORBIDDEN_DEPENDENCIES: Embedding validator implementation details, inventing criteria, treating absent evidence as pass, and granting release approval.
+DEPENDENCY_DIRECTION: 18-validation produces verdict instances against domain-owned criteria; quality gates aggregate them and application consumes them for readiness.
+UPSTREAM_DEPENDENCIES: Stable identifier; domain error taxonomy; evidence/provenance; section 29 system acceptance requirements.
+DOWNSTREAM_CONSUMERS: 18-validation acceptance evaluation and quality gates; 16-application release readiness; audit/persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract/requirement shape; each domain retains ownership of its capabilities and data.
+DATA_OWNERSHIP: 03-contracts owns acceptance verdict schema. 18-validation owns evaluation execution/verdict decisions; domain owners own criteria.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

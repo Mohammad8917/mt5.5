@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines system-level acceptance requirements for verifying that end-to-end capabilities satisfy their declared outcomes.
-SCOPE: System acceptance dimensions, cross-domain traceability, evidence sufficiency, and acceptance verdict criteria.
-OUT_OF_SCOPE: Domain-local unit tests, implementation workflow, and GitHub CI mechanics.
+PRIMARY_RESPONSIBILITY: Defines the cross-domain requirement matrix for verifying end-to-end product capabilities against declared outcomes and safety constraints.
+SCOPE: System acceptance dimensions, domain traceability, evidence coverage, negative/prohibited-path coverage, and pass/fail/blocked criteria.
+OUT_OF_SCOPE: Domain-local tests, validator execution, CI orchestration, and release authorization.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies, approved public contracts, and authoritative requirement/evidence references only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, direct writes to other domains' ownership records, and unrelated domain-private state.
-DEPENDENCY_DIRECTION: Normative requirement or result contract consumed by domain owners and acceptance evaluators; no dependency on implementation internals.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public contracts only.
-DOWNSTREAM_CONSUMERS: Architecture governance, domain owners, reviewers, and system acceptance evaluators.
+ALLOWED_DEPENDENCIES: 16-application capability inventory, domain acceptance criteria, 14-safety invariants, evidence/provenance, and 18-validation verdict contracts only.
+FORBIDDEN_DEPENDENCIES: Replacing domain criteria, accepting missing evidence, treating unit tests as system acceptance, and implementing CI mechanics.
+DEPENDENCY_DIRECTION: Domain owners define criteria and capability truth; validation evaluates independently; application coordinates product readiness.
+UPSTREAM_DEPENDENCIES: 16-application capability declarations; domain acceptance criteria; 14-safety invariants; evidence/provenance contracts.
+DOWNSTREAM_CONSUMERS: 18-validation system acceptance, 16-application release readiness, and domain owners.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract/requirement shape; each domain retains ownership of its capabilities and data.
+DATA_OWNERSHIP: 03-contracts owns system-level acceptance requirement matrix shape. Domains own criteria and capability truth; 18-validation owns verdicts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
