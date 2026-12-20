@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the chart price-axis display modes and the conditions under which each mode is valid.
-SCOPE: Linear/logarithmic/other supported display mode semantics, selection constraints, and axis-mode state.
-OUT_OF_SCOPE: Price scale adjustment mechanics, visible price range calculation, and user-interface control sequence.
+PRIMARY_RESPONSIBILITY: Defines the supported price-axis scale modes and the semantic conditions under which each mode is valid.
+SCOPE: Price-axis mode vocabulary, linear/logarithmic mode semantics, eligibility constraints, and observed mode state.
+OUT_OF_SCOPE: Changing numeric scale bounds, price precision extraction, visible price range calculation, and UI input sequence.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, display, and coordinate contracts; platform display metadata through its public adapter contract only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform adapter internals.
-DEPENDENCY_DIRECTION: Chart models and policies consume platform-neutral chart contracts; other domains consume published chart contracts without accessing private chart state.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable chart/viewport/platform contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing, and analysis consumers through public contracts.
+ALLOWED_DEPENDENCIES: Chart state and axis contracts, price scale model, visible price range, and approved platform chart-display capability metadata only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, market-data normalization, broker symbol API access, and direct chart input dispatch.
+DEPENDENCY_DIRECTION: Axis-mode policy defines chart display semantics consumed by scale/coordinate models; price observation and analysis remain separate.
+UPSTREAM_DEPENDENCIES: Chart state and axis geometry; price scale model; platform-supported display capability metadata.
+DOWNSTREAM_CONSUMERS: Price scale adjustment, time-price coordinate mapping, market-data price-axis observation, and chart verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart geometry/state/snapshot composition; platform display facts and market observations remain separately owned.
+DATA_OWNERSHIP: 08-chart owns price-axis mode semantics and validity. 09-market-data owns extracted price values/precision; interaction owns mode changes.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

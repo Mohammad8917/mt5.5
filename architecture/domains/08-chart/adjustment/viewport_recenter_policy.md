@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines when and how the viewport center should be repositioned around a selected chart reference point.
-SCOPE: Recenter target selection, centering tolerance, preservation constraints, and recenter eligibility.
-OUT_OF_SCOPE: Automatic fit-to-content behavior, pan state mechanics, and zoom-state model.
+PRIMARY_RESPONSIBILITY: Defines the decision criteria for repositioning the viewport center around an explicitly selected chart reference point.
+SCOPE: Recenter target reference, acceptable centering tolerance, preservation of visible context, and recenter eligibility.
+OUT_OF_SCOPE: Fit-to-content decisions, pan-state representation, zoom state, and input dispatch.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, and interaction postcondition/recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform input implementation.
-DEPENDENCY_DIRECTION: Chart policies consume chart/viewport models and publish adjustment intent/outcomes through application interaction contracts.
-UPSTREAM_DEPENDENCIES: Approved chart state, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: Chart geometry, viewport state, coordinate mapping, visible time/price ranges, and adjustment postconditions only.
+FORBIDDEN_DEPENDENCIES: Selecting market-analysis targets, changing drawing ownership, terminal input implementation, and platform adapter internals.
+DEPENDENCY_DIRECTION: Policy determines whether and where recentering is justified; pan/interaction workflows execute it and chart verification checks the result.
+UPSTREAM_DEPENDENCIES: Chart geometry and coordinate mapping; viewport state and visible ranges; chart adjustment postconditions.
+DOWNSTREAM_CONSUMERS: 05-interaction pan/recenter workflow and 16-application chart-maintenance orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart adjustment and viewport policy; market data and drawing entities remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns recenter decision criteria and target-centering semantics. The caller supplies the target; interaction owns execution.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

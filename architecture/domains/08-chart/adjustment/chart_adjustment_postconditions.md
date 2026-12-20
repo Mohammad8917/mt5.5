@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines observable postconditions that must hold after a chart adjustment operation is reported as successful.
-SCOPE: Expected chart-state/viewport invariants after adjustment and evidence required to verify them.
-OUT_OF_SCOPE: Adjustment recovery procedure, fit/recenter policy, and low-level chart input sequence.
+PRIMARY_RESPONSIBILITY: Defines the observable postconditions that must hold before a chart adjustment operation may be reported as successful.
+SCOPE: Expected chart/viewport state invariants after an adjustment, required observation evidence, and success-versus-unverified outcome.
+OUT_OF_SCOPE: Choosing the adjustment, executing input, recovery after failure, and defining fit/recenter policy.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, and interaction postcondition/recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform input implementation.
-DEPENDENCY_DIRECTION: Chart policies consume chart/viewport models and publish adjustment intent/outcomes through application interaction contracts.
-UPSTREAM_DEPENDENCIES: Approved chart state, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: Chart state, geometry, viewport generation, and chart-state verification contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal input implementation, and platform-specific input dispatch.
+DEPENDENCY_DIRECTION: Adjustment workflows use these postconditions as a verification oracle; the policy does not execute or recover the adjustment.
+UPSTREAM_DEPENDENCIES: Chart state/geometry/viewport contracts; chart-state verification; viewport generation identity.
+DOWNSTREAM_CONSUMERS: 05-interaction chart adjustment workflows and 16-application orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart adjustment and viewport policy; market data and drawing entities remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns chart-adjustment success criteria and observable postconditions. Interaction/platform owns input execution; recovery is defined separately.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

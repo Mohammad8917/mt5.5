@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines when and how the chart viewport should be fitted to make relevant chart content visible.
-SCOPE: Fit eligibility, content bounds, visibility objective, and fit decision constraints.
-OUT_OF_SCOPE: Viewport recentering, manual pan/zoom state, and chart coordinate transforms.
+PRIMARY_RESPONSIBILITY: Defines the decision criteria for fitting the chart viewport to make a specified set of chart content visible.
+SCOPE: Fit eligibility, target content bounds, visibility objective, preservation constraints, and fit-versus-no-fit decision.
+OUT_OF_SCOPE: Executing zoom/scale inputs, viewport recentering, manual pan/zoom state, and geometry detection.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, and interaction postcondition/recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform input implementation.
-DEPENDENCY_DIRECTION: Chart policies consume chart/viewport models and publish adjustment intent/outcomes through application interaction contracts.
-UPSTREAM_DEPENDENCIES: Approved chart state, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: Chart content bounds, chart geometry, viewport state, visible price/time range models, and chart adjustment postconditions only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, choosing content based on trading signals, terminal input implementation, and drawing ownership.
+DEPENDENCY_DIRECTION: Policy selects whether a fit is appropriate and what visibility target is required; interaction performs the adjustment and postconditions verify it.
+UPSTREAM_DEPENDENCIES: Chart geometry and viewport state; visible range models; chart state verification/postconditions.
+DOWNSTREAM_CONSUMERS: 05-interaction viewport-fit workflow and 16-application chart-maintenance orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart adjustment and viewport policy; market data and drawing entities remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns viewport fit decision criteria and visibility objectives. Input execution and market-content selection remain outside this file.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

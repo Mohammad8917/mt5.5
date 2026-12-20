@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines recovery behavior when a chart adjustment fails, partially applies, or leaves chart state uncertain.
-SCOPE: Recovery eligibility, safe rollback/retry constraints, uncertainty handling, and escalation outcomes.
-OUT_OF_SCOPE: Success postconditions, adjustment intent selection, and platform input implementation.
+PRIMARY_RESPONSIBILITY: Defines safe recovery decisions when a chart adjustment fails, partially applies, or leaves chart state uncertain.
+SCOPE: Failure classification, safe retry eligibility, rollback feasibility, uncertain-state containment, and escalation to re-observation.
+OUT_OF_SCOPE: Success postconditions, fit/recenter selection policy, and low-level keyboard/mouse sequences.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart state, geometry, viewport, and interaction postcondition/recovery contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing ownership, terminal identity ownership, and platform input implementation.
-DEPENDENCY_DIRECTION: Chart policies consume chart/viewport models and publish adjustment intent/outcomes through application interaction contracts.
-UPSTREAM_DEPENDENCIES: Approved chart state, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction workflows and application orchestration.
+ALLOWED_DEPENDENCIES: Chart adjustment postconditions, chart-state verification, chart/viewport generation contracts, and 14-safety interaction constraints only.
+FORBIDDEN_DEPENDENCIES: Blind repeated input, assuming rollback succeeded without observation, market interpretation, drawing mutation, and direct platform input APIs.
+DEPENDENCY_DIRECTION: Consumes failed adjustment outcomes and verified chart state to decide whether retry, recovery, or stop is safe; input execution remains external.
+UPSTREAM_DEPENDENCIES: Chart adjustment postconditions; chart state and viewport generation; chart-state verification; 14-safety fail-closed interaction constraints.
+DOWNSTREAM_CONSUMERS: 05-interaction navigation/adjustment workflows and 16-application recovery coordination.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart adjustment and viewport policy; market data and drawing entities remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns chart-specific recovery eligibility and recovery outcome semantics. 05-interaction owns input dispatch; 16-application owns workflow orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
