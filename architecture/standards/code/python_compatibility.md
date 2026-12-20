@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the supported Python version policy and compatibility verification rules.
-SCOPE: Defines supported Python release range, compatibility guarantees, and required verification across supported interpreters.
-OUT_OF_SCOPE: Third-party package selection and domain-specific runtime behavior.
+PRIMARY_RESPONSIBILITY: Defines how Python source artifacts declare, test, and avoid interpreter-specific compatibility assumptions within the project-approved support range.
+SCOPE: Use of version-specific language/runtime features, compatibility annotations, conditional behavior constraints, and required per-version test evidence.
+OUT_OF_SCOPE: Authoritative minimum/supported Python range, dependency package selection, and platform-specific interpreter installation.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 04-platform Python version policy and runtime compatibility matrix, foundation coding standards, and CI compatibility evidence contract only.
+FORBIDDEN_DEPENDENCIES: Declaring a conflicting support range, relying on undocumented interpreter behavior, and using unsupported syntax/features without an approved compatibility path.
+DEPENDENCY_DIRECTION: This standard governs source compatibility practices; 04-platform alone owns the supported interpreter range and 18-validation evaluates evidence.
+UPSTREAM_DEPENDENCIES: 04-platform section 19 Python version policy; Python runtime compatibility matrix; section 04 compatibility acceptance.
+DOWNSTREAM_CONSUMERS: All Python source files, dependencies, packaging metadata, and CI interpreter matrix.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own source-level Python compatibility conventions. 04-platform owns supported version policy and compatibility facts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

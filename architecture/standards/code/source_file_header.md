@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical mandatory source-file header schema and field semantics.
-SCOPE: Defines the canonical source-file header structure, mandatory fields, and field-level interpretation rules.
-OUT_OF_SCOPE: Architecture decisions and the responsibility content of individual modules.
+PRIMARY_RESPONSIBILITY: Defines the canonical source-file header schema and the interpretation rules for every mandatory file-level metadata field.
+SCOPE: Required header fields, field semantics, ordering/format rules, ownership/dependency declarations, and status vocabulary.
+OUT_OF_SCOPE: Individual file responsibility content, architecture decisions, module-level metadata, and code behavior.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: File-responsibility standard, module metadata standard, and foundation ownership/change-control policies only.
+FORBIDDEN_DEPENDENCIES: Generic or copied responsibility text, missing owners, multiple primary responsibilities, and treating header completion as proof of full specification completeness.
+DEPENDENCY_DIRECTION: Every controlled file uses this schema; file owners supply truthful content and reviewers/validation check format and semantic consistency.
+UPSTREAM_DEPENDENCIES: File-responsibility standard; module metadata standard; foundation ownership/change control.
+DOWNSTREAM_CONSUMERS: All 432 controlled Markdown files and future source files; documentation/architecture validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own canonical file-header schema. Individual file owners own field values; 01-foundation governs the standard.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

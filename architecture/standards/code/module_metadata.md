@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines required metadata semantics for modules and source artifacts.
-SCOPE: Defines required metadata fields and their meaning for modules and source artifacts.
-OUT_OF_SCOPE: Per-file business responsibility and domain-specific contracts.
+PRIMARY_RESPONSIBILITY: Defines the canonical metadata fields that describe a Python module/package as a reusable architectural unit.
+SCOPE: Module identity, public entrypoint, owner/domain, API stability, lifecycle/compatibility metadata, and module-level dependency declarations.
+OUT_OF_SCOPE: Per-file responsibility header, domain business schemas, and runtime metadata storage.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Source-file header standard, module addressing/import standard, and foundation domain/package map only.
+FORBIDDEN_DEPENDENCIES: Duplicating file-level headers, embedding secrets/runtime state, and using metadata to override domain ownership.
+DEPENDENCY_DIRECTION: Module metadata describes package-level public identity; each file retains its own narrower responsibility and ownership header.
+UPSTREAM_DEPENDENCIES: Source-file header standard; module addressing/import standard; foundation domain map.
+DOWNSTREAM_CONSUMERS: All Python package/module roots, package documentation, tooling, and architecture validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own module metadata schema. Domain owners populate module facts; source-file header standard governs file-level metadata.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

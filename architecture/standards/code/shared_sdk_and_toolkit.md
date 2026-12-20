@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines admission, ownership, and boundary rules for genuinely shared SDK/toolkit components.
-SCOPE: Defines when shared SDK/toolkit components may exist, their exclusive ownership, and constraints preventing domain logic leakage.
-OUT_OF_SCOPE: Domain-owned features and arbitrary utility aggregation.
+PRIMARY_RESPONSIBILITY: Defines the admission and ownership criteria for a shared SDK/toolkit package used by multiple domains.
+SCOPE: Evidence threshold for sharing, stable public API requirements, exclusive package owner, dependency limits, and prohibition on domain-specific logic leakage.
+OUT_OF_SCOPE: Domain-owned features, generic utility aggregation, and package implementation details.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Foundation dependency/domain isolation policies, module metadata standard, and approved public contracts only.
+FORBIDDEN_DEPENDENCIES: Premature shared abstractions, multiple owners, domain-specific behavior in shared toolkit, and convenience-only utility dumping grounds.
+DEPENDENCY_DIRECTION: A shared SDK is admitted only when reuse and stable ownership are demonstrated; consumers depend on its public API and cannot mutate internals.
+UPSTREAM_DEPENDENCIES: Domain isolation and dependency-direction policies; module metadata; public contracts.
+DOWNSTREAM_CONSUMERS: All cross-domain shared libraries/toolkits and domain dependency reviews.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own shared SDK/toolkit admission rules. A designated domain/platform owner owns each admitted package.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines architecture and implementation patterns prohibited across the project.
-SCOPE: Defines prohibited architecture and implementation patterns, including their cross-project rationale and enforcement expectations.
-OUT_OF_SCOPE: Positive feature specifications and domain-owned implementation details.
+PRIMARY_RESPONSIBILITY: Defines the canonical catalogue of source-code and architecture patterns prohibited across the project.
+SCOPE: Prohibited pattern identity, rationale, risk, detection guidance, and required remediation/escalation reference.
+OUT_OF_SCOPE: Positive feature requirements, global dependency graph policy, and implementation of static/runtime enforcement.
 OWNER: architecture-standards
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: No runtime dependencies; may reference approved architecture and coding standards.
-FORBIDDEN_DEPENDENCIES: Runtime modules, feature implementations, and cross-domain ownership of governed policy.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: 01-foundation architecture invariants, dependency rules, fail-closed policy, and approved coding standards only.
+FORBIDDEN_DEPENDENCIES: Duplicating every domain-specific policy, allowing undocumented exceptions, and treating detection guidance as enforcement implementation.
+DEPENDENCY_DIRECTION: This catalogue references authoritative policies and states prohibited patterns; source validators detect violations and owners remediate them.
+UPSTREAM_DEPENDENCIES: Engineering invariants; dependency-boundary standard; fail-closed/no-silent-failure policies.
+DOWNSTREAM_CONSUMERS: All source modules, architecture reviews, static analysis, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: Architecture standards own the prohibited-pattern catalogue. Foundation owns normative policies; 18-validation owns conformance detection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
