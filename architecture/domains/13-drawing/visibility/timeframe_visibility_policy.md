@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity and visibility semantics; chart state and source evidence remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only timeframe-based visibility-profile rules, visibility outcomes, and their decision evidence for an exact drawing/chart context. Managed drawing identity and validity states are owned by their respective 13-drawing contracts; active chart/timeframe state and source evidence remain owned by 08-chart and their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
