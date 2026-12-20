@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for selecting and navigating to a requested market symbol in the terminal.
-SCOPE: Symbol request, target terminal/chart selection, symbol-switch input sequence, and post-switch verification handoff.
-OUT_OF_SCOPE: Symbol identity/data ownership, symbol availability policy, and market-data acquisition.
+PRIMARY_RESPONSIBILITY: Defines the interaction sequence for changing the active terminal chart to a requested symbol.
+SCOPE: Requested symbol validation handoff, target chart binding, symbol-switch input, cancellation, and visible symbol postcondition verification.
+OUT_OF_SCOPE: Canonical symbol identity, broker symbol availability, market data acquisition, and analysis timeframe role assignment.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal/chart interaction contracts, keyboard/mouse action allowlists, and post-action verification interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct chart state mutation, market-analysis algorithms, drawing model ownership, and platform input implementation internals.
-DEPENDENCY_DIRECTION: Navigation workflows consume terminal/chart state contracts and authorized input interfaces; they do not own underlying chart or market data.
-UPSTREAM_DEPENDENCIES: Approved terminal/chart contracts and input authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and user-requested terminal/chart navigation.
+ALLOWED_DEPENDENCIES: 07-terminal target binding and symbol-selection state, 08-chart symbol observation/identity, 09-market-data symbol identity contract, input allowlists, and 14-safety authorization only.
+FORBIDDEN_DEPENDENCIES: Inventing unavailable symbols, changing broker/account state, external market feeds, order execution, and direct terminal APIs.
+DEPENDENCY_DIRECTION: Interaction performs only the requested UI symbol switch; terminal owns selected symbol state and observation verifies the visible result.
+UPSTREAM_DEPENDENCIES: 07-terminal target binding/terminal readiness; 08-chart symbol observation; 09-market-data symbol identity; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: 08-chart symbol/timeframe observation, 09-market-data observation context, and 16-application analysis workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns navigation sequencing; terminal identity, chart state, and market data remain owned by their domains.
+DATA_OWNERSHIP: 05-interaction owns symbol-switch input sequencing. 07-terminal owns terminal selection facts; 08-chart owns visible chart identity; 09-market-data owns normalized symbol identity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

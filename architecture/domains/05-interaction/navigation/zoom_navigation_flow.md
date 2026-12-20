@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for changing chart zoom through permitted user-interface controls.
-SCOPE: Zoom intent, target chart selection, zoom input sequence, cancellation, and post-zoom verification handoff.
-OUT_OF_SCOPE: Viewport fit/recenter policy, chart geometry model, and zoom-state ownership.
+PRIMARY_RESPONSIBILITY: Defines the interaction sequence for changing chart magnification/zoom through explicitly permitted user-interface controls.
+SCOPE: Zoom intent, target chart binding, bounded zoom input, cancellation, and post-zoom verification handoff.
+OUT_OF_SCOPE: Viewport fit/recenter decision policy, chart zoom state schema, price-axis scale mode, and coordinate transformation.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal/chart interaction contracts, keyboard/mouse action allowlists, and post-action verification interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct chart state mutation, market-analysis algorithms, drawing model ownership, and platform input implementation internals.
-DEPENDENCY_DIRECTION: Navigation workflows consume terminal/chart state contracts and authorized input interfaces; they do not own underlying chart or market data.
-UPSTREAM_DEPENDENCIES: Approved terminal/chart contracts and input authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and user-requested terminal/chart navigation.
+ALLOWED_DEPENDENCIES: 07-terminal target binding, 08-chart zoom/scale/viewport contracts, input allowlists, and postcondition verification only.
+FORBIDDEN_DEPENDENCIES: Changing symbol/timeframe, selecting market-analysis targets, direct chart-state mutation, and platform input implementation internals.
+DEPENDENCY_DIRECTION: Interaction issues approved zoom input and requests verification; 08-chart owns zoom state and dependent geometry/range recalculation.
+UPSTREAM_DEPENDENCIES: 07-terminal target binding; 08-chart zoom/scale/viewport state; 04-platform input adapter; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: 08-chart zoom/viewport generation and visible ranges, 06-observation post-action capture, and application chart maintenance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns navigation sequencing; terminal identity, chart state, and market data remain owned by their domains.
+DATA_OWNERSHIP: 05-interaction owns zoom input sequencing. 08-chart owns zoom/scale/viewport state and recalculation semantics; platform owns injection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

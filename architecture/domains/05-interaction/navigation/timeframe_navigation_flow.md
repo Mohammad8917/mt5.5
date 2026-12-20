@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for changing the active chart timeframe to a requested interval.
-SCOPE: Timeframe request, target chart selection, timeframe-switch input sequence, and post-switch verification handoff.
-OUT_OF_SCOPE: Timeframe enumeration policy, market data semantics, and chart-state ownership.
+PRIMARY_RESPONSIBILITY: Defines the interaction sequence for changing the active chart to a requested timeframe interval.
+SCOPE: Timeframe request validation handoff, target chart binding, timeframe-switch input, cancellation, and visible timeframe postcondition verification.
+OUT_OF_SCOPE: Supported timeframe catalogue ownership, timeframe role assignment, market data semantics, and chart viewport/zoom policy.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal/chart interaction contracts, keyboard/mouse action allowlists, and post-action verification interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct chart state mutation, market-analysis algorithms, drawing model ownership, and platform input implementation internals.
-DEPENDENCY_DIRECTION: Navigation workflows consume terminal/chart state contracts and authorized input interfaces; they do not own underlying chart or market data.
-UPSTREAM_DEPENDENCIES: Approved terminal/chart contracts and input authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and user-requested terminal/chart navigation.
+ALLOWED_DEPENDENCIES: 07-terminal target binding, 08-chart timeframe/navigation state, 09-market-data timeframe identity contract, input allowlists, and 14-safety authorization only.
+FORBIDDEN_DEPENDENCIES: Inventing unsupported intervals, altering symbol selection, market interpretation, order execution, and direct terminal APIs.
+DEPENDENCY_DIRECTION: Interaction performs the requested timeframe UI switch; chart/terminal state owners publish the resulting selection and market-data observes its time context.
+UPSTREAM_DEPENDENCIES: 07-terminal target binding/readiness; 08-chart timeframe state; 09-market-data timeframe identity; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: 08-chart timeframe/viewport state, 09-market-data time context, and 16-application multi-timeframe workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns navigation sequencing; terminal identity, chart state, and market data remain owned by their domains.
+DATA_OWNERSHIP: 05-interaction owns timeframe-switch input sequencing. 08-chart owns visible chart timeframe state; 09-market-data owns timeframe semantics; 11-intelligence owns analysis roles.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

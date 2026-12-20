@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction sequence for scrolling a chart or target view while preserving a verifiable navigation outcome.
-SCOPE: Scroll intent, target viewport, direction/extent input, cancellation, and post-scroll verification handoff.
-OUT_OF_SCOPE: Viewport geometry model, chart state ownership, and zoom/pan policy decisions.
+PRIMARY_RESPONSIBILITY: Defines the interaction sequence for scrolling the active chart viewport within its current symbol and timeframe.
+SCOPE: Scroll intent, target chart binding, direction/extent input, cancellation, and post-scroll state verification handoff.
+OUT_OF_SCOPE: Symbol/timeframe switching, zoom-level changes, viewport fit/recenter policy, and chart state model ownership.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal/chart interaction contracts, keyboard/mouse action allowlists, and post-action verification interfaces only.
-FORBIDDEN_DEPENDENCIES: Direct chart state mutation, market-analysis algorithms, drawing model ownership, and platform input implementation internals.
-DEPENDENCY_DIRECTION: Navigation workflows consume terminal/chart state contracts and authorized input interfaces; they do not own underlying chart or market data.
-UPSTREAM_DEPENDENCIES: Approved terminal/chart contracts and input authorization interfaces.
-DOWNSTREAM_CONSUMERS: Application orchestration and user-requested terminal/chart navigation.
+ALLOWED_DEPENDENCIES: 07-terminal verified target binding, 08-chart viewport/navigation state and scroll settings, mouse/keyboard allowlists, and postcondition verification only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, direct chart-state mutation, drawing lifecycle, and platform input implementation internals.
+DEPENDENCY_DIRECTION: Interaction submits approved scroll input to the platform and requests fresh chart verification; 08-chart owns resulting viewport state.
+UPSTREAM_DEPENDENCIES: 07-terminal target binding; 08-chart viewport/scroll state; 04-platform input adapter; 14-safety authorization.
+DOWNSTREAM_CONSUMERS: 08-chart viewport state, 06-observation post-action capture, and 16-application chart workflow.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns navigation sequencing; terminal identity, chart state, and market data remain owned by their domains.
+DATA_OWNERSHIP: 05-interaction owns scroll input sequencing. 08-chart owns viewport state/semantics; 04-platform owns input injection.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

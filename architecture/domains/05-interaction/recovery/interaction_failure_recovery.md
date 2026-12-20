@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the interaction-layer recovery sequence after an input or UI operation fails or reaches an uncertain outcome.
-SCOPE: Failure detection handoff, safe stop/cancel behavior, bounded retry eligibility, and escalation to human/operator review.
-OUT_OF_SCOPE: Domain recovery algorithms, platform resource recovery, and safety policy ownership.
+PRIMARY_RESPONSIBILITY: Defines the common interaction-layer recovery sequence when a user-interface input operation fails or leaves its outcome uncertain.
+SCOPE: Failure classification handoff, immediate stop/cancel, fresh-state observation, bounded retry eligibility, and escalation to application/operator.
+OUT_OF_SCOPE: Domain-specific recovery algorithms, platform resource/process recovery, chart adjustment recovery policy, and safety policy ownership.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved interaction, terminal/window, capture, authorization, and postcondition contracts only where required.
-FORBIDDEN_DEPENDENCIES: Direct platform adapter internals, market-analysis logic, drawing model ownership, and safety policy implementation.
-DEPENDENCY_DIRECTION: Interaction workflows consume platform and safety interfaces through contracts; platform adapters do not depend on workflow implementation.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and applicable public interaction/platform contracts.
-DOWNSTREAM_CONSUMERS: Application orchestration and authorized interaction workflows.
+ALLOWED_DEPENDENCIES: 14-safety fail-closed authorization, 07-terminal target binding/readiness, 06-observation fresh capture, 08-chart adjustment recovery, and interaction postcondition contracts only.
+FORBIDDEN_DEPENDENCIES: Blind repeated input, retrying after target-generation change, assuming success without evidence, direct process restart, and bypassing safety denial.
+DEPENDENCY_DIRECTION: Interaction recovery stops uncertain sequences and coordinates re-observation; application orchestrates broader recovery and source domains decide their own state validity.
+UPSTREAM_DEPENDENCIES: 14-safety fail-closed gate; 07-terminal target binding/readiness; 06-observation capture freshness; 08-chart recovery; postcondition contract.
+DOWNSTREAM_CONSUMERS: All interaction workflows and 16-application operational/recovery orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns workflow sequencing and verification handoff; window/process identity, visual evidence, and business state remain separately owned.
+DATA_OWNERSHIP: 05-interaction owns common recovery sequencing for failed input. 08-chart owns chart-specific adjustment recovery; 07-terminal owns terminal recovery eligibility; 14-safety owns denial policy.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
