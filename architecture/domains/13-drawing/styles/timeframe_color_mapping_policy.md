@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns drawing style semantics and timeframe mapping; theme rendering and persistence storage remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only the versioned mapping from timeframe identities to approved palette-token identities, including mapping-release identity and assignment constraints. Palette/token definitions are owned by timeframe_palette_registry.md; semantic token meaning is owned by semantic_style_tokens.md; theme-resolved rendered values are owned by color_contrast_and_theme_adaptation.md; persistence storage is owned by 15-persistence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
