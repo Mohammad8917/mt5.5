@@ -100,6 +100,7 @@ Inputs are:
 - desired drawing state/proposal and managed logical ID/revision;
 - exact chart snapshot, chart identity, and terminal generation;
 - current captured visual evidence and provenance;
+- Postcondition Evidence record produced by verification/drawing_postcondition_evidence.md, including its operation/proposal binding, verdict, evidence references, and freshness/integrity status;
 - current ownership-evidence classification;
 - anchor/style/visibility expectations;
 - prior reconciliation result where lineage comparison is required.
