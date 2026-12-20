@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the chart-domain observation record for the symbol and timeframe visibly associated with a chart.
-SCOPE: Observed symbol/timeframe values, source regions, observation time, confidence, and unresolved/ambiguous states.
-OUT_OF_SCOPE: Stable chart identity schema, terminal symbol registry, and market-data acquisition.
+SCOPE: Observed symbol/timeframe strings, source regions, observation timestamp, confidence/uncertainty, and unresolved/ambiguous states.
+OUT_OF_SCOPE: Stable chart identity schema, terminal symbol registry, market-data extraction, and timeframe analysis role assignment.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, viewport, geometry, axis, and navigation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform input implementation, and navigation workflow sequencing.
-DEPENDENCY_DIRECTION: Chart state models are consumed by chart interaction and observation through public chart contracts; workflows do not own chart state.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, viewport, drawing anchor, and observation consumers.
+ALLOWED_DEPENDENCIES: 06-observation visual/OCR evidence, chart identity and geometry, chart viewport, and symbol/timeframe observation contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, changing terminal symbol/timeframe, market interpretation, and direct navigation input execution.
+DEPENDENCY_DIRECTION: Records what is visibly observed on the chart; 09-market-data normalizes market observations and 07-terminal owns actual terminal selection state.
+UPSTREAM_DEPENDENCIES: 06-observation captured visual/OCR evidence; chart identity and viewport; 07-terminal selected symbol/timeframe state where available.
+DOWNSTREAM_CONSUMERS: Chart identity verification, 09-market-data observation models, and 11-intelligence timeframe analysis context.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart navigation state semantics; user input execution remains interaction/platform-owned.
+DATA_OWNERSHIP: 08-chart owns visible symbol/timeframe observation semantics. 06-observation owns source pixels/OCR; 07-terminal owns actual terminal selection state; 09-market-data owns normalized market records.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

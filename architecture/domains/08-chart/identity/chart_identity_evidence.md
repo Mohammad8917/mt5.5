@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the evidence record required to substantiate an observed chart identity claim.
-SCOPE: Evidence sources, observed chart labels/attributes, timestamps, confidence, conflicts, and provenance references.
-OUT_OF_SCOPE: Canonical chart identity schema, terminal identity ownership, and symbol/timeframe extraction implementation.
+SCOPE: Evidence source references, observed chart labels/attributes, observation time, confidence/uncertainty, conflicting evidence, and provenance.
+OUT_OF_SCOPE: Canonical chart identity schema, terminal identity, and symbol/timeframe recognition implementation.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, chart identity, terminal identity, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform window adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart models consume terminal and observation interfaces and publish chart identity/geometry through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and visual observation contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot, chart state, market-data extraction, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: 06-observation visual evidence, 07-terminal identity context, symbol/timeframe observation, and canonical evidence/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Creating canonical chart IDs, modifying terminal identity, external market data, and chart navigation/input execution.
+DEPENDENCY_DIRECTION: Evidence record supports verification of the canonical chart identity; it cannot assign or redefine identity on its own.
+UPSTREAM_DEPENDENCIES: 06-observation screenshot/frame evidence; 07-terminal terminal identity; symbol/timeframe observation; evidence provenance contracts.
+DOWNSTREAM_CONSUMERS: Chart identity verification, chart snapshot publication, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart identity and geometry semantics; terminal identity and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns chart-identity evidence semantics and references. 06-observation owns original frames; 07-terminal owns terminal identity; chart identity model owns canonical identity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

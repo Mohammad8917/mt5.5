@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the chart auto-scroll state model and its observable state transitions.
-SCOPE: Auto-scroll enabled/disabled state, observed activation, state freshness, and consistency with chart navigation.
-OUT_OF_SCOPE: Scroll interaction workflow, chart shift state, and viewport geometry.
+PRIMARY_RESPONSIBILITY: Defines the chart auto-scroll setting state and its observed transitions independently of the interaction used to change it.
+SCOPE: Auto-scroll enabled/disabled value, observed/unknown state, state freshness, and consistency with current chart navigation context.
+OUT_OF_SCOPE: Scroll command sequencing, chart shift setting, pan state, and viewport geometry.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, viewport, geometry, axis, and navigation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform input implementation, and navigation workflow sequencing.
-DEPENDENCY_DIRECTION: Chart state models are consumed by chart interaction and observation through public chart contracts; workflows do not own chart state.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, and viewport contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, viewport, drawing anchor, and observation consumers.
+ALLOWED_DEPENDENCIES: Chart identity, chart state, viewport, and navigation setting observation contracts only.
+FORBIDDEN_DEPENDENCIES: Executing keyboard/mouse input, market interpretation, drawing ownership, and platform input implementation.
+DEPENDENCY_DIRECTION: Stores the observed chart auto-scroll state; 05-interaction changes it through approved input workflows and verification updates the observed state.
+UPSTREAM_DEPENDENCIES: Chart identity and state; viewport/navigation contracts; 06-observation visual evidence where state is visually inferred.
+DOWNSTREAM_CONSUMERS: 05-interaction scroll/navigation workflows, chart-state verification, and viewport behavior.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart navigation state semantics; user input execution remains interaction/platform-owned.
+DATA_OWNERSHIP: 08-chart owns the auto-scroll state model and its meaning. 05-interaction owns user action workflow; 07-terminal/06-observation own acquisition evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

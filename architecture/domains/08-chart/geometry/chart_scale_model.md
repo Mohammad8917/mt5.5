@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the chart scale model describing the relationship between displayed chart dimensions and price/time axis scale.
-SCOPE: Scale representation, axis calibration values, scale mode linkage, and scale validity constraints.
-OUT_OF_SCOPE: Price-axis display policy, raw axis observation extraction, and viewport fit/recenter decisions.
+SCOPE: Axis scale representation, calibration values, scale mode linkage, mapping granularity, and scale validity constraints.
+OUT_OF_SCOPE: Price-axis display policy, raw axis observation extraction, visible-range calculation, and viewport fit/recenter decisions.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, chart identity, terminal identity, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object ownership, platform window adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart models consume terminal and observation interfaces and publish chart identity/geometry through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal identity and visual observation contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot, chart state, market-data extraction, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: Chart geometry and axis models, price-axis mode policy, visible range models, and time-price coordinate mapping only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, broker symbol API access, external market data, and direct terminal input dispatch.
+DEPENDENCY_DIRECTION: Chart scale model provides normalized display calibration to coordinate and viewport models; market-data extraction separately interprets visible labels.
+UPSTREAM_DEPENDENCIES: Chart geometry; price-axis mode and scale adjustment policies; visible price/time range models.
+DOWNSTREAM_CONSUMERS: Coordinate transform and time-price mapping, chart snapshot, 09-market-data extraction, and chart verification.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart identity and geometry semantics; terminal identity and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns chart display scale representation and calibration semantics. 09-market-data owns extracted market values and price precision.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
