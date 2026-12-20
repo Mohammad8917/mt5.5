@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Refresh execution workflow, drawing validity state schema, and cha
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 13-drawing identity/ownership/validity/visibility/reconciliation/duplicate-detection/chart-clutter budget, 06-observation evidence, 08-chart chart state, 09-market-data freshness, and 04-platform monotonic scheduling primitives only.
+ALLOWED_DEPENDENCIES: 13-drawing identity/ownership/validity/visibility/reconciliation/duplicate-detection/chart-clutter budget, 06-observation evidence, 08-chart chart state, 09-market-data freshness, 10-market-structure qualified results/source-reference status, and 04-platform monotonic scheduling primitives only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Defines when managed drawings are observed/reviewed and which non-mutating checks are run; lifecycle proposals are downstream.
-UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership, validity, visibility, reconciliation, duplicate-detection, and chart-clutter budget; 06-observation evidence; 08-chart state; 09-market-data freshness; 04-platform monotonic clock.
+UPSTREAM_DEPENDENCIES: 13-drawing managed identity, ownership, validity, visibility, reconciliation, duplicate-detection, and chart-clutter budget; 06-observation evidence; 08-chart state; 09-market-data freshness; 10-market-structure qualified results/source-reference status; 04-platform monotonic clock.
 DOWNSTREAM_CONSUMERS: 13-drawing refresh/validity/cleanup policies; 15-persistence; 17-presentation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
