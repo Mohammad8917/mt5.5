@@ -87,3 +87,55 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Test Environment Contract
+
+## 1. Responsibility and boundary
+
+This contract defines deterministic, isolated fixtures and environment guarantees for testing platform adapters and runtime primitives. It does not own test-case assertions, CI orchestration, production adapter behavior, or domain acceptance semantics.
+
+## 2. Environment identity and isolation
+
+Every test environment MUST record:
+- exact repository commit SHA and test-suite identity;
+- Python implementation/version, OS release/build, architecture, and dependency environment;
+- fixture/configuration version and capability profile;
+- temporary root and resource ownership;
+- external-service/network policy;
+- cleanup result and evidence references.
+
+Tests MUST run in isolated temporary roots and MUST NOT mutate a developer's real user data, real MetaTrader account, live broker session, or unrelated desktop state.
+
+## 3. Safe platform test doubles
+
+OS capabilities may be simulated through explicit test doubles with declared fidelity and limitations. A test double MUST NOT be represented as proof of real Windows API behavior. Native integration tests are separately labeled and run only in a controlled, non-production environment.
+
+Market/terminal observations use deterministic fixtures or explicitly approved demo/test environments. Tests MUST NOT inject outside market data into production observation paths or perform real order placement.
+
+## 4. Resource lifecycle
+
+Every created process, window, file, handle, thread, queue, and temporary artifact is registered for cleanup. Teardown runs even after assertion/setup failure and records cleanup outcomes.
+
+A test is not cleanly completed if mandatory resource cleanup is failed or UNKNOWN. Leaked resources are reported, not silently ignored.
+
+## 5. Determinism and reproducibility
+
+Tests use controlled clocks, deterministic event ordering, fixed fixture inputs, and explicit random seeds where randomness is required. No test may depend on the developer's current locale, timezone, display layout, active window, network availability, or wall-clock timing unless that dimension is the subject of the test.
+
+## 6. Prohibited test behavior
+
+Tests MUST NOT place orders, modify/close positions, change real account state, use production credentials, bypass 14-safety authorization, or interact with a real broker account. Any test requiring terminal interaction must use an isolated demo/test terminal with explicit authorization and verified target identity.
+
+## 7. Failure behavior
+
+Environment mismatch, unsupported OS capability, leaked resource, missing fixture, or nondeterministic external dependency produces an explicit BLOCKED/FAILED result. A skipped or unexecuted test is NOT_RUN, never PASS.
+
+## 8. Dependency direction
+
+Foundation test policy + platform adapter/runtime contracts + resource cleanup lifecycle + 14-safety prohibitions → reusable isolated test environment → domain test suites and 18-validation evaluation.
+
+The environment contract does not own domain assertions or validation verdicts.
+
+## 9. Required verification
+
+Test isolation from real user data/accounts, fixture reproducibility, simulated-vs-native evidence labeling, teardown after failure, cleanup verification, controlled clocks/locales, and proof that no real order can be placed by the test environment.
