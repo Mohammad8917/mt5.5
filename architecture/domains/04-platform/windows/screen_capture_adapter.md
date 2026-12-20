@@ -87,3 +87,52 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Windows Screen-Capture Adapter Contract
+
+## 1. Responsibility and boundary
+
+This adapter acquires raw pixel frames from an explicitly identified, verified Windows desktop/window/region target. It does not perform OCR, image-quality assessment, market interpretation, provenance decisions, or durable evidence storage.
+
+## 2. Target binding and preconditions
+
+A capture request MUST bind the exact target process/window/session generation and requested region/coordinate space. Target identity must be verified by 07-terminal/approved window contracts and session suitability by the desktop-session contract.
+
+Capture is blocked when the session is locked/disconnected/non-interactive/UNKNOWN, target identity is stale or ambiguous, the region escapes the approved target, or the display topology generation changed without revalidation.
+
+The adapter MUST NOT capture an arbitrary foreground window merely because it is visible.
+
+## 3. Frame result
+
+A successful frame result includes:
+- target and session identity/generation references;
+- display/topology generation and requested/actual region;
+- pixel width/height, pixel format, channel order, stride, and byte length;
+- capture observation timestamp and monotonic capture duration;
+- capture method/capability identity and result status.
+
+Raw pixel bytes are immutable after publication. The adapter MUST NOT crop, resize, OCR, annotate, compress lossily, or alter pixel values unless the request explicitly names an approved capture transformation contract.
+
+## 4. Resource ownership
+
+Native capture handles, buffers, and session resources are owned and released under the platform resource lifecycle. Buffer lifetime and ownership transfer are explicit; consumers MUST NOT retain a borrowed buffer beyond its declared validity.
+
+## 5. Privacy and scope
+
+Capture is limited to the exact authorized target/region. The adapter MUST NOT widen the region to include unrelated windows or desktop content to recover from a failed target capture. Sensitive content minimization is governed by 14-safety and observation policies.
+
+## 6. Failure behavior
+
+Return explicit outcomes for target unavailable, session blocked, permission denied, unsupported capture mode, stale topology, invalid region, resource exhaustion, partial frame, and UNKNOWN capture result.
+
+Partial/invalid frames are not successful observations. The adapter MUST NOT return stale pixels as a fresh frame or claim capture success after a timeout with unknown completion.
+
+## 7. Dependency direction
+
+06-observation capture request/target contracts + 07-terminal verified window binding + Windows display/window/session adapters + platform resource lifecycle → raw frame acquisition → 06-observation validation/provenance pipeline.
+
+The adapter does not depend on OCR, analysis, evidence retention, or market-data interpretation.
+
+## 8. Required verification
+
+Test exact target binding, session lock/disconnect, stale window generation, mixed-DPI coordinate space, invalid/out-of-target region, unsupported capture mode, partial frame, stale pixel rejection, resource cleanup, and no arbitrary desktop capture.
