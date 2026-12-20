@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity/expiry semantics; market structure evidence and chart state remain source-domain owned.
+DATA_OWNERSHIP: 13-drawing owns only structural/source-reference invalidation trigger predicates, trigger classification, and the immutable trigger-evidence/reason record for an exact drawing revision. The canonical validity-state vocabulary and transition rules are owned by drawing_validity_state_model.md; age/context expiry and staleness by drawing_expiry_and_staleness_policy.md; source structure, observation provenance, and chart state remain owned by their source domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
