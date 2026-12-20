@@ -18,31 +18,31 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the evidence model used to determine whether a chart object is owned and managed by the application.
-SCOPE: Ownership evidence attributes, provenance, confidence/ambiguity, and classification outcomes.
+PRIMARY_RESPONSIBILITY: Defines the immutable 13-drawing assessment that classifies the ownership evidence for one exact observed chart object.
+SCOPE: Domain-owned assessment fields, reason codes, source-reference bindings, qualitative confidence, freshness state, and the four ownership classification outcomes.
 OUT_OF_SCOPE: Drawing identity generation, safe removal authorization, and chart-native object creation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts stable identifier/provenance contracts, 06-observation captured visual evidence, 07-terminal verified terminal generation, 08-chart chart snapshot/geometry, and 13-drawing managed identifier records only.
+ALLOWED_DEPENDENCIES: 03-contracts canonical stable-identifier/evidence-reference contracts; 04-platform monotonic clock/deadline primitives; 06-observation evidence/provenance references; 07-terminal generation references; 08-chart snapshot/geometry/object-correlation references; and 13-drawing MDI/revision-lineage semantics.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Evaluates captured visual evidence against managed drawing lineage to produce an ownership classification consumed by safety and lifecycle gates.
-UPSTREAM_DEPENDENCIES: 06-observation visual evidence/provenance; 07-terminal verified terminal generation; 08-chart chart snapshot/geometry; 13-drawing managed identifier/revision lineage; 03-contracts stable identifier.
-DOWNSTREAM_CONSUMERS: Drawing lifecycle, reconciliation, presentation, persistence, and validation consumers.
-PUBLIC_INTERFACES: TBD
+DEPENDENCY_DIRECTION: Consumes owner-issued evidence and context references to produce an immutable drawing-domain classification; 13-drawing lifecycle consumers and 14-safety authorization/protection controls consume the result. This contract does not execute or authorize actions.
+UPSTREAM_DEPENDENCIES: 03-contracts stable identifier and evidence-reference schemas; 04-platform monotonic clock/deadline primitives; 06-observation evidence and provenance; 07-terminal terminal-generation identity; 08-chart chart snapshot/geometry/object correlation; 13-drawing managed identity and revision lineage.
+DOWNSTREAM_CONSUMERS: 13-drawing creation/update/removal/reconciliation/postcondition/cleanup and unknown-ownership consumers; 14-safety protection and authorization controls; independent validation consumers.
+PUBLIC_INTERFACES: OwnershipAssessmentRequest and OwnershipAssessment logical interfaces defined in body; canonical reference/clock wire types BLOCKED on 03/04/06/07/08 and local revision-lineage schema.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
-INPUTS: OwnershipAssessmentRequest logical interface defined in body; exact source-reference schemas BLOCKED on 03/04/06/07/08.
-OUTPUTS: OwnershipAssessment logical interface with SYSTEM_MANAGED_VERIFIED/NOT_SYSTEM_MANAGED_VERIFIED/UNKNOWN/CONFLICTED outcomes defined in body; wire schema BLOCKED.
-PRECONDITIONS: Every supplied reference must validate through its authoritative owner; target context must be exact and generation-bound.
-POSTCONDITIONS: Immutable classification is bound to MDI, revision, observed object, terminal generation and chart snapshot references.
-ERROR_CONTRACT: Logical categories INVALID_REQUEST, REFERENCE_UNRESOLVED, SOURCE_CONTRACT_UNAVAILABLE, SOURCE_CONTEXT_MISMATCH, EVIDENCE_STALE, EVIDENCE_CONFLICT, DUPLICATE_IDENTITY, EVALUATION_FAILED; shared serialization BLOCKED.
-FAILURE_BEHAVIOR: Fail closed; uncertainty yields UNKNOWN/CONFLICTED and never positive ownership; no mutation permission is emitted.
-VALIDATION_RULES: Exact identity/revision/object correlation, source-owner reference validation, generation consistency, provenance and freshness rules defined in body.
-DATA_OWNERSHIP: 13-drawing owns the drawing-ownership evidence record and its classification outcome; 06-observation owns captured visual evidence and provenance, 07-terminal owns verified terminal-generation facts, 08-chart owns chart snapshot/geometry, and 13-drawing identity/revision contracts own managed drawing identity and lineage.
+INPUTS: OwnershipAssessmentRequest logical interface defined in body; authoritative reference and clock API schemas BLOCKED on 03/04/06/07/08; MDI/revision semantics owned locally by 13-drawing.
+OUTPUTS: Immutable OwnershipAssessment logical record with SYSTEM_MANAGED_VERIFIED/NOT_SYSTEM_MANAGED_VERIFIED/UNKNOWN/CONFLICTED outcomes; serialized wire schema BLOCKED.
+PRECONDITIONS: Mandatory request slots must be present; every supplied reference must validate through its authoritative owner; all evidence used for one assessment must bind to the same exact terminal/chart target context; each supplied visual evidence item must have corresponding provenance.
+POSTCONDITIONS: An immutable classification is bound to the exact MDI/revision/object and terminal/chart references considered; every result carries reason codes and freshness/confidence; no result grants authorization or execution permission.
+ERROR_CONTRACT: INVALID_REQUEST is a typed request failure with no assessment result; domain uncertainty is returned as UNKNOWN, authoritative disagreement as CONFLICTED, and verified non-ownership as NOT_SYSTEM_MANAGED_VERIFIED. Logical diagnostic categories are defined in section 8; shared serialized error types BLOCKED.
+FAILURE_BEHAVIOR: Fail closed; omitted/malformed mandatory request fields produce INVALID_REQUEST; unresolved/unavailable/stale evidence produces UNKNOWN; contradictory authoritative evidence produces CONFLICTED; no failure path produces positive ownership or mutation permission.
+VALIDATION_RULES: Exact MDI/revision/native-object correlation; source-owner validation for 03/06/07/08 references; monotonic freshness evaluation using 04-platform primitives and source-owner validity rules; generation/context consistency; no conflicting authoritative claims.
+DATA_OWNERSHIP: 13-drawing owns only the immutable ownership assessment and its classification/reason codes; 03-contracts owns canonical identifier/evidence-reference shapes; 04-platform owns monotonic clock access and deadline arithmetic; 06-observation owns captured evidence and observation provenance; 07-terminal owns terminal-generation facts; 08-chart owns chart identity/snapshot/geometry/object-context facts; 13-drawing identity/lineage contracts own MDI meaning and revision relationships; 14-safety owns unknown-object protection and authorization policy.
 
-INVARIANTS: Source evidence remains owned by 03/06; terminal generation by 07; chart facts by 08; UNKNOWN/CONFLICTED never permit mutation; no promotion without new evidence.
+INVARIANTS: Source evidence/provenance remain owned by 03/06; clock/deadline primitives by 04; terminal generation by 07; chart facts by 08; MDI/revision meaning by 13 identity/lineage; UNKNOWN/CONFLICTED never permit mutation; no promotion without new authoritative evidence; classification never grants authorization.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
 CONCURRENCY_SAFETY: Define if applicable.
@@ -55,13 +55,13 @@ OBSERVABILITY: TBD
 PERFORMANCE_REQUIREMENTS: TBD
 RELIABILITY_REQUIREMENTS: TBD
 
-TEST_REQUIREMENTS: OWN-P01..P02, OWN-N01..N09, OWN-E01..E04, OWN-C01..C03 defined in body; not executed.
+TEST_REQUIREMENTS: OWN-P01..P02, OWN-N01..N09, OWN-E01..E05, OWN-C01..C04 defined in body; not executed.
 UNIT_TESTS: Classification positive/negative/unknown/conflict cases defined in body; execution pending implementation.
-INTEGRATION_TESTS: BLOCKED on 03/04/06/07/08 and 14-safety contracts.
-CONTRACT_TESTS: OWN-C01..OWN-C03; BLOCKED on upstream reference schemas and consumer enforcement tests.
+INTEGRATION_TESTS: BLOCKED on 03/04/06/07/08 source schemas and 13-drawing revision-lineage schema; downstream safety/consumer enforcement tests additionally BLOCKED on 14-safety and consumer contracts.
+CONTRACT_TESTS: OWN-C01..OWN-C04; BLOCKED on upstream reference/clock schemas and downstream safety/consumer enforcement tests.
 REGRESSION_TESTS: No visual/name/geometry-only ownership; no UNKNOWN promotion; no stale-generation reuse.
 NEGATIVE_TESTS: Missing, stale, conflicting, duplicate, invalid-generation, invalid-revision and evaluator-failure cases defined in body.
-EDGE_CASE_TESTS: Mixed generations, cropped viewport, context changes and duplicate native correlations defined in body.
+EDGE_CASE_TESTS: Mixed generations, cropped viewport, context changes, duplicate native correlations, expired freshness deadlines and unavailable clock readings defined in body.
 ACCEPTANCE_CRITERIA: Section 14; final acceptance BLOCKED until upstream schemas and mutation-consumer tests pass.
 VERIFICATION_EVIDENCE: NOT_YET_AVAILABLE
 INDEPENDENT_VERIFICATION: PENDING
@@ -149,7 +149,7 @@ The following is a domain-level logical interface. It does not assert that unres
 | `visual_evidence_refs` | Collection of opaque evidence references from 03/06 | Required when visual observation is part of the proof |
 | `provenance_refs` | Collection of opaque provenance references from 06/03 | Required for every supplied visual evidence item |
 | `management_event_refs` | Collection of opaque accepted lifecycle/audit references | Optional corroboration; not a substitute for exact object correlation |
-| `assessment_time_ref` | Opaque time/deadline reference from the owning clock contract | Required for freshness assessment; exact type BLOCKED on 04-platform |
+| `assessment_clock_reading` | Opaque monotonic clock reading obtained through 04-platform | Required for freshness assessment; exact API/type BLOCKED; not a wall-clock timestamp |
 
 An input is not valid merely because its reference string is non-empty. Each reference must be validated by its authoritative owner and bound to the same target context.
 
@@ -168,7 +168,7 @@ An input is not valid merely because its reference string is non-empty. Each ref
 | `confidence` | `HIGH` / `LIMITED` / `UNASSESSABLE` | Qualitative evidence sufficiency; never a probability or permission |
 | `freshness` | `CURRENT` / `STALE` / `UNASSESSABLE` | Freshness verdict from source-owner validity checks |
 | `reason_codes` | Non-empty collection of domain reason codes | Explains outcome |
-| `assessed_at_ref` | Opaque clock reference | Assessment-time reference |
+| `assessment_clock_reading` | Opaque monotonic reading obtained through 04-platform | Assessment-time evaluation context only; exact representation BLOCKED and not a wall-clock timestamp schema |
 
 Exact field serialization and upstream reference types remain BLOCKED on 03, 04, 06, 07, and 08. This logical interface does not define their schemas.
 
@@ -198,7 +198,7 @@ Examples include a verified mismatch between the claimed MDI's exact native-obje
 ### 5.3 UNKNOWN
 
 Use `UNKNOWN` when the evidence is insufficient to establish either positive or negative ownership. Examples:
-- missing MDI or revision reference;
+- a required MDI/revision reference has no resolvable authoritative record; a request that omits a mandatory request field is INVALID_REQUEST under section 8;
 - missing/unresolvable evidence or provenance;
 - unavailable canonical identifier/evidence schema;
 - missing or invalid terminal generation;
@@ -230,9 +230,11 @@ CONFLICTED MUST NOT be collapsed into UNKNOWN or NOT_SYSTEM_MANAGED_VERIFIED mer
 
 6.4 Evidence captured from different generations or incompatible chart contexts MUST NOT be combined into one positive ownership conclusion unless the owning 07/08 contracts explicitly define that cross-context relationship and prove it.
 
-6.5 Freshness MUST be evaluated using the authoritative clock and source-owner freshness/integrity contracts. This file defines no clock, timeout, TTL, or timestamp encoding. If those contracts are unavailable, freshness is UNASSESSABLE and classification cannot be SYSTEM_MANAGED_VERIFIED.
+6.5 Freshness is assessed from source-owner validity metadata using the monotonic clock reading and deadline arithmetic supplied by 04-platform. 04-platform owns the clock/deadline primitive, not evidence TTLs, source-event freshness policy, or timestamp serialization; the relevant source owner defines its validity rules. This file defines no timeout, TTL, or timestamp encoding. If the required clock primitive or source validity metadata is unavailable, freshness is UNASSESSABLE and classification cannot be SYSTEM_MANAGED_VERIFIED.
 
-6.6 Old evidence is not refreshed by copying its reference into a new assessment. New evidence and provenance are required where the source context has changed.
+6.6 Stale evidence yields UNKNOWN and cannot establish either positive or negative ownership. If current authoritative evidence contradicts a prior assessment, the new assessment is CONFLICTED; age alone is not proof of non-ownership.
+
+6.7 Old evidence is not refreshed by copying its reference into a new assessment. New evidence and provenance are required where the source context has changed.
 
 ## 7. Evidence conflict and confidence rules
 
@@ -248,17 +250,17 @@ CONFLICTED MUST NOT be collapsed into UNKNOWN or NOT_SYSTEM_MANAGED_VERIFIED mer
 
 The assessment operation returns a classification outcome for domain-level uncertainty and a typed failure for inability to construct a valid assessment request.
 
-Logical error categories:
-- `INVALID_REQUEST`: required request field absent or malformed.
-- `REFERENCE_UNRESOLVED`: an owner-issued reference cannot be resolved.
-- `SOURCE_CONTRACT_UNAVAILABLE`: authoritative source schema/validator is unavailable.
-- `SOURCE_CONTEXT_MISMATCH`: terminal/chart generation or identity mismatch.
-- `EVIDENCE_STALE`: source evidence is no longer current.
-- `EVIDENCE_CONFLICT`: authoritative evidence conflicts.
-- `DUPLICATE_IDENTITY`: MDI or object correlation is not unique.
-- `EVALUATION_FAILED`: evaluator cannot complete safely.
+Logical diagnostic categories:
+- `INVALID_REQUEST`: a mandatory request field is omitted or malformed; return a typed request failure and no assessment record.
+- `REFERENCE_UNRESOLVED`: a supplied owner-issued reference has no resolvable authoritative record; return UNKNOWN.
+- `SOURCE_CONTRACT_UNAVAILABLE`: an authoritative schema/validator is unavailable; return UNKNOWN.
+- `SOURCE_CONTEXT_MISMATCH`: incompatible terminal/chart context prevents a valid binding; return UNKNOWN, or CONFLICTED when authoritative records make contradictory claims.
+- `EVIDENCE_STALE`: source evidence is outside its owner-defined validity; return UNKNOWN.
+- `EVIDENCE_CONFLICT`: authoritative evidence conflicts; return CONFLICTED.
+- `DUPLICATE_IDENTITY`: MDI or exact object correlation is not unique; return CONFLICTED.
+- `EVALUATION_FAILED`: evaluator cannot complete safely; return UNKNOWN.
 
-These are semantic error categories, not finalized cross-domain exception classes. Canonical error representation is BLOCKED on the shared error contract. Every failure MUST produce no positive ownership result. If the evaluator cannot safely return a more specific outcome, it MUST return UNKNOWN with a diagnostic reason and no mutation permission.
+These are semantic diagnostic categories, not finalized cross-domain exception classes. Canonical error representation is BLOCKED on the shared error contract. A verified exact-object mismatch may produce NOT_SYSTEM_MANAGED_VERIFIED only under section 5.2; missing, stale, unavailable, or incomplete evidence never does. Every failure MUST produce no positive ownership result and no mutation permission.
 
 ## 9. Invariants
 
@@ -296,9 +298,11 @@ These are specification-level acceptance cases. They are **not reported as execu
 | OWN-E02 | Edge | Evidence is current but observation viewport does not cover the target | UNKNOWN |
 | OWN-E03 | Edge | Prior positive result exists but terminal/chart generation changes | Revalidation required; prior result not reusable |
 | OWN-E04 | Edge | Two observed objects match one claimed native correlation | CONFLICTED; no winner |
+| OWN-E05 | Edge | 04-platform clock reading is unavailable or the source-owner freshness deadline has expired | UNKNOWN; freshness UNASSESSABLE/STALE; no positive classification |
 | OWN-C01 | Contract | Evidence/provenance refs conform to 03/06 schemas | Must pass only after 03/06 schemas exist |
 | OWN-C02 | Contract | Terminal generation and chart snapshot references conform to 07/08 schemas | Must pass only after 07/08 schemas exist |
 | OWN-C03 | Contract | UNKNOWN/CONFLICTED output is rejected by every mutation consumer | Must pass with consumer integration tests |
+| OWN-C04 | Contract | Freshness evaluation uses 04-platform monotonic/deadline primitives without inventing TTL or timestamp schema | Must pass only after 04 contract/API is published |
 
 ## 11. Consumer contract and dependency classification
 
@@ -338,10 +342,11 @@ BLOCKED until authoritative contracts are usable:
 - 06-observation provenance/evidence: capture, evidence and provenance schema and validity.
 - 07-terminal generation identity: generation reference, validity and transition semantics.
 - 08-chart snapshot/identity/geometry: chart context and snapshot binding/validity semantics.
-- 14-safety unknown-object protection: normative enforcement interface and authorization boundary.
 - 13-drawing revision lineage: revision reference and accepted lineage semantics.
 
-No blocked contract is recreated, guessed, or copied here. Until these are resolved, positive integration classification and cross-domain contract tests cannot be claimed.
+Downstream safety boundary (not an upstream input schema): 14-safety owns the normative unknown-object protection and authorization policy. This model emits no authorization; integration tests proving 14-safety and lifecycle consumers enforce UNKNOWN/CONFLICTED remain blocked until their contracts are usable.
+
+No blocked contract is recreated, guessed, or copied here. Until the upstream schemas and downstream enforcement contracts are resolved, positive integration classification and cross-domain contract tests cannot be claimed.
 
 ## 14. Acceptance criteria
 
