@@ -13,7 +13,7 @@ SUBDOMAIN: contracts
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Contract Conformance Validation
+
+## 1. Responsibility
+
+This contract defines how implementations, adapters, and persisted records are evaluated against their approved canonical contracts. It does not define or modify those contracts.
+
+## 2. Required inputs
+
+Inputs are canonical contract ID/version, implementation/adapter identity and version, declared compatibility range, typed input/output schemas, invariants, preconditions, postconditions, stable error outcomes, and reproducible contract-test evidence.
+
+If a contract lacks required typed schemas, stable error classes, compatibility policy, or objective invariants, the result is BLOCKED rather than assumed conformant.
+
+## 3. Conformance dimensions
+
+Evaluate independently:
+- required/optional field presence and exact types;
+- nullability, range, precision, and enum constraints;
+- input validation and precondition enforcement;
+- output shape and postcondition semantics;
+- stable error taxonomy and failure behavior;
+- idempotency, ordering, concurrency, and immutability where specified;
+- version compatibility and breaking-change behavior;
+- prohibited side effects and authorization boundaries;
+- persistence schema/transaction/integrity behavior where applicable.
+
+The validator MUST compare against the exact approved contract version; it MUST NOT copy implementation behavior into the normative contract.
+
+## 4. Verdicts
+
+Return CONFORMANT, NONCONFORMANT, BLOCKED, or UNKNOWN. CONFORMANT requires every mandatory dimension to have current passing evidence. Missing typed schemas/tests produce BLOCKED. Contradictory behavior produces NONCONFORMANT. Stale or ambiguous evidence produces UNKNOWN.
+
+## 5. Output record
+
+The result binds contract ID/version, implementation identity/version, baseline SHA, conformance dimensions, test/evidence references, validator version, verdict, and reason codes.
+
+## 6. Failure behavior
+
+Contract-version mismatch, missing schema, unclassified error, untested compatibility claim, or incomplete evidence prevents CONFORMANT. No undocumented fallback or silent schema coercion is accepted.
+
+## 7. Dependency direction
+
+03 canonical contract + implementation declarations + independent test evidence → conformance verdict → capability acceptance/quality gate
+
+The validator does not depend on concrete implementation internals beyond declared observable interfaces.
+
+## 8. Required verification
+
+Test correct and incorrect field types, missing schema, unknown enum, pre/postcondition violations, unstable errors, version mismatch, and no contract mutation by the validator.
+

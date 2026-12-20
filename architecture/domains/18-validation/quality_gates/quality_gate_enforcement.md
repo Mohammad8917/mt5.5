@@ -13,7 +13,7 @@ SUBDOMAIN: quality_gates
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Defining individual quality criteria, running CI jobs, release rea
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved quality gate policies, architecture/contract/security/acceptance/evidence validation verdict contracts, and exception governance contracts only.
+ALLOWED_DEPENDENCIES: 01-foundation quality policy, 18-validation architecture/contract/acceptance/evidence verdicts, 14-safety safety-policy conformance verdicts, and an approved exception-governance contract only.
 FORBIDDEN_DEPENDENCIES: Treating missing or stale results as passing, bypassing failed mandatory gates, modifying source code, and granting deployment/release permission.
 DEPENDENCY_DIRECTION: Individual validators own their criteria and evidence; quality gate enforcement aggregates authoritative results and blocks progression when required evidence is absent or failing.
-UPSTREAM_DEPENDENCIES: 01-foundation quality policy; validation results from architecture, contracts, security, acceptance, and evidence review; approved exception governance.
+UPSTREAM_DEPENDENCIES: 01-foundation quality policy; 18-validation architecture/contract/acceptance/evidence verdicts; 14-safety safety-policy conformance verdicts; approved exception-governance contract.
 DOWNSTREAM_CONSUMERS: 16-application release readiness workflow, architecture governance, and engineering promotion controls.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,52 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Quality Gate Enforcement
+
+## 1. Responsibility
+
+This contract defines fail-closed aggregation of mandatory validation verdicts into an engineering quality-gate result. It does not define individual criteria, run CI jobs, or authorize release/deployment.
+
+## 2. Required inputs
+
+Inputs are the approved 01-foundation quality policy/version, required gate registry, architecture/contract/acceptance/evidence/safety verdicts, each result's baseline SHA and freshness, approved exception references, and current repository identity.
+
+## 3. Aggregation rules
+
+- Every mandatory gate must be present and current.
+- PASS is accepted only from the registered validator and exact baseline/version.
+- FAIL, BLOCKED, UNKNOWN, missing result, stale result, or baseline mismatch blocks progression.
+- NOT_APPLICABLE requires an explicit approved scope decision from the criterion owner.
+- Exceptions must be scoped, time-bounded, reasoned, approved by the authorized owner, and recorded. Exceptions cannot waive prohibited actions, human-confirmation invariants, privacy constraints, integrity requirements, or other non-waivable safety rules.
+- A gate result cannot be reused after a relevant source/contract/baseline change.
+
+Until an approved exception-governance contract is available, no exception may satisfy or waive a mandatory gate; any proposed exception is BLOCKED.
+
+## 4. Aggregate outcomes
+
+Return PASS, BLOCKED, or FAIL:
+- PASS only when all mandatory gates are current and PASS and all exceptions are valid.
+- FAIL when a mandatory gate is FAIL.
+- BLOCKED when any mandatory gate is missing, stale, UNKNOWN, or BLOCKED.
+
+The quality gate is an engineering promotion constraint, not final release authorization.
+
+## 5. Output record
+
+The immutable aggregate result binds repository/baseline SHA, quality-policy version, required gate list, each gate result/reference, exception references, aggregate verdict, validator version, timestamps, and blocker list.
+
+## 6. Failure behavior
+
+Missing gate registry, missing validator result, stale evidence, exception ambiguity, or incomplete baseline prevents PASS. No default-green or partial-pass behavior is allowed.
+
+## 7. Dependency direction
+
+01 quality policy + independent architecture/contract/acceptance/evidence/safety verdicts → quality-gate aggregate → 16-application promotion/release-readiness workflow
+
+Individual validators do not depend on this aggregate gate.
+
+## 8. Required verification
+
+Test all-pass, one fail, missing gate, stale baseline, unknown result, invalid/expired exception, non-waivable safety exception, and no release authorization from PASS alone.
+

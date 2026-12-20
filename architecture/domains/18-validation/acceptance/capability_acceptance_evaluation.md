@@ -13,7 +13,7 @@ SUBDOMAIN: acceptance
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,57 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Capability Acceptance Evaluation
+
+## 1. Responsibility
+
+This contract defines independent evaluation of a declared product capability against acceptance criteria owned by the relevant domain. It does not author criteria, implement capabilities, or authorize release.
+
+## 2. Required inputs
+
+Inputs are capability ID/version, owner and scope, approved requirement/acceptance-criterion references, implementation/repository baseline SHA, contract-conformance results, independent evidence-review results, and immutable verification-evidence references.
+
+Every criterion must have an explicit identifier, objective pass condition, required evidence type, and owner-approved version. Missing criteria are a blocker, not an implicit pass.
+
+## 3. Evaluation procedure
+
+1. Resolve the exact capability and criteria versions.
+2. Confirm the repository/branch baseline and implementation identity.
+3. Map each criterion to one or more current evidence references.
+4. Verify evidence integrity/provenance and independent-review status.
+5. Evaluate every criterion separately; preserve failed, blocked, and unknown outcomes.
+6. Aggregate using the fail-closed verdict rules.
+7. Record unmet conditions and the evidence required to close them.
+
+The evaluator MUST NOT weaken criteria, infer missing evidence, or reuse a PASS from a different version/baseline.
+
+## 4. Verdicts
+
+Return exactly one:
+- ACCEPTED: every mandatory criterion has current, independently reviewed PASS evidence.
+- REJECTED: at least one mandatory criterion is contradicted by valid evidence.
+- BLOCKED: required criteria, implementation, test, or evidence are missing/unexecuted.
+- UNKNOWN: evidence is stale, ambiguous, or cannot be trusted.
+- NOT_APPLICABLE: only when the criterion owner explicitly approves the scope exclusion.
+
+Only ACCEPTED may satisfy the capability-acceptance gate. It is not release authorization.
+
+## 5. Output record
+
+The immutable result binds capability/version, owner, criteria/version list, repository baseline SHA, per-criterion verdict/evidence, aggregate verdict, validator version, reviewer identity, timestamps, and reason codes.
+
+## 6. Failure behavior
+
+Missing tests, unreviewed evidence, unapproved criteria, hash/integrity uncertainty, or baseline mismatch yields BLOCKED/UNKNOWN. No empty checklist can pass.
+
+## 7. Dependency direction
+
+domain-owned criteria + 16 capability inventory + 03 evidence references + contract/evidence review results → capability acceptance verdict → quality gate
+
+This evaluator does not depend on the quality gate that consumes it.
+
+## 8. Required verification
+
+Test all-pass acceptance, one failed criterion, missing tests, stale evidence, criteria-version change, baseline mismatch, and no release authorization from ACCEPTED alone.
+

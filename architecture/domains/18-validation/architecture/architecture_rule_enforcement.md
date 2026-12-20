@@ -13,7 +13,7 @@ SUBDOMAIN: architecture
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,49 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Architecture Rule Enforcement
+
+## 1. Responsibility
+
+This contract defines independent inspection and reporting of violations against approved architecture rules and dependency boundaries. It does not author rules, assign ownership, or automatically refactor source files.
+
+## 2. Required inputs
+
+Inputs are the approved 01-foundation constitution/ADR versions, repository identity and baseline SHA, complete tree inventory, file ownership/responsibility declarations, allowed/forbidden dependency declarations, and reproducible static dependency evidence.
+
+A truncated/incomplete tree or unresolved baseline prevents a PASS.
+
+## 3. Mandatory checks
+
+The evaluator checks:
+- every file has one accountable owner and exactly one primary responsibility;
+- declared allowed/forbidden dependencies match observed references;
+- dependency direction is respected;
+- no forbidden cross-domain or private implementation dependency exists;
+- no dependency cycle exists at the declared architectural granularity;
+- public contracts are consumed through their approved boundary;
+- no duplicated ownership of capabilities/data/contracts exists;
+- required Python/platform compatibility declarations agree with approved ADRs;
+- no unapproved source mutation occurred during validation.
+
+Results must identify exact file paths, line/reference evidence where available, rule/ADR ID, baseline SHA, and violation severity.
+
+## 4. Outcomes
+
+Return PASS, FAIL, BLOCKED, or UNKNOWN. PASS requires a complete repository snapshot and zero unresolved mandatory violations. BLOCKED applies to missing ownership declarations, incomplete tree data, or unavailable static evidence. UNKNOWN is non-permissive.
+
+## 5. Independence and non-mutation
+
+The evaluator is read-only. It MUST NOT change architecture rules, rewrite headers, suppress violations, create branches, or modify source files. A violation can be closed only by the owning domain/governance authority and a new validation run.
+
+## 6. Dependency direction
+
+01 constitution/ADRs + domain ownership/dependency declarations + repository tree/static evidence → architecture verdict → quality gate/governance
+
+Architecture rules are upstream; validation does not own them.
+
+## 7. Required verification
+
+Test forbidden dependency, allowed dependency, cycle detection, duplicate ownership, missing owner, incomplete tree, stale baseline, and read-only behavior.
+

@@ -13,7 +13,7 @@ SUBDOMAIN: evidence
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Generating test evidence, operating evidence repositories, definin
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Canonical evidence/provenance and integrity contracts, approved verification claims/criteria, and reviewer independence policy only.
+ALLOWED_DEPENDENCIES: 03-contracts evidence/provenance, 15-persistence integrity/repository, and domain-owned verification claims/criteria only.
 FORBIDDEN_DEPENDENCIES: Self-certifying evidence produced by the same unchecked process, altering source artifacts, accepting unverifiable screenshots/logs, and conflating evidence review with test execution.
 DEPENDENCY_DIRECTION: Evidence producers submit immutable references; persistence provides integrity-verified artifacts; independent validation reviews provenance and fitness for the stated claim.
-UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance contracts; 15-persistence evidence integrity/repository contracts; approved test/acceptance criteria; reviewer independence policy.
+UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance; 15-persistence evidence integrity/repository; approved domain-owned test/acceptance criteria.
 DOWNSTREAM_CONSUMERS: Capability acceptance evaluation, quality gate enforcement, architecture governance, and release evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Independent Evidence Review
+
+## 1. Responsibility
+
+This contract defines independent review of submitted engineering evidence for provenance, integrity, completeness, relevance, and reproducibility. It does not generate evidence or operate storage.
+
+## 2. Required inputs
+
+Inputs are immutable evidence references, 03 provenance/source references, 15-persistence integrity and repository status, the exact claim/acceptance criterion being supported, producer identity, capture/test context, and reviewer identity.
+
+## 3. Reviewer independence
+
+The reviewer MUST be distinct from the person/process that produced the evidence and from the owner approving the claimed result. Any unavoidable conflict is declared and the review is BLOCKED pending an independent reviewer. Automated review may check integrity/completeness but cannot be represented as human-independent approval.
+
+## 4. Review dimensions
+
+Review:
+- source and artifact identity match the claim;
+- provenance chain and target/baseline context are complete;
+- content/metadata/manifest integrity is VERIFIED;
+- evidence is fresh and captured after the claimed action/test;
+- required scope/coverage is present, not cropped or incomplete;
+- evidence directly supports the criterion and does not rely on inference;
+- reproduction instructions and environment/version details are sufficient;
+- privacy/minimization constraints are satisfied.
+
+A digest without a trusted expected digest does not prove authenticity. If the hash algorithm/profile is unapproved or integrity status is unavailable, the evidence cannot receive PASS.
+
+## 5. Verdicts
+
+Return PASS, FAIL, BLOCKED, or UNKNOWN. PASS means evidence is authentic to the extent supported by the approved provenance/integrity chain and is sufficient for the stated claim. FAIL means valid evidence contradicts the claim. BLOCKED means required source, integrity, reviewer, or scope is missing. UNKNOWN means evidence is ambiguous or cannot be trusted.
+
+## 6. Output record
+
+The immutable review binds evidence IDs/hashes, source claim/criterion, producer/reviewer identities, independence declaration, baseline and environment, review dimensions, verdict, timestamps, and reason codes.
+
+## 7. Dependency direction
+
+03 provenance + 15 integrity/repository status + approved criterion + producer evidence → independent review verdict → acceptance/quality gate
+
+The review does not depend on the acceptance evaluator that consumes it.
+
+## 8. Required verification
+
+Test wrong artifact, wrong baseline, stale capture, incomplete viewport, hash mismatch, unapproved hash profile, producer-reviewer conflict, privacy violation, and no PASS from a digest alone.
+
