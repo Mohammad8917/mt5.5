@@ -13,7 +13,7 @@ SUBDOMAIN: levels
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Initial level detection, breakout-versus-false-breakout classifica
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Qualified support/resistance identity, BOS and breakout classification, level-touch/reaction/retest outputs, and structure evidence freshness only.
+ALLOWED_DEPENDENCIES: Qualified support/resistance identity from strength assessment, BOS and breakout classification, level-touch/reaction/retest outputs, and structure evidence freshness only.
 FORBIDDEN_DEPENDENCIES: Changing level identity without evidence, inferring reversal from a single touch, external market feeds, order execution, and chart UI implementation.
 DEPENDENCY_DIRECTION: Consumes established level and independently classified break/retest evidence to determine role transition; does not detect the initial level or the breakout itself.
-UPSTREAM_DEPENDENCIES: Support/resistance level detection; BOS/breakout classification; level touch, reaction, and retest evidence; freshness policy.
-DOWNSTREAM_CONSUMERS: Support/resistance strength assessment, structure conflict handling, 11-intelligence interpretation, and drawing proposal consumers.
+UPSTREAM_DEPENDENCIES: Support/resistance candidate generation and strength/qualification; BOS/breakout classification; level touch, reaction, and retest evidence; freshness policy.
+DOWNSTREAM_CONSUMERS: Structure conflict handling, 11-intelligence interpretation, and 13-drawing proposal consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Support/Resistance Role-Reversal Contract
+
+## 1. Responsibility
+
+This rule determines whether an already qualified support/resistance level has changed its structural role after a confirmed break and a distinct qualifying retest. It does not detect levels or classify the original break.
+
+## 2. Required inputs
+
+Inputs are an immutable qualified-level identity and prior role, confirmed break/BOS evidence, distinct retest result, subsequent reaction evidence, freshness/provenance, and the active rulebook version.
+
+## 3. Role transition
+
+A role reversal may be confirmed only when:
+- the prior level was QUALIFIED;
+- a valid break in the direction required by the rulebook is confirmed;
+- price subsequently separates from the level and produces a distinct retest;
+- the retest outcome and reaction evidence satisfy the versioned role-hold criteria;
+- all observations are fresh, complete, same-symbol/timeframe, and traceable.
+
+A resistance-to-support transition and support-to-resistance transition are separate directional cases. A break alone, one touch, or a single wick MUST NOT establish role reversal.
+
+The required separation, retest window, tolerance, close/acceptance predicate, and reaction criteria are explicit rulebook parameters. This contract defines no universal thresholds.
+
+## 4. Outcomes and identity
+
+Return one of CANDIDATE, CONFIRMED_ROLE_REVERSAL, REJECTED, PENDING, AMBIGUOUS, or UNAVAILABLE.
+
+The output preserves the original qualified-level ID and role, new role, break ID, retest ID, reaction ID, observation window, freshness/provenance, and rulebook version. Role change creates a new immutable state/transition record; it does not rewrite the original level or historical interactions.
+
+## 5. Failure behavior
+
+Missing qualified-level status, no confirmed break, no distinct retest, stale evidence, or ambiguous response prevents CONFIRMED_ROLE_REVERSAL. The system MUST NOT promote a candidate level directly to a reversed qualified level.
+
+## 6. Dependency direction
+
+qualified level + confirmed break + retest + reaction + freshness + rulebook → role-reversal transition → downstream level consumers / 11-intelligence
+
+This rule does not feed back into candidate generation or initial strength qualification.
+
+## 7. Required verification
+
+Test both role directions, break without retest, continuous contact, wick-only retest, stale evidence, and preservation of original level identity.
+

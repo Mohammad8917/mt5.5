@@ -13,7 +13,7 @@ SUBDOMAIN: trend
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,58 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Trend-State Transition Contract
+
+## 1. Responsibility
+
+This contract governs legal transitions between established trend states. It compares a prior state with a separately classified new state and its invalidation/transition evidence; it does not detect swings or classify trend direction itself.
+
+## 2. Required inputs
+
+Inputs are:
+- prior trend-state identity/value;
+- newly evaluated trend-state classification from confirmed swing hierarchy;
+- prior-state invalidation verdict;
+- relevant confirmed BOS/CHoCH evidence;
+- symbol/timeframe context, freshness, completeness, provenance, and rulebook version.
+
+All inputs must refer to the same symbol/timeframe lineage and compatible rulebook versions.
+
+## 3. Transition outcomes
+
+Return exactly one:
+- INITIALIZED: no prior state exists and a new directional/range state is established by the trend classifier.
+- UNCHANGED: prior state remains valid and the new classification agrees.
+- TRANSITION_PENDING: CHoCH or invalidation evidence suggests change, but the new state is not yet independently established.
+- TRANSITION_CONFIRMED: prior state is invalidated and the new classification establishes a different state under the active rulebook.
+- UNKNOWN: required evidence is stale, incomplete, conflicting, or incompatible.
+
+A confirmed CHoCH alone MUST NOT automatically establish the opposite trend. A new trend state requires the new classification and the rulebook's transition prerequisites. No direct BULLISH-to-BEARISH or BEARISH-to-BULLISH shortcut may bypass the required evidence.
+
+## 4. Legal state graph
+
+The allowed states are BULLISH, BEARISH, RANGE, and UNKNOWN. The active rulebook defines legal transitions among them and the required evidence. UNKNOWN is not a directional state and cannot be treated as confirmation of either direction.
+
+If the prior state is invalidated but the new classification is RANGE or UNKNOWN, the result is TRANSITION_PENDING or UNKNOWN rather than a fabricated opposite trend.
+
+## 5. Output and historical semantics
+
+The transition record retains prior state ID/value, new state ID/value where established, invalidation verdict, BOS/CHoCH evidence IDs, transition outcome, observation window, freshness/provenance, and rulebook version.
+
+Transitions are immutable historical records. A later transition creates a new record; it does not rewrite the prior state or prior transition.
+
+## 6. Failure behavior
+
+Missing prior state, unresolved new classification, invalidation UNKNOWN, stale evidence, or rulebook incompatibility prevents TRANSITION_CONFIRMED. No wall-clock delay or narrative interpretation substitutes for structural evidence.
+
+## 7. Dependency direction
+
+prior trend state + new swing-derived classification + invalidation + BOS/CHoCH evidence + rulebook → trend-state transition → structure event / 11-intelligence / application consumers
+
+Trend classification does not depend on transition output, preventing a cycle.
+
+## 8. Required verification
+
+Test initialization, unchanged state, pending CHoCH, invalidation without opposite trend, confirmed directional transition, range transition, stale evidence, and historical immutability.
+

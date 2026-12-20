@@ -13,7 +13,7 @@ SUBDOMAIN: levels
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Initial level touch detection, first reaction assessment, role rev
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Qualified level identity/history, 09-market-data candle/price observations, level-touch and reaction assessment outputs, and structure evidence freshness only.
+ALLOWED_DEPENDENCIES: Qualified level identity/history from support/resistance strength assessment, 09-market-data candle/price observations, level-touch and reaction assessment outputs, and structure evidence freshness only.
 FORBIDDEN_DEPENDENCIES: Re-detecting the original level, using unverified intrabar data as confirmed retest, external market feeds, and order execution.
 DEPENDENCY_DIRECTION: Consumes established level history and new touch/reaction evidence to classify a later retest; it does not own level discovery or the separate role-reversal transition.
-UPSTREAM_DEPENDENCIES: Support/resistance level detection; level-touch evidence; level reaction/rejection assessment; 09-market-data candle/price observations.
-DOWNSTREAM_CONSUMERS: Support/resistance role reversal, level strength assessment, breakout/false-breakout classification, and 11-intelligence.
+UPSTREAM_DEPENDENCIES: Support/resistance candidate generation and strength/qualification; level-touch evidence; level reaction/rejection assessment; 09-market-data candle/price observations.
+DOWNSTREAM_CONSUMERS: Support/resistance role reversal, breakout/false-breakout classification, structure conflict handling, and 11-intelligence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN

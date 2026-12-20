@@ -13,7 +13,7 @@ SUBDOMAIN: swings
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Swing candidate detection, swing confirmation, trend-state classif
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Confirmed swing records, timeframe/analysis context, subsequent structural break evidence where applicable, and rulebook version only.
+ALLOWED_DEPENDENCIES: Confirmed swing records, symbol/timeframe context, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: Generating swing candidates, confirming unconfirmed pivots, changing raw observations, external market feeds, and order execution.
-DEPENDENCY_DIRECTION: Consumes confirmed swing points and classifies their structural significance; detection and confirmation remain independent prior stages.
-UPSTREAM_DEPENDENCIES: Swing candidate detection and confirmation; 09-market-data normalized price/timeframe observations; rulebook version.
-DOWNSTREAM_CONSUMERS: BOS/CHoCH rules, trend classification/transition, dealing-range selection, and support/resistance detection.
+DEPENDENCY_DIRECTION: Consumes confirmed swing points and classifies their hierarchy/significance before downstream trend and break rules; it does not consume those downstream classifications.
+UPSTREAM_DEPENDENCIES: Swing confirmation; 09-market-data timeframe/price observations; rulebook version.
+DOWNSTREAM_CONSUMERS: Trend-state classification; BOS/CHoCH; dealing-range selection; support/resistance candidate generation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,48 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Major/Minor Swing Hierarchy Contract
+
+## 1. Responsibility
+
+This rule classifies already confirmed swing points into major or minor structural hierarchy. It does not detect or confirm swings and does not use downstream BOS/CHoCH results to assign the hierarchy.
+
+## 2. Required inputs
+
+Inputs are confirmed swing records, their timeframe/symbol context, neighboring confirmed swing sequence, freshness/provenance, and the exact rulebook version.
+
+## 3. Classification semantics
+
+- MAJOR: a confirmed swing that satisfies the rulebook's higher-level structural significance predicate within the declared timeframe context.
+- MINOR: a confirmed swing nested within or subordinate to the applicable major structure under the rulebook's hierarchy.
+- UNCLASSIFIED: evidence or hierarchy is insufficient, ambiguous, stale, or incompatible.
+
+Major/minor classification MUST be relative to a declared timeframe and structure context. The same price pivot may be major on one timeframe and minor on another; identities must remain distinct by context.
+
+The rulebook must explicitly define hierarchy, minimum contextual evidence, tie handling, and any distance/sequence parameters. This contract does not invent a universal candle count, percentage, ATR, or swing-distance threshold.
+
+## 4. Invariants
+
+- Only CONFIRMED swings may be classified.
+- Classification preserves the original swing ID and confirmation lineage.
+- A swing cannot be both MAJOR and MINOR in the same hierarchy context/version.
+- Downstream BOS/CHoCH and trend rules cannot retroactively change the historical hierarchy classification; reassessment creates a new versioned result.
+- Structural break outputs MUST NOT be inputs to this classifier, preventing a dependency cycle.
+
+## 5. Output
+
+The result retains swing ID, hierarchy class, timeframe/context, parent major-swing reference where applicable, evidence window, freshness/provenance, and rulebook version.
+
+## 6. Failure behavior
+
+Insufficient context, conflicting hierarchy, stale observations, or missing rulebook parameters yields UNCLASSIFIED. No unconfirmed candidate is promoted.
+
+## 7. Dependency direction
+
+confirmed swings + timeframe context + rulebook → major/minor hierarchy → trend-state / BOS/CHoCH / level rules
+
+## 8. Required verification
+
+Test major/minor distinction across timeframes, nested minor swings, insufficient hierarchy, ties, stale evidence, and no dependence on BOS/CHoCH.
+

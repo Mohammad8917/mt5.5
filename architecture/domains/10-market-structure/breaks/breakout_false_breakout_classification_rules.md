@@ -13,7 +13,7 @@ SUBDOMAIN: breaks
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: BOS definition, liquidity sweep candidate generation, support/resi
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, qualified level and swing references, level reaction/retest evidence, structure invalidation, and rulebook version only.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, qualified level references from strength assessment, confirmed swing references, level reaction/retest evidence, structure invalidation, and rulebook version only.
 FORBIDDEN_DEPENDENCIES: External market feeds, hidden order-book claims, order execution, position sizing, and chart presentation implementation.
 DEPENDENCY_DIRECTION: Consumes an already identified break attempt and classifies its subsequent visible outcome; it does not own initial level discovery or BOS semantics.
-UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance and level-retest evidence; structure evidence freshness; rulebook version.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observations; support/resistance candidate generation and strength/qualification; level-retest evidence; structure evidence freshness; rulebook version.
 DOWNSTREAM_CONSUMERS: Structure conflict handling, trend transition classification, liquidity sweep interpretation, and 11-intelligence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

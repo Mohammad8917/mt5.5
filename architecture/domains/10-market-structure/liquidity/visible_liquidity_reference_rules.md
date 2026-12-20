@@ -13,7 +13,7 @@ SUBDOMAIN: liquidity
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_TYPED_CONTRACT_AND_INDEPENDENT_REVIEW
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Liquidity sweep detection, hidden order-book liquidity, broker dep
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 09-market-data visible candle/price observations and precision, confirmed swing outputs, qualified support/resistance levels, and rulebook version only.
+ALLOWED_DEPENDENCIES: 09-market-data visible candle/price observations and precision, confirmed swing outputs, and qualified support/resistance levels from strength assessment only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, hidden order-book or DOM claims, order execution, and chart UI implementation.
 DEPENDENCY_DIRECTION: Produces candidate visible liquidity references consumed by sweep-candidate rules; it does not classify subsequent price interaction with those references.
-UPSTREAM_DEPENDENCIES: 09-market-data visible candle/price and precision contracts; confirmed swing classification; support/resistance level detection; rulebook version.
+UPSTREAM_DEPENDENCIES: 09-market-data visible candle/price and precision contracts; confirmed swing classification; support/resistance candidate generation and strength/qualification; rulebook version.
 DOWNSTREAM_CONSUMERS: Liquidity sweep candidate rules, structure conflict handling, 11-intelligence confluence and reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD

@@ -13,7 +13,7 @@ SUBDOMAIN: trend
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,42 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Trend Invalidation Contract
+
+## 1. Responsibility
+
+This rule determines whether a previously established trend-state remains valid or is invalidated by subsequent admissible structural evidence. It does not establish a new trend or interpret the significance of a transition.
+
+## 2. Required inputs
+
+Inputs are a prior trend-state reference, its rulebook-defined protected structural reference(s), subsequent confirmed swing/BOS/CHoCH evidence where applicable, normalized visible observations, freshness/provenance, and the exact rulebook version.
+
+## 3. Invalidation outcomes
+
+Return exactly one:
+- VALID: no declared invalidation predicate has been satisfied within the evaluated evidence boundary.
+- INVALIDATED: the rulebook-defined invalidation predicate has been satisfied by admissible evidence.
+- PENDING: required confirmation window is incomplete.
+- UNKNOWN: evidence is stale, incomplete, conflicting, or cannot be evaluated.
+
+The invalidation reference, break/close condition, candle-finality requirement, tolerance, and confirmation window MUST be explicit rulebook parameters. No universal numeric threshold is defined here.
+
+## 4. Historical semantics
+
+Invalidation changes the current validity of a trend-state; it does not erase the historical fact that the prior state was established. The invalidation record retains the prior state ID and exact evidence that triggered the verdict. A new trend direction is not established by invalidation alone; trend-state transition/classification consumes the result separately.
+
+## 5. Failure behavior
+
+A wick-only crossing, stale evidence, incomplete viewport, unresolved precision/time, or incompatible rulebook cannot produce INVALIDATED unless the active rule explicitly permits that evidence class. UNKNOWN is not VALID.
+
+## 6. Dependency direction
+
+current trend state + protected confirmed structure + subsequent visible evidence + rulebook → trend invalidation → trend-state transition / 11-intelligence stale-analysis consumers
+
+This rule does not feed back into the initial trend-state classifier.
+
+## 7. Required verification
+
+Test valid and invalidated outcomes, pending confirmation, wick-only evidence, stale/unknown data, historical preservation, and no automatic new-trend promotion.
+

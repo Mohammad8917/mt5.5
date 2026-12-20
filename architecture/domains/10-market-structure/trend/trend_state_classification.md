@@ -13,7 +13,7 @@ SUBDOMAIN: trend
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Trend state transition rules, invalidation triggers, trendline/cha
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Confirmed major/minor swings, BOS/CHoCH classifications, structure invalidation verdicts, and market-structure rulebook version only.
+ALLOWED_DEPENDENCIES: Confirmed major/minor swing records and market-structure rulebook version only.
 FORBIDDEN_DEPENDENCIES: Unconfirmed swing candidates, external market feeds, order execution, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Consumes confirmed structural facts and emits the current structural trend classification; transition and invalidation lifecycle are separately specified.
-UPSTREAM_DEPENDENCIES: Major/minor swing classification; BOS/CHoCH outputs; trend invalidation rules; rulebook version.
-DOWNSTREAM_CONSUMERS: Trend-state transition rules, 11-intelligence descriptive/trend-transition assessment, and multi-timeframe analysis.
+DEPENDENCY_DIRECTION: Establishes the initial/current structural trend state from confirmed swing hierarchy only; BOS/CHoCH and invalidation consume this state in downstream stages.
+UPSTREAM_DEPENDENCIES: Confirmed major/minor swing classification; timeframe/symbol context; rulebook version.
+DOWNSTREAM_CONSUMERS: BOS/CHoCH classification; trend invalidation and transition rules; 11-intelligence descriptive assessment.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,46 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Structural Trend-State Classification Contract
+
+## 1. Responsibility
+
+This contract establishes the current structural trend state from confirmed swing hierarchy. It does not consume BOS, CHoCH, or invalidation outputs, because those downstream rules depend on an already established trend state.
+
+## 2. Required inputs
+
+Inputs are confirmed major/minor swing records, symbol/timeframe context, source freshness/provenance, and the exact approved rulebook version. Provisional or unconfirmed swings are ineligible.
+
+## 3. State vocabulary
+
+Return exactly one:
+- BULLISH: the confirmed major-swing sequence satisfies the rulebook's bullish structure predicate.
+- BEARISH: the confirmed major-swing sequence satisfies the rulebook's bearish structure predicate.
+- RANGE: the confirmed swing sequence satisfies the rulebook's bounded/range predicate and neither directional predicate is established.
+- UNKNOWN: evidence is insufficient, contradictory, stale, or cannot establish a state.
+
+The bullish/bearish predicates must define the required higher-high/higher-low or lower-high/lower-low relationships, hierarchy, and invalidating context in the active rulebook. A single isolated swing or one candle is insufficient. No universal swing count, lookback, or numeric threshold is defined here.
+
+## 4. Separation from transitions
+
+This contract produces a state snapshot, not a transition event. BOS and CHoCH consume the established state. Trend invalidation and trend-state transition rules determine whether later evidence changes or invalidates it. CHoCH MUST NOT be an input to initial trend-state classification.
+
+## 5. Output and lineage
+
+The output retains state identity, state value, relevant confirmed major/minor swing IDs, symbol/timeframe, observation window, freshness/provenance, rulebook version, and reason codes.
+
+## 6. Failure behavior
+
+Missing confirmed swing hierarchy, incompatible timeframes, stale evidence, or rulebook mismatch yields UNKNOWN. The classifier MUST NOT infer direction from a chart color, indicator, external feed, or unconfirmed pivot.
+
+## 7. Dependency direction
+
+confirmed major/minor swings + rulebook → trend-state classification → BOS/CHoCH / invalidation / transition
+
+This one-way sequence prevents circular dependency between trend state and its break/transition classifiers.
+
+## 8. Required verification
+
+Test bullish, bearish, range, insufficient swing sequence, unconfirmed swings, stale evidence, and no dependency on BOS/CHoCH outputs.
+
