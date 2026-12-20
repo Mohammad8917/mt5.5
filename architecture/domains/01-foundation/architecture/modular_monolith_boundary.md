@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the architectural boundary and modularity constraints of the single-deployment modular-monolith system.
-SCOPE: Module isolation, in-process collaboration boundaries, and constraints on deployment-unit ownership.
-OUT_OF_SCOPE: Microservice deployment design, domain-specific behavior, and runtime packaging implementation.
+PRIMARY_RESPONSIBILITY: Defines the deployment and process boundary of the product as one modular monolith with independently governed internal domains.
+SCOPE: Single deployable/process boundary, in-process module collaboration, internal interface constraints, and criteria for any future extraction decision.
+OUT_OF_SCOPE: Domain isolation policy, individual module dependencies, packaging/installer implementation, and microservice deployment design.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain map, contracts, and platform constraints only.
-FORBIDDEN_DEPENDENCIES: Unapproved distributed-service assumptions, cross-module private imports, and domain ownership outside its module.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Approved domain map, public contracts, platform constraints, and architecture evolution policy only.
+FORBIDDEN_DEPENDENCIES: Unapproved service decomposition, cross-domain database coupling, distributed transport assumptions in core contracts, and deployment-specific domain logic.
+DEPENDENCY_DIRECTION: Domains remain independently modular inside one deployment; extraction requires a separate ADR and contract/evidence review.
+UPSTREAM_DEPENDENCIES: Domain map; public contracts; platform deployment constraints; architecture evolution policy.
+DOWNSTREAM_CONSUMERS: All 18 domains, platform packaging, application composition, and future architecture decisions.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns the modular-monolith deployment boundary. 04-platform owns packaging/runtime mechanics; domains own internal boundaries.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

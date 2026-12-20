@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the exclusive architectural boundary and responsibilities of the application's composition root.
-SCOPE: Composition-root location, permitted composition duties, and the prohibition on domain logic inside the composition root.
-OUT_OF_SCOPE: Business workflows, dependency-injection framework selection, and concrete module implementations.
+PRIMARY_RESPONSIBILITY: Defines the single authoritative composition-root boundary where application dependencies and platform/domain adapters are assembled.
+SCOPE: Composition-root location, allowed construction/binding responsibilities, startup assembly order, and prohibition on business logic in composition.
+OUT_OF_SCOPE: Domain use-case logic, concrete service behavior, dependency-injection framework selection, and runtime lifecycle policy.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved platform abstractions and domain-owned public interfaces only.
-FORBIDDEN_DEPENDENCIES: Domain internals importing the composition root; feature logic, persistence logic, or policy ownership placed in the composition root.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Approved public ports/contracts, platform adapter interfaces, and domain ownership declarations only.
+FORBIDDEN_DEPENDENCIES: Domain-private implementation imports outside approved assembly, business decisions, hidden service locators, and multiple competing composition roots.
+DEPENDENCY_DIRECTION: Composition root is the outermost assembly point; all services depend inward on public interfaces and never on the composition root.
+UPSTREAM_DEPENDENCIES: Public domain/application ports; platform adapter contracts; domain ownership map.
+DOWNSTREAM_CONSUMERS: 16-application runtime bootstrap/composition root and all application entrypoints.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns the normative composition-root boundary. 16-application owns the concrete composition implementation; domains own their services.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

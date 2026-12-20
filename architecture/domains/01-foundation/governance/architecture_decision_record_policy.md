@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the mandatory lifecycle, structure, approval, and supersession rules for architecture decision records.
-SCOPE: When an ADR is required, minimum decision evidence, status transitions, approval, and supersession traceability.
-OUT_OF_SCOPE: Individual architectural decisions and implementation plans recorded by each ADR.
+PRIMARY_RESPONSIBILITY: Defines the mandatory lifecycle, structure, evidence, approval, and supersession rules for architecture decision records.
+SCOPE: When an ADR is required, decision context/options/consequences, evidence links, authority/approval, status transitions, and supersession lineage.
+OUT_OF_SCOPE: Individual architectural decisions, change implementation, repository branch settings, and release execution.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Repository governance standards and approved decision authorities only.
-FORBIDDEN_DEPENDENCIES: Changing an ADR decision's substance without its owning ADR; implementation modules defining governance policy.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Foundation change-control policy, authoritative-reference policy, and designated decision authority only.
+FORBIDDEN_DEPENDENCIES: Approving decisions without evidence/authority, silently superseding decisions, and treating discussion notes as accepted ADRs.
+DEPENDENCY_DIRECTION: Decision owners create ADRs; governance authority reviews/approves; superseded decisions remain traceable and never silently disappear.
+UPSTREAM_DEPENDENCIES: Change-control policy; authoritative-reference requirements; designated architecture decision authority.
+DOWNSTREAM_CONSUMERS: All architecture-affecting changes, domain owners, reviewers, and repository governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns ADR process policy. Decision content is owned by the accountable decision owner; implementation remains with domain owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

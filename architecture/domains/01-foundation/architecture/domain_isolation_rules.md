@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines isolation requirements that prevent one domain from owning or mutating another domain's internals.
-SCOPE: Domain ownership boundaries, permitted collaboration through contracts, and isolation requirements.
-OUT_OF_SCOPE: Individual domain behavior, contract field schemas, and runtime enforcement implementation.
+PRIMARY_RESPONSIBILITY: Defines the encapsulation rules that prevent domains from owning, mutating, or depending on another domain's private state and invariants.
+SCOPE: Single domain ownership, public-port collaboration, data/invariant encapsulation, and controlled cross-domain change.
+OUT_OF_SCOPE: Global layer ordering, individual contract schemas, and runtime enforcement implementation.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain map and public contracts only.
-FORBIDDEN_DEPENDENCIES: Direct access to another domain's private state, cross-domain writes without an owning contract, and shared mutable internals.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Approved domain ownership declarations, public contracts, and foundation dependency-direction rules only.
+FORBIDDEN_DEPENDENCIES: Cross-domain private imports, shared mutable domain state, duplicated authoritative data, and implicit ownership transfer.
+DEPENDENCY_DIRECTION: Domains collaborate only through published contracts; the owning domain alone defines and changes its internal state and invariants.
+UPSTREAM_DEPENDENCIES: Domain ownership map; public contracts; dependency-direction rules.
+DOWNSTREAM_CONSUMERS: All domain teams/files, application orchestration, and architecture validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns domain isolation policy. Each domain owns its private state/invariants; 18-validation checks boundary compliance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

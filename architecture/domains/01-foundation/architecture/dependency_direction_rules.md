@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the project's global dependency direction and permitted architectural dependency relationships.
-SCOPE: Dependency direction between foundation, contracts, platform adapters, domain capabilities, application orchestration, and presentation.
-OUT_OF_SCOPE: Per-file dependency inventories and concrete import statements.
+PRIMARY_RESPONSIBILITY: Defines the global allowed dependency direction and layer ordering for the modular architecture.
+SCOPE: Permitted layer relationships, inward dependency rule, public contract mediation, and prohibited cycles/reversals.
+OUT_OF_SCOPE: Per-file dependency lists, concrete imports, and domain-specific interface schemas.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved domain ownership definitions and public contracts only.
-FORBIDDEN_DEPENDENCIES: Circular dependencies, inward dependencies from policy layers to implementation details, and bypassing published contracts.
-DEPENDENCY_DIRECTION: Foundation defines policy; implementation and feature domains consume it and must not reverse-depend on domain internals.
-UPSTREAM_DEPENDENCIES: None; this is a foundational architecture policy.
-DOWNSTREAM_CONSUMERS: All architecture domains and repository maintainers.
+ALLOWED_DEPENDENCIES: Approved domain map, canonical public contracts, and foundation architecture constitution only.
+FORBIDDEN_DEPENDENCIES: Concrete domain implementation imports across boundaries, circular dependencies, platform leakage into domain core, and UI-to-domain bypasses.
+DEPENDENCY_DIRECTION: Dependencies point toward stable inner policy/contracts; outer platform/application/presentation layers implement or consume inner abstractions.
+UPSTREAM_DEPENDENCIES: Domain ownership map; public contracts; foundation architecture constitution.
+DOWNSTREAM_CONSUMERS: All 18 domains, static architecture validation, and architecture governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the policy defined in this file; domain data remains owned by its respective domain.
+DATA_OWNERSHIP: 01-foundation owns global dependency-direction policy. Each domain owns its local dependency declarations; 18-validation owns conformance checks.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
