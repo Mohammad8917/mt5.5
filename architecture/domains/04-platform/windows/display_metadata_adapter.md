@@ -87,3 +87,50 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Windows Display Metadata Adapter Contract
+
+## 1. Responsibility and boundary
+
+This adapter acquires raw Windows monitor/display topology and metadata through approved OS capabilities. It does not interpret chart geometry, capture pixels, dispatch input, or choose presentation layout.
+
+## 2. Display identity and snapshot
+
+Each display snapshot records:
+- stable display/device identity where the OS provides one;
+- adapter-local generation and observation timestamp;
+- physical pixel bounds and desktop-coordinate bounds;
+- resolution, orientation, DPI/scaling metadata, and primary-display status;
+- connection/availability state and source confidence.
+
+If the OS cannot provide a stable identity, the adapter reports an explicitly scoped ephemeral identity; it MUST NOT fabricate a persistent hardware identity.
+
+## 3. Coordinate and DPI semantics
+
+Physical pixel coordinates and logical/DPI-scaled coordinates are distinct fields. The adapter MUST identify the coordinate space and scaling context for every reported rectangle.
+
+Consumers MUST NOT combine coordinates from different spaces or generations without an explicit transform. The adapter does not transform chart coordinates; 08-chart owns chart geometry and 06-observation owns capture-region semantics.
+
+## 4. Topology changes and freshness
+
+Display attach/detach, resolution/orientation change, scaling change, and primary-display change increment the topology generation and invalidate prior coordinate assumptions.
+
+Snapshots carry monotonic observation age and source timestamp as available. Unknown/stale topology MUST NOT be used for precise input or capture targeting.
+
+## 5. Failure behavior
+
+Permission denial, no active display, API failure, inconsistent geometry, or unavailable DPI metadata produces explicit UNAVAILABLE/UNKNOWN fields and reason codes. The adapter MUST NOT return fabricated zero-sized or guessed geometry as valid.
+
+## 6. Resource and privacy boundary
+
+Native display handles/resources follow platform resource lifecycle and are released deterministically. Diagnostics record device IDs only when necessary and MUST NOT expose unrelated user/display content.
+
+## 7. Dependency direction
+
+Windows display APIs + Windows support policy + platform resource lifecycle → raw display metadata contract → 08-chart, 06-observation, and 17-presentation consumers.
+
+Consumers do not depend on Windows API types.
+
+## 8. Required verification
+
+Test multi-monitor topology, attach/detach, DPI scaling, mixed-DPI displays, orientation change, stale generation, unknown identity, coordinate-space separation, and resource cleanup.
