@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Normative authorization criteria, human confirmation presentation,
 OWNER: 05-interaction
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 14-safety authorization/prohibited-action contracts, 03-contracts action identity, 05-interaction action allowlists, and 07-terminal verified target binding only.
+ALLOWED_DEPENDENCIES: 14-safety authorization/prohibited-action contracts, 03-contracts action identity/authorized-action exchange, 05-interaction action allowlists, 05-interaction human-confirmation and authorization-expiry flows, and 07-terminal verified target binding only.
 FORBIDDEN_DEPENDENCIES: Implementing or overriding safety policy, treating missing verdict as allow, direct input injection, market analysis, and order execution.
-DEPENDENCY_DIRECTION: Interaction submits the exact action/target to 14-safety and proceeds only on an explicit valid grant; safety policy remains independent of interaction implementation.
-UPSTREAM_DEPENDENCIES: 14-safety authorization scope and fail-closed gate; 03-contracts action identity; terminal target binding; action allowlists.
-DOWNSTREAM_CONSUMERS: Human-confirmation interaction where required and the authorized keyboard/mouse/drawing/navigation workflow.
+DEPENDENCY_DIRECTION: Interaction validates allowlist/target, obtains required human confirmation, submits the exact action/target to 14-safety, validates grant expiry, and hands the immutable exchange to the workflow; safety policy remains independent.
+UPSTREAM_DEPENDENCIES: 14-safety authorization scope/prohibited-action/fail-closed contracts; 03-contracts action identity/authorized-action exchange; terminal target binding; keyboard/mouse allowlists; human-confirmation flow; authorization-expiry rules.
+DOWNSTREAM_CONSUMERS: Authorized keyboard/mouse/drawing/navigation workflows and 16-application orchestration.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -87,3 +87,55 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Action Authorization Interaction Flow
+
+## 1. Responsibility
+
+This flow coordinates the interaction-layer request/response sequence with the authoritative 14-safety authorization boundary. It does not define safety policy, issue grants, present confirmation UI itself, or dispatch native input.
+
+## 2. Preconditions
+
+Before requesting authorization, the workflow MUST establish:
+- the semantic action is present in the applicable 05 keyboard/mouse/action allowlist;
+- the action is not prohibited by 14-safety;
+- the exact terminal/window target and generation are verified;
+- the action intent and all material parameters are immutable;
+- source/target evidence is current;
+- required human-confirmation status is known.
+
+An allowlist entry is not permission. A verified target is not permission.
+
+## 3. Authorization sequence
+
+1. Construct an immutable action intent with exact action type, actor, target, target generation, payload/parameters, purpose, and action identity.
+2. Ask 14-safety whether the action class requires human confirmation.
+3. If confirmation is required, invoke the independent human-confirmation flow and accept only an affirmative response bound to the exact action intent and target. Decline, cancel, timeout, or missing response stops the flow.
+4. Submit the exact intent, target, actor, required confirmation reference, and evidence to 14-safety.
+5. Handle the authoritative result: GRANTED may proceed; DENIED and INDETERMINATE stop the flow. Missing response is INDETERMINATE.
+6. Validate the returned grant against authorization-expiry rules, exact actor/action/target/generation/payload, revocation status, and one-use constraints.
+7. Construct the immutable 03-contracts authorized-action exchange. Do not modify the intent after the grant.
+8. Hand the exchange to the permitted workflow/04-platform dispatch boundary. This flow itself does not inject input.
+
+## 4. Non-bypassable rules
+
+- No dispatch without an explicit valid GRANTED result.
+- No dispatch when confirmation is required but absent/non-affirmative.
+- No fallback on DENIED, INDETERMINATE, timeout, or policy-service failure.
+- Any target, payload, parameter, actor, or generation change requires a new action intent and new authorization.
+- No order-execution action is allowed; authorization cannot override 14-safety prohibitions.
+
+## 5. Outputs
+
+The flow returns either an immutable authorized-action exchange reference or an explicit DENIED/INDETERMINATE/EXPIRED/INVALIDATED outcome with reason codes. It never returns a synthetic grant.
+
+## 6. Dependency direction
+
+allowlist + verified target + human confirmation where required → 14-safety authorization → expiry validation → 03 authorized-action exchange → interaction dispatch workflow
+
+14-safety does not depend on this flow.
+
+## 7. Required verification
+
+Test allowed and prohibited actions, exact target/payload binding, affirmative/declined/cancelled/timeout confirmation, DENIED/INDETERMINATE handling, expired/revoked grants, target change, and no dispatch before authorization.
+
