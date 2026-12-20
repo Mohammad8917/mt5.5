@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Observation schema ownership, visual extraction implementation, an
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts stable identity/evidence/provenance references, 14-safety privacy/authorization constraints, and 15-persistence generic observation envelope/storage/transaction/schema/retention contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts generic repository-port and stable identity/evidence/provenance references; 14-safety privacy/authorization constraints; and 15-persistence generic observation envelope/storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: OCR/capture implementation, observation interpretation, market-structure analysis, chart presentation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: 06-observation owns payload schema/semantics and may consume this public generic repository port; 15-persistence accepts an opaque schema-versioned envelope and does not import 06 implementation or schema definitions.
-UPSTREAM_DEPENDENCIES: 03 stable identity/evidence/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic observation storage envelope, transaction boundary, schema migration, and retention policy.
+DEPENDENCY_DIRECTION: 06-observation owns payload schema/semantics and consumes this 15-persistence observation-specific port, which conforms to the 03 generic repository-port contract; 15-persistence accepts an opaque schema-versioned envelope and does not import 06 implementation or schema definitions.
+UPSTREAM_DEPENDENCIES: 03 generic repository-port and stable identity/evidence/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic observation storage envelope, transaction boundary, schema migration, and retention policy.
 DOWNSTREAM_CONSUMERS: 06-observation producers; 09-market-data/10-market-structure/11-intelligence consumers; 16-application; 15-persistence adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -123,7 +123,7 @@ Missing schema reference, integrity failure, transaction uncertainty, incompatib
 
 ## 7. Dependency direction
 
-06 observation producer/consumer → 15 public generic observation repository port → 15 storage adapter
+06 observation producer/consumer → 15 observation-specific repository port (conforming to the 03 generic repository-port contract) → 15 storage adapter
 
 15-persistence does not depend on 06-observation implementation or schema internals.
 
