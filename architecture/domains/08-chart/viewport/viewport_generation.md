@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines viewport generation identity and invalidation semantics when viewport-defining properties change.
-SCOPE: Viewport generation token, generation transition triggers, and invalidation of dependent calculations.
-OUT_OF_SCOPE: Viewport state schema, chart geometry generation, and pan/zoom interaction workflows.
+PRIMARY_RESPONSIBILITY: Defines viewport generation identity and generation transitions when viewport-defining properties change.
+SCOPE: Generation token identity, advancement triggers, equality/comparison semantics, and notification that dependent viewport calculations are stale.
+OUT_OF_SCOPE: Viewport state schema, geometry generation lifecycle, coordinate transform formulas, and pan/zoom workflows.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, navigation, and viewport contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and terminal identity internals.
-DEPENDENCY_DIRECTION: Chart state/viewport models compose chart-owned submodels and publish verified state through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, and navigation contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing anchors, and analysis consumers.
+ALLOWED_DEPENDENCIES: Viewport state, chart geometry/axis, navigation state, and chart-state generation contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing object lifecycle decisions, platform input implementation, and direct mutation of consumer caches.
+DEPENDENCY_DIRECTION: Viewport owner advances its generation when visible bounds or relevant viewport state changes; dependent consumers invalidate their own derived artifacts.
+UPSTREAM_DEPENDENCIES: Chart geometry/axis and navigation state; viewport state; chart state generation.
+DOWNSTREAM_CONSUMERS: Visible price/time range models, coordinate mapping/invalidation, chart snapshot, 09-market-data and 13-drawing consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart aggregate/viewport state semantics; market data and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns viewport generation identity and transition semantics. Dependent domains own their own cache/derived-record invalidation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

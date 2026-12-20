@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the chart layout model for main chart area and subordinate indicator/subwindow regions.
-SCOPE: Subwindow identity, ordering, region bounds, layout constraints, and structural change semantics.
-OUT_OF_SCOPE: Display mode policy, indicator calculation, and chart visual theme/style settings.
+PRIMARY_RESPONSIBILITY: Defines the chart layout model for the main chart area and subordinate indicator/subwindow regions.
+SCOPE: Subwindow identity, ordering, region bounds, layout constraints, and structural layout-change semantics.
+OUT_OF_SCOPE: Display mode policy, indicator calculations/configuration, chart visual theme, and native window layout implementation.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, settings, viewport, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing style ownership, platform display adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart recognition/settings models consume visual/platform observations and publish normalized chart metadata to chart consumers.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, visual observation, and platform display contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot/state, viewport, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: Chart identity, chart geometry/plot-area, chart visual settings, and platform display-region capability contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, indicator lifecycle ownership, drawing style policy, and platform window adapter internals.
+DEPENDENCY_DIRECTION: Chart layout model describes chart-internal regions; platform supplies available display surface and analysis-tools owns indicator instances/content.
+UPSTREAM_DEPENDENCIES: Chart identity and geometry; chart visual settings; platform display-region capabilities.
+DOWNSTREAM_CONSUMERS: Chart geometry generation, viewport/coordinate mapping, 12-analysis-tools subwindow consumers, and 09-market-data extraction.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart metadata/settings semantics; indicator and market data remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns chart layout and subwindow geometry semantics. 12-analysis-tools owns indicator instances; 04-platform owns native window/surface capabilities.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the chart-owned model of visual settings that affect chart appearance and readability.
-SCOPE: Chart visual setting attributes, value normalization, defaults/unknown states, and settings snapshot semantics.
-OUT_OF_SCOPE: Rendering implementation, timeframe color mapping, and platform display preferences.
+SCOPE: Observed chart color/theme attributes, grid/foreground/background settings, candle/bar appearance, value normalization, and unknown/default state.
+OUT_OF_SCOPE: Rendering implementation, timeframe drawing color mapping, platform-wide appearance settings, and market interpretation.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, settings, viewport, and visual observation contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing style ownership, platform display adapter internals, and chart navigation workflow implementation.
-DEPENDENCY_DIRECTION: Chart recognition/settings models consume visual/platform observations and publish normalized chart metadata to chart consumers.
-UPSTREAM_DEPENDENCIES: Approved chart geometry, visual observation, and platform display contracts.
-DOWNSTREAM_CONSUMERS: Chart snapshot/state, viewport, drawing, and analysis consumers.
+ALLOWED_DEPENDENCIES: Chart metadata recognition, chart display settings, platform display capabilities, and approved visual setting contracts only.
+FORBIDDEN_DEPENDENCIES: Market-data meaning changes, drawing semantic style tokens, indicator appearance ownership, and direct UI toolkit dependencies.
+DEPENDENCY_DIRECTION: The model normalizes chart-specific visual settings; platform/presentation render them and 13-drawing separately owns system drawing styles.
+UPSTREAM_DEPENDENCIES: Chart metadata recognition; chart identity/display mode; 04-platform display capability contracts.
+DOWNSTREAM_CONSUMERS: Chart snapshot/state, chart rendering/presentation, 13-drawing contrast/theme adaptation, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart metadata/settings semantics; indicator and market data remain owned by their domains.
+DATA_OWNERSHIP: 08-chart owns observed chart visual-setting model and semantics. 04-platform owns native display capability; 17-presentation owns UI theme; 13-drawing owns managed drawing style tokens.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

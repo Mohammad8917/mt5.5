@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines verification rules for determining whether the current observed chart state is sufficiently complete and internally consistent.
-SCOPE: State verification checks, required evidence, mismatch classification, and verified/unverified verdicts.
-OUT_OF_SCOPE: Chart state schema ownership, chart identity definition, and platform capture implementation.
+PRIMARY_RESPONSIBILITY: Defines verification rules for determining whether the current observed chart state is sufficiently complete, fresh, and internally consistent for downstream use.
+SCOPE: Required submodel presence, cross-field consistency, evidence freshness, generation matching, mismatch classification, and verified/unverified verdicts.
+OUT_OF_SCOPE: Chart state schema, identity detection, capture implementation, and market-data completeness/freshness policies.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, navigation, and viewport contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and terminal identity internals.
-DEPENDENCY_DIRECTION: Chart state/viewport models compose chart-owned submodels and publish verified state through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, and navigation contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing anchors, and analysis consumers.
+ALLOWED_DEPENDENCIES: Chart identity/state/geometry/viewport contracts, geometry/viewport generation, chart snapshot contract, and 06-observation evidence references only.
+FORBIDDEN_DEPENDENCIES: Repairing chart state by guessing, modifying source observations, overriding unknown states, market interpretation, and direct input dispatch.
+DEPENDENCY_DIRECTION: Verification evaluates the aggregate chart state and emits a verdict; it does not repair or mutate the constituent models.
+UPSTREAM_DEPENDENCIES: Chart state and snapshot; geometry/viewport generation; 06-observation evidence provenance.
+DOWNSTREAM_CONSUMERS: Chart snapshot publication, 09-market-data extraction preconditions, 13-drawing anchor validation, and 16-application readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart aggregate/viewport state semantics; market data and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns chart-state verification criteria and verdicts. Source models own their fields; 06-observation owns evidence; consumers enforce the verdict.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

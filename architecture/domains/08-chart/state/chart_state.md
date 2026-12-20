@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the aggregate internal state model of a chart instance from its independently owned identity, settings, geometry, navigation, and viewport submodels.
-SCOPE: Chart state composition, submodel references, aggregate consistency, and state generation semantics.
-OUT_OF_SCOPE: Ownership of each constituent submodel, terminal-wide state, and chart-state verification procedure.
+PRIMARY_RESPONSIBILITY: Defines the aggregate internal state model of one chart instance from its independently owned identity, settings, geometry, navigation, and viewport submodels.
+SCOPE: Chart state composition, constituent submodel references, cross-submodel consistency, state generation, and unknown/partial state representation.
+OUT_OF_SCOPE: Ownership of constituent submodels, terminal-wide state, chart snapshot public contract, and verification procedure.
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, navigation, and viewport contracts only.
-FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, and terminal identity internals.
-DEPENDENCY_DIRECTION: Chart state/viewport models compose chart-owned submodels and publish verified state through public chart contracts.
-UPSTREAM_DEPENDENCIES: Approved chart identity, geometry, axis, coordinate, and navigation contracts.
-DOWNSTREAM_CONSUMERS: Chart interaction, market-data observation, drawing anchors, and analysis consumers.
+ALLOWED_DEPENDENCIES: Chart identity, geometry, axis, display settings, navigation, viewport, and generation contracts only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, drawing entity ownership, platform input implementation, terminal-wide identity/state internals, and persistence schema.
+DEPENDENCY_DIRECTION: Aggregates chart-owned submodels into a coherent internal state; chart snapshot publishes a verified point-in-time aggregate and terminal owns terminal-wide state.
+UPSTREAM_DEPENDENCIES: Chart identity/geometry/settings/navigation/viewport models and generation contracts.
+DOWNSTREAM_CONSUMERS: Chart snapshot contract, chart-state verification, 09-market-data extraction, 13-drawing anchors, and application consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart aggregate/viewport state semantics; market data and source visual evidence remain separately owned.
+DATA_OWNERSHIP: 08-chart owns aggregate chart-state composition and consistency semantics. Each submodel remains owned by its defining chart file; 07-terminal owns terminal-wide state.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
