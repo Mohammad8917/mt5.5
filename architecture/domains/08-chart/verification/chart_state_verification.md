@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Chart state schema, identity detection, capture implementation, an
 OWNER: 08-chart
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Chart identity/state/geometry/viewport contracts, geometry/viewport generation, chart snapshot contract, and 06-observation evidence references only.
+ALLOWED_DEPENDENCIES: Chart identity/state/geometry/viewport contracts, geometry/viewport generation, and 06-observation evidence references only.
 FORBIDDEN_DEPENDENCIES: Repairing chart state by guessing, modifying source observations, overriding unknown states, market interpretation, and direct input dispatch.
 DEPENDENCY_DIRECTION: Verification evaluates the aggregate chart state and emits a verdict; it does not repair or mutate the constituent models.
-UPSTREAM_DEPENDENCIES: Chart state and snapshot; geometry/viewport generation; 06-observation evidence provenance.
+UPSTREAM_DEPENDENCIES: Chart identity and aggregate chart state; geometry/viewport generation; 06-observation evidence provenance.
 DOWNSTREAM_CONSUMERS: Chart snapshot publication, 09-market-data extraction preconditions, 13-drawing anchor validation, and 16-application readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
