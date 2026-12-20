@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: 13-drawing owns only the immutable monitoring-evaluation result, per-check outcome classification, monitoring-profile/version binding, and non-authorizing next-workflow recommendation. Managed identity, ownership, validity, visibility, reconciliation, duplicate findings, chart/market observations, and scheduling primitives remain owned by their respective source contracts/domains; monitoring does not own lifecycle execution or authorization.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
