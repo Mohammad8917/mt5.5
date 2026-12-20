@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Analysis proposal schema ownership, generic repository port semant
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts stable identity/provenance references, 14-safety privacy/authorization constraints, and 15-persistence generic analysis envelope/storage/transaction/schema/retention contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts generic repository-port, stable identity/provenance references; 14-safety privacy/authorization constraints; and 15-persistence generic analysis envelope/storage/transaction/schema/retention contracts only.
 FORBIDDEN_DEPENDENCIES: Analysis proposal/interpretation rules, market data acquisition, chart presentation, and concrete database engine implementation.
-DEPENDENCY_DIRECTION: 11-intelligence owns analysis payload schema/semantics and may consume this public generic repository port; 15-persistence accepts an opaque schema-versioned envelope and does not import 11 implementation or schema definitions.
-UPSTREAM_DEPENDENCIES: 03 stable identity/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic analysis storage envelope, transaction boundary, schema migration, and retention policy.
+DEPENDENCY_DIRECTION: 11-intelligence owns analysis payload schema/semantics and consumes this 15-persistence analysis-specific port, which conforms to the 03 generic repository-port contract; 15-persistence accepts an opaque schema-versioned envelope and does not import 11 implementation or schema definitions.
+UPSTREAM_DEPENDENCIES: 03 generic repository-port contract and stable identity/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic analysis storage envelope, transaction boundary, schema migration, and retention policy.
 DOWNSTREAM_CONSUMERS: 11-intelligence analysis services; 16-application orchestration; 15-persistence analysis repository adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -123,7 +123,7 @@ Missing schema/source reference, integrity failure, transaction uncertainty, inc
 
 ## 7. Dependency direction
 
-11 analysis producer/consumer → 15 public generic analysis repository port → 15 storage adapter
+11 analysis producer/consumer → 15 analysis-specific repository port (conforming to the 03 generic repository-port contract) → 15 storage adapter
 
 15-persistence does not depend on 11-intelligence implementation or schema internals.
 
