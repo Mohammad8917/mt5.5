@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Authorization grant, command execution state machine, operation re
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Stable identifier, trace context, domain error taxonomy, authorized-action contract where required, and generic resource/deadline references only.
+ALLOWED_DEPENDENCIES: Stable identifier, trace context, domain error taxonomy, 14-safety authorization-decision reference, and generic resource/deadline references only.
 FORBIDDEN_DEPENDENCIES: Assuming command receipt equals authorization, embedding transport-specific details, owning business payload schemas, and using command envelope for read-only queries.
 DEPENDENCY_DIRECTION: Callers create command envelopes; application validates and orchestrates them; target domains own command payload meaning and execution behavior.
-UPSTREAM_DEPENDENCIES: Stable identifier; trace context; domain error taxonomy; authorized-action contract for protected commands.
+UPSTREAM_DEPENDENCIES: Stable identifier; trace context; domain error taxonomy; 14-safety authorization decision for protected commands.
 DOWNSTREAM_CONSUMERS: 16-application command orchestration, domain command handlers, operation result contract, and platform messaging adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
