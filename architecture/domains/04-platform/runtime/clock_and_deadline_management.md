@@ -87,3 +87,60 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Monotonic Clock and Deadline Contract
+
+## 1. Responsibility
+
+This contract owns the platform monotonic time source and the arithmetic semantics used for elapsed-time measurement and local deadlines. It does not own civil time, market timestamps, operation-specific timeout values, or scheduling policy.
+
+## 2. Clock domains
+
+Two time domains MUST remain distinct:
+
+- **Monotonic time** is used for elapsed durations, timeout deadlines, retry/backoff delays, freshness age measured within one runtime, and watchdog intervals.
+- **Wall-clock time** is used only when an externally meaningful date/time instant is required for audit, display, or cross-system exchange.
+
+Wall-clock adjustments, timezone changes, daylight-saving transitions, and clock synchronization MUST NOT change an already-created monotonic deadline or elapsed-duration result.
+
+## 3. Monotonic source requirements
+
+The platform MUST expose a monotonic clock source with a documented resolution and a non-decreasing contract for the lifetime of the underlying clock domain. The implementation SHOULD use the highest-resolution monotonic facility available through the supported Python runtime and operating system.
+
+The public contract exposes an opaque monotonic reading and duration/deadline operations; consumers MUST NOT depend on the underlying operating-system counter, epoch, or implementation-specific units.
+
+A monotonic reading is process/runtime-local unless the implementation explicitly proves a wider scope. It MUST NOT be serialized as a durable timestamp, compared across machines, or reused after reboot/runtime replacement.
+
+## 4. Deadline semantics
+
+A deadline is a monotonic reading in the same clock domain as the clock that created it. A deadline MUST be immutable after creation.
+
+- Remaining duration is non-negative and reaches zero when the deadline is reached or passed.
+- Expiration is determined only by monotonic comparison.
+- A deadline MUST be associated with its clock-domain identity; comparing readings from different domains is invalid.
+- Negative timeout input is rejected; zero timeout is immediately expired.
+- Duration arithmetic MUST detect invalid values and avoid overflow/wraparound assumptions.
+- Repeated reads may be equal at the source's resolution; consumers MUST NOT require strictly increasing readings.
+
+## 5. Inputs and outputs
+
+Inputs are a non-negative duration and a monotonic clock-domain reading.
+
+Outputs are an immutable deadline or elapsed duration, plus an explicit outcome for invalid duration, incompatible clock domain, or unavailable clock source.
+
+The contract does not prescribe a universal timeout duration. Each operation owner defines its own bounded timeout and consumes this primitive.
+
+## 6. Failure behavior
+
+If monotonic time cannot be read, deadline creation or evaluation fails closed. Consumers MUST NOT silently substitute wall-clock time. A clock-domain mismatch is an invalid operation, not a best-effort comparison.
+
+## 7. Dependency direction
+
+`OS/Python monotonic capability → 04-platform clock/deadline primitives → timeout, watchdog, worker, observation-freshness and interaction-pacing consumers`
+
+Market-time semantics remain owned by 09-market-data/06-observation; durable timestamp serialization remains owned by 15-persistence.
+
+## 8. Required verification
+
+Verify non-decreasing behavior within the supported clock domain, deadline expiration boundaries, zero/negative duration handling, wall-clock adjustment independence, incompatible-domain rejection, and behavior when the clock source is unavailable.
+

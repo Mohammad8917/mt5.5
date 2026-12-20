@@ -87,3 +87,76 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Windows Process Adapter Contract
+
+## 1. Responsibility
+
+This contract defines the Windows adapter boundary for observing process instances and exposing narrowly scoped process lifecycle primitives. It owns native process facts and adapter-level resource handling; 07-terminal owns MT5 terminal identity/generation, and 16-application owns application lifecycle orchestration.
+
+## 2. Process incarnation identity
+
+A process observation MUST distinguish a process incarnation, not merely a PID. Its minimum identity is:
+
+- operating-system process identifier;
+- process creation-time evidence obtained from the operating system;
+- an opaque process-reference value scoped to the observed incarnation.
+
+A PID MUST NOT be treated as a durable identity because Windows may reuse it after process exit. If creation-time evidence is unavailable or inconsistent, the process incarnation is UNKNOWN and MUST NOT be bound as a verified target.
+
+The adapter MAY report executable path, file identity/version metadata, parent-process reference, session association, and liveness as separate observations. These facts MUST NOT be collapsed into terminal identity or used alone to prove that a process is the intended MT5 terminal.
+
+## 3. Observation operations
+
+The adapter exposes bounded operations to:
+
+- enumerate processes only within an explicitly supplied discovery scope;
+- inspect one exact process incarnation;
+- report liveness/exit observation;
+- obtain executable metadata and process-session facts;
+- wait for exit using a bounded monotonic deadline.
+
+Enumeration results MUST identify incomplete or permission-limited coverage. An empty result MUST NOT be reported as proof that no matching process exists when enumeration was incomplete.
+
+## 4. Lifecycle restrictions
+
+Process launch or termination is not implicitly authorized by possession of a process reference.
+
+- Launch is limited to application-owned child processes through an explicit application lifecycle request.
+- Generic supervision MUST NOT terminate an MT5 terminal process. Terminal restart/recovery requires the separate 07-terminal policy and 16-application orchestration path, with 14-safety restrictions applied.
+- Termination, where permitted for an application-owned child, MUST bind to the exact process incarnation and an explicit lifecycle authorization; PID-only termination is forbidden.
+- The adapter MUST NOT expose an unrestricted "kill arbitrary process" operation.
+- A timeout or lost observation MUST NOT be interpreted as permission to terminate.
+
+## 5. Inputs and outputs
+
+Inputs are a bounded discovery scope, an exact process-incarnation reference, or a separately authorized lifecycle request.
+
+Outputs are immutable process observations, an explicit coverage/liveness outcome, or a typed adapter failure. Outcomes MUST distinguish at least FOUND, NOT_FOUND, ACCESS_DENIED, INCOMPLETE, EXITED, and UNKNOWN where applicable.
+
+The adapter returns raw operating-system facts. It does not resolve terminal candidates, rank MT5 installations, or decide whether a process is safe to restart.
+
+## 6. Preconditions and postconditions
+
+- Every operation has a finite monotonic deadline.
+- Inspection and lifecycle operations revalidate the process incarnation immediately before acting.
+- A successful observation identifies the exact incarnation and the observation time domain.
+- A lifecycle operation reports whether it was accepted, completed, denied, timed out, or left in an unknown state.
+- No successful return may be inferred solely from dispatch acceptance; completion requires a separately observed postcondition.
+
+## 7. Failure behavior and security
+
+Access denial, process exit during inspection, PID reuse, incomplete enumeration, malformed native metadata, and timeout MUST remain distinguishable. The adapter MUST NOT fabricate missing facts or fall back to PID-only identity.
+
+Process command lines, environment blocks, user/session details, and executable paths may contain sensitive information. They MUST be minimized, access-controlled, and excluded from routine logs unless an explicitly approved diagnostic need exists. Secrets MUST never be copied into identifiers or logs.
+
+## 8. Dependency direction
+
+`Windows process APIs → 04-platform process observations/references → 07-terminal identity and generation / 04-platform generic supervision / 16-application orchestration`
+
+The adapter MUST NOT import terminal-domain policy, application workflows, market analysis, or private state from another domain.
+
+## 9. Required verification
+
+Verify PID reuse rejection, process exit during inspection, incomplete enumeration, access denial, executable metadata mismatch, exact-incarnation lifecycle binding, timeout handling, prohibition on generic MT5 termination, and absence of secret-bearing identifiers/logs.
+
