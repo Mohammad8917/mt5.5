@@ -24,7 +24,7 @@ OUT_OF_SCOPE: Fibonacci analytical interpretation, market-structure calculations
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, shared graphical-object taxonomy, catalog version policy only.
+ALLOWED_DEPENDENCIES: Native drawing catalog identity/schema, canonical tool descriptor, shared graphical-object taxonomy, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation, and drawing lifecycle implementation.
 DEPENDENCY_DIRECTION: Family metadata describes native Fibonacci tool capabilities; 10-market-structure owns any market-level interpretation and 13-drawing owns managed objects.
 UPSTREAM_DEPENDENCIES: Native drawing catalog identity/schema; graphical-object taxonomy; catalog version compatibility
