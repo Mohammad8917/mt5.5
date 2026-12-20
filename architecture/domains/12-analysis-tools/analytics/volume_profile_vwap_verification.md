@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Capability policy disposition, tool catalog taxonomy, and market i
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal target-build identity, native tool/indicator catalog, visual observation/evidence contracts, and build compatibility policy only.
+ALLOWED_DEPENDENCIES: 07-terminal target-build identity, native tool/indicator catalog, visual observation/evidence contracts, build compatibility policy, and tick/real-volume semantic contract only.
 FORBIDDEN_DEPENDENCIES: Assuming feature availability from product name/version, external volume feeds, order execution, and treating unverified capability as supported.
 DEPENDENCY_DIRECTION: Collects and evaluates build-specific evidence; capability disposition consumes its verdict and decides permitted use.
-UPSTREAM_DEPENDENCIES: 07-terminal target-build evidence; native tool/indicator catalog; 06-observation visual evidence; compatibility policy.
+UPSTREAM_DEPENDENCIES: 07-terminal target-build evidence; native tool/indicator catalog; 06-observation visual evidence; compatibility policy; tick/real-volume semantic contract.
 DOWNSTREAM_CONSUMERS: Volume/VWAP capability disposition, tool availability, suitability, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
