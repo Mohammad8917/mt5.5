@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns only the UPDATE-versus-REPLACE decision criteria, decision outcome, and the evidence/reason record supporting that choice. Managed identity and revision lineage are owned by their respective contracts; ownership/validity/chart facts remain source-contract owned; execution authorization and chart mutation are owned by 14-safety and 05-interaction.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
