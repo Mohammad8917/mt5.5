@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines normative architecture governance and change-control requirements for the project.
-SCOPE: Decision authority, architecture review, controlled changes, and traceability requirements.
-OUT_OF_SCOPE: Detailed ADR template policy and operational release procedures.
+PRIMARY_RESPONSIBILITY: Defines normative product requirements for accountable architecture governance and controlled approval of architecture-affecting changes.
+SCOPE: Decision authority, mandatory architecture review, impact analysis, change approval evidence, ownership traceability, and controlled exception requirements.
+OUT_OF_SCOPE: Detailed ADR template/lifecycle mechanics, repository branch protection implementation, and operational release procedures.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: ADR policy, change-control policy, ownership governance, and authoritative requirement/evidence references only.
+FORBIDDEN_DEPENDENCIES: Unreviewed architecture changes, implicit authority, bypassing ownership review, and duplicating detailed policy procedures.
+DEPENDENCY_DIRECTION: This section states required governance outcomes; dedicated foundation governance policies define procedures and repository administrators implement controls.
+UPSTREAM_DEPENDENCIES: Architecture decision record policy; change-control policy; ownership governance; evidence policy.
+DOWNSTREAM_CONSUMERS: All architecture changes, domain owners, reviewers, and repository governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns the normative architecture governance/change-control requirement. Dedicated governance files own procedures; domains own changes.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements to minimize dependency burden and preserve project continuity across maintenance and evolution.
-SCOPE: Dependency admission and removal principles, continuity, portability, and maintainability constraints.
-OUT_OF_SCOPE: Specific third-party package versions and dependency lockfile contents.
+PRIMARY_RESPONSIBILITY: Defines requirements to minimize external dependency burden and preserve maintainability and continuity across project ownership and evolution.
+SCOPE: Dependency admission/removal justification, license/security/provenance review, replaceability, reproducible environment, documentation, and continuity safeguards.
+OUT_OF_SCOPE: Specific package versions, lockfile contents, package installation implementation, and runtime adapter details.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Quality/supply-chain policy, Python version policy, architecture dependency direction, and approved dependency governance only.
+FORBIDDEN_DEPENDENCIES: Unreviewed dependencies, unnecessary transitive burden, single-person undocumented knowledge, and vendor lock-in without approved rationale.
+DEPENDENCY_DIRECTION: Each dependency is justified and traceable; platform/foundation governance controls admission while domain owners maintain their usage boundaries.
+UPSTREAM_DEPENDENCIES: Section 26 quality/security/supply-chain; Python runtime policy; dependency-direction rules; change-control policy.
+DOWNSTREAM_CONSUMERS: All domain dependency declarations, packaging/CI, maintenance, and project handover.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns minimal-dependency and continuity requirements. Domain owners justify/use dependencies; 04-platform owns runtime compatibility; governance approves exceptions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

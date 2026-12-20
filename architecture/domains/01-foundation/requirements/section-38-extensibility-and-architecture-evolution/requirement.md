@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for safe extensibility and controlled evolution of the architecture over time.
-SCOPE: Extension points, compatibility boundaries, evolution constraints, and review of architectural change.
-OUT_OF_SCOPE: Specific future feature implementations, plugin SDK internals, and release execution.
+PRIMARY_RESPONSIBILITY: Defines requirements for adding capabilities and evolving architecture without breaking established ownership, compatibility, or safety boundaries.
+SCOPE: Approved extension points, backward compatibility, versioned contracts, adapter isolation, change review, and explicit future-phase gates.
+OUT_OF_SCOPE: Specific future feature implementations, plugin SDK internals, Android/Telegram/email implementation, and release execution.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Modular-monolith boundary, domain isolation, compatibility/deprecation policies, 14-safety future phase gates, and approved ADRs only.
+FORBIDDEN_DEPENDENCIES: Unapproved extension points, core dependency leakage, silent breaking changes, and treating future extensibility as current feature approval.
+DEPENDENCY_DIRECTION: Architecture evolves through versioned public contracts and approved decisions; future adapters/features require independent security and validation gates.
+UPSTREAM_DEPENDENCIES: Modular-monolith and domain-isolation policies; contract versioning; 14-safety future phase gates; ADR/change control.
+DOWNSTREAM_CONSUMERS: All domain public contracts, future platform/channel adapters, and architecture evolution governance.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns extensibility/evolution requirements. Domain owners own extension interfaces; 14-safety owns phase gates; platform owns adapters.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

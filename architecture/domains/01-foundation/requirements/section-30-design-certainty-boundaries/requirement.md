@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines normative requirements for distinguishing verified facts, decisions, assumptions, and unresolved design questions.
-SCOPE: Evidence-backed certainty classification and constraints on design claims.
-OUT_OF_SCOPE: The general evidence-recording policy and individual domain confidence algorithms.
+PRIMARY_RESPONSIBILITY: Defines normative requirements that architectural and product claims explicitly distinguish verified facts, approved decisions, assumptions, and unresolved questions.
+SCOPE: Evidence-backed certainty classification, explicit assumption disclosure, decision status, and limits on unsupported design claims.
+OUT_OF_SCOPE: General evidence storage, individual domain confidence algorithms, and approval workflow implementation.
 OWNER: 01-foundation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Applicable foundation policies, approved ADRs, and authoritative project requirements only.
-FORBIDDEN_DEPENDENCIES: Runtime implementation modules, unrelated domain internals, and requirements outside this section's assigned scope.
-DEPENDENCY_DIRECTION: Normative foundation requirement; implementation domains consume it and do not reverse-depend on requirement documents.
-UPSTREAM_DEPENDENCIES: Applicable foundation policies and approved architecture decisions only.
-DOWNSTREAM_CONSUMERS: Domain owners, architecture reviewers, and repository maintainers.
+ALLOWED_DEPENDENCIES: Design certainty principle, verification evidence policy, authoritative-reference policy, and ADR governance only.
+FORBIDDEN_DEPENDENCIES: Presenting assumptions as facts, treating unapproved proposals as decisions, and duplicating domain analytical confidence calculations.
+DEPENDENCY_DIRECTION: All project documentation and decisions label certainty according to evidence; domain-specific confidence remains with the owning domain.
+UPSTREAM_DEPENDENCIES: Design certainty boundaries; verification evidence policy; authoritative references; ADR policy.
+DOWNSTREAM_CONSUMERS: All requirements/ADRs/domain design files, 18-validation evidence review, and presentation claims.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the normative requirement statements in this section; implementation artifacts remain owned by their domains.
+DATA_OWNERSHIP: 01-foundation owns the normative certainty-boundary requirement. 11-intelligence owns analytical confidence; 18-validation owns evidence review.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
