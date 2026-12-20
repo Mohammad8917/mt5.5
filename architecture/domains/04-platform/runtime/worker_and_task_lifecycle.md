@@ -87,3 +87,62 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Worker and Task Lifecycle Contract
+
+## 1. Responsibility and boundary
+
+This contract defines lifecycle states and transition guarantees for platform-managed execution units. It does not own application use-case lifecycle, task payload meaning, queue capacity, event subscription lifetime, or process restart policy.
+
+## 2. Identity and ownership
+
+Every worker/task MUST have a stable identity, generation, owner, creation context, and lifecycle version. A restarted or recreated execution unit receives a new generation; stale handles and completion messages MUST NOT be attributed to the new generation.
+
+The platform owns execution mechanics. The submitting application/domain owner retains responsibility for task intent, payload meaning, result interpretation, and business-level completion.
+
+## 3. Lifecycle states
+
+A task follows explicit states:
+- CREATED: accepted for lifecycle management but not started;
+- STARTING: execution resources are being acquired;
+- RUNNING: task body is active;
+- CANCELLING: cooperative cancellation requested;
+- COMPLETED: task finished and its result/postcondition is verified;
+- FAILED: task ended with a known failure;
+- CANCELLED: task acknowledged cancellation and no completion is claimed;
+- TERMINATION_UNKNOWN: execution state cannot be established;
+- RETIRED: terminal state and owned resources have been reconciled.
+
+Only valid, declared transitions are allowed. A terminal state cannot silently transition back to RUNNING. Retry creates a new task generation or operation identity.
+
+## 4. Start and execution
+
+A task starts only after required resources, queue admission, owner identity, and cancellation/deadline context are valid. Start failure returns a typed result and releases every resource whose ownership was established.
+
+The platform MUST NOT execute arbitrary callbacks while holding lifecycle registry locks. Task payloads are passed through declared immutable or ownership-transferred envelopes; mutable shared state requires the concurrency policy.
+
+## 5. Completion and failure
+
+Completion is reported only after the task's execution body has returned and required platform cleanup/postconditions are established. A dequeued item or worker thread exit alone does not prove business completion.
+
+Exceptions are captured with correlation and task identity, sanitized according to safety policy, and surfaced as FAILED. An unobservable or forcibly interrupted execution becomes TERMINATION_UNKNOWN, not FAILED or COMPLETED by assumption.
+
+## 6. Cancellation and join
+
+Cancellation is cooperative and scoped to the exact task generation. The caller waits only to a declared monotonic deadline. A wait timeout does not imply the task stopped; it returns a pending/unknown termination state.
+
+The platform MUST NOT terminate unrelated threads. Resource cleanup and task retirement remain separate observable steps.
+
+## 7. Shutdown and recovery
+
+Application orchestration determines global shutdown order and deadlines. The platform exposes stop-accepting, cancellation, bounded join, and terminal-state inspection. It does not decide which business workflows may be resumed after restart.
+
+## 8. Dependency direction
+
+Bounded queue + concurrency policy + timeout/cancellation + cleanup registry + platform error contracts → worker/task lifecycle mechanics → application/domain execution consumers.
+
+Worker/task lifecycle does not own queue, concurrency, or cleanup-registry policy.
+
+## 9. Required verification
+
+Test valid/invalid transitions, generation isolation, start failure cleanup, task exception, cancellation acknowledgement, join timeout, termination unknown, resource cleanup, duplicate completion, and no false business-success inference.
