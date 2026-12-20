@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Evidence artifact locator/integrity digest, capture implementation
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Stable identifier contract, evidence reference, processing lineage concepts, and trace/correlation context only.
+ALLOWED_DEPENDENCIES: Stable identifier contract, processing-lineage concepts, and trace/correlation context only.
 FORBIDDEN_DEPENDENCIES: Owning original facts/artifacts, storing transformation payloads, untraceable derivations, and implementation-specific processing details as universal fields.
 DEPENDENCY_DIRECTION: Producers attach provenance references to derived facts; source domains own lineage content and persistence stores records without changing their meaning.
-UPSTREAM_DEPENDENCIES: Stable identifier contract; evidence reference contract; 06-observation processing lineage; trace context.
+UPSTREAM_DEPENDENCIES: Stable identifier contract; 06-observation processing lineage; trace context.
 DOWNSTREAM_CONSUMERS: All domain data/evidence contracts, persistence provenance storage, validation, and support/audit consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
