@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the acceptance requirements for professional Level Four market analysis, including evidence, multi-timeframe reasoning, uncertainty, and traceability.
-SCOPE: Required analysis depth, independent evidence evaluation, timeframe coverage, conflict/abstention treatment, and objective acceptance criteria.
-OUT_OF_SCOPE: Report rendering, trading advice, execution, and the detailed algorithm owned by market-structure rules.
+PRIMARY_RESPONSIBILITY: Defines the normative acceptance criteria for professional Level Four market analysis produced by the intelligence domain.
+SCOPE: Required evidence depth, structure-context coverage, independent timeframe reasoning, confluence and conflict treatment, uncertainty/abstention, report completeness, and traceability criteria.
+OUT_OF_SCOPE: Workflow orchestration, presentation rendering, implementation algorithms owned by market-structure, and any trade recommendation or execution.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market-data, market-structure, evidence, timeframe, confidence, and analysis-cycle contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes per-timeframe market facts and publishes timeframe-qualified analysis to synthesis/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations, structure classifications, and analysis-cycle context.
-DOWNSTREAM_CONSUMERS: Multi-timeframe synthesis, confidence assessment, and Level Four reporting.
+ALLOWED_DEPENDENCIES: Approved market observation, market-structure, evidence/confluence, confidence, timeframe, abstention, and report semantic contracts only.
+FORBIDDEN_DEPENDENCIES: Using unverified external data, accepting unsupported certainty, treating indicators as independent evidence without proof, issuing trade instructions, and bypassing missing-evidence requirements.
+DEPENDENCY_DIRECTION: This file owns intelligence-level acceptance criteria; validation evaluates compliance, application sequences the workflow, and each source domain owns the implementation facts it contributes.
+UPSTREAM_DEPENDENCIES: 06-observation/09-market-data observation evidence; 10-market-structure outputs; intelligence confidence, confluence, timeframe and abstention models; report semantic model.
+DOWNSTREAM_CONSUMERS: 18-validation capability acceptance evaluation; 16-application Level Four workflow and release readiness.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns timeframe analysis/synthesis semantics; underlying observations and structure facts remain source-domain owned.
+DATA_OWNERSHIP: 11-intelligence owns professional Level Four analysis acceptance criteria and semantic requirements. 18-validation owns independent evaluation; contributing domains own source facts and algorithms.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

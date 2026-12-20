@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines requirements for detecting visible market state and selecting analysis tools appropriate to that state.
-SCOPE: State-to-tool selection requirements, evidence constraints, context suitability, and non-mandatory tool selection criteria.
-OUT_OF_SCOPE: Specific market-structure detection rules, tool implementation, and chart drawing execution.
+PRIMARY_RESPONSIBILITY: Defines intelligence requirements for classifying the visible market state and expressing the analytical context that downstream tool-selection consumes.
+SCOPE: Evidence-based visible-state classification requirements, state uncertainty and abstention, context descriptors, and requirements for passing state suitability context to analysis-tool selection.
+OUT_OF_SCOPE: Ownership of tool catalogue/metadata, indicator parameter rules, tool suitability decision algorithms, and tool attach/remove lifecycle.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure, confidence, evidence, timeframe, and reporting contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and presentation implementation internals.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified requirements/report models to application consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis workflows, reporting/presentation, and validation consumers.
+ALLOWED_DEPENDENCIES: 06-observation and 09-market-data visible observation contracts, 10-market-structure classification outputs, 12-analysis-tools selection interface, and 14-safety product boundaries only.
+FORBIDDEN_DEPENDENCIES: Direct terminal/tool attachment, implementing indicator catalogues, prescribing a fixed mandatory tool set, external market data, and trade/order execution.
+DEPENDENCY_DIRECTION: Intelligence produces a qualified visible-state interpretation; 12-analysis-tools owns tool suitability and selection mechanics and consumes that context through a public contract.
+UPSTREAM_DEPENDENCIES: 06-observation/09-market-data visual observation facts; 10-market-structure classifications; 12-analysis-tools selection interface; evidence/abstention contracts.
+DOWNSTREAM_CONSUMERS: 12-analysis-tools suitability and selection; 16-application Level Four workflow; validation of visible-state claims.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/report semantics; source observations and rendered report artifacts remain separately owned.
+DATA_OWNERSHIP: 11-intelligence owns visible market-state interpretation requirements and state-context semantics. 12-analysis-tools exclusively owns tool catalogues, suitability decisions, and tool lifecycle.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

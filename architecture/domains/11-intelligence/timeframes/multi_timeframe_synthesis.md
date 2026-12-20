@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the synthesis model that combines independently produced timeframe analyses into one coherent multi-timeframe view.
-SCOPE: Timeframe input set, synthesis ordering, confluence/contradiction representation, and aggregate conclusion constraints.
-OUT_OF_SCOPE: Independent per-timeframe analysis, timeframe role selection, and report presentation.
+PRIMARY_RESPONSIBILITY: Defines the synthesis of independently completed timeframe analyses into one cross-timeframe interpretation while preserving each source conclusion.
+SCOPE: Input timeframe set, synthesis ordering, confluence and contradiction relationships, aggregate context, unresolved disagreement, and provenance back to each timeframe result.
+OUT_OF_SCOPE: Independent timeframe analysis, timeframe role assignment, conflict-resolution policy details, and report rendering.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market-data, market-structure, evidence, timeframe, confidence, and analysis-cycle contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes per-timeframe market facts and publishes timeframe-qualified analysis to synthesis/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved visible market observations, structure classifications, and analysis-cycle context.
-DOWNSTREAM_CONSUMERS: Multi-timeframe synthesis, confidence assessment, and Level Four reporting.
+ALLOWED_DEPENDENCIES: Independent timeframe analysis outputs, timeframe role assignments, evidence-independence verdicts, confidence components, and timeframe conflict-resolution policy only.
+FORBIDDEN_DEPENDENCIES: Rewriting timeframe-local conclusions, treating correlated timeframes as independent evidence, discarding disagreement, and direct market-data acquisition.
+DEPENDENCY_DIRECTION: Synthesis consumes immutable timeframe-local results and applies explicit cross-timeframe rules; it does not feed aggregate conclusions back into the independent source analyses.
+UPSTREAM_DEPENDENCIES: Independent timeframe analysis; timeframe role assignment; evidence independence and confidence models; timeframe conflict-resolution policy.
+DOWNSTREAM_CONSUMERS: Level Four reporting, analysis reassessment, persistence, and application workflow consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns timeframe analysis/synthesis semantics; underlying observations and structure facts remain source-domain owned.
+DATA_OWNERSHIP: 11-intelligence owns the cross-timeframe synthesis result and its provenance links. Individual timeframe results remain immutable source records; source observations remain source-domain owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

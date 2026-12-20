@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the semantic content model and evidence requirements of a Level Four market-analysis report.
-SCOPE: Required analysis sections, timeframe-specific findings, structure/level references, conflicts, uncertainty, abstention, and evidence traceability.
-OUT_OF_SCOPE: Analysis workflow orchestration, report rendering/presentation, and trading recommendation.
+SCOPE: Required report sections, per-timeframe findings, market-state and structure references, confluence/conflicts, confidence limitations, uncertainty, abstention, and traceability to source evidence.
+OUT_OF_SCOPE: Analysis workflow sequencing, market-structure algorithms, report rendering/layout, chart drawing, and trading recommendation.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved market observation, structure, confidence, evidence, timeframe, and reporting contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and presentation implementation internals.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes evidence-qualified requirements/report models to application consumers.
-UPSTREAM_DEPENDENCIES: Approved market observations, structure classifications, and evidence provenance contracts.
-DOWNSTREAM_CONSUMERS: Analysis workflows, reporting/presentation, and validation consumers.
+ALLOWED_DEPENDENCIES: Approved analysis-cycle, descriptive market-state, structure, evidence/confluence, confidence, timeframe synthesis, and abstention contracts only.
+FORBIDDEN_DEPENDENCIES: Direct chart/terminal access, inventing unsupported conclusions, hiding contradictory/missing evidence, rendering toolkit dependencies, and order/trade execution.
+DEPENDENCY_DIRECTION: Intelligence defines report meaning and required content; application orchestrates report production and presentation renders it without changing semantic content.
+UPSTREAM_DEPENDENCIES: Intelligence analysis, confidence, evidence, timeframe, and abstention models; 10-market-structure classification outputs; 03-contracts report/evidence references.
+DOWNSTREAM_CONSUMERS: 16-application Level Four workflow, persistence report repository, and 17-presentation report rendering.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns interpretation/report semantics; source observations and rendered report artifacts remain separately owned.
+DATA_OWNERSHIP: 11-intelligence owns Level Four report semantic schema and content requirements. Application owns workflow sequencing; presentation owns visual rendering; source domains own original facts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
