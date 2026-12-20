@@ -165,7 +165,7 @@ The following is the **logical domain interface**, not a claim that the canonica
 | `expected_revision_ref` | Opaque revision reference owned by revision lineage | Optional for identity-only lookup; required for revision-bound operations |
 | `observed_terminal_generation_ref` | Opaque terminal-generation reference owned by 07-terminal | Required only when validating a live observed target; exact wire type BLOCKED |
 | `observed_chart_context_ref` | Opaque chart-context/snapshot reference owned by 08-chart | Required only when validating a live observed target; exact wire type BLOCKED |
-| `observed_native_object_ref` | Opaque native correlation reference owned by the platform/chart contract | Optional; never substitutes for MDI |
+| `observed_native_object_ref` | Opaque native correlation reference owned by the platform/chart contract | Optional for identity-only lookup; required for live-target binding; never substitutes for MDI |
 
 ### 7.2 Output: ManagedDrawingIdentityResolution
 
