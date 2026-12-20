@@ -12,8 +12,8 @@ DOMAIN: 04-platform
 SUBDOMAIN: requirements
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_BODY_DEFINED_PENDING_INDEPENDENT_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Section 04 — Python Version and Compatibility Acceptance Requirements
+
+## 1. Responsibility
+
+This requirement defines the evidence needed to prove that MT5.5 supports the Python release range owned by Section 19. It does not choose or change that range.
+
+## 2. Mandatory support matrix
+
+The compatibility matrix MUST include Python 3.13 and every stable minor release from 3.13 through the latest stable release that Section 19 declares supported. For each supported minor line, validation uses an exact pinned patch release and records its environment identity.
+
+Python 3.12 is explicitly unsupported and must fail packaging/CI support checks.
+
+## 3. Required verification dimensions
+
+For each supported interpreter/platform combination, verify:
+- interpreter startup and runtime capability assumptions;
+- dependency resolution and lockfile installation;
+- package build/install and import;
+- platform adapter integration;
+- static analysis and type checking;
+- contract and regression tests;
+- packaging/installer behavior where applicable.
+
+The exact test commands, environment, tool versions, exit status, and evidence references must be retained.
+
+## 4. Acceptance criteria
+
+A release line is accepted only when all mandatory verification dimensions pass on the exact pinned interpreter/environment. Missing or unexecuted tests yield BLOCKED, not PASS. A version declared in metadata but not verified by evidence is not supported.
+
+## 5. Change control
+
+The support range is owned by Section 19. Any change requires an approved ADR, compatibility impact assessment, updated matrix, packaging/CI changes, and independent validation. This requirement MUST NOT silently alter the minimum version.
+
+## 6. Dependency direction
+
+Section 19 support policy → runtime compatibility matrix → CI/packaging verification → 18-validation verdict
+
+## 7. Required verification
+
+Test Python 3.13, latest stable, each supported minor line, Python 3.12 rejection, dependency resolution, packaging, imports, static analysis, and contract tests.
+

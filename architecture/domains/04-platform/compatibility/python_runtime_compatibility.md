@@ -12,8 +12,8 @@ DOMAIN: 04-platform
 SUBDOMAIN: compatibility
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; verify each supported release.
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_BODY_DEFINED_PENDING_INDEPENDENT_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,45 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Python Runtime Compatibility Matrix
+
+## 1. Responsibility
+
+This document records verified runtime capabilities and compatibility evidence for the Python release lines selected by Section 19. It does not choose the supported range or claim compatibility without executed evidence.
+
+## 2. Support boundary
+
+The project minimum is Python 3.13. Supported release lines extend from 3.13 through the latest stable Python release, subject to the authoritative Section 19 policy and upstream security lifecycle. Python 3.12 is unsupported.
+
+## 3. Compatibility matrix
+
+Each supported minor release requires a versioned matrix entry containing:
+- exact interpreter implementation/version and patch release tested;
+- operating system/version and architecture;
+- standard-library/runtime capabilities relied upon;
+- dependency lock/environment identity;
+- packaging/install/import results;
+- static analysis/type-check and contract-test evidence;
+- known limitations and compatibility status.
+
+Each entry has exactly one status: SUPPORTED_VERIFIED, UNVERIFIED, or UNSUPPORTED. Only SUPPORTED_VERIFIED may support a compatibility claim.
+
+## 4. Verification rules
+
+The matrix must test Python 3.13 and every supported stable minor line through the latest stable release. Each CI run pins the exact patch version tested; the phrase latest stable is resolved at validation time and is not an unpinned runtime dependency.
+
+No capability is inferred from a version number alone. An absent test result is UNVERIFIED. Python 3.12 must fail the project support check.
+
+## 5. Dependency and platform separation
+
+Interpreter compatibility is distinct from third-party dependency compatibility and MT5 terminal-build compatibility. Those are verified by their owning platform/terminal contracts and are linked as evidence, not duplicated here.
+
+## 6. Failure behavior
+
+Missing interpreter evidence, unsupported platform combinations, dependency conflicts, or unverified runtime behavior blocks SUPPORTED_VERIFIED status. No fallback to Python 3.12 is allowed.
+
+## 7. Required verification
+
+Test the minimum version, latest stable version, each supported minor line, unsupported 3.12 rejection, package installation/import, static analysis, and contract-test execution.
+
