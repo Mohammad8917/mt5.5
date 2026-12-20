@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Platform Locale and Text Encoding Policy
+
+## 1. Responsibility and boundary
+
+This policy defines deterministic text encoding/decoding and exposure of operating-system locale facts at platform boundaries. It does not own OCR language choice, market-number interpretation, translated UI resources, or presentation formatting.
+
+## 2. Canonical encoding
+
+UTF-8 is the canonical encoding for project-authored text files, interchange payloads, logs, manifests, and serialized text unless an external format explicitly specifies another encoding.
+
+Every external byte-to-text boundary MUST declare or reliably identify its encoding. The platform MUST NOT infer an encoding from the current user locale when the source format defines one.
+
+Windows filesystem paths and native text APIs MUST use Unicode-capable interfaces. Narrow/ANSI code-page conversion is prohibited for canonical paths, identifiers, configuration, and evidence metadata.
+
+## 3. Decoding and invalid data
+
+Decoding MUST be explicit and deterministic. Invalid byte sequences return a typed decoding failure with source identity and byte-position context where safe.
+
+Replacement-character decoding MAY be used only for non-authoritative diagnostic display when the original bytes are preserved and the result is clearly marked lossy. It MUST NOT be used for identifiers, paths, configuration keys, evidence metadata, contract fields, or data that will be re-serialized as authoritative content.
+
+No malformed input may be silently dropped, normalized into a different identifier, or accepted as a valid path.
+
+## 4. Unicode normalization and identity
+
+The platform preserves original text unless a consuming contract explicitly requires a normalization form. Any normalization is performed at that declared boundary, with the normalization form and version known to the consumer.
+
+Normalization MUST NOT collapse distinct stable identifiers, alter evidence bytes, or change broker/terminal/source values. Case folding and filesystem path comparison follow the semantics of the target filesystem/API and MUST NOT be generalized to domain identifiers.
+
+## 5. Locale exposure and separation
+
+The platform may expose detected system/user locale as an immutable fact with source and detection status. It MUST NOT change the operating-system locale or use locale as an implicit serialization setting.
+
+Domain parsing remains domain-owned: 09-market-data defines market numeric/time interpretation; 06-observation defines OCR language selection; 07-terminal defines terminal text normalization. 17-presentation owns translated strings and localized display formatting.
+
+Canonical numeric values, timestamps, prices, identifiers, and persisted records remain locale-independent.
+
+## 6. Failure behavior
+
+Unknown encoding, conflicting format declarations, invalid byte sequences in authoritative data, or unavailable locale facts remain explicit UNKNOWN/ERROR states. The platform MUST NOT silently guess a code page or substitute a different locale.
+
+## 7. Dependency direction
+
+Python runtime + OS locale/Unicode capabilities + platform-neutral text contracts → deterministic platform text boundary → domain parsers and presentation localization.
+
+Consumers do not change the machine locale or make platform text behavior depend on domain interpretation.
+
+## 8. Required verification
+
+Test UTF-8 round trips, explicit legacy-format decoding, malformed byte rejection, lossy display isolation, Unicode normalization boundaries, non-ASCII Windows paths, locale changes, and locale-independent serialization.
