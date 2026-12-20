@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Tool availability verdict, suitability scoring, and drawing action
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Canonical tool descriptor/catalog identity, approved capability vocabulary, parameter schema references, declarative platform requirement vocabulary, and provenance contracts only.
+ALLOWED_DEPENDENCIES: Canonical tool descriptor, catalog identity, approved capability vocabulary, parameter schema references, declarative platform requirement vocabulary, and provenance contracts only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and runtime drawing/indicator implementation.
 DEPENDENCY_DIRECTION: Capability declarations are consumed by build-compatibility, availability, suitability, and lifecycle workflows; they do not consume verdicts or runtime outcomes.
-UPSTREAM_DEPENDENCIES: Canonical tool descriptor/catalog identity; approved capability vocabulary; parameter schema; declarative platform requirement vocabulary; provenance.
+UPSTREAM_DEPENDENCIES: Canonical tool descriptor; catalog identity; approved capability vocabulary; parameter schema; declarative platform requirement vocabulary; provenance.
 DOWNSTREAM_CONSUMERS: Build compatibility, availability, suitability, and lifecycle consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
