@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Drawing reconciliation contract schema, individual drawing creatio
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 08-chart chart snapshot/state, 06-observation visual evidence, and 13-drawing identity/ownership/anchors/revision/validity/style contracts only.
+ALLOWED_DEPENDENCIES: 06-observation visual evidence, 08-chart chart snapshot/state, 13-drawing identity/ownership/anchors/revision/validity/style contracts, and 13-drawing verification/drawing_postcondition_evidence.md only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
-DEPENDENCY_DIRECTION: Compares intended managed drawing state with the currently observed chart state and emits a reconciliation result; it does not mutate chart objects.
-UPSTREAM_DEPENDENCIES: 08-chart chart snapshot/state; 06-observation captured visual evidence; 13-drawing managed identity, ownership, anchors, revision, validity, and style.
-DOWNSTREAM_CONSUMERS: 05-interaction create/update/remove workflows; 13-drawing lifecycle and postcondition evidence; 15-persistence; 17-presentation; 18-validation.
+DEPENDENCY_DIRECTION: Consumes drawing Postcondition Evidence together with desired managed drawing state and current chart observations, then emits a distinct reconciliation result; it does not produce or own Postcondition Evidence and does not mutate chart objects.
+UPSTREAM_DEPENDENCIES: 06-observation captured visual evidence; 08-chart chart snapshot/state; 13-drawing managed identity, ownership, anchors, revision, validity, and style; 13-drawing verification/drawing_postcondition_evidence.md (Postcondition Evidence input).
+DOWNSTREAM_CONSUMERS: 05-interaction create/update/remove workflows; 13-drawing lifecycle; 15-persistence; 17-presentation; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns reconciliation outcome classification, discrepancy records, and convergence evidence defined by this contract; desired drawing attributes, chart state, visual evidence, and ownership facts remain owned by their respective source contracts.
+DATA_OWNERSHIP: 13-drawing Reconciliation owns reconciliation outcome classification, discrepancy records, and convergence evidence defined by this contract. The verification/drawing_postcondition_evidence.md contract exclusively owns Postcondition Evidence and its postcondition verdict; this file consumes that evidence without redefining or taking ownership of it. Desired drawing attributes, chart state, visual evidence, and ownership facts remain owned by their respective source contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -131,9 +131,9 @@ Stale evidence, incomplete viewport, multiple matches, unknown ownership, or gen
 
 ## 7. Dependency direction
 
-desired drawing state + 08 chart state + 06 visual evidence + ownership/revision → reconciliation result → 05 interaction / 13 lifecycle / 15 persistence
+desired drawing state + 08 chart state + 06 visual evidence + ownership/revision + Postcondition Evidence (input owned by verification/drawing_postcondition_evidence.md) → reconciliation comparison/classification → Reconciliation result (owned by this contract) → 05 interaction / 13 lifecycle / 15 persistence
 
-Reconciliation does not depend on interaction execution.
+Postcondition Evidence is an input fact set, not a Reconciliation output. This contract consumes it and owns only the resulting reconciliation outcome, discrepancy classification, and convergence evidence. Reconciliation does not depend on interaction execution.
 
 ## 8. Required verification
 
