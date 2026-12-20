@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence exclusively owns retention schedules, deletion eligibility evaluation, purge execution, and deletion verification. 14-safety owns privacy limits; source domains own record semantics and authoritative legal-hold inputs.
+DATA_OWNERSHIP: 15-persistence exclusively owns retention schedules, durable legal-hold state, deletion eligibility evaluation, purge execution, and deletion verification. 14-safety owns privacy limits; source domains own record semantics, classification, and deletion constraints. The external authorized issuer owns the legal directive and its authority.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
