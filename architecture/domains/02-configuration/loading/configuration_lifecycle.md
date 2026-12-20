@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the lifecycle states and transitions of configuration from initial acquisition through validated availability and retirement.
-SCOPE: Configuration lifecycle states, transition conditions, readiness, and invalidation semantics.
-OUT_OF_SCOPE: Source-specific loading mechanics, precedence resolution, and atomic runtime snapshot publication.
+PRIMARY_RESPONSIBILITY: Defines the logical lifecycle states and transitions of a configuration set from acquisition through validated availability and retirement.
+SCOPE: Lifecycle states, transition preconditions, validation readiness, active/inactive status, invalidation, and rejected-configuration handling.
+OUT_OF_SCOPE: Source-specific loading, precedence resolution, and atomic publication mechanics for runtime snapshots.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration assembly and authorized runtime consumers.
+ALLOWED_DEPENDENCIES: Configuration file/environment loading, source precedence, configuration schema/error policy, and runtime snapshot publication contract only.
+FORBIDDEN_DEPENDENCIES: Implementing source parsers, selecting runtime/platform profiles, and directly mutating active snapshots outside the reload policy.
+DEPENDENCY_DIRECTION: Lifecycle coordinates logical configuration status; reload policy publishes snapshots and source loaders provide raw inputs.
+UPSTREAM_DEPENDENCIES: Configuration source loading; precedence; schema/error/unknown-key validation; runtime snapshot policy.
+DOWNSTREAM_CONSUMERS: Application bootstrap, runtime configuration reload, and configuration readiness consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns logical configuration lifecycle states and transitions. Source loaders, schema validators, and snapshot publisher own their separate mechanisms.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

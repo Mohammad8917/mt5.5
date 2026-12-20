@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines deterministic precedence when multiple approved configuration sources provide competing values.
-SCOPE: Source ranking, conflict resolution, override rules, and deterministic merge semantics.
-OUT_OF_SCOPE: Reading source data, environment variable decoding, schema validation, and secret resolution.
+PRIMARY_RESPONSIBILITY: Defines deterministic precedence and conflict resolution when approved configuration sources provide competing values for the same key.
+SCOPE: Source ranking, override eligibility, merge order, conflict detection, and deterministic resolution outcomes.
+OUT_OF_SCOPE: Reading/decoding source data, environment variable parsing, schema validation, and secret resolution.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration assembly and authorized runtime consumers.
+ALLOWED_DEPENDENCIES: Configuration source inventory, source loading contracts, and approved product/foundation override policy only.
+FORBIDDEN_DEPENDENCIES: Reading source files, parsing environment strings, inventing implicit precedence, and resolving secret material.
+DEPENDENCY_DIRECTION: Precedence consumes parsed source values and selects the authoritative value; source loaders own parsing and schema validation follows merge.
+UPSTREAM_DEPENDENCIES: Configuration file/environment loading; source inventory; foundation override rules.
+DOWNSTREAM_CONSUMERS: Configuration schema validation, configuration lifecycle, and immutable runtime snapshot publication.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns cross-source precedence/merge semantics. Source-specific loading and schema validation remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

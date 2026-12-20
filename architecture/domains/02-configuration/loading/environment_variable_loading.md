@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the mapping and decoding rules for configuration values supplied through environment variables.
-SCOPE: Environment variable naming, value decoding, supported scalar/list forms, and malformed-value handling.
-OUT_OF_SCOPE: General file loading, cross-source precedence, secret storage, and configuration schema ownership.
+PRIMARY_RESPONSIBILITY: Defines how approved environment variables are named, acquired, and decoded into raw configuration source values.
+SCOPE: Variable namespace, key mapping, scalar/list decoding, absent-versus-empty handling, malformed-value outcomes, and source provenance.
+OUT_OF_SCOPE: General file loading, cross-source precedence, schema field definitions, secret storage, and runtime snapshot publication.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration assembly and authorized runtime consumers.
+ALLOWED_DEPENDENCIES: 04-platform environment access/encoding contracts, configuration source inventory, and approved variable naming conventions only.
+FORBIDDEN_DEPENDENCIES: Changing machine environment, reading arbitrary variables outside the allowlist, applying cross-source precedence, and exposing secret values in diagnostics.
+DEPENDENCY_DIRECTION: Platform exposes environment values; this file maps and decodes approved names; precedence and schema validation operate afterward.
+UPSTREAM_DEPENDENCIES: 04-platform environment/encoding interfaces; approved configuration source inventory and naming policy.
+DOWNSTREAM_CONSUMERS: Configuration source precedence, schema validation, and runtime configuration lifecycle.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns environment-variable mapping/decoding semantics. 04-platform owns OS environment access; schema/precedence own later processing.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

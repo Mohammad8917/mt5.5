@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how configuration documents are located, read, decoded, and converted into raw configuration input.
-SCOPE: File discovery, file format decoding, read failures, and raw document acquisition.
+PRIMARY_RESPONSIBILITY: Defines acquisition of configuration documents from approved filesystem locations and conversion into raw input bytes/text.
+SCOPE: Approved path resolution, file read/decode behavior, supported document encodings, and deterministic missing/unreadable-file outcomes.
 OUT_OF_SCOPE: Source precedence, environment-variable parsing, schema validation, and runtime reload lifecycle.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration assembly and authorized runtime consumers.
+ALLOWED_DEPENDENCIES: 04-platform filesystem/path/encoding contracts and approved configuration source-location contract only.
+FORBIDDEN_DEPENDENCIES: Arbitrary filesystem crawling, reading outside approved roots, secret resolution, schema validation, and application workflow orchestration.
+DEPENDENCY_DIRECTION: Platform adapter reads approved files and returns raw documents; configuration domain applies precedence and validates them separately.
+UPSTREAM_DEPENDENCIES: 04-platform filesystem/path/encoding; configuration source-location contract; locale/encoding policy.
+DOWNSTREAM_CONSUMERS: Configuration source precedence, configuration schema validation, configuration lifecycle, and runtime snapshot.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns approved configuration-file acquisition semantics. 04-platform owns filesystem primitives; schema/precedence files own interpretation.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how the target operating-system and runtime platform context resolves the applicable platform configuration profile.
-SCOPE: Platform identity inputs, supported platform profile mapping, and resolution outcomes.
-OUT_OF_SCOPE: Selecting the application's operational mode/profile and runtime configuration lifecycle.
+PRIMARY_RESPONSIBILITY: Defines resolution of the configuration profile matching the verified operating-system and runtime platform capability context.
+SCOPE: Platform identity inputs, supported platform profile mapping, unsupported/ambiguous outcomes, and selected platform profile reference.
+OUT_OF_SCOPE: Runtime mode/profile selection, reading profile files, and applying runtime configuration snapshots.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts, foundational architecture policies, and platform identity interfaces only where required.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Application startup/runtime orchestration and authorized configuration consumers.
+ALLOWED_DEPENDENCIES: 04-platform verified OS/runtime capability contracts, configuration profile catalogue, and configuration schema only.
+FORBIDDEN_DEPENDENCIES: Detecting OS capabilities through direct system calls, selecting user operating mode, and applying configuration values.
+DEPENDENCY_DIRECTION: 04-platform supplies verified platform facts; configuration resolves the corresponding platform profile and loaders acquire its values.
+UPSTREAM_DEPENDENCIES: 04-platform OS/runtime capability and compatibility contracts; configuration profile catalogue/schema.
+DOWNSTREAM_CONSUMERS: Configuration file loading, runtime profile selection, and configuration snapshot construction.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file; secret material remains owned by its designated provider.
+DATA_OWNERSHIP: 02-configuration owns platform-profile resolution logic. 04-platform owns verified platform capability facts; 02-configuration owns profile contents.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
