@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines catalog taxonomy for native indicators that do not belong to the separately governed named indicator families.
-SCOPE: Residual native indicator family membership, identity metadata, and classification rationale.
-OUT_OF_SCOPE: Named family definitions, indicator calculations, and market-analysis interpretation.
+PRIMARY_RESPONSIBILITY: Defines the residual classification taxonomy for native indicators that do not belong to a separately governed named indicator family.
+SCOPE: Residual family membership, stable indicator identity references, classification rationale, and rules preventing duplicate family ownership.
+OUT_OF_SCOPE: Named indicator family definitions, indicator calculations, availability verification, and market-analysis interpretation.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native indicator/drawing catalogs, catalog version policy, target-build availability, and capability metadata contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and native tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Tool family metadata is consumed by availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved native tool catalog schema and target-build availability evidence.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native indicator catalog, named family metadata, catalog version policy, and target-build inventory references only.
+FORBIDDEN_DEPENDENCIES: Duplicating named family entries, external market feeds, order execution, and runtime indicator implementation.
+DEPENDENCY_DIRECTION: Assigns only otherwise-unclassified catalog entries to the residual family; named family owners retain precedence for their own entries.
+UPSTREAM_DEPENDENCIES: Native indicator catalog; named family metadata; catalog version compatibility; target-build inventory.
+DOWNSTREAM_CONSUMERS: Indicator availability, suitability/selection, and catalog completeness validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns family taxonomy/capability metadata; runtime indicator/drawing state remains separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns residual indicator classification and duplicate-prevention semantics. Named family files own their respective entries; canonical catalog owns inventory membership.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

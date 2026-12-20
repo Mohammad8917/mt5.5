@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native geometric shape drawing tools.
-SCOPE: Shape tool identities, supported geometry types, fill/border properties, and family membership.
-OUT_OF_SCOPE: Graphical object catalog schema, drawing style policy, and object manipulation implementation.
+SCOPE: Shape tool identities, supported geometry types, fill/border/anchor properties, and family membership references.
+OUT_OF_SCOPE: Shared graphical-object base taxonomy, drawing semantic style policy, shape placement/reconciliation, and rendering implementation.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native indicator/drawing catalogs, catalog version policy, target-build availability, and capability metadata contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and native tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Tool family metadata is consumed by availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved native tool catalog schema and target-build availability evidence.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing catalog schema, graphical-object taxonomy, catalog version policy, and target-build availability evidence only.
+FORBIDDEN_DEPENDENCIES: Market interpretation, external market feeds, order execution, chart-object mutation, and presentation rendering internals.
+DEPENDENCY_DIRECTION: Family metadata specializes shared graphical-object categories; 13-drawing owns managed shape instances and their lifecycle.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; graphical-object taxonomy; catalog version compatibility; target-build inventory/availability.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, 13-drawing proposal/lifecycle, and presentation rendering through approved contracts.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns family taxonomy/capability metadata; runtime indicator/drawing state remains separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns shape-tool taxonomy and native capability metadata. 13-drawing owns managed shape records/lifecycle; 17-presentation owns visual rendering.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

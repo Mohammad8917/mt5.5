@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native oscillator indicators.
-SCOPE: Oscillator family membership, indicator identity, output/scale characteristics, input metadata, and availability references.
-OUT_OF_SCOPE: Oscillator interpretation rules, signal thresholds, and indicator attachment lifecycle.
+SCOPE: Oscillator family membership, stable indicator identity, output/scale characteristics, parameter metadata references, and availability linkage.
+OUT_OF_SCOPE: Oscillator interpretation, signal thresholds, market-state classification, and indicator attachment lifecycle.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native indicator/drawing catalogs, catalog version policy, target-build availability, and capability metadata contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and native tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Tool family metadata is consumed by availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved native tool catalog schema and target-build availability evidence.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native indicator catalog schema, indicator metadata contract, catalog version policy, and target-build availability references only.
+FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation, and indicator runtime implementation internals.
+DEPENDENCY_DIRECTION: Family taxonomy specializes the canonical indicator catalog; availability and suitability consume its metadata without redefining family membership.
+UPSTREAM_DEPENDENCIES: Native indicator catalog; indicator metadata contract; catalog version compatibility; target-build inventory/availability.
+DOWNSTREAM_CONSUMERS: Indicator availability, tool suitability/selection, indicator lifecycle, and application analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns family taxonomy/capability metadata; runtime indicator/drawing state remains separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns oscillator family taxonomy and capability metadata. Indicator implementation/runtime state remains separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

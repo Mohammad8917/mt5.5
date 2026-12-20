@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the catalog taxonomy and capability metadata for native pitchfork drawing tools.
-SCOPE: Pitchfork tool identities, anchor configuration, visual properties, and target-build availability references.
-OUT_OF_SCOPE: Pitchfork analytical interpretation, anchor calculation, and drawing execution.
+SCOPE: Pitchfork tool identity, anchor-count/configuration properties, rendering capability metadata, and target-build availability references.
+OUT_OF_SCOPE: Pitchfork analytical interpretation, anchor calculation, market-structure validation, and drawing execution.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved native indicator/drawing catalogs, catalog version policy, target-build availability, and capability metadata contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, market interpretation, and native tool lifecycle implementation.
-DEPENDENCY_DIRECTION: Tool family metadata is consumed by availability, suitability, selection, and lifecycle services.
-UPSTREAM_DEPENDENCIES: Approved native tool catalog schema and target-build availability evidence.
-DOWNSTREAM_CONSUMERS: Tool availability, suitability, selection, and lifecycle consumers.
+ALLOWED_DEPENDENCIES: Native drawing catalog schema/version policy, target-build inventory/availability evidence, and shared drawing tool capability metadata only.
+FORBIDDEN_DEPENDENCIES: External market feeds, order execution, market interpretation, and drawing lifecycle implementation.
+DEPENDENCY_DIRECTION: Family metadata describes native pitchfork tool capabilities; 10-market-structure owns market structure rules and 13-drawing owns managed drawing records.
+UPSTREAM_DEPENDENCIES: Native drawing tool catalog; catalog version compatibility; target-build inventory and availability evidence.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, 13-drawing anchors/proposals/lifecycle, and application analysis workflows.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns family taxonomy/capability metadata; runtime indicator/drawing state remains separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns pitchfork tool taxonomy and native capability metadata. Market interpretation and managed drawing lifecycle remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
