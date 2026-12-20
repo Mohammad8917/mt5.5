@@ -13,7 +13,7 @@ SUBDOMAIN: extraction
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,51 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Visible Time-Axis Observation Contract
+
+## 1. Responsibility
+
+This contract defines extraction of raw time/date labels visibly rendered on the chart time axis. It does not assign a timezone or normalize labels into timestamps.
+
+## 2. Required inputs
+
+Inputs are a captured frame admitted by 06-observation, verified chart geometry/viewport from 08-chart, the visible time-axis coordinate range, source-admissibility verdict, and extraction method/version.
+
+## 3. Observation record
+
+Each raw time-axis label observation MUST preserve:
+- label observation identity;
+- exact raw displayed text, including visible date/time separators and digits;
+- pixel/coordinate location and declared coordinate space;
+- time-axis identity and visible ordering;
+- frame, region, chart snapshot, viewport generation, and provenance references;
+- OCR/visual recognition status and ambiguity information;
+- extraction method/version.
+
+Raw displayed text MUST remain unchanged. Parsed timestamp, timezone, and timeframe alignment belong to the separate time-axis resolution contract.
+
+## 4. Rules and failure behavior
+
+- Only labels visibly present in the captured viewport may be emitted.
+- Locale-specific digits/separators are preserved exactly for later resolution.
+- Clipped, overlapping, ambiguous, or partially occluded labels are not silently completed.
+- The extractor MUST NOT substitute system time, broker time, or external data for an unreadable label.
+- Labels from different chart snapshots or viewport generations MUST NOT be combined.
+
+## 5. Inputs and outputs
+
+Input is visible chart evidence and chart time-axis geometry.
+
+Output is an immutable ordered collection of raw time-axis label observations with source evidence and field-level status.
+
+## 6. Dependency direction
+
+06-observation OCR/evidence + 08-chart time-axis geometry → raw visible time labels → time-axis resolution / observed candle model
+
+This extractor does not depend on normalized timestamps, market sessions, or system clock policy.
+
+## 7. Required verification
+
+Test locale-preserving raw text, ambiguous date formats, clipped labels, coordinate-space consistency, viewport boundaries, stale geometry, and prohibition on system-time substitution.
+

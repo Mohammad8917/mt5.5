@@ -13,7 +13,7 @@ SUBDOMAIN: quality
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,58 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Market Observation Freshness Contract
+
+## 1. Responsibility
+
+This contract determines whether a normalized market observation batch is recent enough for a declared downstream use. It owns market-observation freshness verdicts, not frame integrity, completeness, or analytical confidence.
+
+## 2. Required inputs
+
+Inputs are:
+- immutable market-observation batch reference;
+- source capture timestamp and its trust/provenance status;
+- 06-observation frame-freshness verdict;
+- elapsed capture age measured through the 04-platform monotonic clock contract within the same runtime/clock domain;
+- purpose-specific freshness profile and policy version.
+
+Candle open time is market/chart time and MUST NOT be substituted for capture age. A persisted monotonic reading MUST NOT be compared across process restarts or clock domains.
+
+## 3. Freshness outcomes
+
+Return exactly one:
+- FRESH: capture age is trusted and within the approved threshold for the declared purpose.
+- STALE: capture age is trusted and exceeds the approved threshold.
+- UNKNOWN: capture timestamp, clock relation, frame-freshness verdict, purpose profile, or age cannot be established.
+
+Thresholds are purpose-specific policy data and require approval/versioning. This contract does not invent a universal numeric threshold.
+
+## 4. Invariants
+
+- UNKNOWN is never treated as FRESH.
+- A fresh frame does not automatically prove complete or certain market values.
+- A stale frame cannot satisfy a consumer requiring fresh market observation.
+- Market-data freshness is separate from the age of the last candle's open time.
+- Historical freshness verdicts are immutable; re-evaluation creates a new verdict.
+
+## 5. Inputs and outputs
+
+Input is a batch reference, trusted capture-age evidence, frame-freshness result, and approved purpose profile.
+
+Output is an immutable freshness verdict with measured age when valid, policy version, evaluation context, and reason codes.
+
+## 6. Failure behavior
+
+Missing capture timestamp, cross-domain monotonic comparison, unknown policy, or frame-freshness UNKNOWN yields UNKNOWN. A stale result must not be overridden by newer wall-clock metadata without a new capture.
+
+## 7. Dependency direction
+
+market observation batch + 06 frame freshness + 04 monotonic elapsed age + purpose profile → market freshness verdict → 10-market-structure / 11-intelligence / application quality gates
+
+The batch does not depend on its freshness verdict.
+
+## 8. Required verification
+
+Test fresh/stale thresholds, unknown capture time, clock-domain mismatch, process restart, frame freshness UNKNOWN, and distinction between candle time and capture age.
+

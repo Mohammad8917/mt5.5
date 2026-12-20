@@ -13,7 +13,7 @@ SUBDOMAIN: extraction
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,64 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Visible Candle Observation Contract
+
+## 1. Responsibility
+
+This contract defines extraction of candle facts from chart pixels visibly present in one approved viewport. It owns visual extraction semantics, not the normalized candle schema or market-structure interpretation.
+
+## 2. Required inputs
+
+The extractor requires:
+- a captured frame that passed 06-observation integrity admission and applicable freshness policy;
+- a verified 08-chart chart snapshot, geometry, viewport generation, and visible coordinate bounds;
+- visible price-axis and time-axis evidence or resolvable axis mappings;
+- source-admissibility approval;
+- an identified extraction method/version.
+
+No input may be obtained from hidden history or an external market-data source.
+
+## 3. Candle candidate output
+
+For each visible candle candidate, the extractor records:
+- candidate identity and observed horizontal/vertical pixel geometry;
+- raw observed OHLC readings or their source pixel coordinates;
+- time-axis anchor/label reference when visible;
+- candle visibility state: FULL, LEFT_PARTIAL, RIGHT_PARTIAL, BOTH_EDGES_PARTIAL, or UNKNOWN;
+- forming/closed state only when visible evidence establishes it; otherwise UNKNOWN;
+- source frame, region, chart snapshot, viewport generation, and extraction provenance references;
+- per-field extraction status and ambiguity reason.
+
+Volume is not part of this candle contract. If a separate visible volume observation is later specified, it must retain its own evidence and semantics.
+
+## 4. Observation rules
+
+- A candle is included only if its body or wick is visibly present in the captured viewport.
+- A candle clipped by a viewport edge MUST be marked partial; missing OHLC components are not reconstructed.
+- The current/forming candle MUST NOT be treated as closed without explicit evidence.
+- A candle whose wick/body cannot be distinguished from overlays or cursor artifacts is UNKNOWN or rejected.
+- Extracted pixels are not numeric prices until calibrated against visible price-axis evidence.
+- Candle ordering is derived from the chart's visible time direction and resolved time anchors, not from assumptions about screen orientation.
+- Repeated captures of the same candle remain separate observations until deduplication/lineage policy explicitly correlates them.
+
+## 5. Inputs and outputs
+
+Inputs are captured visual evidence, chart geometry/viewport, visible axis observations, and source-admissibility verdict.
+
+Output is an immutable set of raw visible candle candidates with geometry, field-level status, and provenance references. Normalized OHLC values are produced only by the observed-candle model after price/time resolution succeeds.
+
+## 6. Failure behavior
+
+If chart identity, viewport generation, source frame, axis mapping, or extraction provenance is missing, the extractor returns no verified candidates and an explicit failure/UNKNOWN outcome. It MUST NOT emit success-shaped empty data.
+
+## 7. Dependency direction
+
+06-observation frame + 08-chart geometry/viewport + visible axes + source policy → visible candle candidates → observed candle model
+
+The extractor does not depend on normalized candle models, market-structure rules, or persistence backends.
+
+## 8. Required verification
+
+Test partial viewport edges, forming candle ambiguity, overlay/cursor interference, missing axis mapping, stale frame, source-provenance mismatch, and strict exclusion of hidden/external data.
+

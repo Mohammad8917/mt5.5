@@ -13,7 +13,7 @@ SUBDOMAIN: extraction
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,51 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Visible Price-Axis Observation Contract
+
+## 1. Responsibility
+
+This contract defines extraction of raw price-axis labels and their visible geometric locations. It does not normalize labels into prices or resolve symbol precision.
+
+## 2. Required inputs
+
+Inputs are a captured frame admitted by 06-observation, verified chart geometry/viewport from 08-chart, the visible price-axis coordinate range, source-admissibility verdict, and extraction method/version.
+
+## 3. Observation record
+
+Each raw axis-label observation MUST preserve:
+- label observation identity;
+- exact raw recognized text, without silent correction;
+- pixel/coordinate location and declared coordinate space;
+- axis identity/side and scale-mode reference;
+- frame, region, chart snapshot, viewport generation, and provenance references;
+- OCR/visual recognition status and ambiguity information;
+- extraction method/version.
+
+The raw text is immutable source evidence. Normalized decimal price is a separate 09-market-data output.
+
+## 4. Rules and failure behavior
+
+- Only labels visibly present in the captured viewport may be emitted.
+- OCR ambiguity, clipped text, overlapping labels, locale ambiguity, or unrecognized glyphs MUST be preserved as ambiguity/UNKNOWN; no guessed digit replacement.
+- Axis labels from different scale modes or chart generations MUST NOT be combined.
+- Label ordering is based on observed axis position; numeric ordering is established only after successful parsing.
+- A label without a traceable frame/region/provenance reference is inadmissible.
+
+## 5. Inputs and outputs
+
+Input is visible chart evidence plus chart geometry/axis context.
+
+Output is an immutable ordered collection of raw price-axis label observations with evidence and field-level status.
+
+## 6. Dependency direction
+
+06-observation OCR/evidence + 08-chart price-axis geometry → raw visible price labels → price precision resolution / observed price model
+
+This extractor does not depend on normalized price values or market-structure levels.
+
+## 7. Required verification
+
+Test raw-text preservation, OCR ambiguity, overlapping/clipped labels, coordinate-space consistency, viewport boundaries, stale geometry, and provenance mismatch.
+

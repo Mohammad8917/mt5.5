@@ -13,7 +13,7 @@ SUBDOMAIN: models
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,55 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Observed Candle Model Contract
+
+## 1. Responsibility
+
+This model defines one normalized candle record whose values were derived exclusively from visible chart evidence. It does not own extraction, market-pattern interpretation, or storage.
+
+## 2. Required fields
+
+Each record MUST contain:
+- candle observation identity and schema version;
+- chart snapshot, chart identity, symbol, timeframe, and viewport-generation references;
+- candle visibility state and forming/closed/unknown state;
+- OHLC values as canonical decimal strings, never binary floating-point values;
+- resolved candle time anchor and resolution status;
+- price-precision reference and time-resolution reference;
+- source frame/region and observation-provenance references;
+- field-level observation status and uncertainty reference where applicable.
+
+A decimal string MUST use a locale-independent canonical representation, with no grouping separators and no implicit rounding. The raw OCR/pixel evidence remains separately preserved.
+
+## 3. Value and time invariants
+
+For a fully resolved candle:
+- high is greater than or equal to open and close;
+- low is less than or equal to open and close;
+- high is greater than or equal to low;
+- all four prices use the same resolved symbol/axis precision context;
+- the time anchor is an unambiguous chart-time instant with explicit timezone-resolution provenance.
+
+A candle with any missing or ambiguous OHLC component MUST NOT be marked fully resolved. A partial viewport candle remains partial even if its visible fields are readable. The current candle remains FORMING or UNKNOWN unless closure is positively established.
+
+## 4. Inputs and outputs
+
+Inputs are one visible candle candidate, approved price-precision resolution, approved time-axis resolution, and source provenance.
+
+Output is one immutable normalized observed-candle record with per-field status.
+
+## 5. Failure behavior
+
+Invalid OHLC ordering, mixed precision, unresolved time, stale viewport generation, or provenance mismatch prevents a fully resolved record. The model MUST preserve the raw candidate and explicit reason rather than repair or round values into apparent validity.
+
+## 6. Dependency direction
+
+visible candle candidate + price/time resolution + provenance → observed candle model → observation batch / independent quality evaluators / market-structure
+
+The model does not depend on batch, quality verdicts, market-structure, or persistence implementation.
+
+## 7. Required verification
+
+Test OHLC inequalities, decimal canonicalization, missing/ambiguous fields, forming/partial candles, mixed precision, unresolved timezone, provenance mismatch, and immutable source evidence.
+

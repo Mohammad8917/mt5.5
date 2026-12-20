@@ -13,7 +13,7 @@ SUBDOMAIN: quality
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: OCR engine confidence internals, completeness measurement, freshne
 OWNER: 09-market-data
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Normalized observation models, raw OCR/visual evidence references, price/time resolution verdicts, and capture provenance contracts only.
+ALLOWED_DEPENDENCIES: Raw candle/axis extraction candidates, OCR/visual evidence, image-quality verdicts, coordinate mapping results, and price/time resolution verdicts only.
 FORBIDDEN_DEPENDENCIES: Converting OCR confidence directly into market-analysis confidence, suppressing ambiguity, fabricating exact values from uncertain pixels, and external market data substitution.
-DEPENDENCY_DIRECTION: Consumes extraction/resolution evidence and attaches source-level uncertainty to observations; 11-intelligence separately evaluates analytical confidence using these facts.
-UPSTREAM_DEPENDENCIES: 06-observation OCR/visual evidence; observed candle/price models; price/time precision resolution; capture provenance.
+DEPENDENCY_DIRECTION: Evaluates raw extraction and resolution evidence to produce field-level uncertainty records; normalized observation models reference these records without feeding them back.
+UPSTREAM_DEPENDENCIES: 06-observation OCR/visual evidence and image quality; raw visible candle/axis extraction; price/time resolution; capture provenance.
 DOWNSTREAM_CONSUMERS: Observation batch, market-data consumers, 10-market-structure evidence acceptance, and 11-intelligence confidence/abstention.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 09-market-data owns uncertainty representation for extracted market observations. 06-observation owns OCR/capture evidence; 11-intelligence owns confidence in interpretations, not source extraction certainty.
+DATA_OWNERSHIP: 09-market-data owns source-level uncertainty semantics and verdicts. 06-observation owns raw OCR/capture evidence; 11-intelligence owns confidence in interpretations, not extraction certainty.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,58 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Market Observation Uncertainty Contract
+
+## 1. Responsibility
+
+This contract represents uncertainty introduced while extracting and resolving visible market observations. It owns source-level uncertainty, not analytical confidence in a market interpretation.
+
+## 2. Required inputs
+
+Inputs are raw candle/axis extraction candidates, source OCR/visual evidence, image-quality verdicts, coordinate mapping results, price/time resolution outcomes, and provenance references.
+
+The evaluator MUST NOT use an already-normalized observation model as its authoritative input when that model itself references the uncertainty verdict. This keeps dependency direction one-way.
+
+## 3. Uncertainty dimensions
+
+Uncertainty is recorded per field and source, not collapsed into one unsupported global confidence score. Relevant dimensions include:
+- recognition ambiguity (OCR/token ambiguity or unreadable glyph);
+- visual ambiguity (occlusion, cursor/overlay interference, low image quality);
+- coordinate mapping uncertainty (stale geometry, unknown scale, imprecise pixel mapping);
+- price precision uncertainty (conflict or unresolved precision);
+- time interpretation uncertainty (timezone, locale, DST, or chronology ambiguity);
+- viewport completeness (clipped/partial source region).
+
+Each dimension has an explicit status and reason. A numeric score may be introduced only by a separately approved calibration contract backed by labeled evidence; this contract does not invent score thresholds.
+
+## 4. Outcomes and propagation
+
+A field uncertainty record MUST distinguish:
+- RESOLVED: required source evidence is unambiguous under the applicable resolution contract.
+- ELEVATED: value is readable but has a documented limitation that downstream policy may accept or reject.
+- UNKNOWN: uncertainty cannot be characterized reliably.
+- INVALID: source evidence is corrupted or contradictory.
+
+Uncertainty propagates with its source field. A downstream consumer MUST NOT convert UNKNOWN/INVALID into RESOLVED without new evidence and a new provenance record.
+
+## 5. Inputs and outputs
+
+Input is raw extraction/resolution evidence and its provenance.
+
+Output is an immutable field-level uncertainty record with dimension statuses, source references, policy version, and reason codes.
+
+## 6. Failure behavior
+
+Missing evidence, inconsistent resolution results, or evaluator failure produces UNKNOWN. OCR engine confidence alone MUST NOT be interpreted as probability that a market value is correct.
+
+## 7. Dependency direction
+
+raw extraction + OCR/image evidence + coordinate/price/time resolution → uncertainty record → observed candle/price models → 10-market-structure / 11-intelligence
+
+11-intelligence owns analytical confidence; this contract supplies only uncertainty about source observation.
+
+## 8. Required verification
+
+Test OCR ambiguity, occlusion, coordinate uncertainty, precision conflict, timezone ambiguity, corrupted source, field-level propagation, and prohibition on uncalibrated numeric confidence.
+

@@ -13,7 +13,7 @@ SUBDOMAIN: precision
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
 CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,60 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Time-Axis Resolution Contract
+
+## 1. Responsibility
+
+This contract interprets raw visible chart time-axis labels into normalized time anchors and timeframe intervals. It owns chart-label-to-time resolution, not raw OCR text or market-session classification.
+
+## 2. Required inputs
+
+Inputs are:
+- raw visible time-axis label observations with source evidence;
+- chart identity, timeframe, time-axis geometry, and viewport generation;
+- explicitly observed chart/server timezone context where available;
+- approved locale/encoding primitives from 04-platform;
+- time-resolution policy version.
+
+The machine's current local time MUST NOT be used to infer the timezone or repair a missing chart timestamp. A server timezone or account/chart time convention may be used only when its source is explicitly established.
+
+## 3. Resolution outcomes
+
+Return exactly one:
+- RESOLVED: labels map unambiguously to ordered timezone-aware instants and timeframe boundaries.
+- AMBIGUOUS: more than one valid interpretation remains.
+- INVALID: the raw label is malformed or chronology is impossible under the declared chart context.
+- UNKNOWN: timezone/locale/context is missing or evidence is insufficient.
+
+A resolved output includes canonical UTC instants, the original raw labels, timezone/context reference, timeframe reference, and resolution method/version. Original raw labels remain unchanged.
+
+## 4. Chronology and timeframe rules
+
+- Resolved anchors MUST be ordered consistently with the chart's time direction.
+- Duplicate or non-monotonic anchors require an explicit explanation; they MUST NOT be silently sorted into apparent validity.
+- Timeframe interval alignment is validated against the declared chart timeframe, not guessed from visual spacing alone.
+- Daylight-saving repeated or skipped local times remain AMBIGUOUS unless source context resolves them.
+- A current candle's open-time anchor is distinct from its capture timestamp.
+- Market-session boundaries and trading calendars are outside this resolver.
+
+## 5. Inputs and outputs
+
+Input is raw visible time-axis evidence, chart timeframe, and approved timezone/locale context.
+
+Output is an immutable time-resolution result with normalized anchors, provenance, status, and reason codes.
+
+## 6. Failure behavior
+
+Missing timezone context, ambiguous locale digits, DST ambiguity, inconsistent chronology, or unsupported format MUST NOT be repaired using system time or external market data. The result remains AMBIGUOUS/UNKNOWN/INVALID.
+
+## 7. Dependency direction
+
+raw visible time labels + chart timeframe/axis + explicit terminal/chart time context + locale primitives → time-axis resolution → observed candle model / completeness evaluator
+
+This resolver does not depend on normalized candle models or freshness verdicts.
+
+## 8. Required verification
+
+Test locale variants, ambiguous date order, DST transitions, timezone absence, non-monotonic labels, timeframe alignment, and separation of candle time from capture time.
+
