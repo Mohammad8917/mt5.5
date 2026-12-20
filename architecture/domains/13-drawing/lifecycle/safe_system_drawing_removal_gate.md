@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns the PASS/DENY/UNKNOWN eligibility verdict and its proposal-bound evaluation evidence; 14-safety owns authorization and user-owned/unknown-object protection policy, while proposal, identity, ownership, validity, revision, and chart-generation facts remain owned by their respective contracts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
