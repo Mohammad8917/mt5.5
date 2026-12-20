@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how a newer analysis formally supersedes a prior analysis while preserving historical traceability.
-SCOPE: Supersession conditions, predecessor/successor linkage, retained historical status, and consumer notification semantics.
-OUT_OF_SCOPE: Stale-analysis trigger detection, persistence storage implementation, and analysis algorithm.
+PRIMARY_RESPONSIBILITY: Defines the semantic transition by which a newer completed analysis replaces a prior analysis as the current interpretation while preserving history.
+SCOPE: Supersession eligibility, predecessor/successor linkage, immutable historical retention semantics, current-versus-superseded status, and consumer notification meaning.
+OUT_OF_SCOPE: Stale-input detection, analysis rerun scheduling, durable record storage, and source observation deletion.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved analysis-cycle, market observation, structure transition, timeframe synthesis, evidence, and confidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes current, reassessed, superseded, or invalidated analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market-data, market-structure, and analysis-cycle context contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, persistence, reporting, and validation consumers.
+ALLOWED_DEPENDENCIES: Analysis-cycle identity/version contracts, completed analysis result contracts, stale-analysis validity verdicts, and immutable record/provenance contracts only.
+FORBIDDEN_DEPENDENCIES: Deleting or rewriting prior conclusions, superseding an analysis with an incomplete/unverified result, acquiring new market data, and modifying persistence internals.
+DEPENDENCY_DIRECTION: Supersession consumes a verified newer analysis and validity status, then marks the prior interpretation as no longer current while retaining its lineage.
+UPSTREAM_DEPENDENCIES: Completed analysis/report contracts; analysis-cycle identity; stale-analysis invalidation verdict; persistence immutability and lineage contracts.
+DOWNSTREAM_CONSUMERS: Application current-analysis selection, reporting, historical analysis queries, and persistence repositories.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns analysis lifecycle and interpretation semantics; raw observations and structural transition facts remain source-domain owned.
+DATA_OWNERSHIP: 11-intelligence owns semantic supersession relationships and analysis status meaning. 15-persistence owns durable lineage storage; application owns current-result orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

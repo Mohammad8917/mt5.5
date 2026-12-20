@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines when a previously produced analysis is no longer valid for current decision context due to stale or changed inputs.
-SCOPE: Staleness triggers, invalidation state, input-generation mismatch, and prohibition on reusing invalid conclusions as current.
-OUT_OF_SCOPE: Reassessment trigger generation, prior-analysis supersession, and data freshness ownership.
+PRIMARY_RESPONSIBILITY: Defines the conditions under which an existing analysis must be marked invalid for current use because its required inputs or assumptions are no longer valid.
+SCOPE: Input-generation mismatch, stale/expired evidence references, changed rulebook versions, invalidated source observations, and invalid-for-current-use state semantics.
+OUT_OF_SCOPE: Freshness measurement implementation, reassessment trigger generation, replacement analysis creation, and historical record deletion.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved analysis-cycle, market observation, structure transition, timeframe synthesis, evidence, and confidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes current, reassessed, superseded, or invalidated analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market-data, market-structure, and analysis-cycle context contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, persistence, reporting, and validation consumers.
+ALLOWED_DEPENDENCIES: Source-domain freshness/validity verdicts, analysis-cycle input references, rulebook version contracts, and analysis result identity contracts only.
+FORBIDDEN_DEPENDENCIES: Recomputing source freshness, silently refreshing old results, deleting historical analysis, treating unknown freshness as valid, and scheduling execution.
+DEPENDENCY_DIRECTION: Invalidation consumes authoritative source validity/freshness changes and updates the current-use validity of an analysis; reassessment and supersession are separate lifecycle decisions.
+UPSTREAM_DEPENDENCIES: 06-observation/09-market-data freshness verdicts; 10-market-structure rulebook version; analysis-cycle input identity; analysis result contracts.
+DOWNSTREAM_CONSUMERS: No-conclusion policy, reassessment trigger policy, application current-result selection, and historical persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns analysis lifecycle and interpretation semantics; raw observations and structural transition facts remain source-domain owned.
+DATA_OWNERSHIP: 11-intelligence owns analysis validity-for-current-use state and invalidation semantics. Source domains own freshness facts; application owns reassessment scheduling; persistence owns historical retention.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

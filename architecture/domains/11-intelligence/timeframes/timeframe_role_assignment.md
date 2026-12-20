@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the role assigned to each timeframe within a multi-timeframe analysis context.
-SCOPE: Timeframe role vocabulary, assignment criteria, contextual constraints, and role provenance.
-OUT_OF_SCOPE: Independent timeframe analysis, synthesis, and timeframe conflict resolution.
+PRIMARY_RESPONSIBILITY: Defines the analytical role assigned to each timeframe within a specific analysis cycle.
+SCOPE: Role vocabulary, role assignment criteria, context-specific role mapping, assignment provenance, and explicit handling of unsupported or unavailable timeframes.
+OUT_OF_SCOPE: Selecting the user's chart timeframe, extracting timeframe data, independently analyzing each timeframe, and combining their conclusions.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved analysis-cycle, market observation, structure transition, timeframe synthesis, evidence, and confidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes current, reassessed, superseded, or invalidated analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market-data, market-structure, and analysis-cycle context contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, persistence, reporting, and validation consumers.
+ALLOWED_DEPENDENCIES: Analysis-cycle context, configured supported timeframe set, visible market observation availability, and approved timeframe-role policy only.
+FORBIDDEN_DEPENDENCIES: Changing terminal timeframe, assuming a fixed role mapping without context, inventing unavailable timeframe observations, and modifying domain analysis results.
+DEPENDENCY_DIRECTION: The role policy labels timeframes for downstream analysis; chart/terminal domains provide available timeframe facts and analysis consumes roles without depending on UI state.
+UPSTREAM_DEPENDENCIES: Analysis-cycle context; supported timeframe configuration; 07-terminal/08-chart visible timeframe facts; product Level Four acceptance requirements.
+DOWNSTREAM_CONSUMERS: Independent timeframe analysis, multi-timeframe synthesis, and timeframe conflict resolution.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns analysis lifecycle and interpretation semantics; raw observations and structural transition facts remain source-domain owned.
+DATA_OWNERSHIP: 11-intelligence owns analysis-specific timeframe role assignments and their rationale. Terminal/chart domains own actual timeframe state; configuration owns supported timeframe settings.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

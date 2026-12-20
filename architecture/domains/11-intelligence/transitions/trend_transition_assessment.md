@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines intelligence-layer assessment of the significance and implications of a classified market trend-state transition.
-SCOPE: Transition context, supporting/opposing evidence synthesis, timeframe impact, and interpretation uncertainty.
-OUT_OF_SCOPE: Underlying trend-state detection/transition rules, market data extraction, and trading recommendations.
+PRIMARY_RESPONSIBILITY: Defines the intelligence interpretation of the significance and analytical consequences of a trend-state transition already classified by the market-structure domain.
+SCOPE: Transition context, evidence strength and conflict, timeframe impact, alternative explanations, uncertainty, and implications for the current descriptive market-state interpretation.
+OUT_OF_SCOPE: Detecting trend transitions, defining BOS/CHoCH or other structure rules, changing structural classifications, and trading recommendations.
 OWNER: 11-intelligence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved analysis-cycle, market observation, structure transition, timeframe synthesis, evidence, and confidence contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, position sizing, trade recommendations, and chart UI implementation.
-DEPENDENCY_DIRECTION: Intelligence consumes source-domain facts and publishes current, reassessed, superseded, or invalidated analysis context to application/reporting consumers.
-UPSTREAM_DEPENDENCIES: Approved market-data, market-structure, and analysis-cycle context contracts.
-DOWNSTREAM_CONSUMERS: Analysis orchestration, persistence, reporting, and validation consumers.
+ALLOWED_DEPENDENCIES: 10-market-structure classified trend-transition outputs, descriptive market-state, evidence/confluence, confidence, timeframe synthesis, and analysis-cycle contracts only.
+FORBIDDEN_DEPENDENCIES: Reimplementing trend detection, overriding source structural facts, inventing transition events, predicting guaranteed reversals, and order execution.
+DEPENDENCY_DIRECTION: Market-structure publishes the transition fact; intelligence evaluates its significance and uncertainty without changing the source classification.
+UPSTREAM_DEPENDENCIES: 10-market-structure trend-transition classification and rulebook version; 06-observation/09-market-data evidence; descriptive state and analysis-cycle context.
+DOWNSTREAM_CONSUMERS: Descriptive market-state reassessment, multi-timeframe synthesis, abstention policy, and Level Four reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns analysis lifecycle and interpretation semantics; raw observations and structural transition facts remain source-domain owned.
+DATA_OWNERSHIP: 11-intelligence owns the interpretation of a classified trend transition and its analytical implications. 10-market-structure exclusively owns transition detection and classification rules.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
