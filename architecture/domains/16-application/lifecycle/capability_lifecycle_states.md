@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines application-level lifecycle states for a capability from availability through activation, suspension, deprecation, and retirement.
-SCOPE: Capability lifecycle vocabulary, state transitions, activation prerequisites, and lifecycle reporting.
-OUT_OF_SCOPE: Capability catalog schema ownership, domain-specific capability behavior, and release deployment.
+PRIMARY_RESPONSIBILITY: Defines the application-facing lifecycle state vocabulary and legal transitions for product capabilities.
+SCOPE: Capability availability states, transition legality, activation/suspension/deprecation/retirement semantics, transition preconditions, and lifecycle-state reporting vocabulary.
+OUT_OF_SCOPE: Authoritative capability catalog metadata, capability implementation behavior, runtime process lifecycle, release deployment sequencing, and UI rendering.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved application use-case/workflow contracts, domain event, capability lifecycle, release, and observability contracts only.
-FORBIDDEN_DEPENDENCIES: Direct access to domain-private state, platform adapter internals, market-analysis algorithms, and concrete persistence backend internals.
-DEPENDENCY_DIRECTION: Application orchestrates domain capabilities through public contracts; domain services do not depend on application workflow internals.
-UPSTREAM_DEPENDENCIES: Approved domain contracts, foundation policies, and platform/runtime interfaces.
-DOWNSTREAM_CONSUMERS: Application entrypoints, operations, delivery, and presentation consumers.
+ALLOWED_DEPENDENCIES: Approved capability catalog metadata and capability contracts, application lifecycle governance, domain readiness verdicts, and event envelope contracts only.
+FORBIDDEN_DEPENDENCIES: Changing domain capability semantics, owning terminal/process state, directly activating unsafe capabilities, and embedding presentation or persistence implementation.
+DEPENDENCY_DIRECTION: Capability owners publish capability identity and readiness facts; application lifecycle coordination applies the shared lifecycle vocabulary without taking over capability internals.
+UPSTREAM_DEPENDENCIES: Capability catalog and capability contracts from owning domains; product capability requirement; application runtime lifecycle and safety gate contracts.
+DOWNSTREAM_CONSUMERS: Application orchestration, capability discovery/reporting, release governance, and presentation adapters.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns orchestration and lifecycle coordination; domain facts and persisted records remain owned by their domains.
+DATA_OWNERSHIP: 16-application owns product-level capability lifecycle states and transition vocabulary. Each domain owns its capability implementation, technical readiness facts, and domain-specific state.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

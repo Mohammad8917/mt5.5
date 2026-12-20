@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how application-level components subscribe to and unsubscribe from domain events during application lifecycle transitions.
-SCOPE: Application subscription ownership, registration timing, activation/deactivation, cleanup, and duplicate subscription prevention.
-OUT_OF_SCOPE: Generic event envelope schema, event dispatch registry implementation, and domain event payload semantics.
+PRIMARY_RESPONSIBILITY: Defines the lifecycle ownership and cleanup rules for application-managed subscriptions to domain events.
+SCOPE: Subscription registration and disposal ownership, lifecycle-bound activation/deactivation, duplicate-registration prevention, handler lifetime association, and cleanup after shutdown or failed startup.
+OUT_OF_SCOPE: Canonical event envelope and version schema, event routing/dispatch implementation, broker transport, domain event payload semantics, and business reactions to events.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved application use-case/workflow contracts, domain event, capability lifecycle, release, and observability contracts only.
-FORBIDDEN_DEPENDENCIES: Direct access to domain-private state, platform adapter internals, market-analysis algorithms, and concrete persistence backend internals.
-DEPENDENCY_DIRECTION: Application orchestrates domain capabilities through public contracts; domain services do not depend on application workflow internals.
-UPSTREAM_DEPENDENCIES: Approved domain contracts, foundation policies, and platform/runtime interfaces.
-DOWNSTREAM_CONSUMERS: Application entrypoints, operations, delivery, and presentation consumers.
+ALLOWED_DEPENDENCIES: Canonical event envelope, subscription lifecycle and resource ownership contracts, application lifecycle state, and handler interface contracts only.
+FORBIDDEN_DEPENDENCIES: Defining domain event payloads, modifying event history, implementing the event bus/transport, direct storage backend access, and cross-domain business rules.
+DEPENDENCY_DIRECTION: Application components subscribe through the event abstraction and own their registrations; publishers and event infrastructure remain independent of application subscriber internals.
+UPSTREAM_DEPENDENCIES: 03-contracts event envelope/subscription lifecycle contracts; 04-platform event dispatcher abstraction; 16-application runtime lifecycle contracts.
+DOWNSTREAM_CONSUMERS: Application use cases, orchestration services, and lifecycle-bound event handlers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns orchestration and lifecycle coordination; domain facts and persisted records remain owned by their domains.
+DATA_OWNERSHIP: 16-application owns application subscription registrations, handler binding lifecycle, and disposal responsibility. Event envelope/schema and dispatch infrastructure remain owned by their contract/platform domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

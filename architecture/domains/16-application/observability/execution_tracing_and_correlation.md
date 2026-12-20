@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: TBD — define and approve before implementation.
-SCOPE: TBD — define from the approved single responsibility.
-OUT_OF_SCOPE: TBD — explicitly list responsibilities owned elsewhere.
+PRIMARY_RESPONSIBILITY: Defines correlation of application execution spans across a single use case and its delegated domain operations.
+SCOPE: Trace/operation correlation context propagation, parent-child relationship rules, span boundaries at application orchestration points, and trace completion semantics.
+OUT_OF_SCOPE: Metric definitions and aggregation, structured log schema and redaction, diagnostic bundle collection, tracing backend/exporter implementation, and domain business behavior.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: TBD — explicit allowlist required.
-FORBIDDEN_DEPENDENCIES: TBD — explicit denylist required.
-DEPENDENCY_DIRECTION: TBD — must follow approved domain boundaries.
-UPSTREAM_DEPENDENCIES: TBD
-DOWNSTREAM_CONSUMERS: TBD
+ALLOWED_DEPENDENCIES: Canonical correlation/trace context contracts, application use-case and event contracts, and platform observability interfaces only.
+FORBIDDEN_DEPENDENCIES: Owning domain business events, redefining metric semantics, bypassing privacy filters, direct exporter/backend dependencies, and instrumenting hidden domain internals.
+DEPENDENCY_DIRECTION: Application establishes and propagates context at orchestration boundaries; domain/platform components add their own bounded instrumentation through approved interfaces.
+UPSTREAM_DEPENDENCIES: 03-contracts correlation/diagnostic event contracts; 04-platform observability interfaces; 16-application use-case and orchestration boundaries; 14-safety redaction constraints.
+DOWNSTREAM_CONSUMERS: Structured telemetry adapters, support diagnostics, and trace-aware operational reporting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: TBD
+DATA_OWNERSHIP: 16-application owns application trace topology and correlation propagation at use-case boundaries. Domain spans and platform exporter mechanics remain owned by their respective domains.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

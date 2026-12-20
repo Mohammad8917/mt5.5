@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the application-level workflow for determining whether a release candidate has satisfied all required release readiness conditions.
-SCOPE: Readiness inputs, gate aggregation, blocker classification, approval handoffs, and release-ready verdict.
-OUT_OF_SCOPE: CI workflow implementation, package construction, and domain-specific quality criteria.
+PRIMARY_RESPONSIBILITY: Defines the application-level aggregation and decision workflow that determines whether a release candidate is ready to proceed to release approval.
+SCOPE: Collects verified readiness verdicts from required quality, security, compatibility, packaging, and operational gates; classifies blockers; records gate outcomes; and produces one readiness decision with traceable reasons.
+OUT_OF_SCOPE: CI job definitions, build/package creation, signing and publishing mechanics, domain-specific quality/security criteria, and final human release authorization.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved application use-case/workflow contracts, domain event, capability lifecycle, release, and observability contracts only.
-FORBIDDEN_DEPENDENCIES: Direct access to domain-private state, platform adapter internals, market-analysis algorithms, and concrete persistence backend internals.
-DEPENDENCY_DIRECTION: Application orchestrates domain capabilities through public contracts; domain services do not depend on application workflow internals.
-UPSTREAM_DEPENDENCIES: Approved domain contracts, foundation policies, and platform/runtime interfaces.
-DOWNSTREAM_CONSUMERS: Application entrypoints, operations, delivery, and presentation consumers.
+ALLOWED_DEPENDENCIES: Approved release-readiness requirement, validation result, security review, compatibility, package artifact, and application release-governance contracts only.
+FORBIDDEN_DEPENDENCIES: Direct mutation of CI systems, implementation of build/sign/publish steps, bypass of failed gates, market-analysis logic, and concrete repository/database internals.
+DEPENDENCY_DIRECTION: This workflow consumes authoritative gate results and aggregates them; it cannot redefine the criteria owned by CI, validation, security, packaging, or domain owners, and it cannot itself authorize a release.
+UPSTREAM_DEPENDENCIES: Section 09 CI/packaging/release requirements; 18-validation gate results; 14-safety security and claim-evidence requirements; approved compatibility and artifact contracts.
+DOWNSTREAM_CONSUMERS: Release governance and operator-facing readiness reporting; no build or deployment component may treat a readiness result as release authorization.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns orchestration and lifecycle coordination; domain facts and persisted records remain owned by their domains.
+DATA_OWNERSHIP: 16-application owns readiness aggregation, blocker classification, and the derived readiness verdict. Gate owners retain their criteria and evidence; the authorized release approver owns the final release decision.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

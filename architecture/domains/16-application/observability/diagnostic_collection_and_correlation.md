@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines application-level coordination for collecting diagnostic events and correlating them across a single operation or runtime incident.
-SCOPE: Diagnostic collection orchestration, correlation context propagation, collection boundaries, and incident grouping.
-OUT_OF_SCOPE: Diagnostic event schema, redaction rules, export authorization, and diagnostic storage.
+PRIMARY_RESPONSIBILITY: Defines application orchestration for selecting and correlating diagnostic records relevant to one runtime incident or operation.
+SCOPE: Incident/operation correlation identifiers, selection of diagnostic sources, bounded collection windows, collection coordination, and assembly of a correlated diagnostic view.
+OUT_OF_SCOPE: Diagnostic event schema, redaction/classification policy, export authorization, artifact serialization/storage, and low-level logging or telemetry emission.
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved application use-case/workflow contracts, domain event, capability lifecycle, release, and observability contracts only.
-FORBIDDEN_DEPENDENCIES: Direct access to domain-private state, platform adapter internals, market-analysis algorithms, and concrete persistence backend internals.
-DEPENDENCY_DIRECTION: Application orchestrates domain capabilities through public contracts; domain services do not depend on application workflow internals.
-UPSTREAM_DEPENDENCIES: Approved domain contracts, foundation policies, and platform/runtime interfaces.
-DOWNSTREAM_CONSUMERS: Application entrypoints, operations, delivery, and presentation consumers.
+ALLOWED_DEPENDENCIES: Canonical diagnostic/event/evidence reference contracts, application operation identity, 14-safety redaction and export authorization policies, and repository read ports.
+FORBIDDEN_DEPENDENCIES: Defining diagnostic record fields, bypassing redaction or authorization, owning source logs, direct database/filesystem access, and performing incident root-cause analysis.
+DEPENDENCY_DIRECTION: Application coordinates reads from diagnostic producers and repositories; producers retain source ownership, safety policy constrains disclosure, and persistence owns durable storage.
+UPSTREAM_DEPENDENCIES: 03-contracts diagnostic/event/evidence contracts; 14-safety privacy/redaction/export authorization; 15-persistence diagnostic repository ports; application operation identity.
+DOWNSTREAM_CONSUMERS: Diagnostic bundle assembly and authorized support workflow; incident analysis consumes the correlated view without changing source records.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns orchestration and lifecycle coordination; domain facts and persisted records remain owned by their domains.
+DATA_OWNERSHIP: 16-application owns collection orchestration and correlation grouping only. Producing domains own source diagnostics; 14-safety owns redaction/authorization policy; 15-persistence owns stored artifacts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
