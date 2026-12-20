@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 06-observation
 SUBDOMAIN: capture
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -87,3 +87,51 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Captured Frame Integrity Admission Contract
+
+
+## 1. Responsibility
+
+This contract validates that a captured frame payload and its required metadata are structurally complete and mutually consistent before image processing. It owns pre-processing admission checks, not cryptographic hashing or durable evidence integrity.
+
+## 2. Required inputs
+
+The validator requires the raw captured frame reference/payload, declared dimensions, encoding/format metadata, capture request/region metadata, and applicable image resource limits.
+
+## 3. Validation outcomes
+
+Return exactly one:
+- `VALID`: payload can be decoded and required metadata agrees with the payload.
+- `INVALID`: corruption, truncation, impossible dimensions, format mismatch, or prohibited resource characteristics are positively established.
+- `UNKNOWN`: payload/metadata cannot be inspected or the validation process fails without proving validity or corruption.
+
+## 4. Validation rules
+
+- Payload must be non-empty and decodable by an approved decoder.
+- Actual dimensions and format must agree with declared metadata.
+- Dimensions and resource usage must remain within approved limits.
+- Truncated, malformed, or internally inconsistent payloads are INVALID.
+- Unknown decoder result or incomplete metadata is UNKNOWN.
+- The validator MUST NOT repair, rescale, substitute, or silently rewrite a corrupted frame.
+- Cryptographic integrity/digest verification is performed by 15-persistence and is referenced separately.
+
+## 5. Inputs and outputs
+
+Inputs are captured bytes/reference, capture metadata, region metadata, and image resource limits.
+
+Output is an immutable admission result with frame identity, validation outcome, observed metadata, reason codes, and validator version.
+
+## 6. Failure behavior
+
+A validator exception produces UNKNOWN and blocks downstream image processing where VALID is required. INVALID frames are quarantined from OCR/market observation; they remain available only for diagnostics under the evidence policy. No failure path may return VALID.
+
+## 7. Dependency direction
+
+`04-platform capture payload + capture metadata + resource limits → frame integrity validation → image quality / OCR / provenance`
+
+This validator does not own storage, hashing, freshness, duplicate detection, or market interpretation.
+
+## 8. Required verification
+
+Test empty/truncated payload, decode failure, dimension mismatch, format mismatch, resource-limit breach, valid frame, unknown decoder outcome, and proof that no failure path emits VALID.
