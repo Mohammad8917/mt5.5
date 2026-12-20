@@ -27,7 +27,7 @@ MAINTAINER: TBD
 ALLOWED_DEPENDENCIES: Approved installation identity observations, executable/path identity contracts from 04-platform, and terminal snapshot references only.
 FORBIDDEN_DEPENDENCIES: Market-analysis, chart/drawing, order execution, direct OS process/window APIs, and broker identity normalization.
 DEPENDENCY_DIRECTION: Stable terminal identity remains constant across process generations; process/window and generation records associate transient runtime incarnations to it.
-UPSTREAM_DEPENDENCIES: 04-platform approved installation/executable identity observations; terminal discovery candidate contract.
+UPSTREAM_DEPENDENCIES: 04-platform approved installation/executable identity observations.
 DOWNSTREAM_CONSUMERS: Process/generation/window associations, terminal discovery resolution, identity verification, terminal snapshots, and application targeting.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
