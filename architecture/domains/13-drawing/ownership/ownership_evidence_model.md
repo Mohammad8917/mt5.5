@@ -20,7 +20,7 @@ SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the immutable 13-drawing assessment that classifies the ownership evidence for one exact observed chart object.
 SCOPE: Domain-owned assessment fields, reason codes, source-reference bindings, qualitative confidence, freshness state, and the four ownership classification outcomes.
-OUT_OF_SCOPE: Drawing identity generation, safe removal authorization, and chart-native object creation.
+OUT_OF_SCOPE: Drawing identity generation, safety authorization, action execution, and chart-native object creation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: An immutable classification is bound to the exact MDI/revision/o
 ERROR_CONTRACT: INVALID_REQUEST is a typed request failure with no assessment result; domain uncertainty is returned as UNKNOWN, authoritative disagreement as CONFLICTED, and verified non-ownership as NOT_SYSTEM_MANAGED_VERIFIED. Logical diagnostic categories are defined in section 8; shared serialized error types BLOCKED.
 FAILURE_BEHAVIOR: Fail closed; omitted/malformed mandatory request fields produce INVALID_REQUEST; unresolved/unavailable/stale evidence produces UNKNOWN; contradictory authoritative evidence produces CONFLICTED; no failure path produces positive ownership or mutation permission.
 VALIDATION_RULES: Exact MDI/revision/native-object correlation; source-owner validation for 03/06/07/08 references; monotonic freshness evaluation using 04-platform primitives and source-owner validity rules; generation/context consistency; no conflicting authoritative claims.
-DATA_OWNERSHIP: 13-drawing owns only the immutable ownership assessment and its classification/reason codes; 03-contracts owns canonical identifier/evidence-reference shapes; 04-platform owns monotonic clock access and deadline arithmetic; 06-observation owns captured evidence and observation provenance; 07-terminal owns terminal-generation facts; 08-chart owns chart identity/snapshot/geometry/object-context facts; 13-drawing identity/lineage contracts own MDI meaning and revision relationships; 14-safety owns unknown-object protection and authorization policy.
+DATA_OWNERSHIP: 13-drawing owns only the immutable ownership assessment and its classification/reason codes; 03-contracts owns canonical identifier/evidence-reference shapes; 04-platform owns monotonic clock access and deadline arithmetic; 06-observation owns captured evidence and observation provenance; 07-terminal owns terminal-generation facts; 08-chart owns chart identity/snapshot/geometry/object-context facts; 13-drawing identity/lineage contracts own MDI meaning and revision relationships; 14-safety owns unknown-object protection and authorization policy; the Interaction boundary owns action execution.
 
 INVARIANTS: Source evidence/provenance remain owned by 03/06; clock/deadline primitives by 04; terminal generation by 07; chart facts by 08; MDI/revision meaning by 13 identity/lineage; UNKNOWN/CONFLICTED never permit mutation; no promotion without new authoritative evidence; classification never grants authorization.
 TYPE_SAFETY: REQUIRED
@@ -108,7 +108,7 @@ It does not own or recreate:
 - the normative unknown-object safety prohibition or execution authorization (14-safety);
 - native object discovery, chart mutation, deletion, or persistence backend implementation.
 
-An ownership classification is an evidence conclusion, not an authorization grant. Even `SYSTEM_MANAGED_VERIFIED` does not independently authorize update or removal.
+An ownership classification is an evidence conclusion, not an authorization grant. Even `SYSTEM_MANAGED_VERIFIED` does not independently authorize update or removal. Authorization/protection remains in 14-safety; action execution remains in the Interaction boundary. This contract performs neither.
 
 ## 2. Normative language and fail-closed rule
 
@@ -287,8 +287,8 @@ These are specification-level acceptance cases. They are **not reported as execu
 | OWN-P02 | Positive | New current evidence re-establishes the same logical object after a context refresh | New immutable assessment; prior record unchanged |
 | OWN-N01 | Negative | Mandatory request slots are present, but no source-validated evidence establishes the exact managed-object relationship | UNKNOWN; no mutation |
 | OWN-N02 | Negative | Visual similarity/name/color/type is the only evidence | UNKNOWN; no mutation |
-| OWN-N03 | Negative | MDI request slot omitted | INVALID_REQUEST; no assessment; no mutation. Supplied but unresolvable MDI | UNKNOWN. Duplicate authoritative MDI mapping | CONFLICTED |
-| OWN-N04 | Negative | Required revision slot omitted | INVALID_REQUEST. Supplied revision cannot be resolved | UNKNOWN. Authoritative lineage conflict | CONFLICTED. No mutation in all cases |
+| OWN-N03 | Negative | MDI field omitted, supplied but unresolvable, or mapped to multiple authoritative records | INVALID_REQUEST for omission (no assessment); UNKNOWN for unresolvable reference; CONFLICTED for duplicate mapping; no mutation |
+| OWN-N04 | Negative | Required revision field omitted, supplied revision cannot be resolved, or authoritative lineage conflicts | INVALID_REQUEST for omission; UNKNOWN for unresolved reference; CONFLICTED for authoritative conflict; no mutation |
 | OWN-N05 | Negative | Supplied terminal-generation reference is invalid/unresolvable or mismatches the target context | UNKNOWN, or CONFLICTED for contradictory authoritative claims; no mutation |
 | OWN-N06 | Negative | Supplied chart snapshot/geometry is unavailable, invalid, stale, or inconsistent with the target | UNKNOWN, or CONFLICTED for contradictory authoritative claims; no mutation |
 | OWN-N07 | Negative | Evidence reference or provenance cannot be validated | UNKNOWN; no mutation |
