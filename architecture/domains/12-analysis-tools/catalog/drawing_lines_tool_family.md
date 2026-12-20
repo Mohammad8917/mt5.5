@@ -11,8 +11,8 @@ FILE_TYPE: Markdown
 DOMAIN: 12-analysis-tools
 SUBDOMAIN: catalog
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,32 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Native Line Drawing Tool Family Contract
+
+
+## 1. Responsibility
+
+Defines membership and declarative capability metadata for native line-based chart drawing tools, including horizontal, vertical, trendline, and related line tools. It does not classify market trends, validate trendlines, or own drawing-object lifecycle.
+
+## 2. Membership and identity
+
+A member must resolve to a canonical native drawing-tool identity and have source evidence that its primary geometry is line-based. Each line subtype is classified from the actual platform tool/object semantics, not from a guessed name mapping.
+
+## 3. Required member metadata
+
+Record canonical identity, exact graphical-object type reference, line subtype, anchor/coordinate model, supported line properties, extension/ray behavior where evidenced, interaction operations, provenance, and metadata version. Anchor count and coordinate constraints are per-tool facts and must be explicitly evidenced.
+
+## 4. Invariants and failure behavior
+
+A line tool's availability does not validate a market trendline. Trendline classification and market-structure evidence remain outside this family. Unknown extension or anchor semantics remain unknown. Conflicting platform mappings block publication.
+
+## 5. Dependency direction
+
+`native drawing catalog + graphical-object taxonomy + capability vocabulary → line family metadata → availability / suitability / 13-drawing consumers`
+
+No dependency on market interpretation, drawing reconciliation, or terminal runtime state is permitted.
+
+## 6. Verification
+
+Verify canonical type mapping, line subtype evidence, anchor/property declarations, stable family membership, and strict separation from market-structure algorithms.
