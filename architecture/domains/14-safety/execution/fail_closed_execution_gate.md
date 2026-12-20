@@ -11,9 +11,9 @@ FILE_TYPE: Markdown
 DOMAIN: 14-safety
 SUBDOMAIN: execution
 SPECIFICATION_VERSION: 1.0.0
-STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
-PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
+STATUS: SPECIFICATION_DRAFTED_PENDING_INDEPENDENT_REVIEW
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_SPECIFICATION_DRAFTED_PENDING_CROSS_DOMAIN_REVIEW
+PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: General fail-closed engineering principle, human confirmation UI, 
 OWNER: 14-safety
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Authorization scope contract, protected-action contract, freshness/readiness evidence contracts, and foundational safety invariants only.
+ALLOWED_DEPENDENCIES: State-changing action guard result, authorization scope contract, authorized-action exchange, human-confirmation invariant, freshness/readiness evidence, and foundational safety invariants only.
 FORBIDDEN_DEPENDENCIES: Terminal dispatch implementation, retry/recovery orchestration, market-analysis logic, and UI presentation.
 DEPENDENCY_DIRECTION: 14-safety owns the gate predicate and deny-by-default verdict. Interaction/application/terminal consumers must stop before dispatch when any required predicate is false, unknown, stale, or unverifiable.
-UPSTREAM_DEPENDENCIES: Canonical authorization/action contracts, runtime readiness/freshness contracts, and foundational safety invariants.
+UPSTREAM_DEPENDENCIES: State-changing action guard; authorization scope; 03-contracts authorized-action exchange; human confirmation; runtime readiness/freshness; foundational safety invariants.
 DOWNSTREAM_CONSUMERS: 05-interaction workflows, 07-terminal adapters, 16-application orchestration, and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -87,3 +87,53 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+# Fail-Closed Execution Gate Contract
+
+
+## 1. Responsibility
+
+This gate composes the state-changing action guard result with final target/readiness checks and produces the last safety decision immediately before a protected interaction is dispatched. It owns the final allow/deny verdict, not execution.
+
+## 2. Required inputs
+
+The gate requires:
+- GUARD_PASS result from state_changing_action_guard;
+- immutable authorized-action exchange record from 03-contracts;
+- current authorization and human-confirmation references;
+- exact target identity/generation and current state revision;
+- current readiness/freshness evidence;
+- action-intent and idempotency references;
+- gate-policy version and evaluation time.
+
+## 3. Gate outcomes
+
+Return exactly one:
+- `ALLOW_ONCE`: every required predicate is positively satisfied for this exact dispatch attempt.
+- `DENY`: any predicate is false, prohibited, missing, stale, ambiguous, or cannot be verified.
+
+There is no INDETERMINATE allow path. Any uncertainty is DENY.
+
+## 4. Final dispatch invariants
+
+- ALLOW_ONCE is bound to one action, actor, target, generation, payload, and dispatch attempt.
+- The gate rechecks expiry/revocation and target generation immediately before dispatch.
+- Any changed parameter, target, revision, or authorization invalidates ALLOW_ONCE.
+- The gate decision is not reusable for a second dispatch.
+- Interaction/terminal adapters must stop if the decision is absent, invalid, expired, or mismatched.
+- The gate does not claim the action succeeded; operation-result and postcondition evidence determine the outcome.
+- The gate cannot override prohibited-action policy or authorize order execution.
+
+## 5. Failure behavior
+
+Missing/invalid guard result, stale grant, expired confirmation, target mismatch, readiness failure, policy lookup failure, or gate exception returns DENY. The caller must not dispatch and must retain the reason/evidence references. A retry requires fresh evaluation and, where required, new human confirmation.
+
+## 6. Dependency direction
+
+`state-changing action guard + authorized-action record + current target/readiness facts → fail-closed execution gate → interaction/terminal dispatch boundary`
+
+The gate consumes the guard; the guard does not consume the gate. This prevents a safety dependency cycle.
+
+## 7. Required verification
+
+Test each missing/false/unknown predicate, expired/revoked grant, target-generation change, payload change, reused gate result, dispatch adapter rejection, and no success claim before postcondition evidence.
