@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Evidence capture, provenance chain, cryptographic hash implementat
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Stable identifier, evidence integrity metadata contract, and generic resource locator constraints only.
+ALLOWED_DEPENDENCIES: Stable identifier contract only; artifact locators and digest references remain opaque interoperable values.
 FORBIDDEN_DEPENDENCIES: Owning artifact bytes/content, prescribing capture methods, exposing secrets in locators, and implementing storage/repository backends.
 DEPENDENCY_DIRECTION: Source domains create evidence and references; persistence stores artifacts and integrity metadata; consumers resolve the reference through approved repository ports.
-UPSTREAM_DEPENDENCIES: Stable identifier contract; 15-persistence evidence integrity/storage contracts.
+UPSTREAM_DEPENDENCIES: Stable identifier contract only.
 DOWNSTREAM_CONSUMERS: Observation/drawing/authorization audit records, persistence evidence repository, diagnostic bundle assembly, and independent evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
