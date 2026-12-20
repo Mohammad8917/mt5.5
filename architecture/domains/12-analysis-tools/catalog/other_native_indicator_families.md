@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Named indicator family definitions, indicator calculations, availa
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Native indicator catalog, named family metadata, catalog version policy, and target-build inventory references only.
+ALLOWED_DEPENDENCIES: Native indicator catalog identity/schema, named-family classification outcomes, and catalog version policy only.
 FORBIDDEN_DEPENDENCIES: Duplicating named family entries, external market feeds, order execution, and runtime indicator implementation.
 DEPENDENCY_DIRECTION: Assigns only otherwise-unclassified catalog entries to the residual family; named family owners retain precedence for their own entries.
-UPSTREAM_DEPENDENCIES: Native indicator catalog; named family metadata; catalog version compatibility; target-build inventory.
-DOWNSTREAM_CONSUMERS: Indicator availability, suitability/selection, and catalog completeness validation.
+UPSTREAM_DEPENDENCIES: Native indicator catalog identity/schema; named-family classification outcomes; catalog version compatibility.
+DOWNSTREAM_CONSUMERS: Indicator metadata, availability, suitability/selection, and catalog completeness validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
