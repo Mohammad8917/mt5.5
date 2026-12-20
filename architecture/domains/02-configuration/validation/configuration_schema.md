@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the canonical structural schema of configuration documents and constraints on recognized configuration fields.
-SCOPE: Recognized keys, field types, required/optional status, value constraints, and schema evolution boundaries.
-OUT_OF_SCOPE: Source loading, source precedence, unknown-key policy decisions, and runtime snapshot publication.
+PRIMARY_RESPONSIBILITY: Defines the canonical structural schema of recognized configuration documents and the constraints of each configuration field.
+SCOPE: Recognized keys, field types, required/optional status, value constraints, default ownership references, and schema version/evolution boundaries.
+OUT_OF_SCOPE: Source loading, source precedence, unknown-key disposition, secret provider implementation, and runtime snapshot publication.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration schema, loading contracts, and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration validation policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration schema and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration loading, validation, and application startup consumers.
+ALLOWED_DEPENDENCIES: Approved product configuration requirements, stable identifiers, secret-reference policy, and foundation schema evolution policy only.
+FORBIDDEN_DEPENDENCIES: Embedding runtime platform detection, parsing source formats, silently accepting undeclared fields, and defining domain business invariants.
+DEPENDENCY_DIRECTION: Schema defines valid configuration shape; source loaders decode values, precedence merges them, and validation/error policy enforces constraints.
+UPSTREAM_DEPENDENCIES: Product configuration requirements; secret-reference policy; foundation schema compatibility/change policy.
+DOWNSTREAM_CONSUMERS: Configuration loading/validation, profile selection, runtime snapshot construction, and all configuration consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration validation concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns canonical configuration field schema and structural constraints. Domain owners own business invariants; platform owns environment facts.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

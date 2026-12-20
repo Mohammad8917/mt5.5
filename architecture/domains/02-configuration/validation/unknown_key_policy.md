@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the policy for configuration keys that are not recognized by the active schema version.
-SCOPE: Unknown-key classification, strictness modes if approved, compatibility handling, and diagnostics for unrecognized keys.
-OUT_OF_SCOPE: Defining recognized schema fields, general error taxonomy, and source parsing.
+PRIMARY_RESPONSIBILITY: Defines the disposition of configuration keys that are not recognized by the active configuration schema version.
+SCOPE: Unknown-key detection outcomes, strict rejection/warning behavior, approved compatibility exceptions, and diagnostic requirements.
+OUT_OF_SCOPE: Recognized key/type definitions, source parsing, general error taxonomy, and configuration reload mechanics.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration schema, loading contracts, and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration validation policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration schema and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration loading, validation, and application startup consumers.
+ALLOWED_DEPENDENCIES: Canonical configuration schema/version, configuration error policy, and approved backward-compatibility policy only.
+FORBIDDEN_DEPENDENCIES: Inventing schema fields, silently accepting arbitrary unknown keys, deleting source values, and applying domain-specific business rules.
+DEPENDENCY_DIRECTION: Schema determines whether a key is recognized; this policy determines the safe outcome when it is not, with no silent mutation of source documents.
+UPSTREAM_DEPENDENCIES: Configuration schema and version; configuration error policy; foundation compatibility/deprecation policy.
+DOWNSTREAM_CONSUMERS: Configuration validation, runtime snapshot publication, migration planning, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration validation concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns unknown-key disposition policy. Schema owns recognized fields; foundation owns general compatibility governance.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

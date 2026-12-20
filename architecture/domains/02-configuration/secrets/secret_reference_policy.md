@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how configuration may refer to secrets without embedding or exposing secret material.
-SCOPE: Secret reference syntax, resolution boundary, redaction expectations, and behavior when a secret cannot be resolved.
-OUT_OF_SCOPE: Secret vault implementation, credential lifecycle ownership, and general configuration source precedence.
+PRIMARY_RESPONSIBILITY: Defines how configuration documents may reference secrets without embedding, logging, or persisting secret material.
+SCOPE: Allowed secret-reference forms, provider resolution boundary, unresolved/expired reference behavior, and mandatory redaction of secret-bearing values.
+OUT_OF_SCOPE: Secret vault/provider implementation, credential lifecycle, access authorization policy, and general source precedence.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts, foundational architecture policies, and platform identity interfaces only where required.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Application startup/runtime orchestration and authorized configuration consumers.
+ALLOWED_DEPENDENCIES: 14-safety secret-handling/redaction policy, 04-platform secret-provider interface, and configuration schema only.
+FORBIDDEN_DEPENDENCIES: Plaintext secret values in configuration files/logs, direct vault implementation, environment dumps, and bypassing provider authorization.
+DEPENDENCY_DIRECTION: Configuration retains references and delegates resolution to the approved provider; consumers receive only permitted material and 14-safety controls disclosure.
+UPSTREAM_DEPENDENCIES: 14-safety runtime secrets/redaction policy; 04-platform secret-provider interface; configuration schema.
+DOWNSTREAM_CONSUMERS: Application runtime composition, credential-consuming adapters, and safe diagnostic handling.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file; secret material remains owned by its designated provider.
+DATA_OWNERSHIP: 02-configuration owns secret-reference syntax and resolution handoff. 04-platform/provider owns secret storage/resolution; 14-safety owns handling constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

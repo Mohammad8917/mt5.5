@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines how an explicitly requested or policy-selected runtime profile is chosen for an application session.
-SCOPE: Runtime profile selection inputs, selection precedence within the profile set, and selected profile identity.
-OUT_OF_SCOPE: Platform capability detection, loading profile files, and applying configuration snapshots.
+PRIMARY_RESPONSIBILITY: Defines selection of the application runtime profile that determines which approved operational configuration set is active for a session.
+SCOPE: Requested/default profile identity, selection precedence within the profile catalogue, unavailable/ambiguous outcomes, and selected profile reference.
+OUT_OF_SCOPE: Platform capability detection, loading profile files, source precedence, and applying runtime snapshots.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts, foundational architecture policies, and platform identity interfaces only where required.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Application startup/runtime orchestration and authorized configuration consumers.
+ALLOWED_DEPENDENCIES: Approved product/runtime profile catalogue, explicit user/application selection input, and platform-profile resolution result only.
+FORBIDDEN_DEPENDENCIES: Selecting unsupported platform profiles, silently switching modes, reading configuration files, and implementing application workflows.
+DEPENDENCY_DIRECTION: Application supplies requested mode and platform resolution; this policy selects one declared runtime profile and delegates acquisition/application.
+UPSTREAM_DEPENDENCIES: Platform profile resolution; approved runtime profile catalogue; explicit application selection input.
+DOWNSTREAM_CONSUMERS: Configuration file loading, configuration lifecycle, and runtime snapshot publication.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file; secret material remains owned by its designated provider.
+DATA_OWNERSHIP: 02-configuration owns runtime-profile selection semantics. 04-platform owns platform capability facts; 16-application owns use-case orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

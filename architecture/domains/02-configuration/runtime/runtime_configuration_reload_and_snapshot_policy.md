@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines safe runtime configuration reload semantics and publication of immutable, internally consistent configuration snapshots.
-SCOPE: Reload triggers, validation-before-publication, atomic snapshot replacement, reader consistency, and rollback on rejected reload.
-OUT_OF_SCOPE: Initial source acquisition, source precedence, and general configuration lifecycle state ownership.
+PRIMARY_RESPONSIBILITY: Defines safe runtime configuration reload semantics and atomic publication of a fully validated immutable configuration snapshot.
+SCOPE: Reload triggers, source re-acquisition handoff, validation-before-publication, atomic snapshot replacement, reader consistency, rollback/rejection, and snapshot generation.
+OUT_OF_SCOPE: Initial source acquisition, source precedence, schema definition, and domain-specific runtime state reload.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration contracts, foundational architecture policies, and platform identity interfaces only where required.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration contracts and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Application startup/runtime orchestration and authorized configuration consumers.
+ALLOWED_DEPENDENCIES: Configuration lifecycle, loading/precedence/validation contracts, 04-platform atomic publication primitives, and immutable snapshot interface only.
+FORBIDDEN_DEPENDENCIES: Publishing partially validated values, mutating an active snapshot in place, reloading domain-owned business state, and bypassing error policy.
+DEPENDENCY_DIRECTION: 02-configuration validates a candidate and publishes an immutable snapshot; consumers receive a consistent generation and do not read mutable construction state.
+UPSTREAM_DEPENDENCIES: Configuration lifecycle; file/environment loaders; precedence; schema/error/unknown-key validation; 04-platform atomic primitives.
+DOWNSTREAM_CONSUMERS: 16-application bootstrap/reload coordination and all configuration consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration concern specified by this file; secret material remains owned by its designated provider.
+DATA_OWNERSHIP: 02-configuration owns configuration snapshot construction/publication semantics. 04-platform owns atomic primitives; consumers own their runtime state.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

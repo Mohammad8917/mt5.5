@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines classification and handling requirements for configuration parsing, validation, and resolution failures.
-SCOPE: Error categories, diagnostic context, fail-safe startup/reload behavior, and error propagation requirements.
-OUT_OF_SCOPE: Configuration schema structure, unknown-key classification rules, and generic project-wide error taxonomy.
+PRIMARY_RESPONSIBILITY: Defines classification, fail-safe handling, and propagation requirements for configuration acquisition, parsing, merge, and validation failures.
+SCOPE: Configuration-specific error categories, safe diagnostic context, startup/reload blocking behavior, and typed propagation requirements.
+OUT_OF_SCOPE: Canonical project-wide error taxonomy, configuration schema structure, unknown-key classification, and log transport.
 OWNER: 02-configuration
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved configuration schema, loading contracts, and foundational architecture policies only.
-FORBIDDEN_DEPENDENCIES: Trading, market-analysis, chart, drawing, and presentation domain internals; direct ownership of another configuration concern.
-DEPENDENCY_DIRECTION: Configuration validation policy is consumed through approved contracts; no dependency on feature-domain internals.
-UPSTREAM_DEPENDENCIES: Approved configuration schema and foundational architecture policies.
-DOWNSTREAM_CONSUMERS: Configuration loading, validation, and application startup consumers.
+ALLOWED_DEPENDENCIES: Configuration schema, loading/precedence contracts, 03-contracts domain error taxonomy, and 14-safety redaction policy only.
+FORBIDDEN_DEPENDENCIES: Leaking secret values, silently ignoring malformed required values, inventing generic error codes, and implementing recovery orchestration.
+DEPENDENCY_DIRECTION: Configuration stages produce source errors; this policy classifies them and blocks activation/publication when required configuration is invalid.
+UPSTREAM_DEPENDENCIES: Configuration schema; file/environment loading; source precedence; 03-contracts domain error taxonomy; 14-safety redaction.
+DOWNSTREAM_CONSUMERS: Configuration lifecycle, runtime snapshot publication, application startup/reload, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: Owns only the configuration validation concern specified by this file.
+DATA_OWNERSHIP: 02-configuration owns configuration-specific error classification and fail-safe behavior. 03-contracts owns shared error identifiers; 14-safety owns redaction.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
