@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the stable contract for referencing an evidence artifact and its integrity metadata.
-SCOPE: Evidence identifier, artifact locator, media/type metadata, content digest, capture time, and availability semantics.
-OUT_OF_SCOPE: Evidence capture procedure, artifact storage implementation, and source-provenance chain.
+PRIMARY_RESPONSIBILITY: Defines the stable public reference schema for identifying and locating one evidence artifact together with its integrity and availability metadata.
+SCOPE: Evidence identifier, artifact locator/reference, media/type metadata, digest reference, capture/creation time, and availability state.
+OUT_OF_SCOPE: Evidence capture, provenance chain, cryptographic hash implementation, artifact storage, and retention policy.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced stable identifier, evidence, provenance, or authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Storage implementations, capture adapters, user-interface implementations, and domain-private state.
-DEPENDENCY_DIRECTION: Producers and consumers depend on stable contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Domains that exchange identifiers, evidence, provenance, or authorized action requests.
+ALLOWED_DEPENDENCIES: Stable identifier, provenance reference, evidence integrity metadata contract, and generic resource locator constraints only.
+FORBIDDEN_DEPENDENCIES: Owning artifact bytes/content, prescribing capture methods, exposing secrets in locators, and implementing storage/repository backends.
+DEPENDENCY_DIRECTION: Source domains create evidence and references; persistence stores artifacts and integrity metadata; consumers resolve the reference through approved repository ports.
+UPSTREAM_DEPENDENCIES: Stable identifier contract; provenance reference; 15-persistence evidence integrity/storage contracts.
+DOWNSTREAM_CONSUMERS: Observation/drawing/authorization audit records, persistence evidence repository, diagnostic bundle assembly, and independent evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; underlying business data and evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 03-contracts owns evidence-reference shape and interoperability semantics. Source domains own artifact content; 15-persistence owns durable storage/integrity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

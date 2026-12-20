@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the contract for creating, activating, changing, and terminating event subscriptions.
-SCOPE: Subscription identity, lifecycle states, transition preconditions, delivery/termination guarantees, and cleanup obligations.
-OUT_OF_SCOPE: Event envelope schema, event version migration rules, and event dispatcher implementation.
+PRIMARY_RESPONSIBILITY: Defines the public lifecycle contract for registering, activating, changing, suspending, and disposing event subscriptions.
+SCOPE: Subscription identity, lifecycle states, transition preconditions, handler registration references, cancellation/disposal guarantees, and resource cleanup obligations.
+OUT_OF_SCOPE: Event envelope schema, event version migration, dispatcher routing implementation, and application-specific subscription orchestration.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and the canonical event-envelope model/contract only where explicitly referenced.
-FORBIDDEN_DEPENDENCIES: Event transport implementation, producer/consumer private state, and unrelated domain internals.
-DEPENDENCY_DIRECTION: Event producers and consumers depend on these contracts; contracts do not depend on transport or domain implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and the canonical event envelope definition where required.
-DOWNSTREAM_CONSUMERS: Event-producing and event-consuming domains and event infrastructure.
+ALLOWED_DEPENDENCIES: Domain event envelope, event version policy, generic resource lifecycle contract, and stable identifier contract only.
+FORBIDDEN_DEPENDENCIES: Implementing event bus routing, owning application use-case lifecycle, payload business semantics, and unbounded subscription resource retention.
+DEPENDENCY_DIRECTION: 16-application owns subscription lifetime within use cases; 04-platform owns dispatcher registry mechanics; this contract defines interoperable subscription state and obligations.
+UPSTREAM_DEPENDENCIES: Domain event envelope; event versioning policy; stable identifier; generic resource lifecycle contract.
+DOWNSTREAM_CONSUMERS: 04-platform event dispatcher/registry, 16-application event subscription lifecycle, and event-producing/consuming domains.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and lifecycle semantics; event payload content remains owned by its producing domain.
+DATA_OWNERSHIP: 03-contracts owns subscription lifecycle interface and state guarantees. 16-application owns application subscription lifecycle decisions; 04-platform owns registry/dispatch mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the stable contract for recording the origin and transformation lineage of a fact, observation, or evidence artifact.
-SCOPE: Source identity, acquisition method, transformation lineage, timestamps, and attribution links.
-OUT_OF_SCOPE: Evidence artifact storage, capture mechanism, and domain-specific interpretation.
+PRIMARY_RESPONSIBILITY: Defines the stable public reference schema for attributing a fact or artifact to its origin and transformation lineage.
+SCOPE: Source identity, acquisition method, producer/version reference, transformation lineage links, event/capture timestamps, and attribution semantics.
+OUT_OF_SCOPE: Evidence artifact locator/integrity digest, capture implementation, transformation algorithms, and domain-specific interpretation.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Foundational architecture policies and explicitly referenced stable identifier, evidence, provenance, or authorization contracts only.
-FORBIDDEN_DEPENDENCIES: Storage implementations, capture adapters, user-interface implementations, and domain-private state.
-DEPENDENCY_DIRECTION: Producers and consumers depend on stable contracts; contract definitions do not depend on implementations.
-UPSTREAM_DEPENDENCIES: Foundational architecture policies and prerequisite public contracts only.
-DOWNSTREAM_CONSUMERS: Domains that exchange identifiers, evidence, provenance, or authorized action requests.
+ALLOWED_DEPENDENCIES: Stable identifier contract, evidence reference, processing lineage concepts, and trace/correlation context only.
+FORBIDDEN_DEPENDENCIES: Owning original facts/artifacts, storing transformation payloads, untraceable derivations, and implementation-specific processing details as universal fields.
+DEPENDENCY_DIRECTION: Producers attach provenance references to derived facts; source domains own lineage content and persistence stores records without changing their meaning.
+UPSTREAM_DEPENDENCIES: Stable identifier contract; evidence reference contract; 06-observation processing lineage; trace context.
+DOWNSTREAM_CONSUMERS: All domain data/evidence contracts, persistence provenance storage, validation, and support/audit consumers.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns contract shape and semantics; underlying business data and evidence artifacts remain owned by source domains.
+DATA_OWNERSHIP: 03-contracts owns provenance-reference shape and semantics. Source domains own provenance facts and transformation lineage; 15-persistence owns durable storage.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
