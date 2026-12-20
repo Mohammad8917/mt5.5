@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the semantic distinction and interpretation limits between tick volume and real traded volume in MT5-visible data.
-SCOPE: Metric meaning, availability assumptions, comparability limits, and constraints on claims derived from tick versus real volume.
-OUT_OF_SCOPE: Volume indicator catalog, VWAP verification, and broker-provided external volume feeds.
+SCOPE: Metric meaning, availability assumptions, comparability limits, and restrictions on claims derived from tick versus real volume.
+OUT_OF_SCOPE: Volume indicator taxonomy, VWAP availability verification, and external/broker volume acquisition.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved MT5 terminal/build metadata, native tool catalog, visual observation, and evidence/provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Analysis-tool metadata and availability are consumed by tool selection and analysis domains through public contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, visual observation, and native tool catalog contracts.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: 09-market-data observed volume fields and provenance, 07-terminal build/account capability facts, and approved indicator output contracts only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, claiming tick volume equals traded volume, order execution, and indicator implementation internals.
+DEPENDENCY_DIRECTION: Defines source-metric meaning consumed by tool metadata and analysis; it does not calculate volume or verify an individual tool's presence.
+UPSTREAM_DEPENDENCIES: 09-market-data observed volume contracts; 07-terminal target build/account facts; native indicator output metadata.
+DOWNSTREAM_CONSUMERS: Volume indicator catalog, VWAP capability verification, tool suitability, and 11-intelligence evidence interpretation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns catalog/availability/disposition semantics; terminal build facts and market observations remain separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns the tool-domain semantic distinction and claim limits. 09-market-data owns observed volume facts; terminal owns build/account capabilities.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

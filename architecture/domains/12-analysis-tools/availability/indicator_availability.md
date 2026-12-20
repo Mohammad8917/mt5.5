@@ -19,16 +19,16 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines availability evaluation for a specific native or custom indicator in the observed MT5 environment.
-SCOPE: Indicator presence, loadability, source identity, build compatibility, and availability verdict.
-OUT_OF_SCOPE: General drawing-tool availability, tool family catalog, and indicator suitability selection.
+SCOPE: Indicator identity resolution, presence/loadability evidence, target-build compatibility, source classification, and available/unavailable/unknown verdict.
+OUT_OF_SCOPE: General drawing-tool availability, catalog family taxonomy, suitability scoring, and indicator attach/removal lifecycle.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved MT5 terminal/build metadata, native tool catalog, visual observation, and evidence/provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Analysis-tool metadata and availability are consumed by tool selection and analysis domains through public contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, visual observation, and native tool catalog contracts.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: Native indicator catalog, custom-indicator identity contract, 07-terminal target-build metadata, and visual/evidence provenance only.
+FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, assuming catalog membership proves availability, and direct indicator implementation internals.
+DEPENDENCY_DIRECTION: Availability evaluates one indicator against the target environment; suitability and selection consume the verdict but do not change it.
+UPSTREAM_DEPENDENCIES: Native indicator catalog and family metadata; custom indicator identity; 07-terminal build facts; 06-observation evidence.
+DOWNSTREAM_CONSUMERS: Indicator suitability, tool selection, indicator lifecycle, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns catalog/availability/disposition semantics; terminal build facts and market observations remain separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns indicator availability verdict semantics. 07-terminal owns target-build facts; producers own indicator implementation and source files.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

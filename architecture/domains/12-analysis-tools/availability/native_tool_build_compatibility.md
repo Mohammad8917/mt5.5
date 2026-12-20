@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines compatibility rules between native MT5 chart tools/indicators and the observed terminal build.
-SCOPE: Tool-to-build compatibility evidence, version constraints, unsupported combinations, and compatibility verdict semantics.
-OUT_OF_SCOPE: Target build inventory acquisition, tool family catalog, and indicator attach lifecycle.
+PRIMARY_RESPONSIBILITY: Defines compatibility rules between native MT5 chart tools/indicators and the explicitly identified terminal build.
+SCOPE: Tool/build compatibility matrix semantics, version constraints, known incompatibilities, compatibility verdicts, and evidence requirements.
+OUT_OF_SCOPE: Actual target-build inventory capture, per-session availability checks, tool family taxonomy, and selection suitability.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved terminal build metadata, native tool/indicator catalogs, capability evidence, and provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Availability and compatibility evidence feeds tool suitability and selection through public tool metadata.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata and native tool catalog.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: Native tool catalog identifiers, 07-terminal build identity/version contracts, catalog version policy, and compatibility evidence only.
+FORBIDDEN_DEPENDENCIES: Assuming compatibility without evidence, external market data feeds, order execution, and tool runtime lifecycle implementation.
+DEPENDENCY_DIRECTION: Evaluates declared tool/build compatibility independently of current-session availability; availability checks consume the compatibility verdict as one input.
+UPSTREAM_DEPENDENCIES: Native tool/indicator catalog; 07-terminal target build identity; catalog version compatibility; verified compatibility evidence.
+DOWNSTREAM_CONSUMERS: Indicator/tool availability, suitability and selection, and unsupported/unverified disposition.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns tool availability/compatibility disposition; terminal build evidence remains terminal-owned.
+DATA_OWNERSHIP: 12-analysis-tools owns tool-to-build compatibility rules and verdicts. 07-terminal owns actual build identity; catalog owns tool identity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

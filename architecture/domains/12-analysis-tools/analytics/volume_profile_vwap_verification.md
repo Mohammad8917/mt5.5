@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines evidence and verification criteria for determining whether volume profile or VWAP information is actually available and observable in the target MT5 build.
-SCOPE: Availability evidence, visible-data verification, source classification, and verified/unverified capability outcome.
-OUT_OF_SCOPE: Tool catalog ownership, tick/real volume semantic policy, and indicator implementation.
+PRIMARY_RESPONSIBILITY: Defines the verification procedure and evidence requirements for determining whether volume profile or VWAP capability is actually available and observable in the target MT5 build.
+SCOPE: Target-build identification, visible feature discovery, evidence sufficiency, source classification, and verified/unverified verdict.
+OUT_OF_SCOPE: Capability policy disposition, tool catalog taxonomy, and market interpretation of volume profile/VWAP outputs.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved MT5 terminal/build metadata, native tool catalog, visual observation, and evidence/provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Analysis-tool metadata and availability are consumed by tool selection and analysis domains through public contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, visual observation, and native tool catalog contracts.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: 07-terminal target-build identity, native tool/indicator catalog, visual observation/evidence contracts, and build compatibility policy only.
+FORBIDDEN_DEPENDENCIES: Assuming feature availability from product name/version, external volume feeds, order execution, and treating unverified capability as supported.
+DEPENDENCY_DIRECTION: Collects and evaluates build-specific evidence; capability disposition consumes its verdict and decides permitted use.
+UPSTREAM_DEPENDENCIES: 07-terminal target-build evidence; native tool/indicator catalog; 06-observation visual evidence; compatibility policy.
+DOWNSTREAM_CONSUMERS: Volume/VWAP capability disposition, tool availability, suitability, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns catalog/availability/disposition semantics; terminal build facts and market observations remain separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns the verification procedure and verdict for these capabilities. 07-terminal owns build facts; 06-observation owns raw evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

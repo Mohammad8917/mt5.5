@@ -18,17 +18,17 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the final capability disposition for volume/VWAP-related tools based on verified target-build evidence.
-SCOPE: Capability status, supported/unsupported/unverified classification, allowed use, and disposition provenance.
-OUT_OF_SCOPE: Raw availability evidence collection, indicator catalog structure, and market-analysis interpretation.
+PRIMARY_RESPONSIBILITY: Defines the permitted capability status and use restrictions for volume-profile/VWAP tools based on verified target-build evidence.
+SCOPE: Supported/unsupported/unverified disposition, permitted-use constraints, evidence linkage, and re-verification conditions.
+OUT_OF_SCOPE: Raw feature discovery, volume metric semantics, indicator family taxonomy, and analytical conclusions from volume data.
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved MT5 terminal/build metadata, native tool catalog, visual observation, and evidence/provenance contracts only.
-FORBIDDEN_DEPENDENCIES: External market data feeds, order execution, tool implementation internals, and unsupported/unverified capability assumptions.
-DEPENDENCY_DIRECTION: Analysis-tool metadata and availability are consumed by tool selection and analysis domains through public contracts.
-UPSTREAM_DEPENDENCIES: Approved terminal build metadata, visual observation, and native tool catalog contracts.
-DOWNSTREAM_CONSUMERS: Tool suitability, selection, and analysis orchestration.
+ALLOWED_DEPENDENCIES: Volume/VWAP verification verdicts, native indicator catalog, target-build compatibility, and tool availability contracts only.
+FORBIDDEN_DEPENDENCIES: Promoting unverified features to supported, inventing volume data, external market feeds, order execution, and bypassing capability evidence.
+DEPENDENCY_DIRECTION: Consumes verified availability evidence and publishes a binding capability disposition for suitability/selection; it does not collect the evidence itself.
+UPSTREAM_DEPENDENCIES: Volume profile/VWAP verification; native indicator catalog; target-build compatibility and tool availability.
+DOWNSTREAM_CONSUMERS: Tool suitability/selection, application Level Four workflow, and validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns catalog/availability/disposition semantics; terminal build facts and market observations remain separately owned.
+DATA_OWNERSHIP: 12-analysis-tools owns volume/VWAP capability disposition and permitted-use status. Evidence production and source volume facts remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
