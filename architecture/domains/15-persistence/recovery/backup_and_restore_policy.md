@@ -26,11 +26,11 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Persistence repository contracts, 14-safety privacy constraints, 15-persistence retention/schema-migration/evidence-integrity/immutability policies, and 04-platform atomic filesystem contracts only.
 FORBIDDEN_DEPENDENCIES: Domain-specific data interpretation, privacy policy ownership, runtime restart policy, and database engine internals.
-DEPENDENCY_DIRECTION: 15-persistence owns backup/restore guarantees and execution policy. Source domains define data consistency requirements; application/runtime orchestration controls service quiescence and restart sequencing.
+DEPENDENCY_DIRECTION: 16-application owns the RecoveryCheckpointPersistencePort and recovery sequencing; 15-persistence implements the adapter and owns backup/restore guarantees and execution mechanics. Source domains define data consistency requirements.
 UPSTREAM_DEPENDENCIES: Persistence repository contracts; 14-safety privacy constraints; 15-persistence retention/schema-migration/evidence-integrity/immutability policies; 04-platform atomic filesystem contracts.
-DOWNSTREAM_CONSUMERS: Persistence adapters/repositories, application lifecycle orchestration, platform runtime services, and 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+DOWNSTREAM_CONSUMERS: 15-persistence backup/restore adapters; 16-application recovery workflow through RecoveryCheckpointPersistencePort; platform runtime services; 18-validation through approved verification references.
+PUBLIC_INTERFACES: NONE — the consumer-facing recovery checkpoint port is owned by 16-application.
+INTERNAL_INTERFACES: 15-private backup/restore adapter, storage, and verification mechanisms; not exported.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns backup artifacts, restore mechanics, and verification records. Source domains own logical data; 14-safety owns privacy constraints on backup contents and retention.
+DATA_OWNERSHIP: 15 owns backup artifacts, restore mechanics, and verification records. 16 owns the public recovery port and sequencing; source domains own logical state data; 14-safety owns privacy constraints on backup contents and retention.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

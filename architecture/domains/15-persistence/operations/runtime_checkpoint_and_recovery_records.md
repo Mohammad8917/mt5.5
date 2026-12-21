@@ -26,11 +26,11 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: 04-platform runtime lifecycle/clock context, source-domain state snapshot contracts, 03-contracts stable identity/trace references, and 15-persistence immutability/integrity/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: Runtime state machine ownership, process supervision, application recovery decisions, and market-analysis logic.
-DEPENDENCY_DIRECTION: 15-persistence owns the durable checkpoint/recovery record format and persistence semantics. Runtime domains define the state being checkpointed; application/runtime orchestration decides when and how to resume.
+DEPENDENCY_DIRECTION: 16-application owns the RecoveryCheckpointPersistencePort and recovery use-case semantics; 15-persistence implements the port and owns durable checkpoint record format/storage/integrity; source domains own snapshot schema and meaning.
 UPSTREAM_DEPENDENCIES: 04-platform runtime lifecycle/clock context; source-domain snapshot contracts; 03 stable identity/trace; 15-persistence immutability/integrity/UTC timestamp.
-DOWNSTREAM_CONSUMERS: 16-application recovery orchestration; 15-persistence checkpoint repository/adapters; diagnostics; 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+DOWNSTREAM_CONSUMERS: 15-persistence checkpoint adapters; 16-application recovery workflow through RecoveryCheckpointPersistencePort; diagnostics; 18-validation through approved evidence references only.
+PUBLIC_INTERFACES: NONE — the consumer-facing RecoveryCheckpointPersistencePort is owned by 16-application.
+INTERNAL_INTERFACES: 15-private checkpoint record format, repository adapter, and storage gateway; not exported.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns checkpoint/recovery record persistence and integrity. Each source domain owns the state snapshot schema and semantic meaning; application owns recovery decisions.
+DATA_OWNERSHIP: 15 owns durable checkpoint record format, storage, and integrity mechanics. 16 owns the public recovery port and recovery decisions; each source domain owns its snapshot schema and semantic meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
