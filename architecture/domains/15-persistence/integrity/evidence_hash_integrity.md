@@ -28,9 +28,9 @@ ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts and 0
 FORBIDDEN_DEPENDENCIES: Evidence capture/interpretation, source-domain evidence semantics, UI presentation, and privacy-policy ownership.
 DEPENDENCY_DIRECTION: 15-persistence owns the integrity mechanism and verification lifecycle. Evidence producers supply immutable source bytes and metadata through the approved contract; consumers verify without rewriting source evidence.
 UPSTREAM_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts; 04-platform atomic-filesystem operations.
-DOWNSTREAM_CONSUMERS: 15-persistence evidence storage/repository/backup; authorized export verification; 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+DOWNSTREAM_CONSUMERS: 15-persistence evidence/storage/backup adapters; 18-validation receives integrity outcomes only through its EvidenceReviewPort; authorized export workflows consume approved public outcomes, not this internal mechanism.
+PUBLIC_INTERFACES: NONE — no consumer-facing integrity API is defined here; verification outcomes are surfaced through consumer-owned ports.
+INTERNAL_INTERFACES: 15-private hashing/verification engine and integrity metadata implementation; not imported by external domains.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.

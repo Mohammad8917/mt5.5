@@ -28,9 +28,9 @@ ALLOWED_DEPENDENCIES: 03-contracts stable identifier/version references and 15-p
 FORBIDDEN_DEPENDENCIES: Analysis scoring/interpretation, report presentation, workflow orchestration, and concrete database engine internals.
 DEPENDENCY_DIRECTION: 15-persistence owns a generic opaque analysis envelope and physical storage representation; 11-intelligence owns the payload schema and semantics. Persistence records the source schema reference without importing its field model.
 UPSTREAM_DEPENDENCIES: 03-contracts stable identity/version references; 15-persistence immutability, transaction, schema-migration, and UTC timestamp policies.
-DOWNSTREAM_CONSUMERS: 15-persistence analysis repository contract/adapters, backup/recovery, migrations, and 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+DOWNSTREAM_CONSUMERS: 15-persistence Analysis adapter and backup/recovery adapters; 16 consumers through AnalysisPersistencePort; 18 receives evidence/review outcomes through EvidenceReviewPort and does not consume this private storage model.
+PUBLIC_INTERFACES: NONE — this is an internal 15-persistence storage representation, not a public port.
+INTERNAL_INTERFACES: 15-private opaque analysis envelope, physical representation, and indexes; adapter-only.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.

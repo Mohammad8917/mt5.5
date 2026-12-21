@@ -28,9 +28,9 @@ ALLOWED_DEPENDENCIES: 03-contracts evidence-reference/provenance contracts, 14-s
 FORBIDDEN_DEPENDENCIES: Evidence capture, provenance decision-making, privacy classification, retention scheduling, and concrete storage engine implementation.
 DEPENDENCY_DIRECTION: 15-persistence owns physical artifact/metadata association and storage representation. Evidence-producing domains own artifact bytes and provenance facts; 14-safety constrains privacy and 15-persistence retention policy governs lifecycle.
 UPSTREAM_DEPENDENCIES: 03-contracts evidence-reference/provenance; 14-safety evidence privacy constraints; 15-persistence hash integrity, record immutability, transaction boundary, schema migration, and UTC timestamp policies.
-DOWNSTREAM_CONSUMERS: 15-persistence evidence repository contract/adapters, 06-observation and other evidence producers, 14-safety privacy consumers, backup/recovery, and 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+DOWNSTREAM_CONSUMERS: 15-persistence Evidence adapter; 16 EvidenceSubmissionPort adapter; 18 EvidenceReviewPort adapter; backup/recovery adapters. Evidence-producing domains and reviewers do not access this storage model directly.
+PUBLIC_INTERFACES: NONE — this is an internal 15-persistence storage representation, not a public port.
+INTERNAL_INTERFACES: 15-private artifact/metadata association, locator, and storage representation; adapter-only.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.

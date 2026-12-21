@@ -26,11 +26,11 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: 03-contracts stable identity/evidence/provenance references and 15-persistence immutability/transaction/schema-migration/UTC timestamp policies only.
 FORBIDDEN_DEPENDENCIES: OCR/capture algorithms, market-data normalization rules, market-structure interpretation, and concrete database engine internals.
-DEPENDENCY_DIRECTION: 15-persistence owns a generic opaque observation envelope and physical storage representation; 06-observation owns the payload schema and semantics. Persistence records the source schema reference without importing its field model.
+DEPENDENCY_DIRECTION: 15 owns the opaque observation envelope and physical storage representation; 06 owns individual Observation/Provenance/Lineage meaning; 09 owns MarketObservationBatch meaning. External use cases reach stored records only through consumer-owned ports.
 UPSTREAM_DEPENDENCIES: 03-contracts stable identity/evidence/provenance references; 15-persistence record immutability, transaction boundary, schema migration, and UTC timestamp policies.
-DOWNSTREAM_CONSUMERS: 15-persistence observation repository/adapters; 09-market-data and 10-market-structure consumers; backup/recovery; 18-validation.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+DOWNSTREAM_CONSUMERS: 15-persistence Observation adapter, backup/recovery adapters, and 16/18 consumers through their declared public ports only. 09/10 consume source-owned observation/batch contracts, not this private storage model.
+PUBLIC_INTERFACES: NONE — this is an internal 15-persistence storage representation, not a public port.
+INTERNAL_INTERFACES: 15-private opaque observation envelope, physical representation, and indexes; adapter-only.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns generic envelope, physical storage representation, and indexes. 06-observation owns logical observation payload schema, provenance, and meaning.
+DATA_OWNERSHIP: 15 owns the opaque envelope, physical storage representation, and indexes. 06 owns individual observation payload meaning; 09 owns MarketObservationBatch meaning.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
