@@ -26,7 +26,7 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Stable identifier and operation-result contracts, plus only the entity/evidence contracts explicitly referenced by an individual repository port.
 FORBIDDEN_DEPENDENCIES: Database vendor types, storage paths, schema implementation, domain business rules, and direct infrastructure dependencies in consumers.
-DEPENDENCY_DIRECTION: Domain/application consumers depend on this technology-neutral port; 15-persistence implements it and owns storage guarantees.
+DEPENDENCY_DIRECTION: Each consuming domain/Application use case depends on the concrete public port it owns; that port conforms to the technology-neutral interoperability rules defined here in 03-contracts; 15-persistence implements the consumer-owned port through an adapter and owns storage guarantees. Consumers do not depend on a concrete port owned by 03 or on a 15-private interface.
 UPSTREAM_DEPENDENCIES: 03 stable identifier and operation-result contracts; only explicitly referenced entity/evidence contracts. Failure detail is consumed opaquely through the operation-result failure reference.
 DOWNSTREAM_CONSUMERS: Consumer-owned concrete repository-port contracts; 15-persistence adapters; and reviewers validating the ownership registry.
 PUBLIC_INTERFACES: Technology-neutral rules in this file; concrete public ports are declared only by their owning consumer domains.

@@ -2,10 +2,11 @@
 
 - **Status:** PROPOSED — pending independent review and approval by the authority designated under the 01-foundation ADR policy.
 - **Decision owner:** 03-contracts (generic public-contract boundary).
-- **Affected domains:** 03-contracts, 06-observation, 11-intelligence, 15-persistence, 16-application, 18-validation.
+- **Affected domains:** 01-foundation (ADR governance), 03-contracts, 06-observation, 09-market-data, 11-intelligence, 12-analysis-tools, 13-drawing, 15-persistence, 16-application, 18-validation.
 - **Scope:** Observation, Analysis, and Evidence repository boundaries covered by the repository-port ownership registry.
 - **Decision date:** 2026-12-21.
-- **Approval evidence:** Not yet available. This proposal is not an accepted architectural decision.
+- **Designated approval authority:** GitHub repository owner account `Mohammad8917`, as verified from the repository ownership control. If this account authored or materially prepared this ADR, it MUST NOT self-approve; an independent delegate must first be recorded under the 01-foundation ADR policy.
+- **Approval evidence:** Not yet available. No approval event bound to this ADR revision and scope has been recorded. This proposal is not an accepted architectural decision.
 
 ## Context
 
@@ -52,6 +53,8 @@ The application workflows in 16 coordinate observation capture/handoff, Level-Fo
 
 ## Approval
 
-- Designated authority: unresolved under current ADR policy.
-- Approval status: PENDING.
+- Designated authority: GitHub repository owner account `Mohammad8917`, subject to the no-self-approval rule and any valid, explicit delegation recorded under 01-foundation ADR policy.
+- Required approval evidence: an explicit GitHub pull-request review with state `APPROVED`, issued by the designated authority (or valid delegate), whose review record identifies this ADR ID, exact ADR revision/blob SHA, affected scope, and target baseline. A commit, merge, ordinary comment, or implementation is not approval.
+- Approval status: PENDING — no qualifying approval record is present.
+- ADR status remains PROPOSED. It MUST NOT transition to ACCEPTED until the required approval evidence is independently verified.
 - No implementation or F-01 closure is authorized by this proposal alone.
