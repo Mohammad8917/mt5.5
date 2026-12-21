@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Capture scheduling internals, screenshot/OCR implementation, chart
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal read-only observation contracts, 06-observation capture/extraction contracts, evidence/provenance contracts, and application lifecycle/readiness interfaces only.
+ALLOWED_DEPENDENCIES: 07-terminal read-only observation contracts, 06-observation capture/extraction and source-owned provenance schemas, 03 generic repository-port/evidence references, 16-owned ObservationPersistencePort and EvidenceSubmissionPort, and application lifecycle/readiness interfaces only.
 FORBIDDEN_DEPENDENCIES: Direct screen/window APIs, direct OCR, external market-data injection, treating stale/incomplete frames as current, and any order or prohibited terminal action.
-DEPENDENCY_DIRECTION: Application sequences observation services through public contracts; 06-observation owns evidence and extraction semantics; 07-terminal owns terminal state access.
-UPSTREAM_DEPENDENCIES: 07-terminal read-only observation interfaces; 06-observation capture, freshness, OCR, and evidence contracts; 03-contracts observation/evidence references.
+DEPENDENCY_DIRECTION: 16 owns the observation persistence/submission ports and coordinates their invocation; 06 owns observation/provenance meaning; 07 owns terminal state; 15 implements the ports without reverse dependency.
+UPSTREAM_DEPENDENCIES: 07-terminal read-only observation interfaces; 06 capture/freshness/OCR/provenance schemas; 03 generic repository-port and evidence references; 16-owned ObservationPersistencePort and EvidenceSubmissionPort.
 DOWNSTREAM_CONSUMERS: Observe-terminal use case, chart-analysis workflow, and evidence persistence handoff.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns observation-cycle sequencing and handoff. 06-observation owns observation quality/provenance; 07-terminal owns terminal read-only state access; persistence owns durable storage.
+DATA_OWNERSHIP: 16 owns observation-cycle sequencing, handoff, and its public persistence ports. 06 owns observation quality/provenance schemas and meaning; 07 owns terminal read-only state; 15 owns adapter/storage mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

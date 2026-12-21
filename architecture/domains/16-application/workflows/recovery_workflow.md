@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Checkpoint serialization/storage, backup restoration mechanics, co
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 15-persistence verified checkpoint/backup repository contracts, source-domain state restoration ports, application runtime lifecycle and readiness contracts, platform recovery interfaces, and 14-safety fail-closed invariants only.
+ALLOWED_DEPENDENCIES: 16-owned RecoveryCheckpointPersistencePort, source-domain state restoration ports, application runtime lifecycle and readiness contracts, platform recovery interfaces, and 14-safety fail-closed invariants only.
 FORBIDDEN_DEPENDENCIES: Reading unverified checkpoint data, directly mutating domain-private state, bypassing integrity checks, launching processes directly, resuming protected operations without authorization, and inventing missing state.
-DEPENDENCY_DIRECTION: Application coordinates recovery from verified inputs through source-domain restoration ports; persistence verifies and supplies records, source domains restore their own state, and application decides whether the composed runtime may resume.
-UPSTREAM_DEPENDENCIES: 15-persistence checkpoint/backup integrity and repository contracts; source-domain snapshot and restore contracts; application runtime lifecycle/readiness; 14-safety fail-closed policies.
+DEPENDENCY_DIRECTION: 16 invokes its consumer-owned RecoveryCheckpointPersistencePort; 15 implements the port and supplies verified records through its adapter; source domains restore their own state; application decides whether the composed runtime may resume.
+UPSTREAM_DEPENDENCIES: 16-owned RecoveryCheckpointPersistencePort; 15-provided checkpoint/backup integrity and storage guarantees through that port; source-domain snapshot/restore contracts; application runtime lifecycle/readiness; 14-safety fail-closed policies.
 DOWNSTREAM_CONSUMERS: Application runtime lifecycle coordinator, graceful restart orchestration, health/readiness aggregation, and operator-facing recovery status.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns recovery sequencing, cross-domain coordination, and aggregate safe-resume verdict. 15-persistence owns checkpoint durability/integrity; each source domain owns its state schema and restoration; 14-safety owns authorization constraints.
+DATA_OWNERSHIP: 16 owns recovery sequencing, cross-domain coordination, aggregate safe-resume verdict, and the public RecoveryCheckpointPersistencePort. 15 owns adapter, checkpoint durability/integrity, and recovery mechanics; each source domain owns its state schema/restoration; 14 owns authorization constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Market-structure rule definitions, indicator selection algorithms,
 OWNER: 16-application
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 06-observation, 08-chart, 10-market-structure, 11-intelligence, and 12-analysis-tools public contracts; 15-persistence generic analysis/evidence repository ports; canonical analysis/evidence contracts; 14-safety product boundaries only.
+ALLOWED_DEPENDENCIES: 06-observation, 08-chart, 10-market-structure, 11-intelligence, and 12-analysis-tools public contracts; 16-owned AnalysisPersistencePort and EvidenceSubmissionPort; 03 generic repository/evidence contracts; canonical analysis/evidence contracts; 14-safety product boundaries only.
 FORBIDDEN_DEPENDENCIES: Implementing analysis algorithms, fabricating missing observations, bypassing uncertainty/quality gates, issuing buy/sell instructions, order execution, and direct chart mutation.
-DEPENDENCY_DIRECTION: Application sequences independently owned analysis capabilities, persists versioned results through public 15-persistence ports, and passes typed provenance; each domain retains exclusive ownership of its algorithm and output semantics.
-UPSTREAM_DEPENDENCIES: Observation/chart snapshot contracts; 10-market-structure analysis outputs; 12-analysis-tools suitability outputs; 11-intelligence analysis/report contracts; 15-persistence generic analysis/evidence repository ports; 14-safety restrictions.
+DEPENDENCY_DIRECTION: 16 sequences independently owned analysis capabilities and invokes its own AnalysisPersistencePort/EvidenceSubmissionPort; 15 implements those ports only; 11 and other source domains retain exclusive ownership of payload schemas and output semantics.
+UPSTREAM_DEPENDENCIES: Observation/chart snapshot contracts; 10-market-structure outputs; 12-analysis-tools suitability outputs; 11-intelligence analysis/report schemas; 16-owned AnalysisPersistencePort and EvidenceSubmissionPort; 03 generic rules; 14-safety restrictions.
 DOWNSTREAM_CONSUMERS: Analyze-chart use case, report presentation, and separately gated drawing-proposal use case.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 16-application owns Level-4 workflow sequencing, correlation, and partial-result orchestration. Analysis rules/results and report semantics remain owned by 10-market-structure, 12-analysis-tools, and 11-intelligence respectively.
+DATA_OWNERSHIP: 16 owns Level-4 sequencing, correlation, partial-result orchestration, and its persistence ports. Analysis rules/results/report semantics remain owned by 10-market-structure, 12-analysis-tools, and 11-intelligence respectively; 15 owns adapter/storage mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -119,7 +119,7 @@ The workflow MUST NOT infer a required tool set from a market conclusion that ha
 6. **Create analysis-cycle context** — publish the immutable 11-intelligence cycle context containing exact source snapshots, symbol/timeframes, rulebook/model versions, and the explicit required capability/output references.
 7. **Evaluate tool eligibility and selection** — invoke 12-analysis-tools availability/disposition/suitability/minimum-sufficient selection. The selector receives the same versioned analysis context and may return SELECTED, INSUFFICIENT_COVERAGE, INDETERMINATE, or AMBIGUOUS_MINIMUM_SET.
 8. **Perform intelligence analysis** — invoke 11-intelligence analysis using only accepted source references and any valid tool-selection result permitted by the analysis request.
-9. **Persist accepted analysis/evidence** — submit the schema-versioned analysis envelope and required evidence references through 15-persistence public repository ports; require confirmed integrity/transaction commit before claiming durable completion.
+9. **Persist accepted analysis/evidence** — submit the 11-owned schema-versioned analysis envelope through the 16-owned AnalysisPersistencePort and evidence bundles through the 16-owned EvidenceSubmissionPort; 15-persistence implements both ports. Require the declared commit/integrity outcomes before claiming durable completion.
 10. **Assemble report** — pass domain-owned result references, persistence commit references, and completeness/uncertainty metadata to the report contract and presentation use case.
 
 Each stage MUST use public typed contracts. The workflow MUST preserve the exact source/version references across handoffs.
@@ -170,9 +170,9 @@ The workflow does not embed domain-owned payloads or rewrite their semantics.
 
 ## 8. Dependency direction
 
-`request → observation/chart/market data → market structure + analysis context → tool selection → intelligence analysis → 15 persistence commit → report handoff`
+`request → observation/chart/market data → market structure + analysis context → tool selection → intelligence analysis → 16-owned persistence ports → 15 adapters/storage → report handoff`
 
-The application coordinates public ports. Domain algorithms and invariants remain exclusively owned by their domains. The workflow does not create dependencies from domains back into application orchestration.
+The application coordinates its consumer-owned public ports. 15-persistence implements those ports and is not a direct workflow dependency. Domain algorithms, payload schemas, and invariants remain exclusively owned by their source domains. No domain may depend on application orchestration or a 15-private adapter.
 
 ## 9. Required verification
 
