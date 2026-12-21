@@ -110,25 +110,25 @@ The following ownership rules are normative:
 
 Each row identifies one operation or operation family and exactly one public-port owner. Rows marked INTERNAL are not public ports and have no external consumer.
 
-| Repository area | Operation | Payload/schema meaning owner | Public port owner | Port identity | Implementer |
-|---|---|---|---|---|---|
-| Observation | Append candidate observation | 06-observation | 16-application | ObservationPersistencePort | 15-persistence |
-| Observation | Commit observation batch | 06-observation | 16-application | ObservationPersistencePort | 15-persistence |
-| Observation | Retrieve observation by stable identity | 06-observation | 16-application | ObservationPersistencePort | 15-persistence |
-| Observation | Query observations | 06-observation | 16-application | ObservationPersistencePort | 15-persistence |
-| Observation | Enumerate revisions/lineage | 06-observation | 16-application | ObservationPersistencePort | 15-persistence |
-| Observation | Retention-governed deletion | 06-observation | INTERNAL — 15 lifecycle | No public consumer port | 15-persistence |
-| Analysis | Save analysis candidate | 11-intelligence | 16-application | AnalysisPersistencePort | 15-persistence |
-| Analysis | Commit accepted analysis revision | 11-intelligence | 16-application | AnalysisPersistencePort | 15-persistence |
-| Analysis | Retrieve analysis by stable identity/cycle | 11-intelligence | 16-application | AnalysisPersistencePort | 15-persistence |
-| Analysis | Supersede an analysis revision | 11-intelligence | 16-application | AnalysisPersistencePort | 15-persistence |
-| Evidence | Store evidence bundle | Source-producing domain; canonical reference shape in 03 | 16-application | EvidenceSubmissionPort | 15-persistence |
-| Evidence | Retrieve committed artifact | Source-producing domain; canonical reference shape in 03 | 18-validation | EvidenceReviewPort | 15-persistence |
-| Evidence | Retrieve committed metadata/manifest | Source-producing domain; canonical reference shape in 03 | 18-validation | EvidenceReviewPort | 15-persistence |
-| Evidence | Request/consume integrity verification result | 15 owns integrity mechanism; source owns expected content | 18-validation | EvidenceReviewPort | 15-persistence |
-| Evidence | Query evidence for an independent review | Source-producing domain; canonical reference shape in 03 | 18-validation | EvidenceReviewPort | 15-persistence |
-| Evidence | Quarantine an artifact | 15-persistence lifecycle/integrity mechanics | INTERNAL — 15 lifecycle | No public consumer port | 15-persistence |
-| Evidence | Authorized deletion/purge | 15-persistence retention lifecycle; 14-safety owns privacy constraints | INTERNAL — 15 lifecycle | No public consumer port | 15-persistence |
+| Repository area | Operation | Payload/schema meaning owner | Source schema/reference contract(s) | Public port owner | Port identity and exact path/version | Implementer |
+|---|---|---|---|---|---|---|
+| Observation | Append candidate observation | 06-observation | 06 observation provenance and lineage contracts v0.1.0; 03 evidence/provenance refs v0.1.0 | 16-application | ObservationPersistencePort — `architecture/domains/16-application/ports/observation_persistence_port.md` v0.1.0 | 15-persistence |
+| Observation | Commit observation batch | 06-observation | 06 observation provenance and lineage contracts v0.1.0; 03 evidence/provenance refs v0.1.0 | 16-application | ObservationPersistencePort — `architecture/domains/16-application/ports/observation_persistence_port.md` v0.1.0 | 15-persistence |
+| Observation | Retrieve observation by stable identity | 06-observation | 06 observation provenance and lineage contracts v0.1.0; 03 evidence/provenance refs v0.1.0 | 16-application | ObservationPersistencePort — `architecture/domains/16-application/ports/observation_persistence_port.md` v0.1.0 | 15-persistence |
+| Observation | Query observations | 06-observation | 06 observation provenance and lineage contracts v0.1.0; 03 evidence/provenance refs v0.1.0 | 16-application | ObservationPersistencePort — `architecture/domains/16-application/ports/observation_persistence_port.md` v0.1.0 | 15-persistence |
+| Observation | Enumerate revisions/lineage | 06-observation | 06 observation provenance and lineage contracts v0.1.0; 03 evidence/provenance refs v0.1.0 | 16-application | ObservationPersistencePort — `architecture/domains/16-application/ports/observation_persistence_port.md` v0.1.0 | 15-persistence |
+| Observation | Retention-governed deletion | 06-observation | 06 source schema contracts; 15 retention lifecycle contracts | INTERNAL — 15 lifecycle | No public consumer port | 15-persistence |
+| Analysis | Save analysis candidate | 11-intelligence | 11 analysis-cycle context and Level-Four report contracts v0.1.0 | 16-application | AnalysisPersistencePort — `architecture/domains/16-application/ports/analysis_persistence_port.md` v0.1.0 | 15-persistence |
+| Analysis | Commit accepted analysis revision | 11-intelligence | 11 analysis-cycle context and Level-Four report contracts v0.1.0 | 16-application | AnalysisPersistencePort — `architecture/domains/16-application/ports/analysis_persistence_port.md` v0.1.0 | 15-persistence |
+| Analysis | Retrieve analysis by stable identity/cycle | 11-intelligence | 11 analysis-cycle context and Level-Four report contracts v0.1.0 | 16-application | AnalysisPersistencePort — `architecture/domains/16-application/ports/analysis_persistence_port.md` v0.1.0 | 15-persistence |
+| Analysis | Supersede an analysis revision | 11-intelligence | 11 analysis-cycle context and Level-Four report contracts v0.1.0 | 16-application | AnalysisPersistencePort — `architecture/domains/16-application/ports/analysis_persistence_port.md` v0.1.0 | 15-persistence |
+| Evidence | Store evidence bundle | Source-producing domain; canonical reference shape in 03 | 03 evidence_reference_contract.md and provenance_reference_contract.md v0.1.0; producer schema is source-specific | 16-application | EvidenceSubmissionPort — `architecture/domains/16-application/ports/evidence_submission_port.md` v0.1.0 | 15-persistence |
+| Evidence | Retrieve committed artifact | Source-producing domain; canonical reference shape in 03 | 03 evidence_reference_contract.md and provenance_reference_contract.md v0.1.0; producer schema is source-specific | 18-validation | EvidenceReviewPort — `architecture/domains/18-validation/ports/evidence_review_port.md` v0.1.0 | 15-persistence |
+| Evidence | Retrieve committed metadata/manifest | Source-producing domain; canonical reference shape in 03 | 03 evidence_reference_contract.md and provenance_reference_contract.md v0.1.0; producer schema is source-specific | 18-validation | EvidenceReviewPort — `architecture/domains/18-validation/ports/evidence_review_port.md` v0.1.0 | 15-persistence |
+| Evidence | Request/consume integrity verification result | 15 owns integrity mechanism; source owns expected content | 03 evidence references v0.1.0; 15 integrity/storage mechanics v0.1.0 | 18-validation | EvidenceReviewPort — `architecture/domains/18-validation/ports/evidence_review_port.md` v0.1.0 | 15-persistence |
+| Evidence | Query evidence for an independent review | Source-producing domain; canonical reference shape in 03 | 03 evidence_reference_contract.md and provenance_reference_contract.md v0.1.0; producer schema is source-specific | 18-validation | EvidenceReviewPort — `architecture/domains/18-validation/ports/evidence_review_port.md` v0.1.0 | 15-persistence |
+| Evidence | Quarantine an artifact | 15-persistence lifecycle/integrity mechanics | 15 internal integrity/lifecycle contracts | INTERNAL — 15 lifecycle | No public consumer port | 15-persistence |
+| Evidence | Authorized deletion/purge | 15-persistence retention lifecycle; 14-safety owns privacy constraints | 14 privacy constraints v0.1.0; 15 retention lifecycle v0.1.0 | INTERNAL — 15 lifecycle | No public consumer port | 15-persistence |
 
 The registry does not complete the method-specific contracts. Typed request/result schemas, detailed preconditions, postconditions, failure mappings, idempotency, concurrency, and per-method acceptance criteria remain required before implementation readiness. Those details MUST be completed by the listed public-port owner, not invented by 15-persistence.
 
