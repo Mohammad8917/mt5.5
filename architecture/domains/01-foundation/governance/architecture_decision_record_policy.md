@@ -12,7 +12,7 @@ DOMAIN: 01-foundation
 SUBDOMAIN: governance
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: NORMATIVE_POLICY_DRAFTED_PENDING_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.13 through the latest stable Python release; Python 3.12 is not supported.
 MT5_COMPATIBILITY: TBD
 
@@ -94,9 +94,25 @@ REVIEWER: PENDING
 
 An architecture decision record (ADR) is the authoritative, versioned record of a decision that changes or constrains system architecture. This policy defines the ADR lifecycle and minimum decision evidence. It does not appoint an architecture authority or approve any individual decision.
 
-An ADR may be accepted only by an authority explicitly designated in an approved governance record applicable to the decision scope. The authority identity, scope, and approval evidence MUST be verifiable. If the applicable authority is absent, ambiguous, expired, or outside its scope, the ADR remains PENDING and MUST NOT be treated as accepted. Authors MUST NOT approve their own ADRs.
+An ADR may be accepted only by the authority designated below or by a valid delegate recorded under this policy. The authority identity, scope, and approval evidence MUST be verifiable. If the applicable authority is absent, ambiguous, expired, or outside its scope, the ADR remains PENDING and MUST NOT be treated as accepted. Authors and persons who materially prepared the decision MUST NOT approve their own ADRs.
 
-## 2. When an ADR is required
+## 2. Default architecture decision authority
+
+For this repository, the GitHub account that owns the repository is the default Architecture Decision Authority (ADA). This designation is derived from the repository's authoritative owner metadata, not from file authorship, branch permissions, commit access, or maintainer labels. At the current repository baseline, the owner account is `Mohammad8917` (`User` account).
+
+The ADA may approve architecture ADRs within the repository's architecture scope. Repository administrators, maintainers, domain owners, reviewers, and committers do not acquire ADR approval authority solely from those permissions or roles.
+
+The repository owner may delegate a defined ADR scope to an independent person or governance body only through an explicit, versioned governance record that identifies the delegate, scope, effective date, expiry/revocation conditions, and evidence of the owner's authorization. A delegation MUST be discoverable from the repository and MUST predate the approval it authorizes. A delegation cannot authorize self-approval by an ADR author or material contributor.
+
+If the repository owner is the ADR author or materially prepared the decision, the owner MUST NOT approve that ADR. An independent delegate must be validly designated before review; otherwise the ADR remains PROPOSED/PENDING. No implicit substitute authority is permitted.
+
+### 2.1 Required approval evidence
+
+Approval MUST be recorded as an explicit GitHub pull-request review with state `APPROVED` by the ADA or a valid delegate. The review record and linked ADR evidence MUST identify the ADR ID and version, exact ADR blob/revision SHA, affected domains and decision scope, target repository/baseline SHA, approving account, and timestamp. The reviewed revision MUST be the revision proposed for acceptance. Any subsequent material change, changed blob SHA, scope expansion, or baseline change invalidates the approval and requires renewed review.
+
+A commit, merge, branch protection setting, successful check, ordinary issue/PR comment, author assertion, or review by an unauthorized account is not approval evidence. The approval event must be independently retrievable from GitHub and retained with the ADR. An ADR MUST remain PROPOSED or UNDER_REVIEW until this evidence is present and verified.
+
+## 3. When an ADR is required
 
 An ADR is required before adopting or changing any decision that materially affects:
 - domain ownership, bounded contexts, dependency direction, or module boundaries;
@@ -108,7 +124,7 @@ An ADR is required before adopting or changing any decision that materially affe
 
 Routine implementation choices that remain within an accepted architecture and do not alter public behavior, ownership, compatibility, or risk boundaries do not require a separate ADR.
 
-## 3. Required ADR content
+## 4. Required ADR content
 
 Each ADR MUST contain:
 - stable ADR identifier, title, status, creation date, and accountable decision owner;
@@ -125,7 +141,7 @@ Each ADR MUST contain:
 
 Unsupported claims, missing evidence, and unresolved material assumptions MUST be stated explicitly rather than silently resolved.
 
-## 4. Lifecycle and status semantics
+## 5. Lifecycle and status semantics
 
 The lifecycle is:
 1. DRAFT: incomplete working record; no authority.
@@ -138,24 +154,24 @@ The lifecycle is:
 
 Only ACCEPTED ADRs are authoritative decisions. DRAFT, PROPOSED, UNDER_REVIEW, REJECTED, WITHDRAWN, and SUPERSEDED records MUST NOT be presented as current approval. Missing or unverifiable approval evidence keeps the ADR out of ACCEPTED.
 
-## 5. Approval and change control
+## 6. Approval and change control
 
-Approval MUST bind the ADR identifier/version, exact decision text, affected scope, repository/baseline where relevant, approving authority, and timestamp/evidence. A later material change to the decision requires a new ADR revision or superseding ADR and renewed approval.
+Approval MUST bind the ADR identifier/version, exact ADR blob/revision SHA and decision text, affected scope, repository/baseline where relevant, approving authority, and timestamp/evidence as defined in section 2.1. A later material change to the decision requires a new ADR revision or superseding ADR and renewed approval.
 
 This policy consumes authoritative-reference requirements and the designated decision authority established by governance. Change proposals consume this ADR policy; this ADR policy does not depend on the change-control workflow.
 
 A commit, pull-request merge, reviewer comment, or implementation already present in a branch is not, by itself, ADR approval.
 
-## 6. Immutability, correction, and supersession
+## 7. Immutability, correction, and supersession
 
 An accepted ADR MUST NOT be silently rewritten. Corrections to clerical metadata MUST preserve an auditable history. A changed decision requires a new version or superseding ADR that identifies the prior record and explains the change. Rejected and superseded ADRs remain discoverable.
 
-## 7. Validation and failure behavior
+## 8. Validation and failure behavior
 
 Before an ADR is accepted, reviewers MUST verify completeness, evidence provenance, affected ownership, dependency direction, compatibility impact, non-waivable safety constraints, and authority scope.
 
 Missing authority, conflicting evidence, unresolved ownership, circular dependency, or an unbounded risk leaves the ADR PENDING/BLOCKED. No implied approval, default approval, or self-approval is permitted.
 
-## 8. Required verification
+## 9. Required verification
 
 Verify that incomplete ADRs cannot be accepted; authority scope is checked; self-approval is rejected; accepted decisions are immutable; supersession preserves lineage; and branch/merge state cannot substitute for approval.

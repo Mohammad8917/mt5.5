@@ -91,7 +91,7 @@ REVIEWER: PENDING
 
 ## 1. Purpose and boundary
 
-This policy defines the controlled lifecycle for architecture-affecting and engineering-governed changes. It owns change classification, impact assessment, required review evidence, approval binding, and change traceability. It does not define ADR content, appoint governance authorities, administer repository branches, or implement domain changes.
+This policy defines the controlled lifecycle for architecture-affecting and engineering-governed changes. It owns change classification, impact assessment, required review evidence, approval binding, and change traceability. It does not define ADR content, appoint general project governance authorities, administer repository branches, or implement domain changes. Architecture ADR approval authority is determined exclusively by the repository-owner designation and delegation rules in the 01-foundation Architecture Decision Record Policy.
 
 ## 2. Change classification
 
@@ -135,7 +135,7 @@ A change MUST NOT advance by inference. Missing evidence, unresolved ownership, 
 
 ## 5. Approval authority
 
-Approval authority MUST come from an applicable, approved governance record or repository governance control. The change record MUST identify the authority, its scope, and verifiable approval evidence. This policy does not invent roles or grant authority.
+Approval authority MUST come from an applicable, approved governance record or repository governance control. For architecture ADRs, the applicable authority is the repository owner or a valid delegate under the 01-foundation Architecture Decision Record Policy. The change record MUST identify the authority, its scope, and verifiable approval evidence. Repository permissions alone do not grant architecture decision authority.
 
 If no applicable authority is designated, or the authority's scope cannot be verified, approval is BLOCKED. The proposal author cannot substitute their own assertion for the required approval. A commit, merge, branch name, or successful check is not approval evidence.
 
