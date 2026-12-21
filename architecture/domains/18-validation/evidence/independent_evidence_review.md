@@ -98,7 +98,7 @@ This contract defines independent review of submitted engineering evidence for p
 
 ## 2. Required inputs
 
-Inputs are immutable evidence references, 03 provenance/source references, 15-persistence integrity and repository status, the exact claim/acceptance criterion being supported, producer identity, capture/test context, and reviewer identity.
+Inputs are immutable evidence references, 03 provenance/source references, integrity and repository outcomes retrieved through the 18-owned EvidenceReviewPort, the exact claim/acceptance criterion being supported, producer identity, capture/test context, and reviewer identity.
 
 ## 3. Reviewer independence
 
