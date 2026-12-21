@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Structured inventory schema, catalog taxonomy, compatibility inter
 OWNER: 12-analysis-tools
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 07-terminal build identity evidence, native tool/indicator catalog identifiers, 06-observation evidence/provenance, and 15-persistence evidence references only.
+ALLOWED_DEPENDENCIES: 07-terminal build identity evidence, native tool/indicator catalog identifiers, 06-observation evidence/provenance, and 03-contracts canonical evidence/provenance reference contracts only.
 FORBIDDEN_DEPENDENCIES: Treating undocumented claims as proof, editing source evidence, external tool registries as local evidence, and making suitability decisions.
-DEPENDENCY_DIRECTION: Evidence substantiates the target-build inventory; the inventory and availability policies consume these immutable references to produce capability status.
-UPSTREAM_DEPENDENCIES: 07-terminal target-build identity; 06-observation visual evidence; native tool/indicator catalog; evidence/provenance contracts.
-DOWNSTREAM_CONSUMERS: Target-build inventory, tool availability/compatibility, unsupported disposition, and independent validation.
+DEPENDENCY_DIRECTION: 12-analysis-tools produces the target-build evidence package; 16-application coordinates durable submission through its EvidenceSubmissionPort; 15-persistence implements the adapter; inventory and availability policies consume immutable references to produce capability status.
+UPSTREAM_DEPENDENCIES: 07-terminal target-build identity; 06-observation visual evidence; native tool/indicator catalog; 03 evidence/provenance references.
+DOWNSTREAM_CONSUMERS: 16-application evidence submission workflow; target-build inventory; tool availability/compatibility; unsupported disposition; and 18-validation independent review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 12-analysis-tools owns required evidence semantics for native tool inventory. 07-terminal owns build facts; 06-observation owns original frames; 15-persistence owns durable evidence storage.
+DATA_OWNERSHIP: 12 owns required evidence semantics for native tool inventory. 07 owns build facts; 06 owns original frames; 16 owns the consumer-owned submission port; 15 owns adapter and durable evidence storage mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
