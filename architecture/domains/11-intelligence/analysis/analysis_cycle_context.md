@@ -26,9 +26,9 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Canonical analysis-cycle, request/correlation, snapshot/evidence-reference contracts, market-data identity/time contracts, and rulebook version contracts only.
 FORBIDDEN_DEPENDENCIES: Acquiring market data, mutating source snapshots, owning rulebook contents, scheduling application workflows, and directly writing persistence stores.
-DEPENDENCY_DIRECTION: The context records which immutable inputs and versions a cycle used; application orchestrates cycle execution and persistence stores records through repository ports.
+DEPENDENCY_DIRECTION: The context records immutable inputs and versions; 16-application orchestrates execution and invokes its consumer-owned AnalysisPersistencePort; 15 implements the port without owning context meaning.
 UPSTREAM_DEPENDENCIES: 03-contracts stable identity/request/trace and snapshot/evidence references; 09-market-data symbol/time context; 10-market-structure rulebook version.
-DOWNSTREAM_CONSUMERS: All intelligence analysis outputs, confidence/confluence records, timeframe synthesis, reporting, and persistence.
+DOWNSTREAM_CONSUMERS: Intelligence analysis outputs, confidence/confluence records, timeframe synthesis, reporting, and the 16-application workflow that persists the context through its public port.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns analysis-cycle identity and interpretation-context metadata. Source domains own observation snapshots and rulebooks; application owns execution scheduling; persistence owns durable storage.
+DATA_OWNERSHIP: 11 owns analysis-cycle identity and interpretation-context metadata. Source domains own observation snapshots/rulebooks; 16 owns execution scheduling and the public persistence port; 15 owns adapter/durable storage mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

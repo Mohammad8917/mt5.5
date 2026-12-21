@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: Approved analysis-cycle, descriptive market-state, structu
 FORBIDDEN_DEPENDENCIES: Direct chart/terminal access, inventing unsupported conclusions, hiding contradictory/missing evidence, rendering toolkit dependencies, and order/trade execution.
 DEPENDENCY_DIRECTION: Intelligence defines report meaning and required content; application orchestrates report production and presentation renders it without changing semantic content.
 UPSTREAM_DEPENDENCIES: Intelligence analysis, confidence, evidence, timeframe, and abstention models; 10-market-structure classification outputs; 03-contracts report/evidence references.
-DOWNSTREAM_CONSUMERS: 16-application Level Four workflow, persistence report repository, and 17-presentation report rendering.
+DOWNSTREAM_CONSUMERS: 16-application Level Four workflow and its consumer-owned AnalysisPersistencePort; 17-presentation report rendering.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: See normative specification below; executable enforcement pendin
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: See normative specification and acceptance scenarios below; independent validation pending.
-DATA_OWNERSHIP: 11-intelligence owns Level Four report semantic schema and content requirements. Application owns workflow sequencing; presentation owns visual rendering; source domains own original facts.
+DATA_OWNERSHIP: 11 owns Level Four report semantic schema and content requirements. 16 owns workflow sequencing and its public persistence port; 17 owns rendering; source domains own original facts; 15 owns adapter/storage mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
