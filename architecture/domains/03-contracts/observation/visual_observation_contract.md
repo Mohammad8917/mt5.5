@@ -26,9 +26,9 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Stable identifier, evidence/provenance reference, observation-region contract, and explicit source-domain value references only.
 FORBIDDEN_DEPENDENCIES: Owning source image bytes, asserting market truth from OCR alone, direct capture APIs, and persistence backend implementation.
-DEPENDENCY_DIRECTION: 06-observation owns capture/OCR observation production; 03-contracts defines the interoperable visual observation shape; 09-market-data normalizes market-specific meaning.
+DEPENDENCY_DIRECTION: 06-observation owns capture/OCR observation production; 03-contracts defines the interoperable visual observation shape; 09-market-data normalizes market-specific meaning; 16-application coordinates durable handoff through its ObservationPersistencePort; 15 implements the adapter.
 UPSTREAM_DEPENDENCIES: Stable identifier; evidence/provenance references; 06-observation region/OCR semantics.
-DOWNSTREAM_CONSUMERS: 06-observation producers, 09-market-data extractors, 08-chart recognition, 15-persistence, and validation.
+DOWNSTREAM_CONSUMERS: 06-observation producers, 09-market-data extractors, 08-chart recognition, 16-application workflow through its ObservationPersistencePort, and validation. 15-persistence implements the adapter only.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN

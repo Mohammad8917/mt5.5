@@ -26,9 +26,9 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Stable identifier, evidence/provenance, domain error, and explicitly referenced analysis-result contracts only.
 FORBIDDEN_DEPENDENCIES: Implementing analysis rules, owning source observations, adding trade/order fields without approval, and depending on private domain models.
-DEPENDENCY_DIRECTION: 11-intelligence owns proposal meaning and source fields; 03-contracts owns the stable exchange shape; application/presentation/persistence consume the public versioned contract.
+DEPENDENCY_DIRECTION: 11-intelligence owns proposal meaning and source fields; 03-contracts owns the stable exchange shape; 16-application consumes it through its AnalysisPersistencePort; 15-persistence implements that port without owning proposal semantics.
 UPSTREAM_DEPENDENCIES: 11-intelligence analysis proposal semantics; stable identifiers; evidence/provenance references; domain error taxonomy.
-DOWNSTREAM_CONSUMERS: 16-application analysis workflow; 17-presentation report view models; 15-persistence analysis repository; 18-validation.
+DOWNSTREAM_CONSUMERS: 16-application analysis workflow and its AnalysisPersistencePort; 17-presentation report view models; 18-validation. 15-persistence is the adapter implementer only.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
