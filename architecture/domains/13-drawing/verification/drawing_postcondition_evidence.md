@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: 06-observation captured visual evidence, 08-chart chart-st
 FORBIDDEN_DEPENDENCIES: Market-analysis detection implementation, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Produces the drawing-operation Postcondition Evidence record from fresh chart evidence and owned expectations; 05-interaction and 13-drawing Reconciliation consume that evidence. Reconciliation does not produce or own Postcondition Evidence.
 UPSTREAM_DEPENDENCIES: 06-observation capture/evidence; 08-chart chart-state verification; 13-drawing managed identity, proposal, anchors, style, and ownership.
-DOWNSTREAM_CONSUMERS: 05-interaction common postcondition workflow; 13-drawing reconciliation/lifecycle; 15-persistence; 18-validation.
+DOWNSTREAM_CONSUMERS: 05-interaction common postcondition workflow; 13-drawing reconciliation/lifecycle; 16-application evidence submission workflow; 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing Postcondition Evidence owns the drawing-operation postcondition verdicts, evidence-binding requirements, and evidence record defined by this contract. Reconciliation is a downstream consumer only and does not produce or own Postcondition Evidence; 06-observation owns captured visual evidence and provenance, 08-chart owns chart-state facts, and proposal/identity/anchor/style contracts own their respective expected values.
+DATA_OWNERSHIP: 13 owns drawing-operation postcondition verdicts, evidence-binding requirements, and its evidence record. Reconciliation is a downstream consumer only; 06 owns captured visual evidence/provenance; 08 owns chart-state facts; 16 coordinates durable submission through its public EvidenceSubmissionPort; 15 implements the adapter.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -124,7 +124,7 @@ Missing capture, incomplete viewport, object correlation ambiguity, wrong chart 
 
 ## 6. Dependency direction
 
-proposal + 06 visual evidence + 08 chart-state verification + 13 ownership/anchor/style expectations → Postcondition Evidence (produced and owned by this contract) → 05-interaction common postcondition / 13-drawing Reconciliation (consumer only).
+proposal + 06 visual evidence + 08 chart-state verification + 13 ownership/anchor/style expectations → Postcondition Evidence (produced and owned by this contract) → 05-interaction common postcondition / 13-drawing Reconciliation; 16 application workflow coordinates durable submission through its EvidenceSubmissionPort.
 
 Reconciliation consumes the resulting evidence to inform its own comparison and classification; it does not create, revise, or own the Postcondition Evidence record. This contract does not depend on Reconciliation or on 05 interaction workflow implementation.
 
