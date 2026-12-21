@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Generating test evidence, operating evidence repositories, definin
 OWNER: 18-validation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts evidence/provenance, 15-persistence integrity/repository, and domain-owned verification claims/criteria only.
+ALLOWED_DEPENDENCIES: 03-contracts evidence/provenance; 18-owned EvidenceReviewPort; source-domain evidence references; and 15-produced integrity/storage outcomes only through the declared public port.
 FORBIDDEN_DEPENDENCIES: Self-certifying evidence produced by the same unchecked process, altering source artifacts, accepting unverifiable screenshots/logs, and conflating evidence review with test execution.
-DEPENDENCY_DIRECTION: Evidence producers submit immutable references; persistence provides integrity-verified artifacts; independent validation reviews provenance and fitness for the stated claim.
-UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance; 15-persistence evidence integrity/repository; approved domain-owned test/acceptance criteria.
+DEPENDENCY_DIRECTION: Evidence producers submit immutable references; 15 implements the 18-owned EvidenceReviewPort and supplies committed artifacts/integrity outcomes; independent validation reviews provenance and fitness for the stated claim.
+UPSTREAM_DEPENDENCIES: 03 evidence/provenance; 18-owned EvidenceReviewPort; 15 adapter outcomes through that port; approved domain-owned test/acceptance criteria.
 DOWNSTREAM_CONSUMERS: Capability acceptance evaluation, quality gate enforcement, architecture governance, and release evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 18-validation owns independent evidence review findings and review verdicts. Producers own original evidence content; 15-persistence owns durable storage/integrity mechanics; criteria remain with domain owners.
+DATA_OWNERSHIP: 18 owns independent evidence review findings, review verdicts, and the review-specific public read port. Producers own original evidence content; 15 owns adapter/storage/integrity mechanics; criteria remain with domain owners.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -89,6 +89,8 @@ REVIEWER: PENDING
 -->
 
 # Independent Evidence Review
+
+The review retrieves submitted artifacts and integrity outcomes only through the 18-owned `EvidenceReviewPort`. 15-persistence is the adapter/integrity implementer, not a direct dependency of the review use case.
 
 ## 1. Responsibility
 
