@@ -18,7 +18,7 @@ PRIMARY_RESPONSIBILITY: Defines the public Observation persistence boundary requ
 SCOPE: Append candidate, commit batch, retrieve by stable identity, query, and enumerate revisions/lineage.
 OUT_OF_SCOPE: Persistence adapter implementation, storage paths/vendor types, source-domain payload semantics, and method-specific operational details reserved for the owning port's subsequent method-contract specification.
 OWNER: 16-application
-ALLOWED_DEPENDENCIES: 03 generic repository-port rules; 06-observation owns Observation, Observation Provenance, and Processing Lineage schemas and semantic meaning.; and 14-safety constraints where applicable.
+ALLOWED_DEPENDENCIES: 03 generic repository-port rules; 06-observation individual Observation/Provenance/Lineage schemas; 09-market-data MarketObservationBatch schema; and 14-safety constraints where applicable.
 FORBIDDEN_DEPENDENCIES: 15 adapter/private implementation; database/session/vendor/path details; source-domain implementation internals; and reverse dependencies from source domains into this port.
 DEPENDENCY_DIRECTION: 16-owned public port → 15-persistence adapter → storage; source domains provide opaque schema-versioned payloads without depending on this port.
 UPSTREAM_DEPENDENCIES: 03 generic repository-port rules and the exact source-owned schemas/references listed below.
@@ -49,9 +49,11 @@ Append candidate; commit batch; retrieve; query; enumerate revisions/lineage.
 
 ## 3. Source-owned payloads
 
-06-observation owns Observation, Observation Provenance, and Processing Lineage schemas and semantic meaning.
+06-observation owns individual Observation, Observation Provenance, and Processing Lineage schemas/meaning; 09-market-data owns MarketObservationBatch identity, membership, ordering, and shared-context semantics.
 
 The port carries source-owned schema identifiers/versions and payloads opaquely. It MUST NOT redefine source fields, change their meaning, or require 15 to import source-domain schema internals.
+
+Authoritative source contracts: 06 `observation_provenance_record.md` and `processing_lineage_record.md` v0.1.0; 09 `market_observation_batch.md` v0.1.0; 03 evidence/provenance reference contracts v0.1.0.
 
 ## 4. Generic contract and implementer boundary
 
