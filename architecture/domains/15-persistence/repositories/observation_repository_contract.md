@@ -18,19 +18,19 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the persistence repository contract for storing, retrieving, and querying normalized visual/market observation records.
-SCOPE: Observation-specific repository operations, batch/record identity, provenance linkage, and retrieval consistency.
-OUT_OF_SCOPE: Observation schema ownership, visual extraction implementation, and generic repository port semantics.
+PRIMARY_RESPONSIBILITY: Defines the 15-private adapter boundary implementing the 16-owned ObservationPersistencePort.
+SCOPE: Adapter implementation coverage, opaque observation-envelope handling, and durable storage guarantees.
+OUT_OF_SCOPE: Public port ownership/method semantics, Observation schema ownership, and visual extraction implementation.
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts generic repository-port and stable identity/evidence/provenance references; 14-safety privacy/authorization constraints; and 15-persistence generic observation envelope/storage/transaction/schema/retention contracts only.
-FORBIDDEN_DEPENDENCIES: OCR/capture implementation, observation interpretation, market-structure analysis, chart presentation, and concrete storage backend internals.
-DEPENDENCY_DIRECTION: 06-observation owns payload schema/semantics and consumes this 15-persistence observation-specific port, which conforms to the 03 generic repository-port contract; 15-persistence accepts an opaque schema-versioned envelope and does not import 06 implementation or schema definitions.
-UPSTREAM_DEPENDENCIES: 03 generic repository-port and stable identity/evidence/provenance references; 14-safety privacy/authorization constraints; 15-persistence generic observation storage envelope, transaction boundary, schema migration, and retention policy.
-DOWNSTREAM_CONSUMERS: 06-observation producers; 09-market-data/10-market-structure/11-intelligence consumers; 16-application; 15-persistence adapters.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+ALLOWED_DEPENDENCIES: 03 generic repository rules/references; 16-owned ObservationPersistencePort; applicable 14-safety constraints; and 15-private storage/transaction/schema/retention services.
+FORBIDDEN_DEPENDENCIES: 06 schema/implementation internals; 09/10/11/16 workflow implementations; consumer imports of 15-private APIs; and backend types/paths exposed across the port.
+DEPENDENCY_DIRECTION: 16-owned ObservationPersistencePort → 15 adapter → storage; 06 owns payload meaning and supplies opaque schema-versioned envelopes; 15 does not depend on 06.
+UPSTREAM_DEPENDENCIES: 03 generic rules/references; 16 public port declaration; applicable 14 constraints; 15-private storage/transaction/schema/retention services.
+DOWNSTREAM_CONSUMERS: 15-persistence storage/transaction adapters only; cross-domain callers use the 16-owned public port.
+PUBLIC_INTERFACES: NONE — this file defines no consumer-facing public port.
+INTERNAL_INTERFACES: 15-private observation repository adapter and storage gateway; not exported.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns observation repository operations and storage guarantees. 06-observation owns observation schema, provenance, and semantic meaning.
+DATA_OWNERSHIP: 15 owns adapter implementation and durable storage guarantees. 06 exclusively owns Observation/Provenance/Lineage schema and meaning; 16 owns the public port.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,47 +87,43 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
-# Observation Repository Port Contract
+# Observation Repository Adapter Contract
 
 ## 1. Responsibility
 
-This contract defines generic durable operations for schema-versioned observation envelopes. It does not own observation payload semantics or query/business rules.
+This file defines the 15-persistence internal adapter contract for implementing the consumer-owned ObservationPersistencePort. It does not define a public repository port, own Observation payload semantics, or declare a dependency for 06/09/10/11/16 consumers.
 
-## 2. Ownership boundary
+## 2. Public-port binding
 
-06-observation owns the logical payload schema, provenance meaning, and observation lifecycle. 15-persistence owns this public generic repository port, the opaque envelope, and storage/transaction guarantees. The port carries the 06 schema ID/version as opaque metadata; it does not import 06 fields.
+The public port is owned exclusively by 16-application:
+`architecture/domains/16-application/ports/observation_persistence_port.md`
 
-## 3. Operations
+15-persistence implements that port. The adapter MUST conform to the 03 generic repository-port rules and MUST NOT publish a competing 15-owned interface.
 
-The port supports:
-- append a candidate observation envelope;
-- commit an observation batch atomically;
-- retrieve by stable record/batch identity;
-- query by approved envelope metadata and source/time references;
-- enumerate revisions/lineage;
-- request retention-governed deletion through the canonical 15 policy.
+## 3. Payload and schema ownership
 
-All operations return typed 03 result/error references and explicit commit/failure state.
+06-observation owns the Observation, Observation Provenance, and Processing Lineage schemas and their semantic meaning. The adapter accepts and returns opaque, schema-versioned envelopes and stable 03 references. It MUST preserve schema identity/version and payload bytes/meaning; it MUST NOT import 06 implementation modules, define 06 fields, normalize domain meaning, or reinterpret unknown versions.
 
-## 4. Invariants
+## 4. Adapter operation coverage
 
-Committed payload bytes and identity are immutable. Duplicate idempotency keys return the original committed result or a stable conflict; they do not create duplicate records. Batch commit is all-or-nothing. Queries never expose uncommitted records as accepted.
+The adapter provides implementation for the operations declared by the 16-owned port: append candidate, commit batch, retrieve by stable identity, query, and enumerate revisions/lineage. The exact typed request/result schema, method semantics, and consumer pre/postconditions are owned by 16 and remain subject to the method-specific contract work tracked separately from F-01.
 
-## 5. Privacy and authorization
+Retention-governed deletion is a 15-internal lifecycle operation. It is not exposed as an Observation consumer method by this contract.
 
-14-safety privacy/authorization constraints apply to reads, exports, and deletion. The repository does not grant access based on possession of an ID. Authorization is checked by the approved application/safety boundary.
+## 5. Persistence guarantees
 
-## 6. Failure behavior
+The adapter preserves immutable committed payloads and stable identity bindings. Batch atomicity, idempotency, concurrency, recovery, and query execution guarantees are provided by 15 implementation mechanics only to the extent required by the approved 16 port contract and common 03 rules. No stronger guarantee may be claimed without explicit verification evidence.
 
-Missing schema reference, integrity failure, transaction uncertainty, incompatible schema version, unauthorized access, or storage failure returns a typed non-success result. No partial success is fabricated.
+## 6. Dependency boundary
 
-## 7. Dependency direction
+`16 ObservationPersistencePort → 15 observation adapter → 15 storage/transaction services`
 
-06 observation producer/consumer → 15 observation-specific repository port (conforming to the 03 generic repository-port contract) → 15 storage adapter
+The adapter may depend on 03 generic contracts, 16 public port declarations as an interface boundary, 14-safety constraints where applicable, and 15-private storage/transaction/retention services. It MUST NOT depend on 06/09/10/11/16 workflow implementation, import 06 schema internals, or expose database/vendor/path types.
 
-15-persistence does not depend on 06-observation implementation or schema internals.
+## 7. Private interfaces
 
-## 8. Required verification
+Any repository class, storage gateway, transaction coordinator, or backend-specific API within 15 is private to 15. It MUST NOT be named as PUBLIC_INTERFACE or listed as a dependency of another domain. No cross-domain consumer may instantiate or call it directly.
 
-Test append, atomic batch, duplicate idempotency, immutable committed bytes, query filtering, schema-version preservation, retention deletion authorization, and transaction failure.
+## 8. Verification boundary
 
+Verify that the adapter implements only the 16-owned port, preserves opaque 06 schema/version references, does not import 06 implementation, exposes no backend details, and does not create a reverse dependency or cycle. These are architectural requirements; execution evidence is not claimed by this document.

@@ -18,19 +18,19 @@ MT5_COMPATIBILITY: TBD
 
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
-PRIMARY_RESPONSIBILITY: Defines the persistence repository contract for storing, retrieving, and verifying evidence artifact records and references.
-SCOPE: Evidence-specific repository operations, artifact/metadata association, integrity verification access, and retention lifecycle integration.
-OUT_OF_SCOPE: Evidence reference schema ownership, raw capture implementation, and generic repository port semantics.
+PRIMARY_RESPONSIBILITY: Defines the 15-private adapter boundary implementing the 16-owned EvidenceSubmissionPort and 18-owned EvidenceReviewPort.
+SCOPE: Adapter implementation coverage, opaque evidence artifacts/manifests, and durable storage/integrity mechanics.
+OUT_OF_SCOPE: Public port ownership/method semantics, evidence-producer schema ownership, raw capture implementation, and privacy-policy ownership.
 OWNER: 15-persistence
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts generic repository-port and evidence-reference/provenance contracts; 14-safety privacy/authorization constraints; and 15-persistence evidence storage/hash-integrity/transaction/retention contracts only.
-FORBIDDEN_DEPENDENCIES: Capture/OCR implementation, privacy classification ownership, diagnostic export authorization, and concrete storage backend implementation.
-DEPENDENCY_DIRECTION: 06-observation and other evidence producers define artifact/provenance meaning; 15-persistence defines repository operations and storage guarantees. 14-safety constraints apply to access and retention.
-UPSTREAM_DEPENDENCIES: 03 generic repository-port and evidence-reference/provenance contracts; 14-safety privacy/authorization constraints; 15-persistence evidence storage model, hash integrity, transaction boundary, and retention policy.
-DOWNSTREAM_CONSUMERS: 06-observation and other evidence producers; 13-drawing/14-safety/16-application consumers; 15-persistence evidence adapters.
-PUBLIC_INTERFACES: TBD
-INTERNAL_INTERFACES: TBD
+ALLOWED_DEPENDENCIES: 03 generic evidence/provenance references; 16-owned EvidenceSubmissionPort; 18-owned EvidenceReviewPort; 14-safety constraints; and 15-private storage/integrity/transaction/retention services.
+FORBIDDEN_DEPENDENCIES: Producer schema/implementation internals; 16/18 workflow implementations; consumer imports of 15-private APIs; and backend types/paths exposed across public ports.
+DEPENDENCY_DIRECTION: 16 EvidenceSubmissionPort and 18 EvidenceReviewPort → 15 adapter → storage/integrity services; evidence producers own artifact meaning; 14 supplies privacy constraints; 15 does not depend on producers or consumers.
+UPSTREAM_DEPENDENCIES: 03 generic references; 16/18 public port declarations; 14-safety privacy/authorization constraints; 15-private storage/integrity/transaction/retention services.
+DOWNSTREAM_CONSUMERS: 15-persistence storage/integrity/transaction adapters only; cross-domain callers use the 16- or 18-owned public ports.
+PUBLIC_INTERFACES: NONE — the public interfaces are owned by 16-application and 18-validation, not by 15.
+INTERNAL_INTERFACES: 15-private evidence adapter, integrity service, quarantine, and retention/deletion lifecycle interfaces; not exported.
 CIRCULAR_DEPENDENCIES: FORBIDDEN
 
 INPUTS: TBD — typed contract required where applicable.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 15-persistence owns evidence repository operations, artifact/metadata atomic persistence, and integrity verification access. Producing domains own artifact content/provenance; 14-safety owns privacy constraints.
+DATA_OWNERSHIP: 15 owns adapter implementation, durable storage, and integrity/retention mechanics. Producers own artifact/provenance meaning; 03 owns generic reference shape; 14 owns privacy constraints; 16/18 own their public ports.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,45 +87,47 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
-
-# Evidence Repository Contract
+# Evidence Repository Adapter Contract
 
 ## 1. Responsibility
 
-This contract defines the storage-facing operations for persisting, retrieving, and verifying evidence artifacts and their metadata. It does not own capture, provenance semantics, hash algorithms, or storage layout.
+This file defines the 15-persistence internal adapter contract for implementing consumer-owned evidence ports. It does not define a public repository port, own producer evidence meaning, or grant consumers direct access to persistence internals.
 
-## 2. Operations
+## 2. Public-port bindings
 
-The repository port MUST provide:
-- create/store one evidence bundle using the atomic staged-commit protocol;
-- retrieve a committed artifact/manifest by stable evidence reference;
-- retrieve metadata without exposing raw storage locators;
-- verify artifact, metadata, and manifest integrity;
-- query evidence by approved provenance/target/time references;
-- quarantine an integrity-failed artifact;
-- submit a retention-authorized deletion request and retrieve its verification result.
+Two public ports are intentionally separate because their use cases and owners differ:
 
-Repository methods return typed success/failure outcomes and stable evidence references. They MUST NOT expose backend paths or permit unverified direct mutation.
+- Evidence submission/store: 16-application owns `EvidenceSubmissionPort` at `architecture/domains/16-application/ports/evidence_submission_port.md`.
+- Independent evidence retrieval/review: 18-validation owns `EvidenceReviewPort` at `architecture/domains/18-validation/ports/evidence_review_port.md`.
 
-## 3. Write semantics
+15-persistence implements both public ports. This adapter contract is not itself a consumer-facing port and MUST NOT be treated as one.
 
-A store operation is idempotent by operation/evidence identity. The repository returns COMMITTED only after all artifact bytes, metadata, manifest, and integrity checks are durable. STAGED/UNKNOWN records are not visible through normal reads.
+## 3. Payload and reference ownership
 
-A duplicate evidence ID with different bytes/metadata is a conflict, not an overwrite.
+Each evidence-producing domain owns its artifact content, producer-specific metadata, and provenance facts. 03-contracts owns only canonical stable evidence/provenance reference shapes. 14-safety owns privacy and authorized-purpose constraints. 15 accepts opaque artifacts/manifests and references; it MUST NOT own source meaning, privacy classification policy, or producer schema fields.
 
-## 4. Read semantics
+## 4. Adapter operation coverage
 
-Reads return immutable content/metadata references plus integrity and lifecycle status. Integrity verification failure quarantines the record and prevents normal consumer access. A repository read MUST NOT silently repair or rewrite the artifact.
+The adapter implements the store operation exposed by the 16-owned EvidenceSubmissionPort and the artifact/metadata retrieval, integrity-result access, and bounded query operations exposed by the 18-owned EvidenceReviewPort.
 
-## 5. Retention boundary
+Quarantine and authorized deletion are 15-internal lifecycle operations in this scope. They are not exposed as public methods by this adapter contract. A future external command port requires a separately identified consumer use case and an approved owner; no implicit owner is assigned here.
 
-The repository does not decide retention duration or deletion eligibility. It executes only a valid deletion command from the 15-persistence retention lifecycle and records a verifiable deletion outcome. 14-safety privacy constraints and any active legal hold remain mandatory.
+## 5. Persistence guarantees
 
-## 6. Dependency direction
+The adapter maintains the required artifact/manifest association, immutable committed content, durable references, and transaction/storage mechanics. It returns integrity and lifecycle facts without redefining their semantic state model. A stored or committed record is not automatically an authenticity or authorization claim. No algorithm/profile or cross-layer status mapping is selected by this F-01 contract.
 
-03 generic repository-port rules + 03 evidence references + 15 evidence storage/hash/transaction/retention contracts → 15 evidence-specific repository port → producers/consumers and backend adapters
+## 6. Dependency boundary
 
-## 7. Required verification
+`16 EvidenceSubmissionPort ─┐`
+`                         ├→ 15 evidence adapter → 15 storage/integrity/transaction services`
+`18 EvidenceReviewPort ────┘`
 
-Test atomic bundle store, idempotency, duplicate conflict, committed-only reads, hash mismatch quarantine, authorized deletion, and no raw path exposure.
+The adapter may depend on 03 generic evidence/provenance references, the two consumer-owned public port declarations, 14-safety privacy/authorization constraints, and 15-private storage/integrity/transaction/retention services. It MUST NOT depend on 06/11/13/16/18 implementations, import producer schema internals, or expose database/vendor/path types.
 
+## 7. Private lifecycle operations
+
+Quarantine, retention scheduling, deletion eligibility, purge, and deletion verification remain within 15-persistence lifecycle ownership unless a separately approved public use case is established. 14-safety constraints are inputs to those operations; 14 does not own the adapter or private persistence interface.
+
+## 8. Verification boundary
+
+Verify that the adapter implements only the 16 and 18 consumer-owned ports, preserves opaque producer-owned payloads/references, enforces the privacy constraints supplied by 14, exposes no backend details, and creates no reverse dependency or cycle. These are architectural requirements; execution evidence is not claimed by this document.
