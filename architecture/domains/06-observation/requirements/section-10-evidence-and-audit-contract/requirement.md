@@ -24,11 +24,11 @@ OUT_OF_SCOPE: Evidence repository implementation, cross-product retention/deleti
 OWNER: 06-observation
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 03-contracts evidence/provenance contracts, 14-safety privacy constraints, 15-persistence evidence integrity/storage guarantees, and observation record contracts only.
+ALLOWED_DEPENDENCIES: 03-contracts evidence/provenance references, 14-safety privacy constraints, 16-owned ObservationPersistencePort and EvidenceSubmissionPort, and 15-persistence integrity/storage guarantees through their adapters only.
 FORBIDDEN_DEPENDENCIES: Claiming durable integrity without verification, discarding provenance, changing source evidence, and owning cross-product retention or export authorization.
-DEPENDENCY_DIRECTION: 06-observation specifies and emits complete observation provenance; 15-persistence guarantees durable storage/integrity and 14-safety constrains privacy/retention/disclosure.
-UPSTREAM_DEPENDENCIES: 03-contracts evidence/provenance/lineage contracts; 14-safety privacy policy; 15-persistence evidence integrity/repository contracts.
-DOWNSTREAM_CONSUMERS: All observation producers, 09-market-data consumers, evidence persistence, and 18-validation.
+DEPENDENCY_DIRECTION: 06-observation specifies and emits complete observation provenance; 16-application coordinates durable handoff through its consumer-owned ports; 15-persistence implements the adapters and storage/integrity mechanics; 14-safety constrains privacy/retention/disclosure.
+UPSTREAM_DEPENDENCIES: 03 evidence/provenance/lineage contracts; 14-safety privacy policy; 16-owned ObservationPersistencePort and EvidenceSubmissionPort; 15 integrity/storage guarantees via adapter contracts, not a direct repository port.
+DOWNSTREAM_CONSUMERS: Observation producers; 09-market-data consumers; 16-application persistence handoff; and 18-validation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation-specific evidence and audit requirements. 15-persistence owns durable storage/integrity; 14-safety owns privacy/retention constraints.
+DATA_OWNERSHIP: 06 owns observation-specific evidence/provenance requirements and payload meaning. 16 owns the application persistence ports; 15 owns adapter/durable storage/integrity mechanics; 14 owns privacy/retention constraints.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
