@@ -26,9 +26,9 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Analysis-cycle identity/version contracts, completed analysis result contracts, stale-analysis validity verdicts, and immutable record/provenance contracts only.
 FORBIDDEN_DEPENDENCIES: Deleting or rewriting prior conclusions, superseding an analysis with an incomplete/unverified result, acquiring new market data, and modifying persistence internals.
-DEPENDENCY_DIRECTION: Supersession consumes a verified newer analysis and validity status, then marks the prior interpretation as no longer current while retaining its lineage.
-UPSTREAM_DEPENDENCIES: Completed analysis/report contracts; analysis-cycle identity; stale-analysis invalidation verdict; persistence immutability and lineage contracts.
-DOWNSTREAM_CONSUMERS: Application current-analysis selection, reporting, historical analysis queries, and persistence repositories.
+DEPENDENCY_DIRECTION: Supersession consumes a verified newer analysis and validity status, then marks the prior interpretation as no longer current while retaining its lineage; 16-application coordinates durable revision/supersession through its AnalysisPersistencePort, implemented by 15-persistence.
+UPSTREAM_DEPENDENCIES: Completed analysis/report contracts; analysis-cycle identity; stale-analysis invalidation verdict; 16-owned AnalysisPersistencePort; 15 adapter immutability/lineage guarantees through that port.
+DOWNSTREAM_CONSUMERS: 16-application current-analysis selection and AnalysisPersistencePort; reporting and historical analysis queries. 15-persistence implements the adapter only.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 11-intelligence owns semantic supersession relationships and analysis status meaning. 15-persistence owns durable lineage storage; application owns current-result orchestration.
+DATA_OWNERSHIP: 11 owns semantic supersession relationships and analysis status meaning. 16 owns the public persistence port and current-result orchestration; 15 owns adapter and durable lineage storage mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
