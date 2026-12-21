@@ -102,7 +102,7 @@ The public port is owned exclusively by 16-application:
 
 ## 3. Payload and schema ownership
 
-06-observation owns the Observation, Observation Provenance, and Processing Lineage schemas and their semantic meaning. The adapter accepts and returns opaque, schema-versioned envelopes and stable 03 references. It MUST preserve schema identity/version and payload bytes/meaning; it MUST NOT import 06 implementation modules, define 06 fields, normalize domain meaning, or reinterpret unknown versions.
+06-observation owns individual Observation, Observation Provenance, and Processing Lineage schemas/meaning; 09-market-data owns MarketObservationBatch identity, membership, ordering, and shared-context semantics. The adapter accepts and returns opaque, schema-versioned envelopes and stable 03 references. It MUST preserve schema identity/version and payload bytes/meaning for both 06-owned member records and 09-owned batch envelopes; it MUST NOT import 06 implementation modules, define 06 fields, normalize domain meaning, or reinterpret unknown versions.
 
 ## 4. Adapter operation coverage
 
