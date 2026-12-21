@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: Capture/frame/evidence references, observation region, OCR
 FORBIDDEN_DEPENDENCIES: Changing original evidence, claiming cryptographic integrity without persistence verification, market interpretation, and direct storage backend access.
 DEPENDENCY_DIRECTION: Observation provenance binds a derived observation to its source; processing lineage records subsequent transformations and persistence stores immutable references.
 UPSTREAM_DEPENDENCIES: Capture/frame and observation-region contracts; OCR/extraction method identity; 03-contracts provenance/evidence reference.
-DOWNSTREAM_CONSUMERS: 09-market-data observation models, 15-persistence evidence repository, 18-validation independent evidence review.
+DOWNSTREAM_CONSUMERS: 09-market-data observation models; 16-application persistence handoff through its consumer-owned ObservationPersistencePort/EvidenceSubmissionPort; 18-validation independent evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation-specific source attribution and provenance fields. 03-contracts owns generic provenance reference shape; 15-persistence owns durable storage/integrity.
+DATA_OWNERSHIP: 06-observation owns observation-specific source attribution/provenance schema and meaning. 03 owns generic reference shapes; 16 owns the application persistence ports; 15 owns only adapter and durable storage/integrity mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

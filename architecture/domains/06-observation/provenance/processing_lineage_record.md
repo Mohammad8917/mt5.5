@@ -28,7 +28,7 @@ ALLOWED_DEPENDENCIES: Observation provenance record, OCR/extraction contracts, c
 FORBIDDEN_DEPENDENCIES: Overwriting original observations, untraceable transformations, market interpretation, and direct persistence backend access.
 DEPENDENCY_DIRECTION: Each processing step appends lineage references to immutable inputs/outputs; the record does not own the transformation algorithm or storage mechanism.
 UPSTREAM_DEPENDENCIES: Observation provenance record; OCR/extraction contracts; 03-contracts lineage/provenance reference contracts.
-DOWNSTREAM_CONSUMERS: 09-market-data derived observation models, 15-persistence lineage storage, and 18-validation evidence review.
+DOWNSTREAM_CONSUMERS: 09-market-data observation models; 16-application persistence handoff through its consumer-owned ObservationPersistencePort/EvidenceSubmissionPort; 18-validation independent evidence review.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 06-observation owns observation-processing lineage semantics. Domain processors own their transformation logic; 15-persistence owns durable lineage storage.
+DATA_OWNERSHIP: 06-observation owns observation-specific source attribution/provenance schema and meaning. 03 owns generic reference shapes; 16 owns the application persistence ports; 15 owns only adapter and durable storage/integrity mechanics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
