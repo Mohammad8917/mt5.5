@@ -26,9 +26,9 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: Observed candle/price models, chart snapshot/viewport references, evidence/provenance references, and canonical identifier contracts only.
 FORBIDDEN_DEPENDENCIES: External market data feeds, market interpretation, trading APIs, chart rendering/state mutation, and direct persistence backend access.
-DEPENDENCY_DIRECTION: Batch composes immutable normalized observations from one capture context; independent quality evaluators consume the batch and emit separate verdicts; persistence stores the batch through its repository port.
+DEPENDENCY_DIRECTION: Batch composes immutable normalized observations from one capture context; independent quality evaluators consume the batch and emit separate verdicts; 16-application coordinates durable submission through its ObservationPersistencePort, implemented by a 15-persistence adapter.
 UPSTREAM_DEPENDENCIES: Observed candle and price-level models; chart snapshot/viewport; evidence/provenance references; canonical identifiers.
-DOWNSTREAM_CONSUMERS: 10-market-structure, 11-intelligence, 15-persistence repositories, and validation consumers.
+DOWNSTREAM_CONSUMERS: 10-market-structure, 11-intelligence, 16-application persistence workflow, and validation consumers. 15-persistence implements the adapter only.
 PUBLIC_INTERFACES: MarketObservationBatch.compose(context, member_refs) → BatchCompositionResult; MarketObservationBatch.validate(batch) → BatchStructuralValidationResult.
 INTERNAL_INTERFACES: TBD
 CIRCULAR_DEPENDENCIES: FORBIDDEN
@@ -40,14 +40,14 @@ POSTCONDITIONS: No member values are copied or synthesized; membership is immuta
 ERROR_CONTRACT: INVALID_MEMBER_REFERENCE; CONTEXT_MISMATCH; DUPLICATE_MEMBER; INVALID_ORDERING; SOURCE_NOT_ADMISSIBLE; INCOMPLETE_CONTEXT; SCHEMA_VERSION_UNSUPPORTED.
 FAILURE_BEHAVIOR: Return explicit REJECTED/INCONSISTENT/UNKNOWN composition result; never repair missing members or merge incompatible capture contexts.
 VALIDATION_RULES: Validate all context identities, evidence provenance, member schema versions, viewport generation, ordering resolution, uniqueness semantics, and visible-source admissibility.
-DATA_OWNERSHIP: 09-market-data owns batch identity, membership, ordering, and shared capture context. Individual observation records remain defined by their models; quality verdicts are separately owned by their evaluators; 15-persistence owns durable storage.
+DATA_OWNERSHIP: 09-market-data owns batch identity, membership, ordering, and shared capture context. Individual observation records remain defined by their models; quality verdicts are separately owned by their evaluators; 16 owns the consumer-owned persistence port; 15 owns adapter/durable storage mechanics.
 
 INVARIANTS: One batch represents one coherent visible capture context; no hidden/external values; no embedded quality verdict; immutable membership.
 TYPE_SAFETY: REQUIRED
 IMMUTABILITY: Define according to owned data.
 CONCURRENCY_SAFETY: Composition is deterministic from immutable inputs; concurrent composition must not mutate shared member records.
 THREAD_SAFETY: Immutable batch values may be read concurrently; no mutable global batch registry is implied.
-RESOURCE_MANAGEMENT: Batch owns references only; source image/frame resources remain owned by 06-observation and persistence adapters.
+RESOURCE_MANAGEMENT: Batch owns references only; source image/frame resources remain owned by 06-observation; durable batch storage is implemented by the 15 adapter behind the 16-owned public port.
 SECURITY_REQUIREMENTS: Reject untrusted/external source references; preserve provenance chain and exact viewport boundary.
 PRIVACY_REQUIREMENTS: Do not duplicate account/credential/window-private metadata into batch fields.
 LOGGING_POLICY: Log batch identity and reason codes; avoid logging raw market values or screenshot contents.
