@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0122
 FILE_NAME: post_action_capture_verification.md
 FILE_PATH: architecture/domains/05-interaction/verification/post_action_capture_verification.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 05-interaction
 SUBDOMAIN: verification
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the interaction workflow for obtaining fresh visual evidence after an action and evaluating it against the declared postcondition.
-SCOPE: Post-action capture request, target/region binding, freshness/integrity admission, evidence correlation, and verified/unverified outcome.
-OUT_OF_SCOPE: Screen capture implementation, OCR semantics, common postcondition schema, and business-state reconciliation.
+SCOPE: Orchestration sequence that requests and correlates admissible post-action evidence with a declared interaction action and its postconditions.
+OUT_OF_SCOPE: Capture implementation and evidence storage; common verdict vocabulary; action-specific predicate definitions; chart/drawing state semantics.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns post-action verification sequencing and correlation. 06-observation owns capture/evidence; 08-chart/13-drawing own domain-specific state verification.
+DATA_OWNERSHIP: 05-interaction owns evidence-request orchestration and correlation only. 06-observation owns capture and evidence integrity/freshness; source domains own predicates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,24 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative post-action evidence workflow
+
+1. This document owns orchestration and correlation of post-action evidence requests with action identity, target identity, declared postconditions, and evaluation handoff.
+2. The capture/evidence subsystem is the sole owner of frame acquisition, source provenance, capture timestamps, integrity checks, and raw evidence retention. This workflow MUST request evidence through that subsystem and MUST NOT implement an alternate capture path.
+3. Evidence MUST be acquired after the action dispatch boundary and carry a trustworthy temporal relation proving it is post-action. A pre-action frame MUST NOT be relabeled as post-action evidence.
+4. The workflow MUST bind each evidence request to exact action/request ID, target ID, chart/window generation where applicable, required region/scope, and declared postcondition set.
+5. Evidence admission MUST consume the capture subsystem's integrity/freshness verdict. This workflow MUST NOT redefine freshness thresholds or upgrade rejected/unknown evidence.
+6. Acquisition failure, timeout, target loss, generation change, partial coverage, or correlation mismatch MUST remain explicit incomplete/unknown reasons.
+7. Admitted evidence references MUST be handed to the relevant domain predicate evaluator, then mapped through the common interaction postcondition contract. This workflow MUST NOT implement domain-specific predicates.
+8. Retries MUST distinguish evidence-acquisition retry from repeated action dispatch. Re-dispatch requires the action workflow's own retry/idempotency authorization.
+9. An auditable chain MUST link action request, capture request, evidence artifact, domain evaluation, and final common verdict.
+
+## Acceptance criteria
+
+- Evidence is proven post-action and bound to exact target/action.
+- Pre-action or stale evidence is never accepted as post-action proof.
+- Capture implementation and raw evidence provenance remain delegated to observation.
+- Target/generation mismatch and partial capture produce explicit unknown outcomes.
+- Retrying capture cannot silently re-dispatch the original action.
+- Domain evaluators retain sole ownership of postcondition semantics.

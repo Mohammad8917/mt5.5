@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0121
 FILE_NAME: interaction_postcondition_contract.md
 FILE_PATH: architecture/domains/05-interaction/verification/interaction_postcondition_contract.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 05-interaction
 SUBDOMAIN: verification
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the common contract for observable postconditions and completion verdicts of interaction actions.
-SCOPE: Required postcondition declaration, evidence reference requirements, success/failure/unknown verdict semantics, and no-assumed-success rule.
-OUT_OF_SCOPE: Action-specific postcondition definitions, capture acquisition workflow, and domain business-state verification.
+SCOPE: Common declaration and evaluation-result semantics for observable postconditions of interaction actions, independent of action-specific predicates.
+OUT_OF_SCOPE: Evidence capture/acquisition and freshness production; action-specific business predicates; chart-state verification; drawing reconciliation; source-state mutation.
 OWNER: 05-interaction
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns the common interaction postcondition contract. Source domains own their state semantics; 06-observation owns evidence capture.
+DATA_OWNERSHIP: 05-interaction owns common postcondition declarations and generic verdict semantics. 06-observation owns evidence capture/provenance; source domains own action-specific predicates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,25 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative common postcondition rules
+
+1. This document exclusively owns the common postcondition declaration model and generic completion verdict vocabulary used by interaction actions.
+2. Every action that claims completion MUST declare expected observable postconditions before execution, bind them to action/request identity and target identity, and identify the evidence class required for evaluation.
+3. The common verdict vocabulary MUST distinguish verified_success, verified_failure, and unknown. Unknown MUST include a reason such as unavailable evidence, stale evidence, incomplete observation, identity mismatch, conflicting evidence, or timeout.
+4. A transport/API success response, dispatch acknowledgement, elapsed delay, or absence of error MUST NOT alone establish verified_success.
+5. verified_success is permitted only when all mandatory postconditions are supported by admissible evidence and the owning domain's predicate evaluator reports satisfaction.
+6. verified_failure requires admissible evidence that at least one mandatory postcondition was not achieved or was contradicted. Missing evidence is unknown, not failure.
+7. If evidence is incomplete, stale, invalid, contradictory, or bound to another target/action, the verdict MUST remain unknown unless independent admissible evidence conclusively proves failure.
+8. This contract MUST NOT define capture mechanics, freshness calculation, chart geometry semantics, drawing-specific predicates, or market/business meaning.
+9. Results MUST retain predicate-level references, evidence references, target/action identity, evaluation time, and applicable contract/rule versions.
+10. Partial predicate satisfaction MUST never be promoted to verified_success.
+
+## Acceptance criteria
+
+- No action can produce verified_success without declared mandatory postconditions and admissible evidence.
+- Dispatch acknowledgement alone yields unknown until postconditions are evaluated.
+- Missing and contradictory evidence are distinguishable from proven failure.
+- Wrong-target or wrong-action evidence cannot satisfy a postcondition.
+- Partial satisfaction remains non-success.
+- Domain-specific predicates and evidence capture are not redefined here.

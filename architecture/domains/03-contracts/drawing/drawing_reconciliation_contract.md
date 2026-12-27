@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0043
 FILE_NAME: drawing_reconciliation_contract.md
 FILE_PATH: architecture/domains/03-contracts/drawing/drawing_reconciliation_contract.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 03-contracts
 SUBDOMAIN: drawing
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the public request/result contract for comparing intended managed-drawing state with freshly observed chart-object state.
-SCOPE: Managed drawing identity, desired-state reference, observed-state evidence reference, discrepancy classification, reconciliation verdict, and idempotency guarantees.
-OUT_OF_SCOPE: Drawing ownership policy, comparison algorithm, update/removal proposal policy, chart-object input, and visual rendering.
+SCOPE: Public versioned request/result schema for invoking drawing-state reconciliation and transporting its findings.
+OUT_OF_SCOPE: Comparison algorithm; ownership classification; chart snapshot acquisition; mutation proposal/execution; discrepancy policy.
 OWNER: 03-contracts
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 03-contracts owns reconciliation request/result schema only. 13-drawing exclusively owns managed drawing state, reconciliation policy, and ownership evidence.
+DATA_OWNERSHIP: 03-contracts owns the public reconciliation request/result schema only. 13-drawing owns comparison semantics and discrepancy decisions.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,23 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative contract rules
+
+1. This file is the sole owner of the public reconciliation request/result envelope, field names, field types, required/optional status, serialization, schema versioning, and compatibility rules.
+2. The request MUST identify target chart scope, desired managed-state revision/reference, observed chart-state evidence reference, request/correlation identity, and requested reconciliation mode. It MUST NOT embed a second copy of full snapshots when stable references suffice.
+3. Each object-level item MUST carry the canonical managed-drawing identifier and any required revision reference. The contract MUST preserve identity and provenance; it MUST NOT derive identifiers from geometry or labels.
+4. Results MUST transport domain-produced discrepancy findings without redefining how they are calculated. The finding vocabulary and decision rules belong to the 13-drawing reconciliation domain.
+5. The envelope MUST distinguish completed reconciliation from incomplete, rejected, and unprocessable requests. These process states MUST NOT be confused with object discrepancy categories.
+6. Idempotency MUST be represented by a stable request/correlation key with explicit replay scope. This contract defines transport semantics; the reconciliation domain defines deterministic comparison.
+7. Invalid schema version, missing identity, incompatible chart scope, malformed evidence reference, and unsupported enum values MUST be rejected explicitly. Silent coercion is forbidden.
+8. The contract MUST be immutable after publication. Breaking changes require a new version and migration policy.
+9. This contract MUST NOT authorize chart mutation or infer object ownership.
+
+## Acceptance criteria
+
+- Contract tests validate required fields, types, enum domains, schema version, and rejection behavior.
+- Every finding correlates to its request and exact chart scope.
+- Object discrepancy categories pass through without local reinterpretation.
+- Serialization preserves identifiers, evidence references, unknown states, and version information.
+- No contract operation directly performs chart mutation.

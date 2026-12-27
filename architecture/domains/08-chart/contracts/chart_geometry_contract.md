@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0167
 FILE_NAME: chart_geometry_contract.md
 FILE_PATH: architecture/domains/08-chart/contracts/chart_geometry_contract.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: contracts
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the public contract and guarantees for chart geometry data exchanged with other domains.
-SCOPE: Plot bounds, axis-region boundaries, coordinate reference, geometry generation identity, and validity/uncertainty semantics at the domain boundary.
-OUT_OF_SCOPE: Geometry detection algorithm, internal geometry model, pixel acquisition, and terminal window geometry.
+SCOPE: Public semantic contract for chart plot geometry, axis regions, coordinate reference, geometry generation identity, and geometry validity/uncertainty fields.
+OUT_OF_SCOPE: Geometry detection/acquisition algorithm; physical terminal-window metrics; drawing anchor semantics; market interpretation; post-action verdict semantics.
 OWNER: 08-chart
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns the public chart-geometry contract and semantic guarantees. Platform owns physical window metrics; 06-observation owns source frames.
+DATA_OWNERSHIP: 08-chart owns public geometry coordinate semantics and validity fields. 06-observation owns frames; chart-coordinate calibration owns transforms; 13-drawing owns anchor semantics.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,23 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative chart-geometry contract rules
+
+1. This document exclusively owns the public meaning, required fields, units, coordinate reference, generation binding, and validity/uncertainty semantics of chart geometry exchanged across domains.
+2. Geometry MUST distinguish plot area from surrounding chart regions and identify coordinate origin, axis direction, units, and inclusive/exclusive boundary convention.
+3. Geometry MUST bind to exact chart identity, viewport identity, and generation/revision token. Consumers MUST reject or mark unknown geometry whose generation does not match the chart/viewport observation used for conversion.
+4. Plot bounds and axis-region boundaries MUST NOT silently mix screen, client-window, plot-local, bar-index, time, or price coordinate spaces.
+5. The contract MUST represent unavailable, clipped, occluded, degenerate, stale, or uncertain geometry explicitly; consumers MUST NOT substitute guessed dimensions.
+6. Pixel-to-time/price transformation algorithms and calibration evidence belong to chart-coordinate/calibration. This contract defines exchanged coordinate semantics and metadata, not transformation implementation.
+7. Drawing anchor count/order/value semantics belong to the drawing anchor contract. This contract supplies chart geometry and coordinate-generation references only.
+8. Physical window placement and operating-system display metrics belong to platform/window; source-frame acquisition and provenance belong to observation.
+9. Changes to units, coordinate origin, boundary rules, or generation semantics MUST be treated as breaking contract changes.
+
+## Acceptance criteria
+
+- Contract tests reject mixed coordinate spaces, missing units/origin, invalid bounds, and generation mismatch.
+- Consumers distinguish plot area from axis and non-plot regions.
+- Stale, clipped, occluded, and unavailable geometry cannot be represented as valid certainty.
+- Drawing anchor semantics are referenced rather than duplicated.
+- No contract operation performs capture, transformation calibration, or chart mutation.

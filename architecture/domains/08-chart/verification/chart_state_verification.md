@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0188
 FILE_NAME: chart_state_verification.md
 FILE_PATH: architecture/domains/08-chart/verification/chart_state_verification.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: verification
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines verification rules for determining whether the current observed chart state is sufficiently complete, fresh, and internally consistent for downstream use.
-SCOPE: Required submodel presence, cross-field consistency, evidence freshness, generation matching, mismatch classification, and verified/unverified verdicts.
-OUT_OF_SCOPE: Chart state schema, identity detection, capture implementation, and market-data completeness/freshness policies.
+SCOPE: Aggregate verification decision for whether a composed chart-state observation is internally consistent and admissible for downstream consumers.
+OUT_OF_SCOPE: Chart state schema ownership; raw capture acquisition/provenance; individual geometry generation; market-data freshness; drawing ownership and drawing-specific postconditions.
 OWNER: 08-chart
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart-state verification criteria and verdicts. Source models own their fields; 06-observation owns evidence; consumers enforce the verdict.
+DATA_OWNERSHIP: 08-chart owns aggregate chart-state admissibility verdicts. Source contracts own constituent schemas; 06-observation owns raw evidence integrity/freshness.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,23 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative chart-state verification rules
+
+1. This document exclusively owns aggregate chart-state completeness, internal consistency, cross-model generation matching, and resulting chart-state admissibility verdict.
+2. It MUST consume chart identity, viewport, geometry, timeframe, symbol, and evidence references from canonical source contracts; it MUST NOT redefine their schemas or detection algorithms.
+3. It MUST verify required submodel presence, exact chart/viewport identity agreement, compatible generation tokens, and consistency of shared fields before declaring a chart state admissible.
+4. Evidence integrity and raw capture freshness belong to observation. This verifier MUST consume their verdicts and MUST NOT recalculate or override them.
+5. Geometry validity and uncertainty semantics belong to the chart geometry contract. This verifier MUST preserve unavailable/uncertain geometry and MUST NOT infer missing bounds.
+6. The result MUST distinguish verified/admissible, failed/inconsistent, and unknown/insufficient evidence, with predicate-level reasons. Partial state MUST NOT be marked fully verified.
+7. The verifier MUST be read-only. It MUST NOT repair, guess-normalize, mutate, or silently discard contradictory source fields.
+8. Downstream consumers enforce their own domain preconditions. This document MUST NOT decide whether a particular drawing or market interpretation is valid.
+
+## Acceptance criteria
+
+- Missing submodels, mismatched chart identity, and incompatible generations are detected.
+- Observation freshness/integrity verdicts are consumed without duplication or override.
+- Uncertain or absent geometry remains explicit.
+- Partial or contradictory state cannot be declared fully admissible.
+- Verification is deterministic for the same immutable input references and rule version.
+- No chart, drawing, or market source state is modified.
