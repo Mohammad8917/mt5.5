@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0323
 FILE_NAME: semantic_style_tokens.md
 FILE_PATH: architecture/domains/13-drawing/styles/semantic_style_tokens.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: styles
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines semantic style tokens that express the meaning/category of a managed drawing independently of its timeframe or theme color.
-SCOPE: Semantic style token vocabulary, token-to-purpose mapping, and stable meaning across visual themes.
-OUT_OF_SCOPE: Timeframe color assignment, palette registry, rendering implementation, and per-object persisted color values.
+SCOPE: Canonical vocabulary of stable semantic style tokens that encode drawing meaning independently of timeframe, palette, and chart theme.
+OUT_OF_SCOPE: Concrete color values/palette registry; timeframe-to-color mapping; theme contrast adaptation; persistence; drawing geometry.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns drawing style semantics and timeframe mapping; theme rendering and persistence storage remain separately owned.
+DATA_OWNERSHIP: Semantic style tokens own semantic meaning and token identifiers only. Palette, timeframe mapping, theme adaptation, and persistence remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,21 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative semantic-style-token rules
+
+1. This document exclusively owns the semantic token vocabulary, stable token identifiers, and the meaning associated with each token.
+2. Each token MUST express one semantic drawing purpose/category and MUST have a stable machine-readable identifier independent of its rendered color.
+3. Semantic tokens MUST NOT encode timeframe identity, theme identity, palette index, or a specific RGB/ARGB value.
+4. A drawing MUST reference a semantic token rather than infer meaning from color, line width, or visual appearance.
+5. Token deprecation MUST preserve historical interpretation and provide an explicit replacement/migration mapping; silent semantic reassignment is forbidden.
+6. Concrete color values belong to the palette registry; timeframe color family assignment belongs to timeframe mapping; theme-specific contrast belongs to theme adaptation.
+7. This document MUST NOT prescribe rendering order, persistence keys, or chart mutation.
+
+## Acceptance criteria
+
+- Every token has one stable identifier and one documented semantic meaning.
+- Token meaning remains stable across timeframe and theme changes.
+- No token requires a particular RGB value to retain its meaning.
+- Deprecated tokens remain historically interpretable.
+- Timeframe, palette, theme, and persistence decisions are not duplicated here.

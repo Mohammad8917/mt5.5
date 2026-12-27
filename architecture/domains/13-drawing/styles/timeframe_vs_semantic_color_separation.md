@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0327
 FILE_NAME: timeframe_vs_semantic_color_separation.md
 FILE_PATH: architecture/domains/13-drawing/styles/timeframe_vs_semantic_color_separation.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: styles
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the invariant that timeframe identity and semantic drawing meaning are independent style dimensions.
-SCOPE: Separation rules, precedence/composition constraints, and prevention of color meaning collisions between dimensions.
-OUT_OF_SCOPE: Concrete timeframe-to-color mapping, semantic token catalog, and theme adaptation implementation.
+SCOPE: Invariant and composition constraints keeping timeframe identity and semantic drawing meaning as independent style dimensions.
+OUT_OF_SCOPE: Semantic token catalog; palette values; timeframe assignment table; theme adaptation algorithm; persistence.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity/expiry semantics; market structure evidence and chart state remain source-domain owned.
+DATA_OWNERSHIP: Timeframe/semantic separation owns independence and composition invariants only. Token catalog, palette registry, mapping, theme adaptation, and persistence remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,19 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative style-dimension separation rules
+
+1. This document exclusively owns the invariant that timeframe identity and semantic drawing meaning are independent style dimensions.
+2. A semantic token MUST retain the same meaning regardless of timeframe; a timeframe color MUST retain its timeframe association regardless of drawing meaning.
+3. Neither dimension may overwrite, redefine, or impersonate the other. Any combined rendering MUST preserve both dimensions through an approved composition mechanism.
+4. The semantic token catalog owns token meanings; timeframe mapping owns timeframe-to-color assignment; palette registry owns concrete values; theme adaptation owns contrast-safe rendering.
+5. If the rendering platform cannot simultaneously represent both dimensions, the renderer MUST use a documented non-color channel (such as line pattern, marker, or metadata) or report a style conflict. It MUST NOT silently discard semantic meaning or timeframe identity.
+6. This document MUST NOT define concrete token names, color values, mapping entries, or theme-specific adjustments.
+
+## Acceptance criteria
+
+- Changing timeframe does not change semantic meaning.
+- Changing semantic category does not change timeframe identity.
+- Combined rendering preserves both dimensions or reports an explicit conflict.
+- No concrete palette/mapping/theme data is duplicated here.

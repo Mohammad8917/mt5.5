@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0330
 FILE_NAME: drawing_revalidation_policy.md
 FILE_PATH: architecture/domains/13-drawing/validity/drawing_revalidation_policy.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: validity
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines when and how a previously invalidated, stale, or uncertain managed drawing may be revalidated for continued use.
-SCOPE: Revalidation prerequisites, required fresh evidence, recovery from indeterminate state, and revalidation verdict.
-OUT_OF_SCOPE: Initial invalidation triggers, drawing expiry classification, and chart object mutation.
+SCOPE: Eligibility, evidence prerequisites, and verdict criteria for restoring a previously stale, invalidated, or indeterminate drawing to valid status.
+OUT_OF_SCOPE: Initial expiry/invalidation trigger detection; validity-state vocabulary/transitions; monitoring cadence; cleanup/removal authorization; chart mutation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity and visibility semantics; chart state and source evidence remain separately owned.
+DATA_OWNERSHIP: Revalidation policy owns eligibility and verdict criteria only. Validity state model applies transitions; trigger policies and observation own source events/evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative revalidation rules
+
+1. This document exclusively owns eligibility and evidence criteria for revalidating a drawing after stale, invalidated, or indeterminate status.
+2. Revalidation MUST NOT occur solely because time passed, a chart reopened, a refresh was requested, or an old drawing still appears visually present.
+3. Required evidence MUST be fresh, admissible, bound to exact chart identity/generation and drawing revision, and sufficient to reassess every invalidated assumption/reference.
+4. Source-domain predicates MUST be evaluated by canonical owners. This policy consumes their current findings and MUST NOT reproduce market-structure or chart-state algorithms.
+5. The verdict MUST distinguish revalidated, remains_invalid, remains_stale, blocked, and indeterminate, with evidence references and rule version.
+6. Revalidated means all mandatory source assumptions and references are currently supported; partial satisfaction MUST remain indeterminate or blocked.
+7. The validity state model alone applies the corresponding state transition. This policy MUST NOT mutate state storage or chart objects directly.
+8. Revalidation MUST NOT authorize cleanup reversal, object mutation, or trading action.
+
+## Acceptance criteria
+
+- Revalidation requires fresh evidence for every invalidated assumption.
+- Visual presence or refresh request alone cannot restore validity.
+- Partial/uncertain evidence cannot produce revalidated.
+- Verdicts trace to source-domain findings and exact chart/drawing revisions.
+- State transitions remain owned by the validity state model.

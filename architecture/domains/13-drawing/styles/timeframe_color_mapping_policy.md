@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0324
 FILE_NAME: timeframe_color_mapping_policy.md
 FILE_PATH: architecture/domains/13-drawing/styles/timeframe_color_mapping_policy.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: styles
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the deterministic mapping from timeframe identity to the designated drawing color family.
-SCOPE: Timeframe-to-color assignment rules, uniqueness/contrast constraints between timeframe groups, and mapping version semantics.
-OUT_OF_SCOPE: Color token meaning, palette definitions, per-object color persistence, and theme adaptation.
+SCOPE: Deterministic mapping from timeframe identity to a designated color family or palette reference.
+OUT_OF_SCOPE: Semantic token meaning; palette value catalog; per-drawing persistence; theme adaptation and contrast evaluation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns drawing style semantics and timeframe mapping; theme rendering and persistence storage remain separately owned.
+DATA_OWNERSHIP: Timeframe color mapping owns timeframe-to-color-family assignment only. Palette registry supplies values; semantic tokens own meaning; theme policy validates rendering.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative timeframe-color mapping rules
+
+1. This document exclusively owns the deterministic assignment from a canonical timeframe identity to a palette/color-family reference.
+2. Every supported timeframe MUST resolve through an explicit, versioned mapping or return unmapped/unsupported; consumers MUST NOT invent a fallback mapping.
+3. Mapping keys MUST use canonical timeframe identity, not display labels or approximate durations.
+4. The mapping MUST return palette/color identifiers from the palette registry and MUST NOT embed a second palette catalog or redefine color values.
+5. Timeframe color MUST remain an independent visual dimension from semantic drawing meaning. Composition/separation constraints are owned by the timeframe-versus-semantic separation policy.
+6. Theme contrast and adaptation are evaluated by the theme-adaptation policy; a mapped color is not automatically approved for every theme.
+7. Persistence of a selected mapping across restarts belongs to the color-persistence policy. This document defines assignment, not storage.
+8. Mapping changes MUST be versioned and deterministic; consumers MUST retain the mapping version used for each rendered/persisted assignment.
+
+## Acceptance criteria
+
+- Same canonical timeframe and mapping version yield the same palette/color family.
+- Unsupported timeframe returns explicit unmapped state.
+- Mapping references registry IDs and does not duplicate palette values.
+- Semantic meaning is not encoded by timeframe color.
+- Theme validation and persistence are delegated to their canonical policies.
