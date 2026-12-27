@@ -6,13 +6,13 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0320
 FILE_NAME: drawing_state_reconciliation.md
 FILE_PATH: architecture/domains/13-drawing/reconciliation/drawing_state_reconciliation.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: reconciliation
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: CONTENT_DRAFT_PENDING_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,29 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative reconciliation rules
+
+1. Reconciliation MUST compare the intended managed drawing state with the currently observed chart state using stable drawing identity, chart identity, and the approved revision/signature semantics.
+2. The comparison MUST distinguish at least: unchanged, missing, changed, stale, conflicting, and unknown/unverifiable state. An absent object MUST NOT be confused with an object whose observation failed.
+3. Reconciliation MUST be idempotent: repeating the same reconciliation against the same desired and observed states MUST NOT create additional differences or duplicate managed objects.
+4. A matching identity with differing approved attributes MUST be reported as a discrepancy; it MUST NOT be silently accepted as unchanged.
+5. A registry entry that has no corresponding live object MUST be represented as missing/stale bookkeeping evidence. Reconciliation MUST NOT fabricate a live object or claim that the drawing still exists.
+6. An observed object without verified application ownership MUST remain outside the set of application-managed objects. Similarity of geometry, labels, or style is not sufficient to claim ownership.
+7. Desired-state changes MUST be correlated to an explicit revision or signature so that stale proposals can be distinguished from current intent.
+8. Reconciliation MUST report partial or indeterminate observations explicitly. It MUST NOT claim convergence when the chart state, ownership, or required attributes could not be verified.
+9. This document defines comparison and discrepancy outcomes only. Creation, update, replacement, and removal actions remain proposals governed by their respective lifecycle and safety contracts.
+
+## Required outputs
+
+A reconciliation result MUST identify chart scope, desired revision/signature, observed state reference, per-object identity, discrepancy classification, ownership confidence/status, and whether the comparison is complete, partial, or indeterminate.
+
+## Acceptance criteria
+
+- Repeating reconciliation over unchanged state produces an unchanged result.
+- A missing live object is reported as missing rather than silently recreated or marked present.
+- An unknown or user-owned object is never adopted as managed solely by visual similarity.
+- A mismatch in identity or approved attributes is reported as a discrepancy.
+- Incomplete observation cannot be reported as successful convergence.
+- Tests cover unchanged, missing, changed, stale, duplicate, unknown-ownership, and partial-observation cases.
+

@@ -6,13 +6,13 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0205
 FILE_NAME: break_of_structure_rules.md
 FILE_PATH: architecture/domains/10-market-structure/breaks/break_of_structure_rules.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: CONTENT_DRAFT_PENDING_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -87,3 +87,28 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative BOS rules
+
+1. A BOS reference MUST be a confirmed, eligible structural swing. A provisional candidate MUST NOT be used as a break reference.
+2. A BOS event MUST be evaluated from a completed candle and validated price observations. An intrabar wick or a currently forming candle alone MUST NOT establish a confirmed BOS.
+3. The rule MUST identify the exact reference swing, its level, direction, confirmation time, and the candle evidence used to classify the break.
+4. A bullish BOS requires the completed candle's qualifying close to be strictly beyond the eligible structural high. A bearish BOS requires the qualifying close to be strictly beyond the eligible structural low. Equality with the level is not a break. Any alternative acceptance rule must be separately specified and versioned.
+5. Each eligible reference swing may produce at most one BOS event. Repeated closes beyond the same reference MUST NOT create duplicate events. A newly eligible swing changes the reference only under the approved structural-selection rule.
+6. The event MUST preserve the reference swing identity and source-candle lineage. The break candle time and the time at which the event becomes confirmed MUST remain distinguishable.
+7. If the required candle, reference swing, or continuity evidence is missing, stale, or contradictory, the result MUST be indeterminate or rejected with an explicit reason; it MUST NOT be promoted to confirmed BOS.
+8. BOS classification MUST remain separate from CHoCH classification, false-breakout outcome classification, and trade-entry decisions, which are owned by their respective rules.
+
+## Required outputs
+
+A BOS result MUST expose its classification status, direction, reference swing identity, reference price, qualifying candle identity/time/close, confirmation time, rule version, and evidence-quality or rejection reasons.
+
+## Acceptance criteria
+
+- An unconfirmed swing cannot trigger BOS.
+- A wick-only excursion that closes back at or inside the reference level does not qualify as BOS.
+- A close exactly equal to the reference level does not qualify.
+- Repeated qualifying closes against one reference swing do not produce duplicate BOS events.
+- Missing or invalid reference evidence cannot yield a confirmed event.
+- Tests cover bullish and bearish breaks, equality, wick-only excursions, forming candles, stale/gapped data, reference replacement, and duplicate prevention.
+
