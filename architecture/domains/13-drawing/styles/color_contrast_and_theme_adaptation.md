@@ -6,13 +6,13 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0322
 FILE_NAME: color_contrast_and_theme_adaptation.md
 FILE_PATH: architecture/domains/13-drawing/styles/color_contrast_and_theme_adaptation.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.2.1
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: styles
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: CONTENT_DRAFT_PENDING_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
