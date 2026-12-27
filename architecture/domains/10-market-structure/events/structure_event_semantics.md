@@ -6,13 +6,13 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0210
 FILE_NAME: structure_event_semantics.md
 FILE_PATH: architecture/domains/10-market-structure/events/structure_event_semantics.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.2.1
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: events
 SPECIFICATION_VERSION: 1.0.0
 STATUS: RESPONSIBILITY_DEFINED_PENDING_INDEPENDENT_REVIEW
-CONTENT_SPECIFICATION_STATUS: HEADER_SCOPE_DEFINED
+CONTENT_SPECIFICATION_STATUS: CONTENT_DRAFT_PENDING_INDEPENDENT_REVIEW
 PYTHON_COMPATIBILITY: Python 3.12 through the latest stable Python release; verify each supported release.
 MT5_COMPATIBILITY: TBD
 
@@ -27,7 +27,7 @@ MAINTAINER: TBD
 ALLOWED_DEPENDENCIES: 10-market-structure rule outputs and rulebook version; 03-contracts generic event envelope and structure event reference contracts only.
 FORBIDDEN_DEPENDENCIES: Implementing event bus transport, changing generic event envelope, redefining detection criteria, and owning application subscription lifecycle.
 DEPENDENCY_DIRECTION: Structure rules emit domain events using the generic envelope; this file defines only market-structure-specific event semantics and lifecycle meaning.
-UPSTREAM_DEPENDENCIES: 10-market-structure classified outputs and rulebook identity; 03-contracts event envelope/versioning contracts.
+UPSTREAM_DEPENDENCIES: break_attempt_detection_rules.md; break_of_structure_rules.md; breakout_false_breakout_classification_rules.md; 10-market-structure classified outputs and rulebook identity; 03-contracts event envelope/versioning contracts.
 DOWNSTREAM_CONSUMERS: 07-terminal/08-chart consumers where relevant, 11-intelligence, 16-application event orchestration, and persistence.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
