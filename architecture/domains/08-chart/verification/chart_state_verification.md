@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0188
 FILE_NAME: chart_state_verification.md
 FILE_PATH: architecture/domains/08-chart/verification/chart_state_verification.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: verification
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines verification rules for determining whether the current observed chart state is sufficiently complete, fresh, and internally consistent for downstream use.
-SCOPE: Aggregate verification decision for whether a composed chart-state observation is internally consistent and admissible for downstream consumers.
-OUT_OF_SCOPE: Chart state schema ownership; raw capture acquisition/provenance; individual geometry generation; market-data freshness; drawing ownership and drawing-specific postconditions.
+SCOPE: Predicate evaluation of a candidate chart-state aggregate for required component presence, identity agreement, cross-field consistency, and generation compatibility.
+OUT_OF_SCOPE: Snapshot aggregate schema/publication metadata; raw capture acquisition and freshness production; geometry/viewport generation lifecycle; market-data freshness; drawing-specific predicates.
 OWNER: 08-chart
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns aggregate chart-state admissibility verdicts. Source contracts own constituent schemas; 06-observation owns raw evidence integrity/freshness.
+DATA_OWNERSHIP: 08-chart chart-state verification owns consistency/admissibility predicates and verdicts. chart_snapshot_contract owns aggregate schema/publication metadata; 06-observation owns raw evidence integrity/freshness.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -90,14 +90,15 @@ REVIEWER: PENDING
 
 ## Normative chart-state verification rules
 
-1. This document exclusively owns aggregate chart-state completeness, internal consistency, cross-model generation matching, and resulting chart-state admissibility verdict.
-2. It MUST consume chart identity, viewport, geometry, timeframe, symbol, and evidence references from canonical source contracts; it MUST NOT redefine their schemas or detection algorithms.
-3. It MUST verify required submodel presence, exact chart/viewport identity agreement, compatible generation tokens, and consistency of shared fields before declaring a chart state admissible.
-4. Evidence integrity and raw capture freshness belong to observation. This verifier MUST consume their verdicts and MUST NOT recalculate or override them.
-5. Geometry validity and uncertainty semantics belong to the chart geometry contract. This verifier MUST preserve unavailable/uncertain geometry and MUST NOT infer missing bounds.
+1. This document exclusively owns predicates and verdicts for determining whether a candidate chart-state aggregate is internally consistent and admissible for downstream use.
+2. It MUST consume the candidate snapshot and constituent references defined by chart_snapshot_contract; it MUST NOT redefine snapshot schema or publication envelope.
+3. It MUST verify required submodel presence, exact chart/viewport identity agreement, compatible generation tokens, and consistency of shared fields before declaring a candidate admissible.
+4. Evidence integrity and raw capture freshness are owned by observation. This verifier MUST consume their verdicts and MUST NOT recalculate or override them.
+5. Geometry validity and uncertainty semantics are owned by chart_geometry_contract and geometry models. This verifier MUST preserve unavailable/uncertain geometry and MUST NOT infer missing bounds.
 6. The result MUST distinguish verified/admissible, failed/inconsistent, and unknown/insufficient evidence, with predicate-level reasons. Partial state MUST NOT be marked fully verified.
 7. The verifier MUST be read-only. It MUST NOT repair, guess-normalize, mutate, or silently discard contradictory source fields.
 8. Downstream consumers enforce their own domain preconditions. This document MUST NOT decide whether a particular drawing or market interpretation is valid.
+9. The snapshot publisher MUST reference this verdict; it MUST NOT duplicate or override it.
 
 ## Acceptance criteria
 
@@ -106,4 +107,5 @@ REVIEWER: PENDING
 - Uncertain or absent geometry remains explicit.
 - Partial or contradictory state cannot be declared fully admissible.
 - Verification is deterministic for the same immutable input references and rule version.
+- Snapshot publication references this verdict without a second consistency decision.
 - No chart, drawing, or market source state is modified.

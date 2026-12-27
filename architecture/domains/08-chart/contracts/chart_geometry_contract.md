@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0167
 FILE_NAME: chart_geometry_contract.md
 FILE_PATH: architecture/domains/08-chart/contracts/chart_geometry_contract.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: contracts
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the public contract and guarantees for chart geometry data exchanged with other domains.
-SCOPE: Public semantic contract for chart plot geometry, axis regions, coordinate reference, geometry generation identity, and geometry validity/uncertainty fields.
-OUT_OF_SCOPE: Geometry detection/acquisition algorithm; physical terminal-window metrics; drawing anchor semantics; market interpretation; post-action verdict semantics.
+SCOPE: Public semantic contract for chart plot geometry, axis regions, coordinate reference, geometry-generation reference, and geometry validity/uncertainty fields.
+OUT_OF_SCOPE: Geometry detection/acquisition algorithm; physical terminal-window metrics; coordinate-transform formulas/calibration; drawing anchor semantics; market interpretation; post-action verdict semantics.
 OWNER: 08-chart
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns public geometry coordinate semantics and validity fields. 06-observation owns frames; chart-coordinate calibration owns transforms; 13-drawing owns anchor semantics.
+DATA_OWNERSHIP: 08-chart chart-geometry contract owns public geometry fields and coordinate semantics only. chart_geometry model owns normalized internal geometry; geometry-generation policy owns generation lifecycle; coordinate domains own transforms.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -90,20 +90,21 @@ REVIEWER: PENDING
 
 ## Normative chart-geometry contract rules
 
-1. This document exclusively owns the public meaning, required fields, units, coordinate reference, generation binding, and validity/uncertainty semantics of chart geometry exchanged across domains.
+1. This document exclusively owns the public meaning, required fields, units, coordinate reference, generation references, and validity/uncertainty semantics of chart geometry exchanged across domains.
 2. Geometry MUST distinguish plot area from surrounding chart regions and identify coordinate origin, axis direction, units, and inclusive/exclusive boundary convention.
-3. Geometry MUST bind to exact chart identity, viewport identity, and generation/revision token. Consumers MUST reject or mark unknown geometry whose generation does not match the chart/viewport observation used for conversion.
+3. Geometry MUST reference exact chart identity, viewport identity, and geometry-generation token. Token creation, advancement, and invalidation belong to geometry_generation_invalidation.md; viewport generation belongs to viewport_generation.md.
 4. Plot bounds and axis-region boundaries MUST NOT silently mix screen, client-window, plot-local, bar-index, time, or price coordinate spaces.
 5. The contract MUST represent unavailable, clipped, occluded, degenerate, stale, or uncertain geometry explicitly; consumers MUST NOT substitute guessed dimensions.
-6. Pixel-to-time/price transformation algorithms and calibration evidence belong to chart-coordinate/calibration. This contract defines exchanged coordinate semantics and metadata, not transformation implementation.
-7. Drawing anchor count/order/value semantics belong to the drawing anchor contract. This contract supplies chart geometry and coordinate-generation references only.
-8. Physical window placement and operating-system display metrics belong to platform/window; source-frame acquisition and provenance belong to observation.
-9. Changes to units, coordinate origin, boundary rules, or generation semantics MUST be treated as breaking contract changes.
+6. Normalized internal geometry representation belongs to chart_geometry.md; plot-area detection belongs to chart_plot_area_detection.md. This contract exposes their approved output and does not repeat either algorithm.
+7. Generic coordinate-space transformations belong to coordinate_transform.md; time/price-to-pixel calibration and mapping belong to time_price_coordinate_mapping.md. This contract defines coordinate metadata, not transformation implementation.
+8. Drawing anchor count/order/value semantics belong to the drawing anchor contract. This contract supplies chart geometry and coordinate-generation references only.
+9. Physical window placement and operating-system display metrics belong to platform/window; source-frame acquisition and provenance belong to observation.
+10. Changes to units, coordinate origin, boundary rules, or generation-reference semantics MUST be treated as breaking contract changes.
 
 ## Acceptance criteria
 
 - Contract tests reject mixed coordinate spaces, missing units/origin, invalid bounds, and generation mismatch.
 - Consumers distinguish plot area from axis and non-plot regions.
 - Stale, clipped, occluded, and unavailable geometry cannot be represented as valid certainty.
-- Drawing anchor semantics are referenced rather than duplicated.
+- Detection, internal model, generation lifecycle, and transform algorithms remain separately owned.
 - No contract operation performs capture, transformation calibration, or chart mutation.

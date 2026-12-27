@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0168
 FILE_NAME: chart_snapshot_contract.md
 FILE_PATH: architecture/domains/08-chart/contracts/chart_snapshot_contract.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: contracts
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the chart-domain snapshot aggregate that combines mutually consistent chart identity, state, geometry, settings, and viewport references for one observation point.
-SCOPE: Snapshot identity, constituent chart-owned submodel references, generation consistency, freshness, and publication readiness.
-OUT_OF_SCOPE: Cross-domain terminal snapshot envelope, screenshot/evidence artifact storage, and ownership of constituent chart submodels.
+SCOPE: Public chart-snapshot aggregate schema, constituent references, observation identity, and freshness/provenance metadata required to publish one chart snapshot.
+OUT_OF_SCOPE: Constituent submodel detection; cross-model consistency evaluation; geometry/viewport generation lifecycle; raw capture acquisition; domain-specific consumer predicates.
 OWNER: 08-chart
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 08-chart owns chart snapshot composition and consistency semantics. 03-contracts owns cross-domain envelope shape; 07-terminal owns terminal-wide snapshot aggregation; source submodels remain chart-owned.
+DATA_OWNERSHIP: 08-chart snapshot contract owns aggregate snapshot shape and publication metadata only. chart_state_verification owns consistency/admissibility verdicts; constituent models own their schemas; 06-observation owns raw evidence.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,24 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative chart-snapshot contract rules
+
+1. This document exclusively owns the chart-snapshot aggregate schema: snapshot identity, chart scope, observation/evidence references, constituent submodel references, generation tokens, timestamps, and publication metadata.
+2. The snapshot MUST reference one exact chart identity and one observation point. Every constituent reference MUST retain its source model identity and version.
+3. Geometry, viewport, timeframe, symbol, scale, and chart-state references MUST carry their canonical generation identifiers where applicable. This contract transports those identifiers but MUST NOT define their generation lifecycle.
+4. Cross-model consistency and admissibility MUST be evaluated by chart_state_verification.md. The snapshot contract MUST NOT implement a second consistency algorithm or issue a competing verification verdict.
+5. Raw evidence freshness, integrity, and provenance are produced by 06-observation. This contract MUST retain those references and MUST NOT recalculate evidence freshness.
+6. Publication metadata MUST distinguish assembled, verified/admissible, rejected, and incomplete snapshots by referencing the canonical chart-state verification result. An assembled snapshot is not automatically verified.
+7. Missing constituent references, mixed chart identities, or incompatible schema versions MUST be represented explicitly; silent field substitution or dropping is forbidden.
+8. The snapshot MUST be immutable once published. A changed constituent or observation point creates a new snapshot identity.
+9. This contract MUST NOT perform chart capture, geometry detection, coordinate transformation, or drawing-specific validation.
+
+## Acceptance criteria
+
+- Snapshot schema contains exact chart identity, observation identity, constituent references, and generation metadata.
+- Constituent schemas remain owned by their source contracts.
+- Snapshot publication consumes the chart-state verification result rather than duplicating consistency logic.
+- Raw evidence freshness/integrity is referenced from observation and not recalculated.
+- Incomplete or unverified snapshots cannot be represented as verified.
+- A changed observation creates a new immutable snapshot.
