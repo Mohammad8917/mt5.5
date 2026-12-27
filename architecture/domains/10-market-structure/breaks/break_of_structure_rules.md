@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0205
 FILE_NAME: break_of_structure_rules.md
 FILE_PATH: architecture/domains/10-market-structure/breaks/break_of_structure_rules.md
-FILE_VERSION: 0.4.0
+FILE_VERSION: 0.4.1
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
@@ -26,7 +26,7 @@ MAINTAINER: TBD
 
 ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, canonical break-attempt evidence, 10-market-structure confirmed swing/level outputs, structure evidence freshness, and rulebook version contracts only.
 FORBIDDEN_DEPENDENCIES: Raw screen/OCR access, external market feeds, indicator attachment, order execution, position sizing, and chart drawing implementation.
-DEPENDENCY_DIRECTION: Consumes confirmed swing/level and normalized price evidence; publishes a BOS classification without changing the source swing or level.
+DEPENDENCY_DIRECTION: Consumes the canonical break-attempt record plus confirmed structural swing/level evidence; publishes BOS confirmation without changing the source attempt, swing, or level.
 UPSTREAM_DEPENDENCIES: 09-market-data candle/price observation contracts; break_attempt_detection_rules.md; swing candidate/confirmation and major/minor classification; support/resistance level contracts; rulebook version.
 DOWNSTREAM_CONSUMERS: Change-of-character, trend-state classification/transition, structure event semantics, and 11-intelligence interpretation.
 PUBLIC_INTERFACES: TBD
