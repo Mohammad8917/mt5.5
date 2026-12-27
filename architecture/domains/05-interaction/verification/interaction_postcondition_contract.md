@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0121
 FILE_NAME: interaction_postcondition_contract.md
 FILE_PATH: architecture/domains/05-interaction/verification/interaction_postcondition_contract.md
-FILE_VERSION: 0.2.1
+FILE_VERSION: 0.2.2
 FILE_TYPE: Markdown
 DOMAIN: 05-interaction
 SUBDOMAIN: verification
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns common postcondition declarations and generic verdict semantics. 06-observation owns evidence capture/provenance; source domains own action-specific predicates.
+DATA_OWNERSHIP: 05-interaction owns common postcondition declarations and generic verdict semantics. 06-observation owns capture-request/evidence-admission contracts and provenance; 04-platform owns raw capture primitives; source domains own action-specific predicates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED

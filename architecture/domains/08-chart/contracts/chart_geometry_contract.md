@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0167
 FILE_NAME: chart_geometry_contract.md
 FILE_PATH: architecture/domains/08-chart/contracts/chart_geometry_contract.md
-FILE_VERSION: 0.3.1
+FILE_VERSION: 0.3.2
 FILE_TYPE: Markdown
 DOMAIN: 08-chart
 SUBDOMAIN: contracts
@@ -98,7 +98,7 @@ REVIEWER: PENDING
 6. Normalized internal geometry representation belongs to chart_geometry.md; plot-area detection belongs to chart_plot_area_detection.md. This contract exposes their approved output and does not repeat either algorithm.
 7. Generic coordinate-space transformations belong to coordinate_transform.md; time/price-to-pixel calibration and mapping belong to time_price_coordinate_mapping.md. This contract defines coordinate metadata, not transformation implementation.
 8. Drawing anchor count/order/value semantics belong to the drawing anchor contract. This contract supplies chart geometry and coordinate-generation references only.
-9. Physical window placement and operating-system display metrics belong to platform/window; source-frame acquisition and provenance belong to observation.
+9. Physical window placement and operating-system display metrics belong to platform/window; 04-platform owns raw frame acquisition primitives; 06-observation owns capture request, provenance, freshness, and pre-processing integrity admission.
 10. Changes to units, coordinate origin, boundary rules, or generation-reference semantics MUST be treated as breaking contract changes.
 
 ## Acceptance criteria

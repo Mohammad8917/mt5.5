@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0122
 FILE_NAME: post_action_capture_verification.md
 FILE_PATH: architecture/domains/05-interaction/verification/post_action_capture_verification.md
-FILE_VERSION: 0.2.1
+FILE_VERSION: 0.2.2
 FILE_TYPE: Markdown
 DOMAIN: 05-interaction
 SUBDOMAIN: verification
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 05-interaction owns evidence-request orchestration and correlation only. 06-observation owns capture and evidence integrity/freshness; source domains own predicates.
+DATA_OWNERSHIP: 05-interaction owns evidence-request orchestration and correlation only. 06-observation owns capture request/admission and evidence provenance/freshness/integrity; 04-platform owns raw capture; 15-persistence owns durable storage; 14-safety owns retention/privacy; source domains own predicates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -91,7 +91,7 @@ REVIEWER: PENDING
 ## Normative post-action evidence workflow
 
 1. This document owns orchestration and correlation of post-action evidence requests with action identity, target identity, declared postconditions, and evaluation handoff.
-2. The capture/evidence subsystem is the sole owner of frame acquisition, source provenance, capture timestamps, integrity checks, and raw evidence retention. This workflow MUST request evidence through that subsystem and MUST NOT implement an alternate capture path.
+2. 06-observation owns capture-request contracts, frame provenance, timestamp/freshness admission, and pre-processing integrity verdicts; 04-platform owns raw frame acquisition primitives; 15-persistence owns durable storage/integrity; 14-safety owns privacy and retention constraints. This workflow MUST request evidence through those canonical boundaries and MUST NOT implement an alternate capture or storage path.
 3. Evidence MUST be acquired after the action dispatch boundary and carry a trustworthy temporal relation proving it is post-action. A pre-action frame MUST NOT be relabeled as post-action evidence.
 4. The workflow MUST bind each evidence request to exact action/request ID, target ID, chart/window generation where applicable, required region/scope, and declared postcondition set.
 5. Evidence admission MUST consume the capture subsystem's integrity/freshness verdict. This workflow MUST NOT redefine freshness thresholds or upgrade rejected/unknown evidence.
