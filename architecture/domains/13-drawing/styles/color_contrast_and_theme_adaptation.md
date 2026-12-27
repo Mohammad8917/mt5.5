@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0322
 FILE_NAME: color_contrast_and_theme_adaptation.md
 FILE_PATH: architecture/domains/13-drawing/styles/color_contrast_and_theme_adaptation.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: styles
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines contrast and theme-adaptation constraints ensuring drawing styles remain legible across supported chart themes.
-SCOPE: Contrast thresholds, theme-aware adjustments, visibility/accessibility requirements, and fallback styling constraints.
-OUT_OF_SCOPE: Semantic color meaning, timeframe-to-color mapping, and color persistence.
+SCOPE: Theme-aware rendering constraints and adaptation decisions that preserve legibility and accessibility of resolved drawing styles.
+OUT_OF_SCOPE: Semantic token meaning; timeframe mapping; palette value catalog; persistence; drawing geometry or visibility eligibility.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns drawing style semantics and timeframe mapping; theme rendering and persistence storage remain separately owned.
+DATA_OWNERSHIP: Theme adaptation owns contrast/legibility evaluation and theme-specific rendering adjustments only. Semantic meaning, timeframe assignment, palette values, and persistence remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,21 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative theme-adaptation rules
+
+1. This document exclusively owns evaluation of resolved drawing styles against the active chart theme and selection of permitted theme-specific adjustments.
+2. Inputs MUST include semantic token reference, timeframe color reference, palette value/version, active theme identity/version, and rendering context. Missing inputs MUST produce unresolved/indeterminate style.
+3. Contrast and legibility thresholds MUST be explicit, versioned, and evaluated in a declared color space and compositing context.
+4. Adaptation MUST preserve semantic token identity and timeframe identity. It MAY adjust permitted rendering attributes or select an approved equivalent palette entry, but MUST NOT change the semantic token or timeframe assignment.
+5. If no approved adjustment satisfies legibility constraints, the result MUST be a style conflict/unsupported outcome; silent low-contrast rendering is forbidden.
+6. This policy MUST NOT define semantic token meanings, timeframe mapping entries, palette catalogs, visibility eligibility, or persistence.
+7. Theme adaptation results MUST identify the original style references, applied adjustment, theme/version, and validation outcome.
+
+## Acceptance criteria
+
+- Every rendered style is evaluated against the active theme and declared context.
+- Adaptation preserves semantic and timeframe identities.
+- Contrast calculation is reproducible under a declared color/compositing model.
+- Inability to meet thresholds produces explicit conflict, not silent degradation.
+- Palette/mapping/token definitions are not duplicated here.

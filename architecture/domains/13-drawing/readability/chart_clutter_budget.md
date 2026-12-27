@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0319
 FILE_NAME: chart_clutter_budget.md
 FILE_PATH: architecture/domains/13-drawing/readability/chart_clutter_budget.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: readability
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines chart readability constraints and a bounded clutter budget for the number/density of managed drawings.
-SCOPE: Clutter measurement dimensions, visual density limits, prioritization inputs, and overload outcomes.
-OUT_OF_SCOPE: Drawing semantic importance scoring, timeframe visibility policy, and drawing deletion authorization.
+SCOPE: Quantitative readability budget and overload classification for the density and visual footprint of managed drawings on a chart.
+OUT_OF_SCOPE: Semantic importance scoring; timeframe visibility eligibility; drawing validity; cleanup eligibility; deletion authorization; chart geometry acquisition.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: Chart clutter budget owns density measurement, budget thresholds, and overload findings only. Semantic priority, visibility, validity, cleanup, and geometry sourcing remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,21 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative chart-clutter-budget rules
+
+1. This document exclusively owns measurement of managed-drawing visual density, configured clutter budgets, and overload classification.
+2. Measurements MUST consume verified chart plot geometry, visible managed-drawing inventory, resolved geometry/footprint estimates, and active viewport scope. Unknown geometry or incomplete inventory MUST yield indeterminate budget status.
+3. Budget dimensions MAY include object count, occupied plot area, overlap density, label/text footprint, and per-layer density. Each dimension MUST define units, scope, threshold, and measurement version.
+4. The budget MUST distinguish within_budget, approaching_limit, exceeded, and indeterminate. Thresholds MUST be explicit and configurable by chart context.
+5. Semantic importance/prioritization is owned by the drawing-priority policy; timeframe visibility is owned by visibility policy. This document MAY consume their outputs but MUST NOT re-score semantic importance or decide visibility.
+6. Exceeding a budget MUST produce an overload finding and recommended pressure category only. It MUST NOT hide, retire, clean up, or delete drawings.
+7. Cleanup eligibility and removal authorization remain separately owned and require their own evidence/gates.
+
+## Acceptance criteria
+
+- Every budget metric declares units, scope, and threshold.
+- Incomplete inventory or unverified geometry cannot yield within_budget.
+- Semantic priority and visibility decisions are consumed, not duplicated.
+- Exceeded budget produces a finding, not automatic hiding/deletion.
+- The budget evaluator is read-only.

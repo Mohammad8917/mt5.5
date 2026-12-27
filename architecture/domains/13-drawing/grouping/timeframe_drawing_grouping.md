@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0305
 FILE_NAME: timeframe_drawing_grouping.md
 FILE_PATH: architecture/domains/13-drawing/grouping/timeframe_drawing_grouping.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: grouping
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines how managed drawing objects are grouped and associated with their originating timeframe.
-SCOPE: Timeframe group identity, group membership, association provenance, and grouping consistency.
-OUT_OF_SCOPE: Timeframe color mapping, visibility policy, and drawing geometry/validity.
+SCOPE: Canonical association and membership model linking each managed drawing to its originating timeframe group(s) with provenance.
+OUT_OF_SCOPE: Visibility decisions; timeframe color assignment; drawing validity; chart navigation; geometry and lifecycle authorization.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: Timeframe grouping owns group identity, membership, and association provenance only. Visibility and color policies consume grouping outputs but do not redefine membership.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,21 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative timeframe-grouping rules
+
+1. This document exclusively owns timeframe-group identity, membership semantics, and provenance linking a managed drawing to its originating timeframe context.
+2. Each group MUST use a canonical timeframe identifier and explicit scope. Display labels or approximate duration strings MUST NOT serve as identity.
+3. A drawing's originating timeframe MUST be preserved independently from the currently active chart timeframe.
+4. Membership changes MUST be explicit, versioned, and auditable. A drawing MUST NOT be silently reassigned to another timeframe group because the user changes the active chart timeframe.
+5. Multi-timeframe membership, where supported, MUST declare whether membership is primary, derived, or shared and preserve the source evidence for each association.
+6. Visibility policy consumes group membership to decide display eligibility; timeframe color mapping consumes timeframe identity to assign color. Neither consumer may alter group membership.
+7. This document MUST NOT decide visibility, color, drawing validity, or lifecycle mutation.
+
+## Acceptance criteria
+
+- Group identity uses canonical timeframe IDs.
+- Originating timeframe remains stable across chart navigation.
+- Membership changes are explicit and versioned.
+- Multi-timeframe associations retain provenance and relationship type.
+- Visibility and color assignment do not redefine membership.
