@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0306
 FILE_NAME: drawing_change_audit_record.md
 FILE_PATH: architecture/domains/13-drawing/history/drawing_change_audit_record.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: history
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the immutable audit record for each managed drawing change event.
-SCOPE: Change identity, actor/authority reference, before/after state references, reason, timestamp, and evidence provenance.
-OUT_OF_SCOPE: Full drawing revision lineage, persistence backend, and drawing state reconciliation.
+SCOPE: Immutable event schema recording one authorized or attempted managed-drawing change and its actor, reason, before/after references, and evidence.
+OUT_OF_SCOPE: Revision graph/ordering; update-versus-replace decision; lifecycle authorization; reconciliation algorithm; audit storage backend.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing history owns immutable change-event schema only. Revision lineage owns predecessor/successor graph; central policies own retention and access.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative drawing audit-record rules
+
+1. This document exclusively owns the immutable schema and required provenance of one drawing change audit event.
+2. Each event MUST have unique event identity, logical drawing identity, chart scope, action type, actor/authority reference, reason code, occurrence time, outcome, and before/after state or revision references where applicable.
+3. An attempted, denied, failed, or indeterminate operation MUST be distinguishable from a verified successful change. Audit records MUST NOT infer success from dispatch acknowledgement.
+4. Audit records MUST be append-only and immutable after acceptance. Corrections MUST be represented by a superseding/correction event linked to the original; silent editing or deletion is forbidden.
+5. Revision graph structure and ordering belong to the revision-lineage contract. Audit records MAY reference revision IDs but MUST NOT define predecessor/successor semantics.
+6. Evidence provenance MUST be represented by stable references and integrity metadata; the audit record does not own capture, storage, or retention implementation.
+7. Sensitive-data minimization, access control, and retention requirements follow central audit/security policies; this schema MUST NOT create an independent retention regime.
+8. The audit record does not authorize or execute drawing changes.
+
+## Acceptance criteria
+
+- Every attempted or completed change is traceable to actor, reason, target, time, and outcome.
+- Verified success is distinguishable from attempted/denied/failed/unknown.
+- Before/after revision references are preserved without duplicating lineage semantics.
+- Accepted records are immutable and corrections are append-only.
+- No audit event itself grants permission to mutate a drawing.

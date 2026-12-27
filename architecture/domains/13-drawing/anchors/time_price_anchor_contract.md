@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0303
 FILE_NAME: time_price_anchor_contract.md
 FILE_PATH: architecture/domains/13-drawing/anchors/time_price_anchor_contract.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: anchors
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the anchor contract that binds a managed drawing object's geometry to chart time/price coordinates.
-SCOPE: Anchor identity, time/price values, chart/viewport generation references, and anchor validity semantics.
-OUT_OF_SCOPE: Chart coordinate transformation ownership, drawing geometry calculation, and platform mouse interaction.
+SCOPE: Canonical semantic representation and validation constraints for ordered drawing anchors bound to chart time/price coordinates.
+OUT_OF_SCOPE: Chart pixel-to-time/price transformation; chart geometry acquisition; drawing-shape construction algorithms; platform pointer interaction; ownership and lifecycle authorization.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing anchors owns anchor identity/order/cardinality and time/price bindings. 08-chart owns geometry and coordinate transforms.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative time/price anchor rules
+
+1. This document exclusively owns semantic structure of drawing anchors: anchor identity, order, required cardinality by drawing type, time/price coordinate values, and source chart/viewport generation references.
+2. Each anchor MUST bind to exact chart identity and compatible geometry/coordinate generation. An anchor from another chart, viewport generation, symbol, or timeframe context MUST NOT be silently reused.
+3. Time values MUST declare temporal basis and precision; price values MUST declare symbol/price-scale context and precision source. Ambiguous units or implicit timezone/scale conversion are forbidden.
+4. Anchor cardinality and ordering MUST be validated against the drawing-type contract. Missing, duplicated, reordered, or unsupported anchors MUST produce explicit invalid/indeterminate outcomes.
+5. This contract MUST preserve the distinction between market-time/bar-slot anchors and elapsed-time anchors where the chart coordinate model supports both; conversion semantics belong to the chart coordinate contract.
+6. Pixel-to-time/price mapping, calibration, plot-bound clipping, and pixel tolerance belong to chart-coordinate/geometry. This contract consumes the resulting coordinate binding and MUST NOT implement its own transform.
+7. Anchor validity MUST distinguish valid, out-of-visible-range, stale-generation, unresolved-time, invalid-price, and insufficient-evidence states as applicable.
+8. Drawing-specific postcondition verification consumes these anchors and their generation references; it MUST NOT redefine anchor semantics.
+
+## Acceptance criteria
+
+- Every supported drawing type has an explicit anchor count/order contract.
+- Time and price values carry unambiguous basis/precision context.
+- Cross-chart or stale-generation anchors are rejected or marked indeterminate.
+- Elapsed-time and bar-slot semantics are not conflated.
+- No pixel transform or platform input logic is implemented here.

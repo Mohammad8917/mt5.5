@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0304
 FILE_NAME: drawing_duplicate_detection.md
 FILE_PATH: architecture/domains/13-drawing/duplicates/drawing_duplicate_detection.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: duplicates
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines criteria for detecting duplicate or materially overlapping managed drawing objects.
-SCOPE: Duplicate identity signals, geometric overlap thresholds, semantic equivalence, and duplicate verdict evidence.
-OUT_OF_SCOPE: Drawing ownership classification, drawing cleanup authorization, and drawing state reconciliation.
+SCOPE: Detection and evidence classification of duplicate or materially overlapping managed drawings within an explicitly bounded chart scope.
+OUT_OF_SCOPE: Ownership classification; desired/observed reconciliation; duplicate resolution priority; cleanup eligibility; removal authorization or execution.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing duplicates owns duplicate/overlap predicates and findings only. Ownership, reconciliation, cleanup eligibility, and removal authorization remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,23 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative duplicate-detection rules
+
+1. This document exclusively owns duplicate and material-overlap detection predicates and their evidence classification for managed drawings.
+2. Detection MUST be scoped to exact chart identity, timeframe/context, and an explicitly declared candidate set. Objects from incompatible scopes MUST NOT be compared as duplicates.
+3. Exact managed-identifier equality is an identity collision/duplicate-record condition, not a geometric similarity inference. Geometric overlap and semantic equivalence MUST be reported as separate evidence dimensions.
+4. Geometric comparison MUST consume canonical anchor and chart-geometry representations and MUST declare metric, normalization, tolerance source, and uncertainty. This document MUST NOT implement pixel-to-time/price transformation.
+5. Semantic equivalence MUST consume source-domain meaning/type references; similar appearance or color alone MUST NOT establish semantic equivalence.
+6. Results MUST distinguish exact identity collision, geometrically overlapping, semantically equivalent, non-duplicate, and indeterminate. A high-overlap score MUST NOT silently become a deletion decision.
+7. Duplicate resolution priority, retention, cleanup eligibility, and removal authorization belong to their respective lifecycle policies. Detection MUST be read-only.
+8. Unknown-ownership objects MUST NOT be adopted into managed duplicate analysis as application-managed objects; ownership classification is consumed from the ownership evidence model.
+
+## Acceptance criteria
+
+- Identity collision and geometric overlap are reported separately.
+- Comparison is limited to compatible chart scopes and declared candidate sets.
+- Tolerances are sourced from canonical geometry/precision contracts.
+- Visual similarity alone cannot prove semantic equivalence or ownership.
+- Indeterminate evidence is preserved.
+- Detection never deletes, merges, adopts, or mutates objects.

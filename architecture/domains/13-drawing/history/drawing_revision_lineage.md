@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0307
 FILE_NAME: drawing_revision_lineage.md
 FILE_PATH: architecture/domains/13-drawing/history/drawing_revision_lineage.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: history
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the lineage model linking successive revisions of a managed drawing across updates and replacements.
-SCOPE: Revision identity, predecessor/successor graph, revision ordering, replacement linkage, and historical traceability.
-OUT_OF_SCOPE: Individual audit event schema, persistence storage implementation, and drawing validity policy.
+SCOPE: Canonical graph of revisions belonging to one logical managed drawing, including predecessor/successor and replacement-continuity semantics.
+OUT_OF_SCOPE: Logical managed identifier generation; immutable audit-event schema; update-versus-replace decision criteria; drawing validity state; persistence implementation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing identity/grouping/history semantics; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing history owns revision graph and continuity. Managed identifier owns logical identity; audit record owns immutable change-event schema.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative revision-lineage rules
+
+1. This document exclusively owns the revision graph for a logical managed drawing: revision identity, ordering, predecessor/successor links, branch/fork constraints, and replacement continuity.
+2. Every revision MUST reference exactly one logical managed-drawing identifier and MUST have an immutable revision identity.
+3. A normal in-place update MUST create a new revision linked to its predecessor; prior revision content MUST remain historically addressable and MUST NOT be overwritten as if unchanged.
+4. A replacement MUST explicitly state whether it continues the same logical drawing identity or creates a new logical drawing. Continuity requires an authorized replacement decision and a traceable predecessor/successor link.
+5. Concurrent proposals based on the same predecessor MUST be detected as a revision conflict; lineage MUST NOT silently choose one or merge incompatible revisions.
+6. Revision ordering MUST use an explicit monotonic sequence or equivalent unambiguous ordering token; wall-clock timestamps alone are insufficient.
+7. Immutable audit-event schema and actor/reason/evidence fields belong to the drawing change audit record. Lineage references audit events but MUST NOT duplicate their event schema.
+8. This document does not decide whether update or replacement is appropriate; that decision belongs to the update-versus-replace policy.
+
+## Acceptance criteria
+
+- Each revision has one logical drawing identity and an immutable revision ID.
+- Updates preserve predecessor history and cannot rewrite prior revisions.
+- Replacement continuity/new-identity decisions are explicit.
+- Concurrent divergent successors are detected, not silently merged.
+- Audit events remain separately defined and linkable.

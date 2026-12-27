@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0308
 FILE_NAME: managed_drawing_identifier.md
 FILE_PATH: architecture/domains/13-drawing/identity/managed_drawing_identifier.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: identity
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the stable identifier for a drawing object that is owned and managed by the application.
-SCOPE: Identifier namespace, uniqueness scope, generation rules, and stable association with drawing revisions.
-OUT_OF_SCOPE: Drawing geometry, chart-native object IDs, and ownership evidence classification.
+SCOPE: Canonical stable identity of one logical application-managed drawing across native-object replacement and successive revisions.
+OUT_OF_SCOPE: Revision graph and ordering; ownership evidence classification; chart-native object identifiers; anchor/geometry semantics; lifecycle authorization.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: 13-drawing identity owns logical managed-drawing identifiers only. Revision lineage owns revision graph; ownership evidence owns provenance classification.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative managed-identifier rules
+
+1. This document exclusively owns the logical managed-drawing identifier namespace, uniqueness scope, canonical encoding, generation constraints, and identity stability rules.
+2. A managed identifier MUST identify one logical drawing across its lifetime and MUST NOT be reused for a different logical drawing within its defined uniqueness scope.
+3. Native chart-object IDs MUST remain distinct from the managed identifier. A native object replacement MAY change the native ID while preserving logical identity only when the replacement policy and lineage contract explicitly authorize continuity.
+4. Revision identifiers and predecessor/successor relationships belong to the drawing revision-lineage contract. The managed identifier MUST NOT encode mutable geometry or duplicate the revision graph.
+5. Identifier generation MUST be deterministic or collision-resistant under a declared scheme, validate namespace/scope, and fail closed on collision or malformed identity.
+6. Identifiers MUST be immutable once issued. Correction or migration MUST use an explicit alias/migration record; silent reassignment is forbidden.
+7. Ownership evidence consumes the managed identifier as one provenance element; a syntactically valid identifier alone MUST NOT prove ownership.
+8. The identifier contract MUST NOT authorize create/update/remove operations or define reconciliation behavior.
+
+## Acceptance criteria
+
+- Distinct logical drawings cannot share an identifier within the declared uniqueness scope.
+- Native object replacement does not silently change logical identity or erase lineage.
+- Revision changes do not require changing the logical managed identifier.
+- Malformed, colliding, or out-of-namespace identifiers are rejected.
+- An identifier alone cannot establish application ownership or mutation permission.
