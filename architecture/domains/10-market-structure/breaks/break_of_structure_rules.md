@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0205
 FILE_NAME: break_of_structure_rules.md
 FILE_PATH: architecture/domains/10-market-structure/breaks/break_of_structure_rules.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the criteria for classifying a confirmed break of a previously established market-structure swing level.
-SCOPE: Reference swing eligibility, structural level selection, break direction, close/acceptance evidence, confirmation requirements, and BOS classification output.
-OUT_OF_SCOPE: Change-of-character meaning, false-breakout outcome classification, swing detection, and trade-entry decisions.
+SCOPE: Structural classification of a completed break against an eligible confirmed swing reference, including BOS confirmation evidence and output.
+OUT_OF_SCOPE: Generic breakout-attempt identity; sustained/failed breakout outcome over follow-through; CHoCH meaning; swing detection; trade-entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns BOS criteria and classification results. 09-market-data owns source observations; swing/level subdomains own their reference structures.
+DATA_OWNERSHIP: 10-market-structure BOS owns structural swing-break confirmation only. Breakout outcome classification owns post-attempt persistence/failure; shared source candles remain 09-market-data owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -88,27 +88,21 @@ LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
 
-## Normative BOS rules
+## Normative BOS boundary clarification
 
-1. A BOS reference MUST be a confirmed, eligible structural swing. A provisional candidate MUST NOT be used as a break reference.
-2. A BOS event MUST be evaluated from a completed candle and validated price observations. An intrabar wick or a currently forming candle alone MUST NOT establish a confirmed BOS.
-3. The rule MUST identify the exact reference swing, its level, direction, confirmation time, and the candle evidence used to classify the break.
-4. A bullish or bearish BOS MUST satisfy the direction-specific close/acceptance criterion defined by the approved, versioned structural rule. The rule MUST explicitly define how equality with the reference level, wick-only excursions, and gap-through observations are classified; none may be silently treated as a confirmed break.
-5. Each eligible reference swing may produce at most one BOS event. Repeated closes beyond the same reference MUST NOT create duplicate events. A newly eligible swing changes the reference only under the approved structural-selection rule.
-6. The event MUST preserve the reference swing identity and source-candle lineage. The break candle time and the time at which the event becomes confirmed MUST remain distinguishable.
-7. If the required candle, reference swing, or continuity evidence is missing, stale, or contradictory, the result MUST be indeterminate or rejected with an explicit reason; it MUST NOT be promoted to confirmed BOS.
-8. BOS classification MUST remain separate from CHoCH classification, false-breakout outcome classification, and trade-entry decisions, which are owned by their respective rules.
+BOS is a structural-significance classification, not a generic breakout-persistence verdict.
 
-## Required outputs
-
-A BOS result MUST expose its classification status, direction, reference swing identity, reference price, qualifying candle identity/time/close, confirmation time, rule version, and evidence-quality or rejection reasons.
+1. This document owns whether a qualifying break of an eligible confirmed structural swing constitutes BOS. It MUST NOT decide whether the move later sustains, fails, or returns through the reference.
+2. The completed-candle evidence and structural acceptance rule required for BOS remain owned here. A later follow-through/rejection window MUST NOT be folded into BOS confirmation.
+3. Breakout/false-breakout classification owns the subsequent outcome of a qualified break attempt. It MAY consume a BOS event as structural context but MUST NOT rewrite, revoke, or duplicate the BOS decision.
+4. The same underlying price episode MAY legitimately produce one BOS classification and one independent breakout-outcome classification. They MUST share source-event/subject references and MUST retain distinct event types and meanings.
+5. A failed breakout outcome MUST NOT retroactively erase a previously confirmed BOS. It may produce a later structural invalidation or reversal event only under the corresponding canonical rules.
+6. If evidence supports a breakout attempt but not BOS, the breakout classifier may still classify its own sustained/failed/indeterminate outcome; this MUST NOT be represented as BOS.
 
 ## Acceptance criteria
 
-- An unconfirmed swing cannot trigger BOS.
-- A wick-only excursion that closes back at or inside the reference level does not qualify as BOS.
-- A close exactly equal to the reference level does not qualify.
-- Repeated qualifying closes against one reference swing do not produce duplicate BOS events.
-- Missing or invalid reference evidence cannot yield a confirmed event.
-- Tests cover bullish and bearish breaks, equality, wick-only excursions, forming candles, stale/gapped data, reference replacement, and duplicate prevention.
-
+- BOS is decided from structural reference eligibility and its approved completed-candle confirmation rule only.
+- Follow-through and later return/rejection do not alter BOS confirmation.
+- A single price episode can carry separate BOS and breakout-outcome events without duplicate identities or semantic conflation.
+- Failed breakout outcome cannot silently delete or rewrite a confirmed BOS.
+- BOS and breakout-outcome records preserve shared source evidence references and distinct event meanings.

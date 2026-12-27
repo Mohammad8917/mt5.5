@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0210
 FILE_NAME: structure_event_semantics.md
 FILE_PATH: architecture/domains/10-market-structure/events/structure_event_semantics.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: events
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the domain meaning and lifecycle semantics of market-structure events emitted by structural classification rules.
-SCOPE: Event types and meaning, structural subject/reference, event ordering, confirmation/supersession/invalidation semantics, and links to rulebook version.
-OUT_OF_SCOPE: Generic event envelope/schema, event transport/subscription, event detection algorithms, and intelligence-level analysis lifecycle.
+SCOPE: Market-structure-specific event vocabulary, subject/reference semantics, ordering, confirmation, supersession, invalidation, and cross-classification relationships.
+OUT_OF_SCOPE: Generic event envelope/schema; event transport/subscription; event detection algorithms; intelligence-level interpretation and lifecycle.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns domain event vocabulary and structural event semantics. 03-contracts owns generic envelope/versioning; 16-application owns subscription lifecycle; platform owns transport.
+DATA_OWNERSHIP: 10-market-structure event semantics owns domain event meaning and lifecycle relations only. 03-contracts owns generic envelope/versioning; detection rules own event predicates; 16-application owns subscription orchestration.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,24 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative structure-event semantics
+
+1. This document exclusively owns the meaning and lifecycle relationships of market-structure event types. It MUST NOT own the detection predicate that emits any event.
+2. Every event MUST identify its event type, structural subject/reference, direction where applicable, source event/evidence references, rulebook version, occurrence time, confirmation time where distinct, and lifecycle state.
+3. BOS, CHoCH, breakout_attempt, sustained_breakout, failed_breakout, retest, role_reversal, invalidation, and supersession MUST remain distinct semantic event types. Similar timestamps or shared candles MUST NOT collapse them into one event.
+4. A single underlying price episode MAY support multiple orthogonal event classifications. Such events MUST retain distinct identities/types while linking to the same source episode or evidence lineage.
+5. A later failed-breakout outcome MUST NOT rewrite a previously confirmed BOS event. A later invalidation or reversal MUST be represented as a new event linked to the affected prior event.
+6. Event ordering MUST distinguish occurrence, confirmation, observation, and publication times where they differ. Wall-clock arrival order MUST NOT be substituted for market/event order.
+7. Confirmation, supersession, invalidation, and correction MUST be explicit lifecycle transitions with source-event references. Events MUST NOT be silently edited or deleted.
+8. The generic envelope, schema versioning, transport, and subscriptions remain owned by their respective contract/application/platform domains.
+9. Downstream intelligence MAY interpret event significance but MUST NOT change the originating structural event meaning.
+
+## Acceptance criteria
+
+- Every event type has one stable domain meaning and an owning detection rule.
+- Distinct classifications from the same price episode remain separately addressable and linked.
+- BOS confirmation and breakout outcome are not conflated.
+- Occurrence and confirmation times remain distinguishable.
+- Supersession/invalidation creates linked lifecycle events rather than rewriting history.
+- Generic event envelope and transport are not duplicated here.

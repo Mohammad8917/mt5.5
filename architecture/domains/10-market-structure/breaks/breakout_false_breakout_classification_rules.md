@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0206
 FILE_NAME: breakout_false_breakout_classification_rules.md
 FILE_PATH: architecture/domains/10-market-structure/breaks/breakout_false_breakout_classification_rules.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the classification criteria distinguishing a sustained breakout from a failed or false breakout around a qualified reference level.
-SCOPE: Break attempt identity, acceptance beyond level, follow-through evidence, rejection/return conditions, observation window, and sustained/failed/indeterminate verdict.
-OUT_OF_SCOPE: BOS definition, liquidity sweep candidate generation, support/resistance detection, and trading action selection.
+SCOPE: Classification of the post-attempt outcome around a qualified reference level as sustained, failed/returned, or indeterminate.
+OUT_OF_SCOPE: Structural BOS confirmation; CHoCH meaning; initial level discovery; raw price observation ownership; trading action selection.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure owns breakout-versus-false-breakout classification. Source price evidence and reference-level definitions remain owned by their respective domains.
+DATA_OWNERSHIP: 10-market-structure breakout classification owns follow-through and failed/sustained outcome only. BOS owns structural swing-break confirmation; source observations and level identity remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,23 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative breakout-outcome boundary rules
+
+1. This document owns the classification of what happens after a qualified break attempt around a reference level: sustained continuation, failed/returned outcome, or indeterminate.
+2. The break-attempt reference, target level identity, direction, source candle evidence, and observation window MUST be explicit inputs. This document MUST NOT silently create a second level identity or redefine source price observations.
+3. The classification MUST distinguish initial excursion/attempt evidence from subsequent follow-through and return/rejection evidence. An initial excursion alone MUST NOT be labelled a sustained breakout.
+4. For a structural swing reference, BOS confirmation is independently owned by break_of_structure_rules.md. This classifier MAY consume the BOS result as context but MUST NOT duplicate its structural eligibility or completed-candle confirmation decision.
+5. A single price episode MAY produce both a BOS event and a breakout-outcome event. They MUST retain distinct event types and share the same underlying source-event/subject references.
+6. A failed/returned breakout outcome MUST NOT retroactively erase a confirmed BOS. Any later structural invalidation or reversal requires its own canonical event/rule.
+7. The result MUST distinguish sustained, failed/returned, and indeterminate, preserve observation-window bounds and rule version, and retain all source evidence references.
+8. This classifier MUST NOT select trades, positions, stop-loss, take-profit, or chart annotations.
+
+## Acceptance criteria
+
+- An initial excursion without required follow-through cannot be classified as sustained.
+- BOS structural confirmation is consumed rather than reimplemented.
+- A failed breakout remains a separate outcome and cannot rewrite BOS.
+- Non-structural reference-level break attempts can be classified without being mislabelled BOS.
+- Missing/stale follow-through evidence yields indeterminate.
+- Tests cover sustained, failed/returned, ambiguous, gap, stale, and incomplete observation windows.
