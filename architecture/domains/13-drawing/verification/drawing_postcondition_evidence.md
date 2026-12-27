@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0332
 FILE_NAME: drawing_postcondition_evidence.md
 FILE_PATH: architecture/domains/13-drawing/verification/drawing_postcondition_evidence.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: verification
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines evidence required to verify that a drawing create/update/remove operation achieved its declared postconditions.
-SCOPE: Expected-versus-observed object evidence, identity binding, geometry/style verification, and verified/failed/unknown outcome.
-OUT_OF_SCOPE: Interaction sequencing, screen capture adapter, and drawing state reconciliation algorithm.
+SCOPE: Drawing-specific postcondition predicates and object-level evidence checks for create, update, and remove operations.
+OUT_OF_SCOPE: Common interaction postcondition schema and success/failure/unknown verdict semantics; post-action capture sequencing/acquisition; chart snapshot freshness and aggregate chart-state verification; drawing reconciliation algorithm.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity and visibility semantics; chart state and source evidence remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns drawing-specific postcondition predicates and object-level evidence checks. 05-interaction owns common verdict semantics and capture workflow; 08-chart owns chart-state/geometry validity.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -88,25 +88,30 @@ LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
 
-## Normative postcondition-verification rules
+## Normative drawing postcondition rules
 
-1. The outcome of a chart mutation MUST be established from post-operation observation/read-back, not solely from the input action, return value, or absence of an immediate error.
-2. Verification MUST bind the observed object to the intended chart identity and managed drawing identity. A same-looking object on another chart or with another identifier does not satisfy the postcondition.
-3. For creation, the observed object MUST match the expected object identity, type, anchor count, time/price anchor values within the approved precision/tolerance contract, and required properties.
-4. For update, verification MUST establish that the intended managed object reflects the requested revision and geometry/style attributes. If the platform replaces object identity during an update, that behavior MUST be explicit in the relevant lifecycle contract and lineage MUST be preserved.
-5. For removal, absence MUST be verified in the correct chart scope. A failed or unavailable read-back is not proof of removal.
-6. Verification MUST check all postconditions declared by the operation, including geometry and required style/visibility attributes where those attributes are part of the request. Tolerances MUST come from approved chart-geometry and precision contracts, not ad hoc comparisons.
-7. The result MUST distinguish verified success, verified failure, and unknown/indeterminate. A timeout, inaccessible chart, stale snapshot, or incomplete read-back MUST produce unknown/indeterminate unless independent evidence proves the outcome.
-8. A partial result MUST identify which objects or attributes were verified and which remain unresolved. It MUST NOT be reported as complete success.
-9. Verification evidence MUST preserve the operation/request identity, chart identity, managed object identity, expected revision, observed revision/attributes, observation time, and rule/contract versions.
+1. This document owns drawing-specific postcondition predicates only. The common postcondition declaration and verified/failed/unknown verdict semantics are exclusively owned by `05-interaction/verification/interaction_postcondition_contract.md`; post-action capture sequencing and evidence correlation are owned by `post_action_capture_verification.md`.
+2. Verification MUST consume a fresh, admissible chart observation and a chart-state verdict from the chart domain. It MUST NOT implement a second capture workflow or independently override a failed/unknown chart-state verdict.
+3. Every drawing postcondition MUST bind the expected managed drawing identifier to the exact chart identity and operation/request identity. A same-looking object on another chart or with another identifier does not satisfy the postcondition.
+4. For creation, the observed object MUST match the expected drawing type, identity, anchor count, time/price anchor values within the approved chart-geometry and precision tolerances, and all requested drawing-specific attributes.
+5. For update, the observed managed object MUST match the requested revision and the requested anchor/geometry/style/visibility fields that are part of that update. If the platform replaces the native object identity, the lifecycle contract MUST define the replacement behavior and preserve managed identity lineage.
+6. For removal, the object MUST be absent from a complete observation of the correct chart scope. An inaccessible chart, incomplete enumeration, stale snapshot, or failed read-back is not proof of absence.
+7. Geometry and anchor tolerances MUST be obtained from the canonical chart-geometry and price/time precision contracts. This document MUST NOT introduce independent pixel, price, or time tolerances.
+8. The drawing-specific predicate result MUST map to the common interaction verdict without redefining its vocabulary: all required predicates satisfied may support verified success; a proven predicate violation supports verified failure; insufficient or unreliable evidence remains unknown/indeterminate.
+9. Partial verification MUST identify each drawing attribute/predicate checked and each unresolved predicate. It MUST NOT be promoted to complete success.
+10. Verification evidence MUST preserve references to the operation/request, chart identity, managed drawing identity, expected revision, observed object attributes/revision, observation time, and applicable contract versions.
+
+## Required outputs
+
+The drawing verifier MUST provide predicate-level findings for identity, chart scope, operation-specific anchors/geometry, requested style/visibility attributes, revision/lineage, and evidence completeness. The common interaction contract owns the external verdict envelope and status vocabulary.
 
 ## Acceptance criteria
 
-- An action response without read-back cannot pass verification.
-- Creation is verified only when the intended object is observed in the correct chart with matching identity and required attributes.
-- Anchor comparisons use the approved time/price precision and geometry contracts.
-- Removal is verified only by an observation confirming absence in the correct chart scope.
-- Unavailable or stale read-back yields unknown/indeterminate, not success.
-- Partial verification cannot be reported as full success.
+- An action response without admissible post-action read-back cannot pass the drawing-specific predicates.
+- Creation is accepted only when the intended managed object is observed in the correct chart with matching identity and required attributes.
+- Anchor comparisons use canonical chart-geometry and time/price precision tolerances.
+- Removal is accepted only when a complete observation confirms absence in the correct chart scope.
+- Unavailable, stale, or partial read-back cannot satisfy all required predicates.
+- Partial predicate results cannot be reported as complete success.
+- The common interaction verdict vocabulary and post-action capture workflow are not duplicated here.
 - Tests cover create/update/remove, wrong-chart observations, wrong object identity, anchor mismatch, style mismatch, stale snapshots, timeout, and partial results.
-

@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0221
 FILE_NAME: support_resistance_strength_assessment_rules.md
 FILE_PATH: architecture/domains/10-market-structure/levels/support_resistance_strength_assessment_rules.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: levels
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the assessment of relative support/resistance level strength from accumulated, qualified visible interaction evidence.
-SCOPE: Strength factors, touch/reaction quality inputs, evidence independence constraints, strength classes, and insufficient-evidence/uncertain outcomes.
-OUT_OF_SCOPE: Candidate level discovery, individual touch/reaction detection, role reversal, and trade sizing/entry decisions.
+SCOPE: Strength aggregation, evidence independence/de-duplication, contribution normalization, calibrated weighting/thresholds, strength classes, and insufficient-evidence outcomes.
+OUT_OF_SCOPE: Candidate level discovery; touch/episode detection; reaction/rejection semantics; retest and role-reversal detection; cross-through/breakout classification; source freshness measurement; trade sizing/entry decisions.
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
@@ -88,30 +88,32 @@ LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
 
-## Normative strength-assessment rules
+## Normative strength-aggregation rules
 
-1. Strength MUST be derived only from qualified, traceable interaction evidence owned by the relevant market-structure rules. A level's existence or calculated price alone does not establish strength.
-2. The assessment SHOULD consider distinct evidence dimensions where available: independent confirmed pivot origins, distinct touch episodes, reaction/rejection quality, cross-through outcomes, and evidence recency/freshness.
-3. Consecutive candles belonging to one uninterrupted visit to a level zone MUST NOT be counted as multiple independent touch episodes. Episode boundaries MUST follow an explicit rule.
-4. Correlated observations, repeated representations of the same market event, and overlapping evidence MUST NOT be counted as independent contributions without a documented independence basis.
-5. A rejection contribution requires evidence that price interacted with the level and subsequently departed in a manner satisfying the separately owned rejection criteria. Mere contact is not a rejection.
-6. Cross-through evidence MUST remain distinguishable from a touch or rejection and MUST be represented with its direction, time, and source evidence. Its interpretation or contribution MUST be defined by the approved versioned strength rule.
-7. Recency MUST be measured against an explicit observation reference and timeframe context. Stale or incomplete history MUST reduce the certainty of the assessment or produce an insufficient-evidence outcome; it MUST NOT be treated as fresh evidence.
-8. Any numeric score is a descriptive evidence-strength measure unless independently calibrated and approved for a probabilistic interpretation. It MUST NOT be presented as a probability of price reaction or trade success.
-9. Weights, thresholds, normalization, and strong/medium/weak boundaries MUST be explicit, versioned, and validated against representative data before they are normative. Unvalidated constants MUST NOT be copied from an implementation or treated as universal across symbols, price scales, volatility regimes, or timeframes.
-10. The assessment MUST be able to return insufficient evidence or indeterminate strength. It MUST NOT force a strong/medium/weak label when the evidence does not support one.
+1. This document owns only the aggregation and classification of level strength. It MUST consume qualified, traceable evidence produced by its canonical source rules and MUST NOT redefine how those source facts are detected or classified.
+2. The assessment SHOULD consume the following independently owned evidence dimensions when available: confirmed pivot origins, distinct touch episodes, assessed reaction/rejection outcomes, classified cross-through outcomes, qualified retest/role-reversal events, and evidence recency/freshness metadata.
+3. Every contribution MUST retain its source evidence identity, producer/rule version, level identity, and temporal context. Repeated representations of the same underlying event MUST be de-duplicated before aggregation.
+4. Touch validity, tolerance, wick/body intersection, and touch-episode boundaries are exclusively defined by the level-touch evidence rules. This assessment MUST use the producer's qualified touch/episode records as-is; it MUST NOT segment candles into episodes or redefine a touch.
+5. Reaction and rejection semantics, including what qualifies as departure, magnitude, and response quality, are exclusively defined by the level reaction/rejection assessment. This assessment MUST consume its verdict and evidence references; mere contact MUST NOT be independently upgraded to rejection here.
+6. Cross-through and breakout/failed-breakout meanings are owned by their respective structural classification rules. This assessment MAY define only how an already classified cross-through outcome contributes to aggregate strength; it MUST NOT reclassify the event.
+7. Retest and support/resistance role-reversal detection are owned by their respective rules. This assessment MAY consume qualified outputs as evidence dimensions but MUST NOT infer a retest or role transition itself.
+8. Freshness measurement and evidence-age validity are owned by the source/evidence policy. This assessment MUST consume the supplied freshness verdict and reference context; stale, incomplete, or unknown evidence MUST NOT be treated as fresh.
+9. Correlated observations, repeated representations of one market event, and overlapping evidence MUST NOT be counted as independent contributions without a documented independence basis. De-duplication MUST preserve the original evidence references.
+10. Weights, thresholds, normalization, and strong/medium/weak boundaries MUST be explicit, versioned, and validated against representative data before becoming normative. Unvalidated constants MUST NOT be treated as universal across symbols, price scales, volatility regimes, or timeframes.
+11. Any numeric score is descriptive evidence strength unless independently calibrated and approved for probabilistic interpretation. It MUST NOT be presented as a probability of price reaction or trade success.
+12. The assessment MUST support insufficient-evidence and indeterminate outcomes. It MUST NOT force a strong/medium/weak label when the qualified evidence is inadequate.
 
 ## Required outputs
 
-The result MUST identify the level, rule version, evidence references by dimension, independence/correlation treatment, freshness context, strength class or insufficient-evidence outcome, and any uncertainty or quality limitations. If a numeric score is emitted, its semantics and range MUST be declared.
+The result MUST identify the level, aggregation-rule version, source evidence references grouped by dimension, de-duplication/independence decisions, consumed freshness verdict, strength class or insufficient-evidence outcome, and uncertainty/quality limitations. If a numeric score is emitted, its semantics, range, normalization, and calibration status MUST be declared. The output MUST NOT duplicate or mutate source touch, reaction, cross-through, retest, or role-reversal records.
 
 ## Acceptance criteria
 
-- Consecutive bars in one visit cannot inflate the touch count.
-- Contact without a qualifying departure cannot be counted as a confirmed rejection.
-- Correlated evidence cannot be silently double-counted.
-- Cross-throughs remain distinguishable from rejections.
-- Stale or incomplete evidence cannot increase strength as if it were current.
+- Touch and episode semantics are consumed from the touch-evidence producer and are not independently reimplemented here.
+- Reaction/rejection contributions trace to the reaction-assessment output; contact alone cannot be promoted to rejection.
+- Cross-through, retest, and role-reversal evidence retains its source classification and is not re-detected by the strength aggregator.
+- Consecutive bars already grouped into one touch episode cannot inflate the touch contribution.
+- Correlated or duplicate evidence cannot be silently counted more than once.
+- Stale or unknown-freshness evidence cannot increase strength as if current.
 - A numeric score is never described as a probability without calibration evidence and approval.
-- Tests cover repeated contacts, separated episodes, rejection, cross-through, duplicate/correlated evidence, recency, missing history, and insufficient evidence.
-
+- Tests cover de-duplication, independent evidence dimensions, source-verdict preservation, freshness uncertainty, weighting boundaries, and insufficient evidence.

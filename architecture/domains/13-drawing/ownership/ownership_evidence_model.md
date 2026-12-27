@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0317
 FILE_NAME: ownership_evidence_model.md
 FILE_PATH: architecture/domains/13-drawing/ownership/ownership_evidence_model.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: ownership
@@ -19,12 +19,12 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the evidence model used to determine whether a chart object is owned and managed by the application.
-SCOPE: Ownership evidence attributes, provenance, confidence/ambiguity, and classification outcomes.
-OUT_OF_SCOPE: Drawing identity generation, safe removal authorization, and chart-native object creation.
+SCOPE: Evidence-based classification of whether a chart object is application-managed, verified non-application-owned, or of unknown ownership.
+OUT_OF_SCOPE: Managed drawing identifier generation; permission to create/update/remove; unknown-ownership immutability enforcement; desired/observed reconciliation; chart-native object mutation.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+ALLOWED_DEPENDENCIES: Managed drawing identifier contract, chart identity, creation/read-back evidence, and ownership-related provenance only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
 UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns ownership-evidence classification only. Managed identifier generation is owned by managed_drawing_identifier.md; mutation safety is owned by lifecycle gates.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -90,24 +90,24 @@ REVIEWER: PENDING
 
 ## Normative ownership-evidence rules
 
-1. Ownership MUST be established from explicit application provenance, not inferred from visual similarity, object type, color, label text, or approximate geometry alone.
-2. A managed drawing identity MUST be unique within its declared chart scope and MUST be bound to the chart identity and the drawing's creation lineage.
-3. Ownership evidence SHOULD include the managed identifier, chart identity, symbol/timeframe context where applicable, originating request or analysis identity, and a verified creation/read-back record.
-4. A create request or success response alone is insufficient proof of ownership. The observed chart object MUST be read back and matched to the expected identity and declared object attributes before ownership is recorded as verified.
-5. An object whose identity or provenance is missing, conflicting, stale, or ambiguous MUST be classified as unknown ownership. Unknown ownership MUST remain distinct from application-owned and user-owned classifications.
-6. Registry records MUST be validated before they are trusted. Invalid, malformed, conflicting, or mismatched records MUST NOT be upgraded to verified ownership by best-effort inference.
-7. Ownership evidence MUST be auditable and preserve the source of each claim. A change in chart identity, object identity, or provenance invalidates the affected ownership assertion until revalidated.
-8. This model establishes ownership evidence only. Authorization to mutate or remove an object remains governed by the separately owned lifecycle and safety gates.
+1. Ownership MUST be established from explicit application provenance and a valid managed-drawing identity binding, not inferred from visual similarity, object type, color, label text, or approximate geometry alone.
+2. The managed-drawing identifier format, namespace, uniqueness, and revision association are owned by the managed drawing identifier specification. This document MUST validate and consume that identity; it MUST NOT generate or redefine it.
+3. Ownership evidence SHOULD bind the managed identifier to the exact chart identity and preserve creation lineage, originating request/analysis identity, and the evidence record used for verification.
+4. A create request or success response alone is insufficient proof of ownership. The observed chart object MUST be read back and matched to the expected identity and declared identity-bearing attributes before ownership is classified as verified.
+5. The classification MUST distinguish verified application ownership, verified non-application ownership where evidence exists, and unknown/ambiguous ownership. Missing, conflicting, stale, malformed, or mismatched provenance MUST produce unknown ownership rather than best-effort adoption.
+6. Every ownership assertion MUST be auditable and retain the evidence source, observation time, chart scope, and applicable identity/contract versions. A change in chart identity, object identity, or provenance invalidates the affected assertion until revalidated.
+7. This document determines ownership classification only. It MUST NOT grant permission to mutate or remove an object. Authorization and operation-specific safety gates remain owned by drawing lifecycle policies.
+8. The handling of an object classified as unknown ownership, including prohibitions on mutation or removal, is exclusively governed by the unknown-ownership immutability policy.
 
-## Required outcomes
+## Required outputs
 
-The model MUST distinguish verified application ownership, verified non-application ownership where evidence exists, and unknown/ambiguous ownership. It MUST expose the evidence and reason supporting the classification.
+The classification result MUST expose the chart identity, observed object identity, managed identifier when present, ownership classification, evidence references, observation/version context, and explicit reason for unknown or rejected evidence. It MUST NOT include a mutation authorization verdict.
 
 ## Acceptance criteria
 
-- A successful create response without matching read-back does not establish verified ownership.
-- Similar appearance or matching labels alone cannot establish ownership.
-- Chart-identity or object-identity mismatch invalidates the ownership assertion.
-- Missing, malformed, or conflicting provenance produces unknown ownership.
-- Every verified ownership result can be traced to its creation and verification evidence.
-
+- A successful create response without matching read-back does not establish verified application ownership.
+- Similar appearance, object type, color, or matching labels alone cannot establish ownership.
+- A chart-identity or object-identity mismatch invalidates the ownership assertion.
+- Missing, malformed, stale, or conflicting provenance produces unknown ownership.
+- Every verified ownership result can be traced to its identity and creation/verification evidence.
+- No ownership classification by itself authorizes update or removal.

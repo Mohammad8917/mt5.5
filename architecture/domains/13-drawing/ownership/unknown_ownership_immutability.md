@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0318
 FILE_NAME: unknown_ownership_immutability.md
 FILE_PATH: architecture/domains/13-drawing/ownership/unknown_ownership_immutability.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: ownership
@@ -19,12 +19,12 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the mandatory immutability rule for chart objects whose ownership cannot be positively established.
-SCOPE: Unknown ownership classification and prohibition on modifying/removing unverified objects.
-OUT_OF_SCOPE: Ownership evidence acquisition, duplicate detection, and cleanup policy.
+SCOPE: Mandatory non-mutation policy for chart objects classified as unknown or ambiguous ownership by the ownership evidence model.
+OUT_OF_SCOPE: Determining ownership evidence; generating managed identifiers; authorizing operations on verified application-owned objects; general lifecycle authorization; reconciliation and cleanup strategy.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: Approved chart geometry, drawing identity/ownership, revision, validity, style, visibility, and interaction contracts only.
+ALLOWED_DEPENDENCIES: Ownership classification output, chart/object identity references, and drawing lifecycle operation intents only.
 FORBIDDEN_DEPENDENCIES: Market-analysis algorithms, order execution, direct terminal input implementation, and persistence backend internals.
 DEPENDENCY_DIRECTION: Drawing models and policies consume chart/market evidence and publish managed drawing state to interaction/presentation consumers.
 UPSTREAM_DEPENDENCIES: Approved chart, drawing identity, ownership, style, validity, and interaction contracts.
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing state/readability policy; chart geometry and market facts remain separately owned.
+DATA_OWNERSHIP: 13-drawing owns the non-mutation policy for unknown-ownership objects. ownership_evidence_model.md owns the classification; lifecycle documents own authorization for verified managed objects.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,26 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative unknown-ownership immutability rules
+
+1. The ownership evidence model is the sole authority that classifies an observed chart object as unknown/ambiguous ownership. This document MUST consume that classification and MUST NOT infer, upgrade, or independently reclassify ownership.
+2. An object classified as unknown/ambiguous ownership MUST NOT be modified, moved, restyled, renamed, hidden, replaced, adopted into the managed registry, or removed by an application workflow.
+3. A failed, unavailable, stale, partial, or contradictory ownership check MUST be treated as unknown for mutation-safety purposes. Absence of proof MUST NOT be treated as proof of application ownership.
+4. Read-only inspection and collection of additional non-mutating evidence MAY proceed, provided they do not alter the chart object or its user-visible state.
+5. A blocked mutation MUST return an explicit denied/unknown-ownership reason and preserve the object unchanged. The application MUST NOT silently fall back to visual matching, label matching, or approximate geometry to bypass the gate.
+6. The block may be reconsidered only after the canonical ownership evidence process produces a new, auditable classification. Reconsideration MUST NOT itself perform a mutation; any later operation must pass its own lifecycle authorization and safety gate.
+7. This policy does not prohibit permitted operations on objects whose application ownership has been independently verified. Those operations remain subject to their own lifecycle contracts and authorization gates.
+
+## Required outcomes
+
+The policy MUST distinguish blocked due to unknown ownership from other authorization failures and MUST identify the object, chart scope, ownership-evidence reference, attempted operation, and reason. It MUST leave the observed object unchanged.
+
+## Acceptance criteria
+
+- Unknown or ambiguous ownership blocks every application-originated mutation and removal path.
+- Missing or stale ownership evidence cannot be treated as verified ownership.
+- Read-only evidence gathering remains possible without changing the object.
+- A blocked operation does not alter geometry, style, visibility, label, identity, or registry ownership.
+- Reclassification requires fresh evidence and does not implicitly authorize a subsequent mutation.
+- Verified application-owned objects remain eligible for their separately authorized lifecycle operations.
