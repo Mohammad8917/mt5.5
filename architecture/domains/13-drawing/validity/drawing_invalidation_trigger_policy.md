@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0329
 FILE_NAME: drawing_invalidation_trigger_policy.md
 FILE_PATH: architecture/domains/13-drawing/validity/drawing_invalidation_trigger_policy.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: validity
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the events and evidence changes that invalidate a managed drawing's underlying structural or chart references.
-SCOPE: Invalidation trigger taxonomy, source evidence changes, reference break conditions, and invalidation propagation.
-OUT_OF_SCOPE: Expiry due only to age, revalidation procedure, and drawing validity state vocabulary.
+SCOPE: Structural and chart-reference event criteria that invalidate the assumptions or references supporting a managed drawing.
+OUT_OF_SCOPE: Age-only expiry/staleness; validity-state vocabulary/transitions; revalidation procedure; cleanup eligibility; removal authorization.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing validity/expiry semantics; market structure evidence and chart state remain source-domain owned.
+DATA_OWNERSHIP: Invalidation-trigger policy owns detection/classification of invalidating source events only. State transitions, age expiry, revalidation, and cleanup remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,21 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative invalidation-trigger rules
+
+1. This document exclusively owns trigger predicates for structural or chart-reference invalidation of managed drawings.
+2. Triggers MAY include confirmed break/invalidation of source structure, source-entity retirement, chart identity/symbol/timeframe mismatch, anchor-reference loss, incompatible coordinate-generation change, or authoritative source correction.
+3. Each trigger MUST identify source domain/event, affected drawing references, trigger rule version, event time/order, and supporting evidence.
+4. This policy MUST consume canonical source-domain classifications. It MUST NOT independently redefine BOS/CHoCH, support/resistance, pivot, market regime, or chart geometry semantics.
+5. Pure age/time thresholds belong to expiry/staleness policy and MUST NOT be duplicated here.
+6. The policy emits invalidation events; the validity state model owns state transitions. Revalidation and cleanup remain separate.
+7. Missing, stale, or contradictory source evidence MUST yield indeterminate rather than an invented invalidation.
+
+## Acceptance criteria
+
+- Every invalidation event traces to an authoritative source event and affected drawing reference.
+- Age-only expiry is not classified as structural invalidation.
+- Source-domain semantics are consumed, not reimplemented.
+- Unknown evidence produces indeterminate.
+- Trigger detection does not mutate or remove drawings.

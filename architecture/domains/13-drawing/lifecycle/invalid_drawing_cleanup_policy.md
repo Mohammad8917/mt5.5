@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0315
 FILE_NAME: invalid_drawing_cleanup_policy.md
 FILE_PATH: architecture/domains/13-drawing/lifecycle/invalid_drawing_cleanup_policy.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the criteria and safeguards for identifying and cleaning up managed drawings that are invalid or no longer useful.
-SCOPE: Invalidity/obsolescence triggers, cleanup eligibility, retention of audit history, and cleanup scheduling constraints.
-OUT_OF_SCOPE: Ownership determination, safe removal authorization gate, and low-level deletion workflow.
+SCOPE: Eligibility and scheduling policy for retaining, retiring, or proposing cleanup of managed drawings already classified by canonical validity/duplicate findings.
+OUT_OF_SCOPE: Validity trigger detection; validity-state vocabulary/transitions; ownership classification; removal authorization; native deletion; audit event schema.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: Cleanup policy owns cleanup eligibility and retention/scheduling decisions only. Validity, duplicate detection, ownership, safe-removal gate, and execution remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative invalid-drawing cleanup rules
+
+1. This document exclusively owns cleanup eligibility, retention, and cleanup scheduling decisions for managed drawings; it does not determine validity or ownership.
+2. Cleanup eligibility MUST consume canonical validity state, expiry/invalidation findings, duplicate-detection findings, user retention preferences, and audit/lineage constraints.
+3. Invalid, stale, expired, duplicate, or superseded status MUST NOT automatically authorize deletion. Each class MUST have an explicit retain, review, retire, or removal-proposal outcome.
+4. User-created objects and objects without verified application ownership MUST be excluded from application cleanup.
+5. Audit history and revision lineage MUST remain retained according to central retention policy even when a drawing is retired or removed.
+6. Cleanup scheduling MUST be separate from the safe-removal gate. Eligible cleanup produces a removal proposal; it MUST NOT bypass authorization or directly delete.
+7. A cleanup decision MUST include reason, source findings, retention decision, eligibility time, and policy version.
+8. Uncertain validity, conflicting duplicate findings, or incomplete chart state MUST defer cleanup or produce indeterminate.
+
+## Acceptance criteria
+
+- Cleanup eligibility is not inferred solely from invalid/stale/duplicate labels.
+- Unknown/user-owned objects are never cleanup targets.
+- Eligible cleanup produces a proposal, not direct deletion.
+- Audit and revision history survive retirement/removal.
+- Uncertain evidence defers cleanup rather than triggering deletion.

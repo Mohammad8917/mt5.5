@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0311
 FILE_NAME: drawing_refresh_cycle.md
 FILE_PATH: architecture/domains/13-drawing/lifecycle/drawing_refresh_cycle.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the lifecycle sequence for refreshing/re-evaluating an existing managed drawing from current chart and market evidence.
-SCOPE: Refresh triggers, input snapshot binding, revalidation handoff, update/no-change/replacement decision, and cycle completion.
-OUT_OF_SCOPE: Monitoring policy, drawing update proposal schema, and low-level chart object mutation.
+SCOPE: Orchestration sequence for reassessing one managed drawing against a bound current chart/market evidence snapshot and routing the resulting decision.
+OUT_OF_SCOPE: Monitoring cadence policy; validity-state vocabulary; revalidation predicate; update/replacement proposal schemas; chart mutation execution.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: Refresh cycle owns reassessment orchestration and decision routing only. Monitoring, validity, revalidation, proposals, and execution remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,24 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative refresh-cycle rules
+
+1. This document exclusively owns orchestration for one refresh/reassessment cycle; it does not own monitoring cadence or domain predicates.
+2. A cycle MUST bind to one logical drawing ID, expected revision, exact chart identity/generation, and immutable source-evidence snapshot.
+3. The cycle MUST verify chart/evidence admissibility and that ownership/validity permits reassessment. It MUST stop or return indeterminate when prerequisites are unknown.
+4. Structural/market evidence interpretation is delegated to owning market-structure/intelligence domains. This cycle MUST consume their typed findings and MUST NOT duplicate their algorithms.
+5. Revalidation eligibility and verdict belong to revalidation policy. The cycle MUST consume that verdict rather than independently promoting stale/invalidated drawings to valid.
+6. The cycle MUST route the result to exactly one outcome: no_change, update_proposal, replacement_proposal, revalidation_required, blocked, or indeterminate. It MUST NOT create those proposal schemas.
+7. Update-versus-replace choice belongs to the replacement-vs-update policy. This cycle MUST consume its decision.
+8. The cycle MUST use the reconciliation domain to compare desired/observed state and MUST NOT implement a second comparison algorithm.
+9. A refresh cycle MUST NOT mutate chart objects. Changes proceed through separately authorized proposals and interaction workflows.
+10. Each cycle MUST be idempotently correlated to its input revision/snapshot and preserve outcome/evidence references.
+
+## Acceptance criteria
+
+- Each cycle is bound to one chart generation, drawing revision, and evidence snapshot.
+- Unknown prerequisites prevent positive no-change or update decisions.
+- Revalidation and update/replace decisions come from canonical policies.
+- Exactly one explicit routing outcome is produced.
+- Refresh orchestration never mutates chart objects.
