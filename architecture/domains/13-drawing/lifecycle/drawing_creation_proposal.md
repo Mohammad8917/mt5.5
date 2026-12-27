@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0309
 FILE_NAME: drawing_creation_proposal.md
 FILE_PATH: architecture/domains/13-drawing/lifecycle/drawing_creation_proposal.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the proposal model for requesting creation of a new managed drawing object before any chart mutation occurs.
-SCOPE: Creation intent, target chart/timeframe, drawing type, anchors, style reference, evidence, and approval state.
-OUT_OF_SCOPE: Native chart object creation workflow, drawing state reconciliation, and final rendered object state.
+SCOPE: Immutable proposal schema and pre-mutation validation for requesting creation of one managed drawing.
+OUT_OF_SCOPE: Native chart creation; identifier generation; ownership classification; reconciliation; postcondition verification.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle policy; chart and market facts remain owned by their domains.
+DATA_OWNERSHIP: Creation proposal owns intent and validation only. Identity, anchors, ownership, execution, and verification remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative creation-proposal rules
+
+1. This document exclusively owns the semantic content and validation of a proposed creation request before chart mutation.
+2. A proposal MUST include request identity, target chart/timeframe scope, drawing type, logical managed-identity allocation reference, ordered anchor references, semantic style reference, source-analysis/evidence references, rationale, and approval state.
+3. Proposal validation MUST verify referenced contracts and evidence but MUST NOT generate the managed identifier, calculate chart transforms, infer ownership, or create a native chart object.
+4. A proposal MUST be immutable once submitted. Any change to type, anchors, style, target chart, or source evidence creates a new proposal revision linked to the prior proposal.
+5. The proposal MUST distinguish draft, ready_for_authorization, rejected, expired, and superseded. Ready status is not execution authorization.
+6. Duplicate findings MAY be attached as evidence; this proposal MUST NOT define duplicate predicates or resolve duplicates.
+7. Missing/incompatible chart identity, geometry generation, anchors, source evidence, or style references MUST yield rejected or indeterminate.
+8. Native creation execution and observable postconditions belong to interaction and verification workflows.
+
+## Acceptance criteria
+
+- No native chart mutation occurs during proposal creation or validation.
+- Every proposal traces to chart, source evidence, anchor references, style reference, and requester.
+- Ready-to-authorize is not confused with authorized or executed.
+- Changes create a new immutable proposal revision.
+- Invalid or stale references cannot pass proposal validation.

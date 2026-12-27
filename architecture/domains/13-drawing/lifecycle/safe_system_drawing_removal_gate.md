@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0316
 FILE_NAME: safe_system_drawing_removal_gate.md
 FILE_PATH: architecture/domains/13-drawing/lifecycle/safe_system_drawing_removal_gate.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the mandatory safety gate that must pass before any system-managed drawing is removed from the chart.
-SCOPE: Ownership proof, target identity match, authorization, stale-state recheck, human-confirmation requirements if applicable, and deny conditions.
-OUT_OF_SCOPE: Invalidity detection, removal proposal creation, native chart object deletion, and audit storage implementation.
+SCOPE: Mandatory authorization decision gate that permits or denies removal of a verified application-managed drawing.
+OUT_OF_SCOPE: Invalidity/expiry detection; removal proposal schema; native deletion execution; audit storage; post-removal verification.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: Safe-removal gate owns removal authorization only. Ownership classification, cleanup eligibility, proposal schema, execution, and postcondition evidence remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative safe-removal gate rules
+
+1. This document exclusively owns the permit/deny decision for application-originated removal of a managed drawing.
+2. The gate MUST require verified application ownership, exact logical/native target binding, exact chart identity, current revision match, current observed-state evidence, an authorized removal reason, and required caller/authority approval.
+3. Unknown, stale, conflicting, or unavailable ownership evidence MUST deny removal. Unknown-ownership immutability remains an independent mandatory prohibition.
+4. The gate MUST recheck target identity, revision, chart generation, and relevant state immediately before execution to prevent time-of-check/time-of-use races.
+5. A changed target, changed revision, chart switch, stale snapshot, missing authorization, or unresolved conflict MUST deny or defer the operation; best-effort deletion is forbidden.
+6. Human confirmation requirements, when required by central authorization policy, MUST be satisfied before permit. This document consumes the policy result and MUST NOT invent role/permission definitions.
+7. Permit is scoped to one target, one operation, one revision, and a bounded validity window. It MUST NOT be reused for another object or stale revision.
+8. This gate MUST NOT execute deletion, decide cleanup eligibility, or claim postcondition success.
+
+## Acceptance criteria
+
+- Unknown ownership and stale/conflicting target state always deny removal.
+- TOCTOU recheck is mandatory immediately before execution.
+- Authorization is target/revision/operation scoped and non-reusable.
+- Denial reason is explicit and auditable.
+- A permit does not execute deletion or prove removal.

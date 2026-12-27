@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0314
 FILE_NAME: drawing_update_proposal.md
 FILE_PATH: architecture/domains/13-drawing/lifecycle/drawing_update_proposal.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the proposal model for changing an existing managed drawing object's attributes or geometry before chart mutation.
-SCOPE: Target identity, intended field/anchor/style changes, current-state reference, reason, and approval state.
-OUT_OF_SCOPE: Update-versus-replace decision policy, native object manipulation, and final verification.
+SCOPE: Immutable proposal schema and pre-mutation validation for changing specified fields or anchors of an existing verified managed drawing.
+OUT_OF_SCOPE: Update-versus-replace decision; ownership classification; revision graph; mutation execution; final postcondition verification.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: Update proposal owns update intent and validation only. Replacement decision, ownership, revision lineage, execution, and verification remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative update-proposal rules
+
+1. This document exclusively owns the semantic content and validation of an update proposal for an existing managed drawing.
+2. A proposal MUST identify logical managed drawing, expected current revision, exact chart scope, requested field/anchor/style changes, reason, source evidence, and approval state.
+3. The target MUST have verified application ownership and a current observed-state reference. Ownership classification belongs to the ownership evidence model; this proposal consumes its verdict.
+4. The proposal MUST declare a field-level change set. Unspecified fields MUST remain unchanged; implicit full-object replacement is forbidden.
+5. The expected predecessor revision MUST be checked for staleness/conflict. Revision creation and lineage links belong to the revision-lineage contract.
+6. Whether update is technically appropriate or replacement is required belongs exclusively to update-versus-replace policy. This document consumes that decision.
+7. A proposal is not permission to mutate. Authorization and interaction execution remain separate.
+8. Any change to target, expected revision, anchors, or requested attributes creates a new immutable proposal revision.
+
+## Acceptance criteria
+
+- Update targets a verified managed drawing and exact expected revision.
+- Only explicitly listed fields may change.
+- Stale predecessor revision blocks or marks the proposal conflicting.
+- Update-versus-replace decision is consumed, not duplicated.
+- Proposal acceptance does not execute or authorize mutation.

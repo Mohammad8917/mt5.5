@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0312
 FILE_NAME: drawing_removal_proposal.md
 FILE_PATH: architecture/domains/13-drawing/lifecycle/drawing_removal_proposal.md
-FILE_VERSION: 0.1.0
+FILE_VERSION: 0.2.0
 FILE_TYPE: Markdown
 DOMAIN: 13-drawing
 SUBDOMAIN: lifecycle
@@ -19,8 +19,8 @@ MT5_COMPATIBILITY: TBD
 SINGLE_RESPONSIBILITY: MANDATORY
 RESPONSIBILITY_COUNT: EXACTLY_ONE
 PRIMARY_RESPONSIBILITY: Defines the proposal model for requesting removal of a managed drawing object before any chart mutation occurs.
-SCOPE: Removal target identity, ownership proof reference, reason, safety assessment, and approval state.
-OUT_OF_SCOPE: Removal execution sequence, safe removal gate policy, and post-removal verification.
+SCOPE: Immutable proposal schema and justification for requesting removal of one identified managed drawing.
+OUT_OF_SCOPE: Removal safety gate; ownership classification; cleanup eligibility; native deletion execution; post-removal verification.
 OWNER: 13-drawing
 MAINTAINER: TBD
 
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 13-drawing owns managed drawing lifecycle decisions; safety authorization and platform deletion mechanics remain separately owned.
+DATA_OWNERSHIP: Removal proposal owns intent and justification only. Ownership, cleanup eligibility, safety authorization, execution, and verification remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -87,3 +87,22 @@ CODE_REVIEW_STATUS: PENDING
 LAST_REVIEWED: NOT_YET_REVIEWED
 REVIEWER: PENDING
 -->
+
+## Normative removal-proposal rules
+
+1. This document exclusively owns the semantic content and validation of a removal request before safety authorization or mutation.
+2. A proposal MUST identify logical drawing ID, expected revision, exact chart scope, observed-state reference, removal reason, source validity/cleanup finding, requester, and approval state.
+3. The proposal MUST consume ownership classification and MUST NOT infer ownership from labels, colors, geometry, or native object type.
+4. The proposal MUST distinguish user-requested removal, policy-eligible cleanup, superseded-revision retirement, and administrative removal reasons. These reasons MUST remain auditable.
+5. Cleanup eligibility belongs to cleanup policy; this proposal records eligibility evidence but MUST NOT decide it.
+6. The safe-removal gate exclusively owns authorization/deny decision. Proposal readiness MUST NOT be interpreted as permission to delete.
+7. The proposal MUST be immutable after submission; amendments create a linked proposal revision.
+8. Native deletion and post-removal proof belong to interaction execution and drawing postcondition verification.
+
+## Acceptance criteria
+
+- Every removal request traces to target identity, expected revision, reason, requester, and evidence.
+- Unknown ownership cannot be promoted by proposal content.
+- Cleanup eligibility and removal authorization remain separate decisions.
+- Ready proposal cannot trigger deletion without passing the safe-removal gate.
+- No deletion occurs while constructing or validating the proposal.
