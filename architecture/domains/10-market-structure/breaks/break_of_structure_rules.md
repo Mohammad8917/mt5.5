@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0205
 FILE_NAME: break_of_structure_rules.md
 FILE_PATH: architecture/domains/10-market-structure/breaks/break_of_structure_rules.md
-FILE_VERSION: 0.3.0
+FILE_VERSION: 0.4.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
@@ -24,10 +24,10 @@ OUT_OF_SCOPE: Generic breakout-attempt identity; sustained/failed breakout outco
 OWNER: 10-market-structure
 MAINTAINER: TBD
 
-ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, 10-market-structure confirmed swing/level outputs, structure evidence freshness, and rulebook version contracts only.
+ALLOWED_DEPENDENCIES: 09-market-data normalized candle/price observations, canonical break-attempt evidence, 10-market-structure confirmed swing/level outputs, structure evidence freshness, and rulebook version contracts only.
 FORBIDDEN_DEPENDENCIES: Raw screen/OCR access, external market feeds, indicator attachment, order execution, position sizing, and chart drawing implementation.
 DEPENDENCY_DIRECTION: Consumes confirmed swing/level and normalized price evidence; publishes a BOS classification without changing the source swing or level.
-UPSTREAM_DEPENDENCIES: 09-market-data candle/price observation contracts; swing candidate/confirmation and major/minor classification; support/resistance level contracts; rulebook version.
+UPSTREAM_DEPENDENCIES: 09-market-data candle/price observation contracts; break_attempt_detection_rules.md; swing candidate/confirmation and major/minor classification; support/resistance level contracts; rulebook version.
 DOWNSTREAM_CONSUMERS: Change-of-character, trend-state classification/transition, structure event semantics, and 11-intelligence interpretation.
 PUBLIC_INTERFACES: TBD
 INTERNAL_INTERFACES: TBD
@@ -92,7 +92,7 @@ REVIEWER: PENDING
 
 BOS is a structural-significance classification, not a generic breakout-persistence verdict.
 
-1. This document owns whether a qualifying break of an eligible confirmed structural swing constitutes BOS. It MUST NOT decide whether the move later sustains, fails, or returns through the reference.
+1. This document owns whether a canonical break attempt against an eligible confirmed structural swing satisfies the structural BOS confirmation rule. It MUST NOT decide whether the move later sustains, fails, or returns through the reference.
 2. The completed-candle evidence and structural acceptance rule required for BOS remain owned here. A later follow-through/rejection window MUST NOT be folded into BOS confirmation.
 3. Breakout/false-breakout classification owns the subsequent outcome of a qualified break attempt. It MAY consume a BOS event as structural context but MUST NOT rewrite, revoke, or duplicate the BOS decision.
 4. The same underlying price episode MAY legitimately produce one BOS classification and one independent breakout-outcome classification. They MUST share source-event/subject references and MUST retain distinct event types and meanings.

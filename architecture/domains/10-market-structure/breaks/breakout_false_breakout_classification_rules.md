@@ -6,7 +6,7 @@ AUTHOR: Mohamad Hasanzadeh
 FILE_ID: MT55-MD-0206
 FILE_NAME: breakout_false_breakout_classification_rules.md
 FILE_PATH: architecture/domains/10-market-structure/breaks/breakout_false_breakout_classification_rules.md
-FILE_VERSION: 0.2.0
+FILE_VERSION: 0.3.0
 FILE_TYPE: Markdown
 DOMAIN: 10-market-structure
 SUBDOMAIN: breaks
@@ -40,7 +40,7 @@ POSTCONDITIONS: TBD
 ERROR_CONTRACT: TBD
 FAILURE_BEHAVIOR: TBD
 VALIDATION_RULES: TBD
-DATA_OWNERSHIP: 10-market-structure breakout classification owns follow-through and failed/sustained outcome only. BOS owns structural swing-break confirmation; source observations and level identity remain separately owned.
+DATA_OWNERSHIP: 10-market-structure breakout classification owns follow-through and failed/sustained outcome only. break_attempt_detection_rules.md owns initial attempt identity/crossing evidence; BOS owns structural swing-break confirmation; source observations and level identity remain separately owned.
 
 INVARIANTS: TBD
 TYPE_SAFETY: REQUIRED
@@ -91,8 +91,8 @@ REVIEWER: PENDING
 ## Normative breakout-outcome boundary rules
 
 1. This document owns the classification of what happens after a qualified break attempt around a reference level: sustained continuation, failed/returned outcome, or indeterminate.
-2. The break-attempt reference, target level identity, direction, source candle evidence, and observation window MUST be explicit inputs. This document MUST NOT silently create a second level identity or redefine source price observations.
-3. The classification MUST distinguish initial excursion/attempt evidence from subsequent follow-through and return/rejection evidence. An initial excursion alone MUST NOT be labelled a sustained breakout.
+2. The break-attempt identity, target level identity, direction, source candle evidence, and observation window MUST be consumed from break_attempt_detection_rules.md and its source references. This document MUST NOT silently create a second level identity or redefine source price observations.
+3. The classification MUST distinguish the canonical initial attempt evidence from subsequent follow-through and return/rejection evidence. It MUST NOT redetect or assign a second attempt identity. An initial excursion alone MUST NOT be labelled a sustained breakout.
 4. For a structural swing reference, BOS confirmation is independently owned by break_of_structure_rules.md. This classifier MAY consume the BOS result as context but MUST NOT duplicate its structural eligibility or completed-candle confirmation decision.
 5. A single price episode MAY produce both a BOS event and a breakout-outcome event. They MUST retain distinct event types and share the same underlying source-event/subject references.
 6. A failed/returned breakout outcome MUST NOT retroactively erase a confirmed BOS. Any later structural invalidation or reversal requires its own canonical event/rule.
